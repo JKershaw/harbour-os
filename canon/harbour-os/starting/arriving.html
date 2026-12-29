@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Coming into harbour</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14161f);--ink:light-dark(#1a1d27,#e4e4e7);--muted:light-dark(#5b6270,#a3a9b5);--line:light-dark(#d1d5db,#343847);--desk:light-dark(#f0f1f3,#0f1117);--win:light-dark(#ffffff,#1a1d27);--teal:light-dark(#0d9488,#2dd4bf);--on:light-dark(#ffffff,#0f1117);--sea2:light-dark(#d5ebe8,#17302f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:28px 16px 64px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0 0 8px;letter-spacing:-.02em}
+h2{font-size:24px;line-height:1.15;margin:52px 0 6px;letter-spacing:-.01em}
+p{margin:0 0 14px;max-width:68ch}.muted{color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button{font:500 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--win);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.stage{position:relative;height:min(560px,76vh);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--desk)}
+.grid{position:absolute;inset:0;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px;opacity:.28}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.say{position:absolute;left:0;right:0;bottom:20%;text-align:center;z-index:1;color:var(--muted);font-size:14px;transition:opacity .4s}
+.bar{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:14px;color:var(--muted);opacity:0;transition:opacity .5s}
+.plus{position:absolute;left:50%;bottom:10px;width:44px;height:44px;margin-left:-22px;border-radius:11px;background:var(--teal);color:var(--on);display:grid;place-items:center;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.plus svg{width:24px;height:24px}
+.win{position:absolute;background:var(--win);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 12px 34px rgb(0 0 0/.14);opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
+.win b,.top{display:flex;align-items:center;height:38px;padding:0 14px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.win div{padding:14px;font-size:15px}
+.hello{left:50%;top:9%;width:min(430px,88%);margin-left:calc(min(430px,88%)/-2)}
+.done .bar,.done .hello{opacity:1}.done .hello{transform:none}.done .plus{transform:none}.done .say{opacity:0}
+@media(max-width:640px){.zoom{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<h1>Coming into harbour</h1>
+<p class="muted">How Harbour OS starts. Nothing in here really loads, and the times are examples.</p>
+
+<h2>Harbour OS starts</h2>
+<p>The ship sails in all the time, and reaches the middle only when everything is ready. Then it drops anchor, the water sinks and goes flat, and it’s the bar at the bottom.</p>
+<div class="row" id="speeds"><button data-t="3500" aria-pressed="true">First visit, 3.5 seconds</button><button data-t="1000" aria-pressed="false">Coming back, 1 second</button><button data-t="12000" aria-pressed="false">Slow connection, 12 seconds</button></div>
+<div class="stage" id="one"><div class="grid"></div><svg aria-hidden="true"></svg><div class="say" role="status"></div>
+<div class="win hello"><b>Welcome</b><div>This is a computer that lives in this browser, on this device.</div></div>
+<div class="bar"><span></span><span class="zoom">Saved &nbsp; 100%</span></div><div class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div></div>
+
+</main>
+<script>{
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ANCHOR='<circle cx="12" cy="5" r="3"/><path d="M12 22V8M5 12H2a10 10 0 0 0 20 0h-3"/>';
+// A ship on the sea of one stage. `size` is its scale, `deep` how high the bar is, `dock` where it ends (0 to 1).
+function harbour(stage,{size,deep,dock,tall,high=0}){
+  const svg=stage.querySelector(':scope > svg');
+  svg.innerHTML=`<path class="far" fill="none" stroke="var(--teal)" stroke-opacity=".28" stroke-width="1.5"/>
+  <g class="ship" fill="var(--win)" stroke="var(--teal)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-8V-62"/><path d="M5-58C22-46 29-30 29-15H5Z"/><path d="M-5-50C-10-34-17-23-25-15H-5Z"/><path d="M0-62c5-4 9 3 14-1" fill="none"/><path d="M-31-8H33C30 4 24 11 15 11H-16C-25 11-30 3-31-8Z"/></g>
+  <path class="sea" fill="var(--win)"/><path class="top" fill="none" stroke="var(--teal)" stroke-width="2"/>
+  <g class="drop" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0"><path class="rope" stroke-width="1.4"/><g class="hook">${ANCHOR}</g></g>`;
+  const q=c=>svg.querySelector('.'+c),far=q('far'),ship=q('ship'),sea=q('sea'),top=q('top'),drop=q('drop'),rope=q('rope'),hook=q('hook');
+  let x=0,calm=0,down=-1,gone=0,last=0,on=true,leave=false,t=0,head=0,from=0;
+  // Round troughs and pointed crests, only just, as somebody would draw them by hand.
+  const len=66*Math.sqrt(size),wave=(X,t,a)=>a*(1.7*Math.sqrt(.03+Math.sin(Math.PI*X/len+t*1.25)**2)-1.1+.22*Math.sin(X/90-t*.8));
+  const swell=(t,a)=>a*.55*Math.sin(t*2.1),ease=v=>v<.5?2*v*v:1-2*(1-v)**2;
+  function draw(now){
+    if(!on)return;requestAnimationFrame(draw);
+    const dt=Math.min(.05,(now-last)/1000||0);last=now;t+=dt;const W=stage.clientWidth,H=stage.clientHeight,y0=high?H*(1-high)+(H*high-deep)*ease(calm):H-deep,T=still?0:t;
+    if(!W)return;
+    // It sails all the time, ever slower, and the last bit only once everything is ready.
+    x=down<0?.92*(t+head)/(t+head+1.5):from+(1-from)*ease(Math.min(1,down*1.6));
+    if(down>=0){down=Math.min(1,down+dt*(still?99:.95));if(down===1)calm=Math.min(1,calm+dt*(still?99:1.25))}
+    if(leave&&calm===1)gone=Math.min(1,gone+dt*1.6);
+    const a=tall*(1-calm),X=-50*size+(W*dock+50*size)*x;let d='',f='';
+    for(let i=0;i<=W+3;i+=3){d+=(i?'L':'M')+i+' '+(y0+wave(i,T,a)).toFixed(1);f+=(i?'L':'M')+i+' '+(y0-tall*.9*(1-calm)+wave(i*1.1+40,T*.7,a*.8)).toFixed(1)}
+    top.setAttribute('d',d);sea.setAttribute('d',d+`L${W+3} ${H}L0 ${H}Z`);far.setAttribute('d',f);far.style.opacity=1-calm;
+    top.style.stroke=calm>.6?'var(--line)':'';top.style.strokeWidth=calm>.6?1:2;
+    const Y=y0+swell(T,a),tilt=still?0:Math.sin(T*2.1+1.1)*5*(1-calm);
+    ship.setAttribute('transform',`translate(${X.toFixed(1)} ${(Y-3*size).toFixed(1)}) rotate(${tilt.toFixed(1)}) scale(${size})`);ship.style.opacity=1-gone;
+    if(down>=0){const e=1-(1-Math.max(0,(down-.55)/.45))**3,k=size*1.05,hy=y0-6+e*(deep*.5-12*k+6);drop.style.opacity=down<.55?0:1-calm;hook.setAttribute('transform',`translate(${X-12*k} ${hy}) scale(${k})`);rope.setAttribute('d',`M${X} ${Y}V${hy+2*k}`)}
+  }
+  requestAnimationFrame(draw);
+  return{anchor(){if(down<0){from=x;down=0}},leave(){leave=true},stop(){on=false},near:v=>head=v};
+}
+// The first: the real steps of a start, and when each begins.
+const STEPS=[[0,'Getting ready'],[.55,'Bringing back your files'],[.8,'Putting the commands in place']];
+let ship1,wait=[];
+function start(ms){
+  wait.forEach(clearTimeout);ship1?.stop();const s=$('#one');s.classList.remove('done');
+  ship1=harbour(s,{size:1.5,deep:64,dock:.5,tall:8,high:.48});if(ms<2000)ship1.near(1.6);
+  wait=STEPS.map(([at,say])=>setTimeout(()=>s.querySelector('.say').textContent=say,at*ms));
+  wait.push(setTimeout(()=>{ship1.anchor();s.querySelector('.say').textContent='Ready'},ms),setTimeout(()=>{s.classList.add('done');ship1.leave()},ms+(still?0:1500)));
+}
+$('#speeds').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const o of e.currentTarget.children)o.setAttribute('aria-pressed',o===b);start(+b.dataset.t)});
+start(3500);
+}</script></body></html>

@@ -1,0 +1,63 @@
+{
+  "number": 193,
+  "kind": "build",
+  "part": "stack",
+  "pages": [
+    "harbour-os/apps/stack.md"
+  ],
+  "lines": 17,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-29T10:57:01.473Z",
+  "ended": "2026-12-29T11:07:26.529Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.87,
+  "dollars": 12,
+  "minutes": 90,
+  "in_use": true,
+  "made_from": {
+    "harbour-os/apps/stack.md": "3665ddffaf6b220608d5e2c4417ff8355670f8acef3aafa8b04454c3802a2465",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "57ca7e7c74451c2db19ea85304026b1bd862faaf992132971fd757478ab71864",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/sheep": "b59a367fcf06bd110db3d4fd59ded6bcc8deb6e2aad22c2022e1071e9f63bf4f",
+    "parts/starting": "598b600ce472f572e01e95d43212a5dc8d620ee933f77320e13794c7e65d6ceb",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5"
+  },
+  "harbour": {
+    "job": "9b548139-a73e-47f7-9063-cc18482ffd86",
+    "dispatch_id": "c6385a0f-672f-469a-8c72-da407a6da65d",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "09287ad5772269c985a01c09e60a1e01659b053234c1e64766ba4dbaea6a02c2",
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": true
+    }
+  ],
+  "used": [
+    [
+      "2026-12-29T12:08:27.504Z",
+      null
+    ]
+  ]
+}

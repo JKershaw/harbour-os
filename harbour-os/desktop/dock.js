@@ -149,10 +149,11 @@ export function createDock(d) {
     const typed = state.typed?.length ?? 0;
     const failed = state.saved === 'not saved';
     saved.dataset.state = failed ? 'bad' : typed ? 'typed' : state.saved ?? '';
-    const words = { saved: 'Saved', 'without packages': 'Saved without packages', saving: 'Saving' };
-    setText(saved.lastChild, failed ? 'Not saved' : typed ? `${typed} ${typed === 1 ? 'file' : 'files'} to save` : words[state.saved] ?? '');
-    saved.hidden = !state.saved;
-    saved.title = failed ? state.why || 'The last save failed' : typed ? 'Go to the file' : state.saved === 'without packages' ? 'What was saved without its packages' : state.at ? `Saved at ${new Date(state.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : 'Saved in this browser';
+    // What it says is Files' to say, so that it never differs from what Settings and `about` say at the same moment.
+    const { mark = '', sentence = '' } = state.words ?? {};
+    setText(saved.lastChild, mark);
+    saved.hidden = !mark;
+    saved.title = os.permissions.hide(sentence);
     saving.draw(state);
   }
   async function drawPlace() {
@@ -172,15 +173,11 @@ export function createDock(d) {
       if (open) { d.goTo(open.id); os.files.show(path); } else d.act('open', { screen: 'files', about: path }).then((answer) => answer.ok && d.focus(answer.window));
       return;
     }
-    const failed = state.saved === 'not saved';
     let panel;
     const copy = h('button', { onclick: () => { panel.close(); d.act('open', { screen: 'settings', about: 'this' }).then((answer) => answer.ok && d.focus(answer.window)); } }, 'Take a copy');
-    if (!failed && state.saved !== 'without packages') copy.className = 'primary';
-    panel = d.popups.popup(h('div.desktop-panel.desktop-saved-panel', { role: 'dialog', 'aria-label': 'What is saved' },
-      saving.panel(() => panel.close()),
-      failed ? null : h('p', {}, 'Saved in this browser, on this computer. To go on somewhere else, take a copy with you.'),
-      failed ? null : copy),
-    { at: { x: saved.getBoundingClientRect().left, y: bar.getBoundingClientRect().top - 6, below: false }, anchor: saved });
+    const element = h('div.desktop-panel.desktop-saved-panel', { role: 'dialog', 'aria-label': 'What is saved' },
+      saving.panel({ close: () => panel.close(), copy, moved: () => panel?.place() }));
+    panel = d.popups.popup(element, { at: { x: saved.getBoundingClientRect().left, y: bar.getBoundingClientRect().top - 6, below: false }, anchor: saved });
   }
 
   function drawBar(now) {

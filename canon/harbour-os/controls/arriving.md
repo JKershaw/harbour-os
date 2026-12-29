@@ -16,6 +16,7 @@ All of this is firm, except for the wording.
 - `about` answers `{ text, workspace, saved_at, apps, windows, running, waiting, for_you, for_the_person }`, and `text` says the same in at most ten lines.
 - `workspace` is its name, and `saved_at` when it was last saved, in milliseconds. `apps`, `windows` and `running` are lists of `{ id, name }`, and `waiting` is a list of the questions' sentences.
 - It says which workspace this is and that it lives in this browser alone, which apps are there, what is open and what is running, when it was last saved, and what waits for the person.
+- It says whether the tab can be closed now, as [Files](../files.md) does. While the workspace is open in another tab, or something else has to be decided first, it says that and nothing about apps and windows, with what can be chosen.
 - `for_you` lists the actions that whoever asks may use without a question, and `for_the_person` has one sentence for each thing that only the person can do.
 - It ends with the two actions that an AI most often needs next: `look`, and `run` for a command.
 

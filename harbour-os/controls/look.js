@@ -143,7 +143,8 @@ export function createLook(os, { pages, screenOf }) {
         note('This page can\'t be read, because it isn\'t HTML. The person sees it as it is. To read it, use `run` with `curl` and its address, `http://localhost:PORT`.'.replace('PORT', record.shows.port ?? program?.pages?.[0]?.port ?? 'PORT'));
         something = true;
       } else note('The page hasn\'t loaded yet.');
-      return found(something, { leaving: page?.leaving });
+      // A page that says nothing is still loading only if it has never arrived.
+      return found(something, { leaving: page?.leaving, busy: page ? page.busy === true : !record.loaded });
     }
 
     if (record.shows.program) {
@@ -154,7 +155,7 @@ export function createLook(os, { pages, screenOf }) {
       const something = over || (Boolean(text.trim()) && !coming);
       if (frame && record.loaded) note('[Its page is behind the terminal. `arrange` with `side: "page"` turns it over.]');
       else if (!something && !text.trim()) note('[Nothing has been printed yet.]');
-      return found(something);
+      return found(something, { busy: Boolean(frame) && !record.loaded });
     }
     return found(dom.drawings > 0 || Boolean(dom.text.split('\n').filter((line) => plain(line.replace(/^#+ /, '')) !== title).join('').trim()));
   }
@@ -191,7 +192,7 @@ export function createLook(os, { pages, screenOf }) {
     const small = os.records.all('windows').length - windows.length;
     if (small) append(doc, said(`[${small} minimised ${small === 1 ? 'window isn\'t' : 'windows aren\'t'} shown. \`list\` has them.]`));
     if (!doc.lines.length) append(doc, said('The desktop is empty.'));
-    return { doc, get text() { return textOf(doc); } };
+    return { doc, busy: found.some((one) => one?.busy), get text() { return textOf(doc); } };
   }
 
   /** What went wrong in the page of this window since it was loaded, the newest first. */

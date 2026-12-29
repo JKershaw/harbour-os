@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createChange } from './change.js';
 import { describe } from './keys.js';
-import { size, dots, contents, nameProblem, progress, when, sizes, savedness, inCopy, copyOf } from './words.js';
+import { size, dots, contents, nameProblem, progress, when, sizes, savedness, inCopy, copyOf, noOtherKey } from './words.js';
 import { createAis, signs, FILE } from './ais.js';
 import { standIn } from './test/stand-in.js';
 
@@ -188,4 +188,10 @@ test('the Assistant and the small one can be tried where the Assistant has ask',
   assert.deepEqual(await asks(os), ['service', 'small']);
   delete os.assistant.ask;
   assert.deepEqual(await asks(os), [undefined, undefined]);
+});
+
+test('nobody is told that no key is kept while GitHub’s account is', () => {
+  assert.equal(noOtherKey(null), 'No key is kept.');
+  assert.doesNotMatch(noOtherKey('ada'), /No key is kept/);
+  assert.match(noOtherKey('ada'), /GitHub account is kept/);
 });

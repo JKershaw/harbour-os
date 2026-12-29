@@ -6,7 +6,8 @@ Every workspace has a home folder, `/home/me`. Everything in it is still there a
 - Nothing is left out quietly, except `/home/me/.harbour-os`, which holds the system's own commands and is made afresh at every start. `/home/me/.harbour` belongs to an app, which keeps its data there.
 - Saving happens by itself. What was changed in a few small files is safe a second later, also while somebody goes on writing, so a reload loses the last second at most, or as much as the next line says.
 - **One's own work never waits for packages.** When folders that [can be fetched again](files/room.md#when-there-isnt-room-for-everything) have changed as well, as after installing or updating something, everything else is saved first and whole, and they come in a save after it.
-- A save that takes longer than three seconds says how far it is: "saving, 40 of 75 MB". What was changed meanwhile isn't called saved.
+- A save that takes longer than three seconds says how far it is: "saving, 40 of 75 MB", or what it is doing where the total isn't known. What was changed meanwhile isn't called saved.
+- **"Can I close this tab?" always has an answer.** While something is being saved, whatever says so also says whether everything of one's own is safe already and only packages are on their way, or since when it isn't. That it is saved in this browser is said only when it is.
 - After a save that took long, the next one waits ten times as long as it took, up to 15 seconds, so that a program that never stops writing doesn't slow everything down.
 - The tab being hidden is a reason to save at once. A change that arrives during a save causes another one.
 - Large projects are ordinary. A workspace with 500 MB of packages is saved and comes back, and in it a change to one small file is saved as quickly as in an empty one.
@@ -38,7 +39,7 @@ Every workspace has a home folder, `/home/me`. Everything in it is still there a
 
 The runtime would happily run twice, but the second save would wipe out the first.
 
-- So a second tab with the same workspace says that it is open in another tab of this browser, and offers three things: **Take over here**, **Open another workspace**, which gives [the list](settings/workspaces.md), and **New workspace**.
+- So a second tab with the same workspace says that it is open in another tab of this browser, and offers three things: **Take over here**, **Open another workspace**, which gives [the list](settings/workspaces.md), and **New workspace**. Nothing is open there yet, so closing it loses nothing, and whoever asks is told so.
 - After **Take over here** the first tab answers at once, stops its programs, saves, lets go and says so.
 - If it gives no answer within 5 seconds, the second offers **Take over anyway**. From then on nothing the first one does can be saved, even if it wakes up. Then it says so, and which changes are lost, and not that it saved them.
 - Two tabs can have two different workspaces open.

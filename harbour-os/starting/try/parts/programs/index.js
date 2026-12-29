@@ -17,6 +17,8 @@ export function create(os) {
   let alive = [];
   return {
     start,
+    // What the real Controls asks for around whatever waits for the runtime.
+    guard: (promise) => promise,
     type: (id, text) => live.get(id).write(text),
     text: (id) => said.get(id) ?? '',
     onOutput: (id, fn) => { fns.get(id)?.add(fn); },

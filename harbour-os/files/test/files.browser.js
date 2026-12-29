@@ -721,6 +721,139 @@ test('a browser too full to start gives up packages, or opens without saving', a
   assert.deepEqual(await page.evaluate(() => [os.files.state().saved, os.desktop.notices.length]), ['saved', 0]);
 });
 
+/** No room for any piece above `most` bytes, without filling a disk. */
+const tight = (page, most = 1e6) => page.evaluate((m) => {
+  const put = window.put ??= IDBObjectStore.prototype.put;
+  window.most = m;
+  IDBObjectStore.prototype.put = function (value, ...more) { if (this.name === 'pieces' && value.size > window.most) throw new DOMException('full', 'QuotaExceededError'); return put.call(this, value, ...more); };
+}, most);
+/** How often the runtime is asked for a save in so long. */
+const tries = async (page, ms = 3000) => { const from = await page.evaluate(() => os.runtime.saves); await page.waitForTimeout(ms); return page.evaluate((n) => os.runtime.saves - n, from); };
+const rename = (page, from, to) => page.evaluate(([a, b]) => os.runtime.files.rename(a, b), [from, to]);
+const remove = (page, path) => page.evaluate((p) => os.runtime.files.remove(p), path);
+/** Without packages, because of an app that is being installed, and one's own folder of packages. */
+async function installing(page) {
+  await go(page); await page.evaluate(() => os.files.save());
+  await tight(page);
+  for (const folder of ['apps/.installing-x', 'own']) { await write(page, `${H}/${folder}/package.json`, `{"name":"${folder.length}"}`); await random(page, `${H}/${folder}/node_modules/big.js`, 3); }
+  await until(page, 'without packages');
+  await page.waitForTimeout(1000);
+}
+
+for (const [how, place] of [['as it was', () => {}], ['with a lock file that npm wrote last', (page) => write(page, `${H}/apps/.installing-x/package-lock.json`, '{"new":1}')]]) test(`an app put in place ${how} is no reason to try everything`, async (page) => {
+  await installing(page);
+  await place(page);
+  await rename(page, `${H}/apps/.installing-x`, `${H}/apps/x`);
+  await until(page, 'without packages');
+  const n = await tries(page);
+  assert.ok(n === 0, `${n} more saves`);
+  assert.deepEqual(await page.evaluate(() => os.files.state().waits.map((one) => one.folder.slice(9))), ['apps/x/node_modules', 'own/node_modules']);
+  // and a folder of somebody's own that only gets another name isn't deleted either
+  await rename(page, `${H}/own`, `${H}/mine`);
+  await page.waitForTimeout(500); await until(page, 'without packages');
+  const from = await page.evaluate(() => os.runtime.saves);
+  await write(page, `${H}/n`, '1'); await page.evaluate(() => os.files.save());
+  assert.equal(await page.evaluate((f) => os.runtime.saves - f, from), 1);
+});
+
+test('a deleted folder of packages: one try, and no more while there is no room', async (page) => {
+  await installing(page);
+  const from = await page.evaluate(() => os.runtime.saves);
+  await remove(page, `${H}/own/node_modules`);
+  await page.waitForTimeout(1500); await until(page, 'without packages');
+  const n = await page.evaluate((f) => os.runtime.saves - f, from);
+  assert.ok(n >= 2 && n <= 3, `${n} saves`); // the try, and the one that goes on without
+  assert.equal(await tries(page), 0);
+  await write(page, `${H}/n`, '1'); const before = await page.evaluate(() => os.runtime.saves); await page.evaluate(() => os.files.save());
+  assert.equal(await page.evaluate((f) => os.runtime.saves - f, before), 1);
+});
+
+test('one\'s own, changed during the try with everything, is saved, and the try isn\'t repeated', async (page) => {
+  await installing(page);
+  // the try reaches the packages, and then somebody writes
+  await page.evaluate(() => { const restore = IDBObjectStore.prototype.put; let once = true; IDBObjectStore.prototype.put = function (value, ...more) {
+    if (once && this.name === 'pieces' && value.size > window.most) { once = false; setTimeout(() => os.runtime.files.write('/home/me/during.txt', 'during')); }
+    return restore.call(this, value, ...more); }; });
+  await remove(page, `${H}/own/node_modules`);
+  await page.waitForTimeout(2000); await until(page, 'without packages');
+  assert.equal(await tries(page), 0);
+  await page.reload(); await booted(page);
+  assert.equal(await read(page, `${H}/during.txt`), 'during');
+});
+
+test('with enough room the try saves everything', async (page) => {
+  await installing(page);
+  await tight(page, 1e9);
+  await rename(page, `${H}/apps/.installing-x`, `${H}/apps/x`);
+  await page.waitForTimeout(1500);
+  assert.equal((await state(page)).saved, 'without packages'); // being put in place is no reason
+  await remove(page, `${H}/own/node_modules`);
+  await until(page, 'saved');
+  assert.deepEqual((await state(page)).waits, []);
+});
+
+test('with no room even for one\'s own, it says so and doesn\'t spin', async (page) => {
+  await installing(page);
+  await tight(page, 0);
+  await write(page, `${H}/n`, '1');
+  await until(page, 'not saved');
+  await rename(page, `${H}/apps/.installing-x`, `${H}/apps/x`);
+  await remove(page, `${H}/own/node_modules`);
+  assert.ok(await tries(page, 5000) <= 1);
+  assert.equal((await state(page)).words.mark, 'not saved');
+});
+
+/** Makes the runtime's save, or each hash, take its time, and notes what Files says meanwhile. */
+const said = (page) => page.evaluate(() => { window.said = []; os.files.on((s) => window.said.push({ saved: s.saved, safe: s.own.safe, progress: s.progress, ...s.words, shown: document.querySelector('.mark').textContent })); });
+
+test('what the mark and pressing it say, during a long save', async (page) => {
+  await go(page); await page.evaluate(() => os.files.save());
+  assert.equal((await state(page)).words.mark, 'saved');
+  assert.match((await state(page)).words.sentence, /^Saved in this browser, on this computer\. To go on somewhere else, take a copy with you\. You can close this tab\. The last save was today at \d\d:\d\d\.$/);
+  await said(page);
+  await page.evaluate(() => { const save = os.runtime.save.bind(os.runtime); os.runtime.save = async (how) => { await new Promise((r) => setTimeout(r, 5000)); return save(how); }; });
+  await write(page, `${H}/a.txt`, 'a');
+  await page.locator('.mark').click();
+  assert.match(await page.locator('.mark').innerText(), /^saving\. Saving\. Not everything of your own is saved yet: what changed since today at .* isn't\..*The last save was/);
+  await page.waitForFunction(() => os.files.state().progress, null, { timeout: 8000 });
+  assert.deepEqual((await state(page)).progress, { doing: 'reading your files', done: null, total: null });
+  assert.match(await page.locator('.mark').innerText(), /^saving, reading your files\. Saving, reading your files\. Not everything of your own/);
+  assert.equal((await list(page))[0].whole, false);
+  await until(page, 'saved');
+  assert.match(await page.locator('.mark').innerText(), /^saved\. Saved in this browser/); // an open one is drawn again
+  assert.ok((await page.evaluate(() => window.said)).every((one) => one.saved === 'saved' || !/Saved in this browser/.test(one.sentence)));
+});
+
+test('while only packages are on their way, one\'s own is said to be safe', async (page) => {
+  await go(page); await write(page, `${H}/shop/package.json`, '{}'); await page.evaluate(() => os.files.save());
+  await said(page);
+  await page.evaluate(() => { const digest = crypto.subtle.digest.bind(crypto.subtle); crypto.subtle.digest = async (how, bytes) => { if (bytes.byteLength > 5e5) await new Promise((r) => setTimeout(r, 1000)); return digest(how, bytes); }; });
+  await write(page, `${H}/note.txt`, 'mine'); await random(page, `${H}/shop/node_modules/a.js`, 40);
+  await page.waitForFunction(() => os.files.state().progress?.doing === 'saving packages' && os.files.state().own.safe, null, { timeout: 30000 });
+  const now = await state(page);
+  assert.match(now.words.mark, /^saving, \d+ of 40 MB$/);
+  assert.match(now.words.sentence, /Everything of your own is saved already, and only packages are still on their way\. Closing the tab now loses nothing of yours\./);
+  assert.doesNotMatch(now.words.sentence, /Saved in this browser/);
+  await until(page, 'saved');
+  assert.equal((await state(page)).progress, null);
+});
+
+test('the words for what is typed, left out and not saved', async (page) => {
+  await installing(page);
+  let now = await state(page);
+  assert.equal(now.words.mark, 'saved without packages');
+  assert.match(now.words.sentence, /Not saved are the packages of \.installing-x|Not saved are the packages of apps\/\.installing-x/);
+  assert.match(now.words.sentence, /own, 6 MB\. They are fetched again when they are needed\. You can close this tab\. The last save was today/);
+  await write(page, `${H}/t.txt`, 't'); await files(page, `${H}/t.txt`); await page.locator('.files-text').fill('typed');
+  await page.waitForFunction(() => os.files.state().words.mark === '1 file to save');
+  assert.match((await state(page)).words.sentence, /^What you typed into t\.txt isn't saved to the file yet\. It is kept in this browser, so closing the tab doesn't lose it\./);
+  await tight(page, 0); await write(page, `${H}/u`, 'u');
+  await until(page, 'not saved');
+  now = await state(page);
+  assert.match(now.words.sentence, /^Not saved\. There is no room for it\..*The last good save was today at .*, and it is still whole\. Closing the tab now would lose what changed since\./);
+  assert.equal(now.own.safe, false);
+});
+
 // Each has a browser of its own as far as storage goes, so four can go at the same time.
 await Promise.all([1, 2, 3, 4].map(async () => { while (waiting.length) await run(...waiting.shift()); }));
 await browser.close();

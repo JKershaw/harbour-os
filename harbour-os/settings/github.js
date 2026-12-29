@@ -76,7 +76,8 @@ export function githubSection(context) {
       await done;
       tell('GitHub connected.');
     } catch (error) {
-      if (error?.code !== 'ended') say(why(error));
+      // GitHub's page for choosing may never answer, so ten minutes without a word are nothing wrong there.
+      if (error?.code !== 'ended' && !(how?.choose && error?.code === 'timed_out')) say(why(error));
     }
     if (shared.connecting === mine) shared.connecting = null;
     shared.emit('keys');

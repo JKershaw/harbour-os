@@ -7,6 +7,7 @@ Packs: node, storage
 
 - `actions.js` is the list, `check.js` the input checks, `line.js` the order, `say.js` the lines for Activity.
 - `look.js`, `use.js`, `wait.js`, `about.js` and `pages.js` are the actions that are ours. `tools.js` offers the list to WebMCP. `parts.js` cuts a long `look`, `secret.js` is what `wait` may say, and `busy.js` is "the person goes first".
+- `inside/loading.js` notes what a page is still waiting for, for `busy` of `use`. It has to run before the page's own scripts.
 - `inside/` is what reads and presses. It runs in the desktop and in every page. After a change there, run `node controls/build.js`, which makes `page-script.js`. A test says when it was forgotten. The script is kept as a text because a packer may rename what is inside a function.
 - Tests: `node --test controls/test/*.test.js` (2 seconds), and the same with `*.browser.js` (about 15 seconds). `test/stand-ins.js` has simple stand-ins for the other parts.
 
@@ -35,6 +36,9 @@ Packs: node, storage
 - `loaded` comes when there is something to see, or 2 seconds after the browser is done. It is sent once for each load. A title that changes later is looked for twice a second.
 - A box is set with `text` `true` or `false`, a list with the name of a choice. Pressing never takes the keyboard from somebody who is typing.
 - Ctrl+K and Ctrl+wheel always go to the desktop, also when the page has a use for them.
+- **`busy`** is about pages that programs serve. A screen of the desktop never says it. A next page counts for 30 seconds at most.
+- **While something is `blocked`**, `about` has empty lists, and `ready` in `status` is false whatever Starting says.
+- **`about` says how saving stands in the sentence of Files** and has no words of its own for it.
 
 ## Wrong, missing or impossible
 
@@ -43,6 +47,8 @@ Packs: node, storage
 - A button that waits for something slow, such as a `fetch`, before it calls `do` is taken for the person's. Parts says that it calls "straight from the click"; waiting for promises that are already settled is fine.
 
 ## Doesn't work
+
+- `busy` can't see what comes over a WebSocket or EventSource, a `fetch` of a worker or of a frame inside the page, `import()`, a picture that is loaded without being put into the page, or a body that is passed into a new `Response`. A page that always has a request open (long polling) is always `busy`. After a link that turns out to be a download it may be `busy` for 30 seconds.
 
 - Things in a frame from another site inside a page can't be read, and Ctrl+K in any frame inside a page isn't noticed.
 - `wait` can be asked for a text that the asker prints itself. It answers no for a piece of a secret and yes for other text, which tells them apart. The line as it is can't prevent that.
@@ -57,14 +63,19 @@ Packs: node, storage
 - The browser tests ran with Playwright 1.63.0 and Node 25, not Node 22. `real.browser.js` and `real.html` are not to be run: they take Runtime's test server, which no test may do. So nothing here tries the script or keys with a program in the real runtime.
 - Earlier, tried in headless Chrome with the real Records, Desktop, Permissions, Assistant, Outside and Settings, and stand-ins for Programs, Files, Runtime and Starting, a pretend AI service and a pretend bridge. Not with the real Apps, Programs, Files, Runtime or Starting. In WebContainers, earlier, with a small server and with TiddlyWiki: finding its buttons, writing a note and saving it.
 
-## Last tried (2026-12-28)
+## Last tried (2026-12-29)
 
-- `node --test test/*.test.js` passes (22 tests, Node 25). `pages.browser.js` and `real.browser.js` were **not run**: there was no Playwright package.
-- A script of its own drove Playwright's headless Chrome with the stand-in desktop, the real Records, secret store and questions, and a pretend app page: the answers, secrets, Stop it, WebMCP (pretend, and the browser's own behind `--enable-features=WebMCPTesting`), and once through `run`, `look`, `use`, `press`, `wait`, `write_file`, `read_terminal`, `status`. Permissions as a whole can't be loaded without the Commands part, and Desktop not without xterm.
+- `node --test test/*.test.js` passes (24 tests, Node 25).
+- `pages.browser.js`: 31 of 32 pass in Playwright's headless Chromium. There was no Playwright package, so a small stand-in for the calls that the tests make drove the browser. `the whole desktop` fails, as it did before this change: it presses a Close button, and nothing in the test does `close`, so `use` says so.
+- `real.browser.js` was not run.
+- The real Records and Files with Controls, in two tabs, with stand-ins for Starting, the runtime, Programs and Desktop: `status` and `about` while saved, saving, not saved and open in another tab.
 
 ## For other parts
 
 Seen from outside and not mended here, because the cause isn't in Controls.
+
+- **Files**: `state()` has no `blocked`, which `parts.md` promises. It should be `{ why, choices }` while its card waits for the person, so that Starting can pass it on. Until then `status` and `about` can't say that the workspace is open in another tab.
+- **Files**: in a tab that hasn't got its workspace, `state()` says `saving`, `own.safe` false, and "Keep the tab open until it is". Nothing is at risk there: it should say that this tab holds nothing and can be closed. `status` and `about` pass on what it says.
 
 - **Desktop**: `arrange` with `side: "page"` on a window without a page says `not_ready`, and should say `bad_input`. A second `open` of an app that lacks a setting says `was_open: false`. Activity's "1 process" buttons all have one name; "1 process: Terminal 2" would do. Zoom in, Zoom out and 100% say nothing to a screen reader. `loaded()` should only take the title from news with `retitled`, and not drop errors or count it as the page having moved. `pressed` isn't heard, and `clicked` comes only from a real pointer.
 - **Permissions**: `hide` covers a kept secret only when it stands in one piece. `controls/actions.md` asks for it "also where a narrow terminal cuts it in two", so it should cover it over a line break too, as `hideForNow` does.

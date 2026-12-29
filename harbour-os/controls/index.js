@@ -15,7 +15,7 @@ import { createWait } from './wait.js';
 import { offerTools } from './tools.js';
 import { pageScript } from './page-script.js';
 import { isTold, say } from './say.js';
-import { copyWith, cutBetweenWords, frontOf, hasEnded, sleep } from './small.js';
+import { copyWith, cutBetweenWords, frontOf, hasEnded, sentence, sleep } from './small.js';
 import { answerFor, some, trouble, CODES } from './trouble.js';
 
 /** These wait for the runtime, and would wait for ever for one that has gone. */
@@ -136,7 +136,7 @@ export function create(os) {
       if (signal.aborted) throw cancelled();
       if (!begun) throw trouble('not_ready', 'The desktop is still starting. Try again in a moment.');
       const state = os.starting.state();
-      if (NEEDS_READY.has(name) && !state.ready) throw trouble('not_ready', `The desktop isn't ready yet: ${state.stage || 'it is starting'}. \`status\` says when it is.`);
+      if (NEEDS_READY.has(name) && (!state.ready || state.blocked)) throw trouble('not_ready', whyNotReady(state));
       // Whoever may not answer is told that, also about a question that isn't there.
       try { lookUp(input); } catch (error) { if (name === 'answer') mayAnswer(who); throw error; }
       if (name === 'change') noSecrets(input, who);
@@ -211,6 +211,13 @@ export function create(os) {
     return { why, started, press };
   }
 
+  /** Waiting doesn't help while somebody has to decide something, so that is said instead. */
+  function whyNotReady({ stage, blocked }) {
+    if (!blocked) return `The desktop isn't ready yet: ${stage || 'it is starting'}. \`status\` says when it is.`;
+    const choices = blocked.choices.map((one) => `“${one}”`).join(', ');
+    return `The desktop can't open yet: ${sentence(blocked.why)} ${choices ? `Ask the person to choose: ${choices}. ` : ''}\`status\` says how it stands.`;
+  }
+
   // ——— Checks that need the records ———
 
   /** Who may answer at all. Permissions has the rest, such as that nobody answers about themselves. */
@@ -276,14 +283,16 @@ export function create(os) {
   // ——— Looking ———
 
   async function status() {
-    const { version, stage, ready } = os.starting.state();
+    const { version, stage, ready, blocked } = os.starting.state();
     const windows = os.records.all('windows');
     return {
       version,
       workspace: (await os.files.workspace)?.name,
       stage,
-      ready,
-      saved: os.files.state().saved,
+      // While something has to be decided first, the desktop isn't ready, whatever else is.
+      ready: Boolean(ready && !blocked),
+      ...(blocked && { blocked: { why: blocked.why, choices: [...blocked.choices] } }),
+      ...howSaved(),
       layout: os.desktop.layout?.().now ?? 'desktop',
       front: frontOf(windows)?.id ?? null,
       windows: windows.length,
@@ -291,6 +300,14 @@ export function create(os) {
       questions: os.records.all('questions'),
       space: os.desktop.space(),
     };
+  }
+
+  /** Whether the files are saved and, while they aren't, what Files knows about that. */
+  function howSaved() {
+    const { saved, own, progress, why } = os.files.state();
+    if (saved === 'saved') return { saved };
+    const saving = { own_files_safe: own?.safe, own_files_saved_at: own?.at, doing: progress?.doing, done: progress?.done, total: progress?.total, why };
+    return { saved, saving: Object.fromEntries(Object.entries(saving).filter(([, one]) => one !== null && one !== undefined)) };
   }
 
   async function list({ what }) {

@@ -26,9 +26,16 @@ export async function serve(pages) {
     let page = pages[pathname];
     if (typeof page === 'function') page = await page();
     if (page === undefined) { response.writeHead(404, HEADERS).end('Not here'); return; }
+    // The answer begins at once, and the rest of it comes later.
+    if (page.later) {
+      response.writeHead(200, { ...HEADERS, 'Content-Type': 'text/plain' });
+      response.write('first ');
+      setTimeout(() => response.end('last'), page.later);
+      return;
+    }
     if (page.headers) { response.writeHead(200, { ...HEADERS, 'Content-Type': 'application/octet-stream', ...page.headers }); response.end(request.method === 'HEAD' ? undefined : page.body); return; }
-    const html = !pathname.endsWith('.txt');
-    response.writeHead(200, { ...HEADERS, 'Content-Type': html ? 'text/html; charset=utf-8' : 'text/plain' });
+    const html = !/\.(txt|js|css|png)$/.test(pathname);
+    response.writeHead(200, { ...HEADERS, 'Content-Type': html ? 'text/html; charset=utf-8' : { js: 'text/javascript', css: 'text/css', png: 'image/svg+xml' }[pathname.split('.').pop()] ?? 'text/plain' });
     response.end(html ? `<!doctype html><script>${pageScript(origin).replaceAll('</script', '<\\/script')}</script>${page}` : page);
   });
   const other = await listen(app);

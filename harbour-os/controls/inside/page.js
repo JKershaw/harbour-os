@@ -9,6 +9,7 @@
 import { read } from './read.js';
 import { makeHandles, leadsAway } from './things.js';
 import { press, fill, target, tellKey } from './act.js';
+import { watchLoading } from './loading.js';
 
 const desktop = window.parent;
 const around = window.location.ancestorOrigins;
@@ -22,13 +23,18 @@ if (desktop !== window && !window[mine] && (!around || !around.length || around[
   const handles = makeHandles(Array.from(crypto.getRandomValues(new Uint8Array(8)), (one) => one.toString(16).padStart(2, '0')).join(''));
   const tell = (what, more) => send({ harbour: what, title: document.title, ...more }, DESKTOP);
   let leaving = false;
+  // A server may take long with the next page, so this is remembered for longer than `leaving`. A link that turns out
+  // to be a download looks the same from here, so it can't be for ever.
+  let goingSince = 0;
+  const loading = watchLoading(window);
 
   const DOES = {
     look() {
       const { lines, heads, things, drawings, words } = read(document.body ?? document.documentElement, { handleOf: handles.of });
       const something = Boolean(words || things.length || drawings);
       const only = drawings && !words && !things.length;
-      return { lines: only ? ['This page is only a drawing, so nothing in it can be read.'] : lines, heads: only ? [] : heads, things, something };
+      const busy = Date.now() - goingSince < 30000 || loading();
+      return { lines: only ? ['This page is only a drawing, so nothing in it can be read.'] : lines, heads: only ? [] : heads, things, something, busy };
     },
     press: ({ handle }) => on(handle, (el) => press(el, { whole: true })),
     fill: ({ handle, text }) => on(handle, (el) => fill(el, text)),
@@ -64,8 +70,8 @@ if (desktop !== window && !window[mine] && (!around || !around.length || around[
     } else setTimeout(watch, 50);
   };
   watch();
-  window.addEventListener('pageshow', (event) => { leaving = false; if (event.persisted) tell('loaded'); });
-  window.addEventListener('beforeunload', () => { leaving = true; setTimeout(() => { leaving = false; }, 5000); });
+  window.addEventListener('pageshow', (event) => { leaving = false; goingSince = 0; if (event.persisted) tell('loaded'); });
+  window.addEventListener('beforeunload', () => { goingSince = Date.now(); leaving = true; setTimeout(() => { leaving = false; }, 5000); });
 
   window.addEventListener('pointerdown', (event) => { if (event.isTrusted) tell('clicked'); }, { capture: true, passive: true });
 
@@ -166,7 +172,7 @@ if (desktop !== window && !window[mine] && (!around || !around.length || around[
     // Only the answer says whether it is an attachment. It is asked for without its body first.
     fetch(address, { method: 'HEAD' })
       .then((answer) => /^\s*attachment/i.test(answer.headers.get('Content-Disposition') ?? ''), () => false)
-      .then((file) => { if (file) { leaving = false; handOut(address); } else location.assign(address); });
+      .then((file) => { if (file) { leaving = false; goingSince = 0; handOut(address); } else location.assign(address); });
   });
   window.open = function (address, ...more) { return address && leads(address) ? null : open.call(window, address, ...more); };
   window.navigation?.addEventListener('navigate', (event) => { if (event.cancelable && leads(event.destination.url)) event.preventDefault(); });

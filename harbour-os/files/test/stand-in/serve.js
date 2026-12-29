@@ -21,4 +21,4 @@ export async function serve(port = 0) {
   const close = () => new Promise((done) => { server.close(done); server.closeAllConnections(); });
   return { address: `http://localhost:${server.address().port}`, close };
 }
-if (process.argv[1] === fileURLToPath(import.meta.url)) console.log((await serve(Number(process.argv[2] ?? 3400))).address);
+if (process.argv[1] === fileURLToPath(import.meta.url)) console.log((await serve(Number(process.env.PORT || process.argv[2] || 3400))).address);

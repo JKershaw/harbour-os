@@ -162,3 +162,14 @@ On 27 December 2026, with the finished Records, Controls, Programs, Apps, Assist
 - A new server that takes longer than 2 s to answer is still loaded over, as the page says. The desktop can't see that a frame is leaving. Controls' script knows (`beforeunload`) and doesn't tell.
 - **Load the page again** after a page has gone by itself gives the bare address, without its `#`: the desktop never learns it. Controls would have to tell the whole address with `loaded`. As before.
 - Tried: the unit tests (`test/coming.test.js` is new), and in Playwright's headless Chromium over its debugging protocol with `test/stand-ins.js`, the real page script and Controls' `pages.js` from `parts/`, and a stand-in for xterm.js. The `*.browser.js` tests weren't run (no Playwright or esbuild packages). No real Canon, Programs, runtime or device.
+
+## Changed on 29 December 2026: words for saving, and questions above the bar
+
+- **Words of its own** (`dock.js`, `saving.js`): the mark, its tooltip and the panel made their own words from `saved` and `typed`, so the panel said "Saved in this browser" while a save was under way. All of it, and the notice about packages, is `files.state().words` now. An open panel is drawn again at each change, whatever the state (before, only while `not saved`).
+- **A question covered what was under it** (`notices.js`, `views.js`): the things above the bar are laid over the screen, and only notices on the home screen and with the keyboard up told anybody how much they take. Now `makeRoom` also says what questions take at the bottom (`below`): the home screen, Open and the windows end above it.
+- With the keyboard up the questions were put at the bottom, over the line being typed. They stand under the notices now.
+- The panel now opens with the keyboard on the first button that can be seen (`popup.js`).
+- **For Files:** `words.sentence` has to say what files.md and files/room.md ask for: when the last save was, that the last good one is still whole, what closing the tab would lose, and where everything is saved. Desktop no longer says these itself.
+- **For Settings** (`parts/settings/words.js`, `savedness`) and **Controls**: parts.md says they show `words` and have none of their own. Settings has its own. Not changed here.
+- Left: notices lie over the bottom of a window or of Open until they go. The pages only ask for room on the home screen and above a question.
+- Tried: the unit tests, and headless Chrome over its debugging protocol with `test/stand-ins.js`, native modules and a stand-in for xterm.js. The changed and new steps of `desktop.browser.js` and `views.browser.js` were replayed that way; the test files themselves weren't run (no Playwright or esbuild packages). No real Files, parts, phone, keyboard or screen reader.

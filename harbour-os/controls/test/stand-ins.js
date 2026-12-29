@@ -10,7 +10,11 @@ export function standIns(more = {}) {
     hide: (text) => [...secrets.values()].reduce((all, one) => all.replaceAll(one, `${one.slice(0, 4)}••••••••${one.slice(-4)}`), text),
   };
   os.starting = { now: { version: 'abc123', stage: 'Ready', ready: true }, state: () => os.starting.now };
-  os.files = { workspace: { id: 'w', name: 'My workspace' }, state: () => ({ saved: 'saved' }) };
+  os.files = {
+    workspace: { id: 'w', name: 'My workspace' },
+    now: { saved: 'saved', why: null, at: null, progress: null, own: { safe: true, at: null }, words: { mark: 'saved', sentence: 'Saved in this browser, on this computer. You can close this tab.' } },
+    state: () => os.files.now,
+  };
   os.programs = programs(os);
   os.desktop = globalThis.document ? desktop(os) : bareDesktop(os);
   os.runtime = {

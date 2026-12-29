@@ -3,14 +3,14 @@
 
 import { el, painter, focus } from './dom.js';
 import { describe } from './keys.js';
-import { dots, listed } from './words.js';
+import { dots, listed, noOtherKey } from './words.js';
 
 export function keysSection(context) {
   const { os, shared, onEnd, why, tell } = context;
   const { secrets } = os.permissions;
   const list = el('ul', { class: 'settings-list' });
   const problem = el('p', { class: 'settings-bad', role: 'alert', hidden: true });
-  const none = el('p', { class: 'muted', hidden: true }, 'No key is kept.');
+  const none = el('p', { class: 'muted', hidden: true });
   const root = el('div', { 'data-person': true }, list, none, problem);
   const paint = painter(list);
   let confirming = null;
@@ -32,6 +32,7 @@ export function keysSection(context) {
       }));
       if (ended || mine !== turn) return;
       const kept = rows.filter(Boolean);
+      none.textContent = noOtherKey(os.permissions.github.state().account);
       none.hidden = kept.length > 0;
       paint([kept, confirming], () => kept.map(rowOf));
     } catch (error) {
@@ -83,6 +84,8 @@ export function keysSection(context) {
   // A key can also be given elsewhere, such as in the Assistant's window, and nothing says so. Look when somebody comes.
   root.addEventListener('pointerenter', refresh);
   root.addEventListener('focusin', (event) => { if (!root.contains(event.relatedTarget)) refresh(); });
+  // GitHub's account can come or go while nothing else changes, also from another tab.
+  onEnd(os.permissions.github.on(refresh));
   context.keysChanged = refresh;
   refresh();
   return root;

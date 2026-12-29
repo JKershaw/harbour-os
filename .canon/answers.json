@@ -6073,6 +6073,102 @@
       "build": 183,
       "revision": "d44cdbdd0ef2bd7e29aca6e96d25db66e146a938",
       "dirty": true
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "A save that takes longer than three seconds says how far it is: \"saving, 40 of 75 MB\", or what it is doing where the total isn't known. What was changed meanwhile isn't called saved.",
+      "answer": false,
+      "saw": "Live, 29 December: with a save under way the dock only says Saving and Settings says that it is being saved now, never how far it is. os.files.state() has the numbers in progress, but dock.js, saving.js and settings/words.js don't use them, nor do status and about.",
+      "by": "ai",
+      "when": "2026-12-29T10:43:56.531Z",
+      "build": 183,
+      "revision": "1b8ea262850f60ee07d6de197c1da13ccd475328",
+      "dirty": true
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "A small mark at the end of the dock, or in a phone's bar, says how it stands: the first of these that fits is \"not saved\", \"1 file to save\", \"saving\", \"saved without packages\" and \"saved\". Pressing it says that in a sentence, with when the last save was. If all is saved, it says where: \"Saved in this browser, on this computer. To go on somewhere else, take a copy with you\", with a button that leads to [the copies](files/copies.md).",
+      "answer": false,
+      "saw": "Live, 29 December: pressing the mark while it said Saving gave \"Saved in this browser, on this computer. To go on somewhere else, take a copy with you.\" That sentence is only for when all is saved. It is in pressSaved in desktop/dock.js, shown whenever the save hasn't failed, and an open panel isn't redrawn when the state changes.",
+      "by": "ai",
+      "when": "2026-12-29T10:43:57.089Z",
+      "build": 183,
+      "revision": "1b8ea262850f60ee07d6de197c1da13ccd475328",
+      "dirty": true
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "There is one account of this and not several. The mark, what it says when it is pressed, Settings with its list of workspaces, the copies, `status` and `about` all take it from the same place, and never say different things at the same moment.",
+      "answer": false,
+      "saw": "Live, 29 December: at the same moment the mark said Saving, its panel Saved in this browser, and Settings that not everything is saved yet.",
+      "by": "ai",
+      "when": "2026-12-29T10:43:57.656Z",
+      "build": 183,
+      "revision": "1b8ea262850f60ee07d6de197c1da13ccd475328",
+      "dirty": true
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "A save that goes on without packages is finished that way, whatever has been moved or deleted meanwhile. Another try with everything is a save of its own, and if there is no room for it either, it isn't repeated until one of those three happens again. An app being put in place after installing it is no reason for one.",
+      "answer": false,
+      "saw": "Live, 29 December, a fault that never ends: save without packages while apps/.installing-x/node_modules is there, then mv apps/.installing-x apps/x. It said saving from then on, and tried 4,338 times in 20 seconds. In files/index.js write() sets small = true after a QuotaExceededError and goes round, but left still names the folder that is gone, so look() sets small = false again at once. To repeat it without filling a disk: make IDBObjectStore.put throw a QuotaExceededError for pieces above 1 MB.",
+      "by": "ai",
+      "when": "2026-12-29T10:43:58.203Z",
+      "build": 183,
+      "revision": "1b8ea262850f60ee07d6de197c1da13ccd475328",
+      "dirty": true
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "A save that takes longer than three seconds says how far it is: \"saving, 40 of 75 MB\", or what it is doing where the total isn't known. What was changed meanwhile isn't called saved.",
+      "answer": false,
+      "saw": "Live, 29 December: with a save under way the dock only says Saving and Settings says that it is being saved now, never how far it is. progress in os.files.state() has the numbers, and nobody uses them.",
+      "by": "person",
+      "said": "Asked on 29 December whether to build Stack and the mends from ChatGPT's third look, with four small known faults in the same parts, they said: \"Let's get it all done!\"",
+      "when": "2026-12-29T10:56:01.940Z",
+      "build": 183,
+      "revision": "bc248c8ff16aeef526811ffe8a6e6031d0665af0",
+      "dirty": true,
+      "mend": true
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "A small mark at the end of the dock, or in a phone's bar, says how it stands: the first of these that fits is \"not saved\", \"1 file to save\", \"saving\", \"saved without packages\" and \"saved\". Pressing it says that in a sentence, with when the last save was. If all is saved, it says where: \"Saved in this browser, on this computer. To go on somewhere else, take a copy with you\", with a button that leads to [the copies](files/copies.md).",
+      "answer": false,
+      "saw": "Live, 29 December: pressing the mark while it said Saving gave \"Saved in this browser, on this computer. To go on somewhere else, take a copy with you.\" That sentence is only for when all is saved. It stands in pressSaved in desktop/dock.js whenever the save hasn't failed, and an open panel isn't drawn again when the state changes. From now on the words come from Files, as words in state().",
+      "by": "person",
+      "said": "Asked on 29 December whether to build Stack and the mends from ChatGPT's third look, with four small known faults in the same parts, they said: \"Let's get it all done!\"",
+      "when": "2026-12-29T10:56:03.143Z",
+      "build": 183,
+      "revision": "bc248c8ff16aeef526811ffe8a6e6031d0665af0",
+      "dirty": true,
+      "mend": true
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "There is one account of this and not several. The mark, what it says when it is pressed, Settings with its list of workspaces, the copies, `status` and `about` all take it from the same place, and never say different things at the same moment.",
+      "answer": false,
+      "saw": "Live, 29 December: at the same moment the mark said Saving, its panel Saved in this browser, and Settings that not everything is saved yet.",
+      "by": "person",
+      "said": "Asked on 29 December whether to build Stack and the mends from ChatGPT's third look, with four small known faults in the same parts, they said: \"Let's get it all done!\"",
+      "when": "2026-12-29T10:56:04.307Z",
+      "build": 183,
+      "revision": "bc248c8ff16aeef526811ffe8a6e6031d0665af0",
+      "dirty": true,
+      "mend": true
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "A save that goes on without packages is finished that way, whatever has been moved or deleted meanwhile. Another try with everything is a save of its own, and if there is no room for it either, it isn't repeated until one of those three happens again. An app being put in place after installing it is no reason for one.",
+      "answer": false,
+      "saw": "Live, 29 December, a fault that never ends: save without packages while apps/.installing-x/node_modules is there, then mv apps/.installing-x apps/x. It said saving from then on, and tried 4,338 times in 20 seconds. In files/index.js write() sets small = true after a QuotaExceededError and goes round, but left still names the folder that is gone, so look() sets small = false again at once. To repeat it without filling a disk: make IDBObjectStore.put throw a QuotaExceededError for pieces above 1 MB. Try it also with a folder that is deleted, with one's own file changed during the retry, with enough room, and with none even for one's own files.",
+      "by": "person",
+      "said": "Asked on 29 December whether to build Stack and the mends from ChatGPT's third look, with four small known faults in the same parts, they said: \"Let's get it all done!\"",
+      "when": "2026-12-29T10:56:05.567Z",
+      "build": 183,
+      "revision": "bc248c8ff16aeef526811ffe8a6e6031d0665af0",
+      "dirty": true,
+      "mend": true
     }
   ],
   "settings": [
@@ -7401,6 +7497,19 @@
       "knew": [
         149
       ]
+    },
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "Then it shows whose account it is, **Your projects**, which leads to [their list](../apps.md#your-projects) in the Store, and **Choose others**, which goes back to GitHub's page. When the person is back in this tab, whoever closed the other window, the list shows what is chosen now.",
+      "answer": false,
+      "saw": "Known since 28 December: after Choose others the list of the projects stays the old one until Settings is opened again. And \"No key is kept\" stands in Settings while GitHub is connected.",
+      "by": "person",
+      "said": "Asked on 29 December whether to build Stack and the mends from ChatGPT's third look, with four small known faults in the same parts, they said: \"Let's get it all done!\"",
+      "when": "2026-12-29T10:56:06.863Z",
+      "build": 189,
+      "revision": "bc248c8ff16aeef526811ffe8a6e6031d0665af0",
+      "dirty": true,
+      "mend": true
     }
   ],
   "desktop": [
@@ -10487,6 +10596,38 @@
       "build": 191,
       "revision": "fd2986898cb99fd5648cb318343678d874735629",
       "dirty": true
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "Notices, crashes and questions behave as [Telling you things](telling.md) says, and stand above the bar. A question about a program that isn't in front names it, and leads there. If both are there, the notices stand above the question, and neither covers the other.",
+      "answer": false,
+      "saw": "Known since 28 December: on a phone a question above the bar covers the last apps of a long home screen, and one can't scroll them out from under it.",
+      "by": "person",
+      "said": "Asked on 29 December whether to build Stack and the mends from ChatGPT's third look, with four small known faults in the same parts, they said: \"Let's get it all done!\"",
+      "when": "2026-12-29T10:56:08.120Z",
+      "build": 192,
+      "revision": "bc248c8ff16aeef526811ffe8a6e6031d0665af0",
+      "dirty": true,
+      "knew": [
+        133
+      ],
+      "mend": true
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "The bar at the bottom takes the place of the dock. It is 48px high, and has three buttons in words and icons: **Home**, **Open**, with the number of windows that are open, and the state of saving, which leads where it always does. It gives way while the phone's keyboard is up.",
+      "answer": false,
+      "saw": "Live, 29 December: the state of saving, here and in the dock, has words of its own that don't agree with its panel. It shows words from os.files.state() from now on, and draws an open panel again when they change.",
+      "by": "person",
+      "said": "Asked on 29 December whether to build Stack and the mends from ChatGPT's third look, with four small known faults in the same parts, they said: \"Let's get it all done!\"",
+      "when": "2026-12-29T10:56:09.339Z",
+      "build": 192,
+      "revision": "bc248c8ff16aeef526811ffe8a6e6031d0665af0",
+      "dirty": true,
+      "knew": [
+        133
+      ],
+      "mend": true
     }
   ],
   "apps": [

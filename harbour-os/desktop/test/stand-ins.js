@@ -128,7 +128,13 @@ export function make(snapshot) {
   os.starting = { state: () => stage, on(fn) { startFns.add(fn); return () => startFns.delete(fn); }, set(to) { stage = { ...stage, ...to }; for (const fn of startFns) fn(stage); } };
   let saved = { saved: 'saved', why: null, at: Date.now(), typed: [], bytes: null, savedBytes: null, waits: [], unsaved: null };
   const spaces = [{ id: 'one', name: 'My workspace' }];
-  os.files = { state: () => saved, on(fn) { fileFns.add(fn); return () => fileFns.delete(fn); }, set(to) { saved = { ...saved, ...to }; for (const fn of fileFns) fn(); }, shown: [], async tryAgain() {}, downloadUnsaved() {}, show(path) { os.files.shown.push(path); }, workspace: { id: 'one', name: 'My workspace' }, workspaces: { spaces, list: async () => spaces } };
+  // Files says how saving stands in its own words. These are made up, and unlike any that Desktop could make by itself.
+  const worded = (now) => {
+    const mark = now.saved === 'not saved' ? 'Not saved' : now.typed?.length ? `${now.typed.length} file${now.typed.length > 1 ? 's' : ''} to save` : { saving: 'Saving', 'without packages': 'Saved without packages', saved: 'Saved' }[now.saved];
+    return { mark, sentence: `Files says: ${mark}.` };
+  };
+  saved.words = worded(saved);
+  os.files = { state: () => saved, on(fn) { fileFns.add(fn); return () => fileFns.delete(fn); }, set(to) { saved = { ...saved, ...to }; saved.words = to.words ?? worded(saved); for (const fn of fileFns) fn(); }, shown: [], async tryAgain() {}, downloadUnsaved() {}, show(path) { os.files.shown.push(path); }, workspace: { id: 'one', name: 'My workspace' }, workspaces: { spaces, list: async () => spaces } };
   os.apps = { newer: async (id) => (id === 'node-red' ? '4.2.0' : null), room: async (id) => { if (id === 'node-red') await later(900); return { code: '2 MB', data: id === 'hello' ? null : '30 kB', places: id === 'canon' ? ['.local/share/canon-app'] : [] }; } };
   os.controls = controls(os);
   os.programs = programs(os);

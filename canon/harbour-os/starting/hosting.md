@@ -4,6 +4,7 @@ All of this is firm.
 
 - The folder is called `harbour-os`. `npm install && npm run build` builds it, and `node server.js` serves it on the port in `PORT`, or 3000.
 - Every answer has the headers `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: credentialless`.
+- `GET /stack` gives [Stack](../apps/stack.md), with the same headers as `/`. A request for the host `stack.harbour.cat` is sent on to `https://os.harbour.cat/stack`, whatever its path.
 - The answer to `GET /` has the header `Origin-Trial`, with which Chrome gives the page [its tools for an AI](../controls/arriving.md#an-ai-in-the-browser-itself). Chrome gave this token to `https://os.harbour.cat`, where alone it counts, until 25 May 2027: `AmzkUeJCg15wu46AwIhbcsYeqKusS4FCDkIQj8164gDQ+K9iE0mJQWL+JwfTuSPRnqtUQ+sSkNwv6A9a8mZr6woAAABOeyJvcmlnaW4iOiJodHRwczovL29zLmhhcmJvdXIuY2F0OjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MTEyMDMyMDB9`. At any other address it does nothing.
 - Files with a hash in their name can be kept for a year. Everything else is checked again each time.
 - `GET /api/version` gives `{ version }`: a short hash of what was built, which `status` gives too.

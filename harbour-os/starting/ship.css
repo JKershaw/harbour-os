@@ -1,0 +1,13 @@
+/* Built from canon/harbour-os/starting.md and starting/arriving.html: the ship and its water, over the desktop and under
+   the line that says what is happening. */
+.starting-harbour { position: fixed; inset: 0; z-index: 2147481000; box-sizing: border-box; padding-bottom: env(safe-area-inset-bottom); pointer-events: none; transition: opacity .5s; }
+.starting-harbour[hidden] { display: none; }
+.starting-harbour.starting-gone { opacity: 0; }
+.starting-harbour svg { display: block; width: 100%; height: 100%; overflow: hidden; }
+.starting-far { fill: none; stroke: var(--accent); stroke-opacity: .28; stroke-width: 1.5; }
+.starting-ship { fill: var(--window); stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.starting-sea { fill: var(--window); }
+.starting-top { fill: none; stroke: var(--accent); stroke-width: 2; }
+.starting-top.starting-flat { stroke: var(--border); stroke-width: 1; }
+.starting-drop { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.starting-rope { stroke-width: 1.4; }

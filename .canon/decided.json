@@ -85,6 +85,61 @@
       "undone": "easily",
       "by": "builder",
       "build": 184
+    },
+    {
+      "number": 673,
+      "page": "harbour-os/starting.md",
+      "line": "Meanwhile a small sailing ship, drawn in thin teal lines, comes in over a line of waves to the middle, and drops anchor as the desktop is ready. The water sinks and becomes the dock. It never makes anybody wait: when the desktop is ready sooner, it is there sooner. Whoever wants less movement sees the ship lie still. [The drawing](starting/arriving.html) shows it, and how it moves is firm.",
+      "asked": "The ship is drawn over the desktop and windows open at once: where does the ship go?",
+      "decided": "Behind the windows, as in the drawing, and Welcome isn't held back for it. On a phone Welcome covers it as soon as the desktop is ready.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 198
+    },
+    {
+      "number": 674,
+      "page": "harbour-os/starting.md",
+      "line": "Meanwhile a small sailing ship, drawn in thin teal lines, comes in over a line of waves to the middle, and drops anchor as the desktop is ready. The water sinks and becomes the dock. It never makes anybody wait: when the desktop is ready sooner, it is there sooner. Whoever wants less movement sees the ship lie still. [The drawing](starting/arriving.html) shows it, and how it moves is firm.",
+      "asked": "What if somebody presses or types while the water is still sinking?",
+      "decided": "Once the desktop is ready, the first press or key takes the ship and water away at once.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 198
+    },
+    {
+      "number": 675,
+      "page": "harbour-os/starting.md",
+      "line": "Meanwhile a small sailing ship, drawn in thin teal lines, comes in over a line of waves to the middle, and drops anchor as the desktop is ready. The water sinks and becomes the dock. It never makes anybody wait: when the desktop is ready sooner, it is there sooner. Whoever wants less movement sees the ship lie still. [The drawing](starting/arriving.html) shows it, and how it moves is firm.",
+      "asked": "With less movement the sentence says the ship lies still, and the drawing's script still slides it in.",
+      "decided": "It lies still at the middle, with still waves and no anchor dropping, and is gone when the desktop is ready.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 198
+    },
+    {
+      "number": 676,
+      "page": "harbour-os/starting.md",
+      "line": "Meanwhile a small sailing ship, drawn in thin teal lines, comes in over a line of waves to the middle, and drops anchor as the desktop is ready. The water sinks and becomes the dock. It never makes anybody wait: when the desktop is ready sooner, it is there sooner. Whoever wants less movement sees the ship lie still. [The drawing](starting/arriving.html) shows it, and how it moves is firm.",
+      "asked": "How is a start known to be short, so that the ship is further along, as in the drawing?",
+      "decided": "By how long the last start took, kept on the device as harbour-os-3-starting.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 198
+    },
+    {
+      "number": 677,
+      "page": "harbour-os/starting/hosting.md",
+      "line": "`GET /stack` gives [Stack](../apps/stack.md), with the same headers as `/`. A request for the host `stack.harbour.cat` is sent on to `https://os.harbour.cat/stack`, whatever its path.",
+      "asked": "Is stack.harbour.cat sent on for good or for now?",
+      "decided": "For now (307), so that browsers don't remember it for ever. What followed the path is dropped, a query too.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 198
     }
   ],
   "permissions": [
@@ -261,6 +316,39 @@
       "undone": "easily",
       "by": "builder",
       "build": 192
+    },
+    {
+      "number": 668,
+      "page": "harbour-os/desktop/views.md",
+      "line": null,
+      "asked": "How much of what the panel and the notice about saving say may stay Desktop's own?",
+      "decided": "Only names, the reason, sizes, the list of waiting packages and the buttons. When the last good save was, whether it is whole and what closing the tab would lose are left to the sentence from Files, and so is where everything is saved.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 196
+    },
+    {
+      "number": 669,
+      "page": "harbour-os/desktop/views.md",
+      "line": null,
+      "asked": "On a phone or a tablet, what makes room for a question above the bar?",
+      "decided": "The home screen, Open and the windows all end above it. Notices without a question still lie over the bottom of a window or of Open until they go or are dismissed.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 196
+    },
+    {
+      "number": 670,
+      "page": "harbour-os/desktop/views.md",
+      "line": null,
+      "asked": "Where does a question stand while a phone's keyboard is up?",
+      "decided": "At the top under the notices, as the page says, and no longer at the bottom over what is being typed. The window begins below both.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 196
     }
   ],
   "records": [
@@ -296,6 +384,28 @@
       "line": "The list shows each one's name, how much room it takes, when it was last open and when it was last saved, whether everything in it is saved, what was running then, and whether it is open here, in another tab, or nowhere. The one that is open is marked.",
       "asked": "What is said of a workspace that was never open (Files gives 0)?",
       "decided": "Nothing about when it was last open."
+    },
+    {
+      "number": 671,
+      "page": "harbour-os/settings.md",
+      "line": "**Accounts and keys**: what the person has given Harbour OS to keep. Each has a name, says what it is for, is shown as [Permissions](permissions.md) says, lists the apps that may use it, and has a button to remove it. Removing it takes it away from those apps as well.",
+      "asked": "What does Accounts and keys say when the only thing kept is the GitHub account, which has a heading of its own?",
+      "decided": "“Your GitHub account is kept, and stands under GitHub below. No other key is.” It is not listed a second time.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 197
+    },
+    {
+      "number": 672,
+      "page": "harbour-os/settings/github.md",
+      "line": "Then it shows whose account it is, **Your projects**, which leads to [their list](../apps.md#your-projects) in the Store, and **Choose others**, which goes back to GitHub's page. When the person is back in this tab, whoever closed the other window, the list shows what is chosen now.",
+      "asked": "Does Settings say anything when nothing comes back from GitHub’s page for ten minutes after Choose others?",
+      "decided": "No. Closing that window without an answer is ordinary. After Connect GitHub it still says so.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 197
     }
   ],
   "apps": [
@@ -405,6 +515,50 @@
       "undone": "easily",
       "by": "builder",
       "build": 183
+    },
+    {
+      "number": 660,
+      "page": "harbour-os/files.md",
+      "line": "**\"Can I close this tab?\" always has an answer.** While something is being saved, whatever says so also says whether everything of one's own is safe already and only packages are on their way, or since when it isn't. That it is saved in this browser is said only when it is.",
+      "asked": "Does the small mark itself have to say whether one's own is safe?",
+      "decided": "No. The mark stays one of its five sayings, with how far; the sentence behind it, the cards and `status` answer.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 194
+    },
+    {
+      "number": 661,
+      "page": "harbour-os/files.md",
+      "line": "**\"Can I close this tab?\" always has an answer.** While something is being saved, whatever says so also says whether everything of one's own is safe already and only packages are on their way, or since when it isn't. That it is saved in this browser is said only when it is.",
+      "asked": "Is typed text that isn't saved to its file, but is kept in the browser, something of one's own that isn't safe?",
+      "decided": "It is safe for closing: the sentence says it is kept. Only text that the browser refused to keep isn't.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 194
+    },
+    {
+      "number": 662,
+      "page": "harbour-os/files.md",
+      "line": "**\"Can I close this tab?\" always has an answer.** While something is being saved, whatever says so also says whether everything of one's own is safe already and only packages are on their way, or since when it isn't. That it is saved in this browser is said only when it is.",
+      "asked": "What is said before the very first save of a new workspace?",
+      "decided": "`saving`, and that nothing is saved yet, rather than `saved`.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 194
+    },
+    {
+      "number": 663,
+      "page": "harbour-os/files/room.md",
+      "line": "A save that goes on without packages is finished that way, whatever has been moved or deleted meanwhile. Another try with everything is a save of its own, and if there is no room for it either, it isn't repeated until one of those three happens again. An app being put in place after installing it is no reason for one.",
+      "asked": "How is a folder of packages that moved told from one that was deleted?",
+      "decided": "Same package.json and lock file in a new place, or an app leaving `.installing-ID`: moved. Moved to the bin: deleted.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 194
     }
   ],
   "sheep": [
@@ -477,6 +631,50 @@
       "undone": "easily",
       "by": "builder",
       "build": 185
+    },
+    {
+      "number": 664,
+      "page": "harbour-os/controls/arriving.md",
+      "line": "It says whether the tab can be closed now, as [Files](../files.md) does. While the workspace is open in another tab, or something else has to be decided first, it says that and nothing about apps and windows, with what can be chosen.",
+      "asked": "What `about` answers while something has to be decided",
+      "decided": "`apps`, `windows`, `running` and `waiting` are empty lists, `for_you` is `about`, `status` and `look`, and `workspace` is null for one that this browser does not have.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 195
+    },
+    {
+      "number": 665,
+      "page": "harbour-os/controls/arriving.md",
+      "line": "It says whether the tab can be closed now, as [Files](../files.md) does. While the workspace is open in another tab, or something else has to be decided first, it says that and nothing about apps and windows, with what can be chosen.",
+      "asked": "In which words `about` says it",
+      "decided": "In the sentence of Files, which takes the place of the line \"Last saved …\" with an ISO time. `saved_at` still has the time.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 195
+    },
+    {
+      "number": 666,
+      "page": "harbour-os/controls/actions.md",
+      "line": "`use`: `handle`; `text` to fill it in, or none to press it: `{ text, busy }`: what its window shows a moment later. `busy` is `true` when the page is still loading something then, and `look` shows what became of it",
+      "asked": "What counts as a page that is still loading",
+      "decided": "What the page asked for and waits for, and the next page. Not a WebSocket or EventSource, and not what a screen of the desktop fetches. A screen is not a page.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 195
+    },
+    {
+      "number": 667,
+      "page": "harbour-os/controls/actions.md",
+      "line": "`use`: `handle`; `text` to fill it in, or none to press it: `{ text, busy }`: what its window shows a moment later. `busy` is `true` when the page is still loading something then, and `look` shows what became of it",
+      "asked": "How long a page that was asked to leave counts as loading",
+      "decided": "Until the next one is there, 30 seconds at most, because a link that turns out to be a download looks the same. So `busy` may stay true that long after such a link.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 195
     }
   ],
   "assistant": [
@@ -606,6 +804,96 @@
       "line": null,
       "asked": "What do screen readers hear for the buttons of this part of Settings?",
       "decided": "\"Connect an AI on this computer\", \"Disconnect NAME\" and \"Cancel connecting an AI\", so that they differ from GitHub's buttons. A press on Copy says \"Copied the command: …\"."
+    }
+  ],
+  "stack": [
+    {
+      "number": 652,
+      "page": "harbour-os/apps/stack.md",
+      "line": "It has no screenshots, no version numbers and no counts, because those are out of date the next day. It doesn't speak as a person, and gives the visitor no tasks.",
+      "asked": "The drawing's words have counts and a version number, which this line rules out.",
+      "decided": "The drawing's words stay as they are.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 193
+    },
+    {
+      "number": 653,
+      "page": "harbour-os/apps/stack.md",
+      "line": "It has a title, a description and a picture of the ship for when somebody shares the link.",
+      "asked": "How the title, description and picture get into the page that the server sends.",
+      "decided": "A head.html and a ship.png that Starting has to put in; the picture's address is on os.harbour.cat.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 193
+    },
+    {
+      "number": 654,
+      "page": "harbour-os/apps/stack.md",
+      "line": "**Open Harbour OS**, or the small button at the top right, makes the page a window on that desktop, in one smooth movement, with everything else where it was. The page stays where it was scrolled to. Its window can then be moved, closed and made large like any other.",
+      "asked": "How large the new window is.",
+      "decided": "As the drawing has it (8% in from the sides, 5% from the top, 96px from the bottom), not the usual 640 by 480. Opened again from the app list it has the usual size.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 193
+    },
+    {
+      "number": 655,
+      "page": "harbour-os/apps/stack.md",
+      "line": "**Open Harbour OS**, or the small button at the top right, makes the page a window on that desktop, in one smooth movement, with everything else where it was. The page stays where it was scrolled to. Its window can then be moved, closed and made large like any other.",
+      "asked": "What the buttons are when the page is opened in another tab with Ctrl or without a script.",
+      "decided": "Open Harbour OS is a link to /.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 193
+    },
+    {
+      "number": 656,
+      "page": "harbour-os/apps/stack.md",
+      "line": "Where Harbour OS can't run, or its workspace is open in another tab, the page stays a page, and all of it can be read. **Open Harbour OS** then leads to `/`, which says why and what can be done.",
+      "asked": "What happens to a press made before it was known that Harbour OS can't run.",
+      "decided": "It goes on to / by itself.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 193
+    },
+    {
+      "number": 657,
+      "page": "harbour-os/apps/stack.md",
+      "line": "Somebody who has been here before finds their windows as they left them, with Stack in front.",
+      "asked": "Whether somebody who was here before sees their windows at once at /stack.",
+      "decided": "No: the page fills the tab, and their windows are there once it is opened, with Stack in front.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 193
+    },
+    {
+      "number": 658,
+      "page": "harbour-os/apps/stack.md",
+      "line": "At `/stack` the page fills the tab, with no dock and no frame. Behind it Harbour OS starts, without a word.",
+      "asked": "What the keyboard reaches while the page fills the tab.",
+      "decided": "Only the page. The desktop behind can't be reached, and Ctrl+K is the browser's.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 193
+    },
+    {
+      "number": 659,
+      "page": "harbour-os/apps/stack.md",
+      "line": "Stack is in the app list as well, and opens as a window from there. It can't be uninstalled, and Welcome doesn't open beside it.",
+      "asked": "Which icon Stack has in the app list.",
+      "decided": "The anchor that stands beside \"The Stack\" on the page.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 193
     }
   ]
 }

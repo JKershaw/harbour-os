@@ -55,11 +55,19 @@ parts.md names these without saying their shape.
 - As the page says, nothing changed: `ais.json` is written only when its text changes, and once after a start (counted in a test and in a browser). The Store and the Assistant both lead to "Which AI".
 - **Apps** (`apps/projects.js`) should ask GitHub anew whenever the person comes back to the tab. Now `FRESH` = 20 s makes `load()` skip, so after **Choose others** the list stays old. It should also not reuse an old list for a Store opened after such a return. GitHub's window can be closed without anybody hearing of it, so Settings and Permissions can't say when.
 - **Files** (`files/index.js`, `choose()` and the `make` given to `tabs.take`) should ask for a name behind **New workspace** and call `workspaces.make(name)`, not `makeFree()`.
-- Noticed, not changed: with GitHub connected and no other key, "Accounts and keys" says "No key is kept." GitHub is shown under its own heading below.
 - Tried with Node 25 in headless Chromium, driven over its own protocol because the Playwright library wasn't there: the finished records, permissions, desktop, files, apps, assistant and outside, with pretended runtime, programs, controls, starting, GitHub and Anthropic.
+
+## Choose others, and "No key is kept" (29 December 2026)
+
+- Fixed: "Accounts and keys" no longer says "No key is kept" while GitHub is connected (`noOtherKey` in `words.js`; `accounts.js` also listens to `github.on`). It leaves GitHub out of its list, and had taken an empty list for nothing kept.
+- Fixed: ten minutes after **Choose others** without an answer, Settings said "Try it again". GitHub's page for choosing may never answer (`github.js`).
+- Still open, in **Apps**: after **Choose others** the list in the Store stays the old one. `apps/projects.js` should ask GitHub anew on every return to the tab (`focus`, and `visibilitychange` for a phone), whatever `FRESH` says, for a Store that is opened later too, and not drop that asking when one is under way (`load` returns while `state.asking`).
+- Also **Apps**: **Choose projects** in an empty list (`apps/store-projects.js`) still shows the ten minute sentence. It should say nothing for `timed_out`. Or **Permissions** should end `connect({ choose: true })` quietly, and then the line in `github.js` here can go.
+- Tried in Playwright's Chromium, driven over its own protocol, with the finished records, permissions, apps and this part, stand-ins for the rest, a stub for `commands/for-desktop.js`, which isn't among the finished parts, and a pretended GitHub. The `focus` event was sent by the test, and the ten minutes passed in one second. `node start.js` passes, with 16 tests.
 
 ## Not tried
 
+- 29 December: `settings.browser.js` (no Playwright library). A real GitHub, its window, and coming back to a real tab.
 - After these changes: `settings.browser.js` (no Playwright library), and so its two new checks. A download and a bringing back with the finished Files, which need Node in a tab.
 - Node 22. A real Runtime, Programs, Controls, GitHub or AI service. A real `ask`.
 - The tests lie beside the code, not in a folder `test` as parts.md says. Left as it was.

@@ -44,6 +44,44 @@ const PAGES = {
   '/busy.html': '<title>Busy</title><h1>Busy</h1><script>setTimeout(() => { const end = Date.now() + 6000; while (Date.now() < end); }, 600)</script>',
 };
 
+// Each button asks for something that takes three seconds, in its own way, and says when it is there.
+const slowly = (body, type = 'text/plain') => async () => { await new Promise((go) => setTimeout(go, 3000)); return body; };
+Object.assign(PAGES, {
+  '/slow.txt': slowly('words'),
+  '/slow.png': slowly('<svg/>'),
+  '/slow.js': slowly('1'),
+  '/slow.css': slowly('b{}'),
+  '/slow.html': slowly('<title>Slow</title><h1>Slow page</h1>'),
+  '/later.txt': { later: 3000 },
+  '/far.html': async () => { await new Promise((go) => setTimeout(go, 7000)); return '<title>Far</title><h1>Far away</h1>'; },
+  '/asks.html': `<title>Asks</title><p id="o">nothing</p><script>
+    const say = (text) => { document.querySelector('#o').textContent = text; };
+    const add = (name, more) => { const el = Object.assign(document.createElement(name), more, { onload: () => say(name + ' there') }); document.body.append(el); };
+    const does = {
+      Fetch: () => fetch('/slow.txt').then((a) => a.text()).then(say),
+      Body: () => fetch('/later.txt').then((a) => a.text()).then(say),
+      Pieces: async () => { const reader = (await fetch('/later.txt')).body.getReader(); while (!(await reader.read()).done); say('pieces there'); },
+      Loop: async () => { for await (const piece of (await fetch('/later.txt')).body.pipeThrough(new TextDecoderStream())) say(piece); },
+      Request: () => { const x = new XMLHttpRequest(); x.onload = () => say(x.responseText); x.open('GET', '/slow.txt'); x.send(); },
+      Picture: () => add('img', { src: '/slow.png' }),
+      Script: () => add('script', { src: '/slow.js' }),
+      Style: () => add('link', { rel: 'stylesheet', href: '/slow.css' }),
+      Frame: () => add('iframe', { src: '/slow.html' }),
+      Link: () => { location.href = '/far.html'; },
+      Still: () => say(document.querySelector('#o').textContent),
+      // None of these is on its way, so none of them may leave the page looking busy.
+      Nothing: () => {
+        document.querySelector('#o').innerHTML = '<script src="/slow.js"><' + '/script>';
+        document.body.append(document.createElement('iframe'), Object.assign(document.createElement('img'), { loading: 'lazy', src: '/slow.png', style: 'position:absolute;top:9000px' }));
+        document.body.append(Object.assign(document.createElement('script'), { type: 'text/plain', src: '/slow.js' }));
+        fetch('http://localhost:1/').catch(() => {});
+        const x = new XMLHttpRequest(); x.open('GET', '/slow.txt'); x.send(); x.open('GET', '/slow.txt');
+      },
+    };
+    for (const name of Object.keys(does)) { const b = document.createElement('button'); b.textContent = name; b.onclick = does[name]; document.body.append(b); }
+  </script>`,
+});
+
 let site; let browser;
 before(async () => { site = await serve(PAGES); browser = await chromium.launch({ args: ['--site-per-process'] }); });
 after(async () => { await browser.close(); site.close(); });
@@ -412,4 +450,36 @@ check('codes for what can\'t be filled in, and no half of a secret in a long nam
   assert.equal(await code('Size', 'Huge'), 'bad_input');
   assert.equal(await code('How many', 'lots'), 'bad_input');
 });
+
+for (const [name, there] of [['Fetch', /words/], ['Body', /first last/], ['Pieces', /pieces there/], ['Loop', /last/], ['Request', /words/], ['Picture', /nothing|img there/], ['Script', /script there/], ['Style', /link there/], ['Frame', /iframe there/], ['Link', /# Far away/]]) {
+  check(`use says that the page is busy while it is loading: ${name}`, async ({ act, open }) => {
+    const { window } = await open('/asks.html');
+    const answer = await act('use', { handle: thing(await act('look', { window }), name).handle });
+    assert.deepEqual([answer.ok, answer.busy], [true, true], JSON.stringify(answer));
+    await new Promise((go) => setTimeout(go, name === 'Link' ? 7500 : 3500));
+    assert.match((await act('look', { window })).text, there);
+    if (name === 'Link') return;
+    // Once it is all there, nothing is left over.
+    assert.equal((await act('use', { handle: thing(await act('look', { window }), 'Still').handle })).busy, false);
+  });
+}
+
+check('use says that the page is not busy when nothing is on its way', async ({ act, open }) => {
+  const { window } = await open('/asks.html');
+  const answer = await act('use', { handle: thing(await act('look', { window }), 'Nothing').handle });
+  assert.deepEqual([answer.ok, answer.busy], [true, false], JSON.stringify(answer));
 });
+
+check('use of a button of the desktop says busy while a page that it set loading isn\'t there', async ({ page, act, open }) => {
+  const { window } = await open('/todo.html');
+  await page.evaluate((id) => {
+    const panel = document.querySelector('#panel');
+    panel.innerHTML = '<button>Still</button><button>Elsewhere</button>';
+    panel.lastChild.onclick = () => { const frame = os.desktop.frame(id); os.records.change('windows', id, { loaded: false }); frame.src = frame.src.replace('todo.html', 'far.html'); };
+  }, window);
+  const seen = await act('look');
+  assert.equal((await act('use', { handle: thing(seen, 'Still').handle })).busy, false);
+  assert.equal((await act('use', { handle: thing(seen, 'Elsewhere').handle })).busy, true);
+});
+});
+

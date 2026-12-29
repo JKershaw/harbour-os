@@ -40,7 +40,7 @@ import { createDrafts } from './drafts.js';
 import { limited } from './inside.js';
 import { createActions } from './actions.js';
 import { createTabs, whileFree } from './tabs.js';
-import { hideCard, showCard } from './card.js';
+import { hideCard, onWaiting, showCard, waitsFor } from './card.js';
 import { createWorkspaces, FIRST, note, readNote } from './workspaces.js';
 import { changedSince, hand, ownFiles, packChanged, unpack } from './carry.js';
 import { createAgain } from './again.js';
@@ -49,6 +49,7 @@ import { createFetched, stopped, STORE } from './fetched.js';
 import { BIN, HOME, SYSTEM, folderOf, isIn, size, wrong } from './paths.js';
 import { drawFiles } from './screen/screen.js';
 import { ICON } from './screen/icons.js';
+import { howFar, ownWords, words } from './words.js';
 
 const PARAM = 'workspace';
 const GONE = 'This workspace was opened in another tab, so this one can\'t save it any more.';
@@ -90,7 +91,7 @@ export function create(os) {
   const holds = (found) => !!found && (found.holder === word || (!!unheld && found.holder === unheld.was));
   const drafts = createDrafts(word, holds);
   const listeners = new Set();
-  const tell = () => { marking(); for (const fn of [...listeners]) try { fn(files.state()); } catch (error) { console.error(error); } };
+  const tell = () => { marking(); said = account(); sayFinishing(); for (const fn of [...listeners]) try { fn(files.state()); } catch (error) { console.error(error); } };
 
   const kept = readNote();
   const asked = new URLSearchParams(location.search).get(PARAM);
@@ -105,7 +106,12 @@ export function create(os) {
   let lastRecords = '';
   const fetched = createFetched(os, disk);
   let small = false; // whether saves are made without what can be fetched again
-  let left = []; // the folders that the last such save left out
+  let left = []; // what the last such save left out, `{ folder, mark, tried }`
+  let anew = false; // somebody has asked for one of everything
+  let changes = 0; // counts what is changed
+  let ownChanges = 0; // up to which of those everything of one's own is saved
+  let ownAt = null; // and since when
+  let packing = false; // whether packages are on their way, after everything else
   const again = createAgain(os, disk);
   /** The apps that a small copy left out are fetched by themselves, one after another. */
   async function fetchLeftOut() {
@@ -137,10 +143,11 @@ export function create(os) {
   };
 
   // How far the save that is under way is. Reading and writing each count for half.
-  let going = null; // { from, total, done }
+  let going = null; // { from, total, done, doing }
   const far = (bytes) => { if (going) going.done = Math.min(going.total, going.done + bytes / 2); };
   const written = (one) => { if (one.fresh) far(one.size); one.fresh = false; };
-  const progress = () => (going?.total && Date.now() - going.from >= SLOW ? { done: Math.round(going.done), total: going.total } : null);
+  const progress = () => (!going || Date.now() - going.from < SLOW ? null : { doing: going.doing, done: going.total ? Math.round(going.done) : null, total: going.total || null });
+  const doing = (what) => { if (going) going.doing = what; };
 
   /** Some of the runtime's Blobs, cut into pieces. `parts` says how many of them each Blob gave. */
   async function cutUp(blobs) {
@@ -156,9 +163,32 @@ export function create(os) {
     return { list, parts, pieces: list.map((one) => [one.key, one.size]), bytes: blobs.reduce((sum, blob) => sum + blob.size, 0) };
   }
 
-  const lockOf = async (folder) => {
-    try { return await hash(await disk.read(`${folderOf(folder)}/package-lock.json`)); } catch { return undefined; }
+  const hashOf = async (folder, name) => {
+    try { return await hash(await disk.read(`${folderOf(folder)}/${name}`)); } catch { return undefined; }
   };
+  const lockOf = (folder) => hashOf(folder, 'package-lock.json');
+
+  /** Whether a folder that was left out has been deleted since. One that has only got another place hasn't. */
+  async function deleted(found) {
+    const gone = left.filter((one) => !one.tried && !found.includes(one.folder));
+    if (!gone.length) return false;
+    // Where each could have gone to: a folder that wasn't there like this before. What is in the bin was deleted.
+    let there = [];
+    for (const folder of found) {
+      if (isIn(folder, BIN)) continue;
+      const mark = `${await hashOf(folder, 'package.json')} ${await lockOf(folder)}`;
+      if (!left.some((one) => one.folder === folder && one.mark === mark)) there.push({ folder, mark });
+    }
+    const freed = gone.filter((one) => {
+      // An app that is put in place after installing it may have other files beside its packages by now.
+      const placed = one.folder.replace(/^(\/home\/me\/apps\/)\.installing-([^/]+)\//, '$1$2/');
+      const to = placed !== one.folder && found.includes(placed) ? placed : there.find((other) => other.mark === one.mark)?.folder;
+      there = there.filter((other) => other.folder !== to);
+      return !to;
+    });
+    for (const one of freed) one.tried = true; // each is a reason once
+    return freed.length > 0;
+  }
 
   /**
    * One save of the runtime, which gives the folders that can be fetched again apart from all the rest. Those
@@ -171,7 +201,8 @@ export function create(os) {
     const folders = [];
     for (const one of got.apart) {
       const id = appOf(one.folder);
-      folders.push({ folder: one.folder, app: id && os.records.get('apps', id) ? id : null, blobs: one.pieces, bytes: one.pieces.reduce((all, blob) => all + blob.size, 0), lock: await lockOf(one.folder) });
+      const lock = await lockOf(one.folder);
+      folders.push({ folder: one.folder, app: id && os.records.get('apps', id) ? id : null, blobs: one.pieces, bytes: one.pieces.reduce((all, blob) => all + blob.size, 0), lock, mark: `${await hashOf(one.folder, 'package.json')} ${lock}` });
     }
     return { ...rest, apart: folders };
   }
@@ -182,7 +213,7 @@ export function create(os) {
     for (const one of waits) {
       // The code of an app waits as long as the app is there in the version that was left out.
       if (one.code) { if (os.records.get('apps', one.app)?.version === one.code) still.push(one); continue; }
-      if (left.includes(one.folder) && !found.includes(one.folder)) continue; // somebody has deleted it
+      if (left.some((out) => out.folder === one.folder) && !found.includes(one.folder)) continue; // somebody has deleted or moved it
       if (fetching.has(one.folder) || await fetched.missing(one.folder, found)) still.push(one);
     }
     const gone = out.map(({ folder, app, bytes: size }) => ({ folder, app, bytes: size, code: still.find((one) => one.folder === folder)?.code }));
@@ -306,18 +337,23 @@ export function create(os) {
   }
 
   /** What has changed, taken from the runtime if files have, with what then waits. */
-  async function look(withFiles) {
+  async function look(withFiles, decide = false) {
     const before = waits;
     let lump = null;
     let gone = waits;
     let found = [];
+    const from = Date.now();
+    // Files that have changed and aren't taken now aren't saved by this.
+    const upTo = !withFiles && filesDirty ? null : changes;
     if (withFiles) {
+      doing('reading your files');
       found = await fetched.find();
-      // A folder of packages was deleted: there may be room for everything again.
-      if (small && left.some((folder) => !found.includes(folder))) small = false;
-      const from = Date.now();
+      // Whether to try one of everything again is settled here, as a save begins: once it goes on without
+      // packages it is finished that way, whatever is moved or deleted meanwhile.
+      if (decide && small && await deleted(found)) small = false;
       lump = await fromRuntime(found);
       lump.taken = from;
+      lump.marks = lump.apart.map(({ folder, mark }) => ({ folder, mark }));
       bytes = lump.bytes + sum(lump.apart);
       // A folder that is being fetched is only half there, so it isn't kept.
       const out = lump.apart.filter((one) => small || fetching.has(one.folder));
@@ -328,12 +364,24 @@ export function create(os) {
       for (const one of lump.apart) if (!alone || one.blobs.every(seen)) Object.assign(one, await cutUp(one.blobs));
     }
     const records = os.records.snapshot();
-    return { lump, gone, found, before, records, text: JSON.stringify(records) };
+    return { lump, gone, before, records, text: JSON.stringify(records), upTo, from };
+  }
+
+  /** Everything of one's own that there was when this was looked at is in. */
+  function ownSaved({ upTo, from }) {
+    if (upTo === null) return;
+    ownChanges = Math.max(ownChanges, upTo);
+    ownAt = Math.max(ownAt ?? 0, from);
+    retell();
   }
 
   /** Puts what was looked at in place, and remembers how it stands now. */
-  async function keep({ lump, gone, found, before, records, text }, later) {
+  async function keep(looked, later) {
+    const { lump, gone, before, records, text } = looked;
+    if (lump) doing('saving your work');
     const done = await commit(records, text, lump, gone, later);
+    packing = !!done.rest.length;
+    ownSaved(looked);
     if (lump) {
       // Somebody's own files count as saved from here on, also while packages are still being written.
       taken = lump.taken;
@@ -341,7 +389,7 @@ export function create(os) {
       if (!done.rest.length) {
         // What was fetched while this was being written doesn't wait any more.
         waits = gone.filter((one) => !before.some((was) => was.folder === one.folder) || waits.some((is) => is.folder === one.folder));
-        left = small ? found : [];
+        left = small ? lump.marks : [];
       }
     }
     if (done.replaced) await whileFree(done.replaced.id, () => workspaces.discard(done.replaced.id)).then(workspaces.changed).catch((error) => console.warn('Files:', error));
@@ -366,12 +414,15 @@ export function create(os) {
       filesDirty = false;
       try {
         now = await look(had);
-        if (!now.lump) { await commit(now.records, now.text, null, now.gone); now = first; } else { await keep(now, true); first = now; }
+        if (!now.lump) { await commit(now.records, now.text, null, now.gone); ownSaved(now); now = first; } else { await keep(now, true); first = now; }
+        packing = true;
       } catch (error) { filesDirty ||= had; throw error; }
+      doing('saving packages');
       rested = Date.now() + pauseAfter(Date.now() - from);
     };
     for (;;) {
       const target = now;
+      doing('saving packages');
       for (const one of target.lump.apart) if (!one.list) { Object.assign(one, await cutUp(one.blobs)); await own(); }
       try {
         await ahead(target.lump.apart.flatMap((one) => one.list), own);
@@ -395,20 +446,23 @@ export function create(os) {
     forced = false;
     let aside = 0;
     let later = null;
-    going = { from: Date.now(), total: 0, done: 0 };
+    going = { from: Date.now(), total: 0, done: 0, doing: 'looking at the files' };
     let shown = '';
     const showing = setInterval(() => {
       const now = progress();
       if (!now || JSON.stringify(now) === shown) return;
       shown = JSON.stringify(now);
-      if (finishing) tabs.say(`It is saving, ${size(now.done)} of ${size(now.total)}.`);
       tell();
     }, 500);
     try {
+      if (anew) small = anew = false; // somebody has asked
+      let decide = true;
       for (;;) {
         try {
-          const now = await look(withFiles);
-          if (!now.lump && now.text === lastRecords) break;
+          const first = decide && withFiles;
+          if (withFiles) decide = false;
+          const now = await look(withFiles, first);
+          if (!now.lump && now.text === lastRecords) { ownSaved(now); break; }
           const done = await keep(now, true);
           if (done.rest.length) {
             if (!everything && Date.now() < apartRested) { filesDirty = true; later = apartRested - Date.now(); break; }
@@ -449,6 +503,20 @@ export function create(os) {
   }
 
   const saver = createSaver({ write, tell, why });
+
+  // Something may be said differently though `saved` is the same, as when one's own becomes safe during a save.
+  let said = '';
+  const account = () => { const { own, words: now } = files.state(); return JSON.stringify([own.safe, now]); };
+  function retell() {
+    if (account() !== said) tell();
+  }
+  /** While this tab lets go: what the other tab says, and the card here if there is one. */
+  let finishing = null;
+  function sayFinishing() {
+    if (!finishing || away) return; // a tab that was taken over says something else by then
+    const { progress: far, own } = files.state();
+    finishing(`It is saving${far ? `, ${howFar(far)}` : ''}. ${ownWords(own, packing)}`);
+  }
 
   // Whether everything here is saved, said to the other tabs by holding a lock or not.
   let mark = null; // releases the lock
@@ -507,28 +575,26 @@ export function create(os) {
     return { now, soon() { timer ??= setTimeout(now, Math.max(500, last + 60000 - Date.now())); }, stop() { clearTimeout(timer); timer = null; } };
   })();
 
-  const changedFiles = () => { filesDirty = true; saver.touch(); };
+  const changedFiles = () => { filesDirty = true; changes++; saver.touch(); retell(); };
   const worked = () => { work = true; changedFiles(); };
 
-  let finishing = false;
-
   /** Stops everything and saves, so that another tab or workspace can follow. Fails, and carries on, if it can't be saved. */
-  async function finish() {
+  async function finish(show) {
     const saving = saver.on;
     await os.programs.stopAll();
     if (!saving) return;
-    tabs.say('It is saving.');
+    finishing = (text) => { tabs.say(text); show?.(text); };
     try {
       filesDirty = true;
       forced = true;
-      finishing = true;
+      sayFinishing();
       await saver.save();
     } catch (error) {
       // Taken away meanwhile: its programs run in the other tab now.
       if (error.code === 'ended') throw error;
       os.programs.bringBack({ start: true })?.catch?.(() => {});
       throw wrong('failed', `It couldn't be saved: ${why(error)}`);
-    } finally { finishing = false; }
+    } finally { finishing = null; }
     await Promise.race([count.now(), new Promise((done) => setTimeout(done, 2000))]);
   }
 
@@ -551,7 +617,7 @@ export function create(os) {
     if (away) return;
     showCard({ title: 'Another tab is taking over', text: erase ? 'Everything is being erased.' : 'The programs here are being stopped, and everything is being saved.', busy: true });
     try {
-      if (!erase) await finish();
+      if (!erase) await finish((text) => showCard({ title: 'Another tab is taking over', text, busy: true }));
     } catch (error) {
       if (away || error.code === 'ended') return;
       hideCard();
@@ -680,13 +746,14 @@ export function create(os) {
 
   let live = null; // goes to a file in the screen, while it is open
   let typed = '';
-  drafts.on(() => { const now = JSON.stringify(drafts.paths()); if (now !== typed) { typed = now; tell(); } });
+  drafts.on(() => { const now = JSON.stringify([drafts.paths(), drafts.unkept()]); if (now !== typed) { typed = now; tell(); } });
 
   const files = {
     workspace: Object.defineProperties({}, { id: { get: () => here.id, enumerable: true }, name: { get: () => here.name, enumerable: true }, missing: { get: () => missing ?? undefined, enumerable: true } }),
     workspaces,
 
     begin() {
+      onWaiting(tell);
       for (const name of ['read_file', 'write_file', 'delete_file']) os.controls.handle(name, actions[name]);
       os.desktop.screen('files', { title: 'Files', icon: ICON, draw: (element, about) => {
         const { end, show } = drawFiles(element, about, { os, disk, bin, drafts, worked, over, files, appIn });
@@ -697,7 +764,9 @@ export function create(os) {
       os.records.on(({ kind, record }) => {
         if (kind === 'questions') return;
         if (kind === 'programs' && record && saver.on) work = true;
+        changes++;
         saver.touch();
+        retell();
       });
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saver.hurry(); });
       addEventListener('pagehide', () => saver.hurry());
@@ -750,7 +819,9 @@ export function create(os) {
       if (now.apart) now = { ...now, apart: now.apart.filter((one) => !one.behind) };
       small = false; // one save of everything is tried at each start
       left = [];
+      packing = false;
       taken = now.taken ?? now.saved ?? 0;
+      ownAt = now.taken ?? now.saved;
       // npm's store needs no fetching: it fills again by itself.
       waits = (now.waits ?? []).filter((one) => one.folder !== STORE && !isIn(one.folder, BIN));
       unsaved = null;
@@ -812,16 +883,27 @@ export function create(os) {
       const state = saver.state();
       // Before saving has begun, a copy that was brought back, and what somebody did meanwhile, isn't saved.
       let saved = state.saved === 'saved' && !saver.on && (row?.zip || work) ? 'saving' : state.saved;
+      // What has never been saved isn't called saved.
+      if (saved === 'saved' && !saver.on && !state.at) saved = 'saving';
       if (unheld && !away) saved = 'not saved';
       else if (saved === 'saved' && waits.length) saved = 'without packages';
       if (saved === 'not saved') state.why ??= NOROOM;
-      return { ...state, saved, progress: progress(), typed: drafts.paths(), bytes, savedBytes, waits: waits.map((one) => ({ ...one })), unsaved: state.why ? unsaved ?? { files: [], more: 0 } : null };
+      const blocked = waitsFor();
+      // While the person hasn't decided what to open, there is nothing here that could be lost.
+      const unopened = !!blocked && !lock;
+      if (unopened) saved = 'saved';
+      const unkept = drafts.unkept();
+      // Before saving begins, what is here is what was saved, unless somebody has done something since.
+      const safe = unopened || !away && !unheld && !unkept && (!saver.on && !work && !row?.zip ? !!state.at : ownChanges >= changes);
+      const now = { ...state, saved, progress: progress(), typed: drafts.paths(), bytes, savedBytes, waits: waits.map((one) => ({ ...one })), unsaved: state.why ? unsaved ?? { files: [], more: 0 } : null, own: { safe, at: ownAt }, blocked };
+      now.words = words(now, { packages: packing, unkept, unopened, appName: (id) => os.records?.get('apps', id)?.name });
+      return now;
     },
 
     /** Saves everything at once, packages too. */
     async tryAgain() {
-      // One of everything is tried again.
-      small = false;
+      // One of everything is tried again, by the next save that begins.
+      anew = true;
       await files.save();
     },
 

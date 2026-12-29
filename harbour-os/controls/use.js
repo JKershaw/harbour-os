@@ -43,14 +43,17 @@ export function createUse(os, { pages, looking, pressAs }) {
     if (!answer) throw trouble('failed', 'The page doesn\'t answer. It may be busy. `look` says how it is now.');
   }
 
-  /** What the window shows, once the page that a link leads to is there. */
+  /** What the window shows, once the page that a link leads to is there, and whether its page is still loading. */
   async function after(window, from, signal) {
-    const shown = (text) => short(os.permissions.hide(text));
-    if (window === null) return shown((await looking.everything(from, signal)).text);
+    const shown = (text, busy) => ({ text: short(os.permissions.hide(text)), busy: Boolean(busy) });
+    if (window === null) {
+      const all = await looking.everything(from, signal);
+      return shown(all.text, all.busy);
+    }
     for (const until = Date.now() + 5000; ;) {
       if (!os.records.get('windows', window)) return 'Its window has closed.';
       const found = await looking.once(window, from, 1500);
-      if ((found.something && !found.leaving) || Date.now() > until || signal.aborted) return shown(found.text);
+      if ((found.something && !found.leaving) || Date.now() > until || signal.aborted) return shown(found.text, found.busy);
       await sleep(150, signal);
     }
   }
@@ -72,7 +75,7 @@ export function createUse(os, { pages, looking, pressAs }) {
     await sleep(MOMENT, signal);
     // What the button does gets a little longer, so that the text says what came of it.
     await done(asked, started, signal);
-    return { text: await after(thing.window, from, signal) };
+    return after(thing.window, from, signal);
   }
 
   /**

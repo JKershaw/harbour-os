@@ -61,6 +61,82 @@ const checks = {
     await context.close();
   },
 
+  async 'a ship comes in, and the water sinks into the dock'() {
+    const { context, page } = await visit({ viewport: { width: 1280, height: 800 } });
+    // The commands are held back, so that the desktop isn't ready yet.
+    let release;
+    await page.route('**/assets/commands-*.json', async (route) => { await new Promise((done) => (release = done)); await route.continue(); });
+    await page.goto(url);
+    await page.waitForSelector('.starting-harbour .starting-ship[transform]', { state: 'attached' });
+    const ship = () => page.evaluate(() => document.querySelector('.starting-ship').getAttribute('transform').match(/translate\(([\d.-]+) ([\d.-]+)/).slice(1).map(Number));
+    const early = await ship();
+    await page.waitForTimeout(2500);
+    const later = await ship();
+    assert.ok(later[0] > early[0] && later[0] < 640, `it comes in, and waits short of the middle: ${early} ${later}`);
+    assert.equal(await page.locator('.starting-drop').getAttribute('opacity'), '0');
+    assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.starting-harbour')).pointerEvents), 'none');
+    await shot(page, 'ship-sailing');
+    release();
+    await ready(page);
+    // Nothing waits for it: Welcome is there while the water still sinks, and lies in front.
+    await page.waitForSelector('.starting-welcome');
+    assert.equal(await page.locator('.starting-harbour').count(), 1);
+    await page.waitForFunction(() => document.querySelector('.starting-holes rect'));
+    await page.waitForFunction(() => Number(document.querySelector('.starting-drop')?.style.opacity) > 0);
+    await shot(page, 'ship-anchoring');
+    // Where the water lies in the end: on the top of the dock.
+    await page.waitForFunction(() => document.querySelector('.starting-top.starting-flat') && / 744\.0L/.test(document.querySelector('.starting-top').getAttribute('d')));
+    await page.waitForFunction(() => !document.querySelector('.starting-harbour'), null, { timeout: 5000 });
+    await context.close();
+  },
+
+  async 'less movement: the ship lies still, and is gone once the desktop is ready'() {
+    const { context, page } = await visit({ reducedMotion: 'reduce', viewport: { width: 1280, height: 800 } });
+    let release;
+    await page.route('**/assets/commands-*.json', async (route) => { await new Promise((done) => (release = done)); await route.continue(); });
+    await page.goto(url);
+    await page.waitForSelector('.starting-harbour .starting-ship[transform]', { state: 'attached' });
+    const drawn = () => page.evaluate(() => [...document.querySelectorAll('.starting-ship, .starting-top')].map((one) => one.getAttribute('transform') ?? one.getAttribute('d')));
+    const first = await drawn();
+    assert.match(first[0], /^translate\(640\.0 /);
+    await page.waitForTimeout(1000);
+    assert.deepEqual(await drawn(), first);
+    release();
+    await ready(page);
+    assert.equal(await page.locator('.starting-harbour').count(), 0);
+    await context.close();
+  },
+
+  async 'no ship over the card of a failed start'() {
+    const { context, page } = await visit();
+    await page.route('**/assets/commands-*.json', (route) => route.abort());
+    await page.goto(url);
+    await card(page);
+    assert.equal(await page.locator('.starting-harbour:visible').count(), 0);
+    await context.close();
+  },
+
+  async '/stack: there at once, without a word and without Welcome'() {
+    const { context, page } = await visit({ viewport: { width: 1280, height: 800 } });
+    // Neither the desktop's script nor its styles have come.
+    let release;
+    const held = new Promise((done) => (release = done));
+    await page.route(/\/assets\//, async (route) => { await held; await route.continue(); });
+    await page.goto(`${url}stack`, { waitUntil: 'commit' });
+    await page.waitForFunction(() => performance.getEntriesByName('first-contentful-paint').length);
+    assert.equal(await page.title(), 'The Stack');
+    assert.equal(await page.locator('#stack-page').isVisible(), true);
+    release();
+    await ready(page);
+    assert.equal(await page.locator('.starting-welcome').count(), 0);
+    assert.equal(await page.locator('.starting-harbour').count(), 0);
+    assert.equal(await page.locator('.desktop-window').count(), 0);
+    await page.locator('#stack-page .stack-open').first().click();
+    await page.waitForSelector('.desktop-window #stack-page');
+    assert.equal(await page.locator('.starting-welcome').count(), 0);
+    await context.close();
+  },
+
   async 'phone, dark: every button of Welcome is in sight'() {
     const { context, page } = await visit({ viewport: { width: 375, height: 700 }, colorScheme: 'dark', deviceScaleFactor: 2, hasTouch: true, isMobile: true });
     await page.goto(url);

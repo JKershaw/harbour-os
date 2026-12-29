@@ -1,0 +1,103 @@
+{
+  "number": 194,
+  "kind": "build",
+  "part": "files",
+  "pages": [
+    "harbour-os/files.md",
+    "harbour-os/files/room.md",
+    "harbour-os/files/copies.md",
+    "harbour-os/files/screen.md"
+  ],
+  "lines": 6,
+  "again": 5,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-29T11:07:26.876Z",
+  "ended": "2026-12-29T11:26:34.420Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.07,
+  "dollars": 12,
+  "minutes": 90,
+  "in_use": true,
+  "from": 183,
+  "changed": [
+    {
+      "page": "harbour-os/files.md",
+      "line": "A save that takes longer than three seconds says how far it is: \"saving, 40 of 75 MB\", or what it is doing where the total isn't known. What was changed meanwhile isn't called saved."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "**\"Can I close this tab?\" always has an answer.** While something is being saved, whatever says so also says whether everything of one's own is safe already and only packages are on their way, or since when it isn't. That it is saved in this browser is said only when it is."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "A save that goes on without packages is finished that way, whatever has been moved or deleted meanwhile. Another try with everything is a save of its own, and if there is no room for it either, it isn't repeated until one of those three happens again. An app being put in place after installing it is no reason for one."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "A small mark at the end of the dock, or in a phone's bar, says how it stands: the first of these that fits is \"not saved\", \"1 file to save\", \"saving\", \"saved without packages\" and \"saved\". Pressing it says that in a sentence, with when the last save was. If all is saved, it says where: \"Saved in this browser, on this computer. To go on somewhere else, take a copy with you\", with a button that leads to [the copies](files/copies.md)."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "There is one account of this and not several. The mark, what it says when it is pressed, Settings with its list of workspaces, the copies, `status` and `about` all take it from the same place, and never say different things at the same moment."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "If it can't even open, the card says that this browser has no room left, and has **Take a copy** beside the button that loads the page again. That gives the last save as a `.zip`, without starting anything."
+    }
+  ],
+  "made_from": {
+    "harbour-os/files.md": "bcd10daa69425f4fdde101d70e0e840625799f8bf980cfadc909f3a155d4a585",
+    "harbour-os/files/room.md": "d0f46777ce6ddde804b24ac8d070aa801218ab7be3df9dc84273f60fa2c50070",
+    "harbour-os/files/copies.md": "b44a9823ca5f32525cb49fe5490eb55df904234c4127b502dcffcc5da37e7f66",
+    "harbour-os/files/screen.md": "7ddaf852186763e5372869f31eabd993a9a2167413e868049aeed60456ec3ec1",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "57ca7e7c74451c2db19ea85304026b1bd862faaf992132971fd757478ab71864",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/runtime": "1d85b998ea2459c68f20eb8274449b36358e3c437e10bc577acad9793fc88aec",
+    "parts/apps": "cea3d72af0e6052d633834afbc9d8bfa51ba94e2751de4350682a941f3ead3b6",
+    "parts/settings": "c945599b08aea7afda26808ce4a09d8d41a1b093cda02ef30a305a4c2756c6ef",
+    "parts/commands": "49f963d0e96005345be90332150da071565c2b9fa06bd209db7ca5917f17f47b",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f"
+  },
+  "harbour": {
+    "job": "ff5f5672-5760-412e-93b7-6564e0a3fb76",
+    "dispatch_id": "443de3b5-e3e3-44fe-b940-bab98a364fc8",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "267c7f37df22536f5be36b8eb556851bb4d146e4767bff41c047c0aa5310b7d9",
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "node",
+      "chosen": true
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    }
+  ],
+  "used": [
+    [
+      "2026-12-29T12:08:27.504Z",
+      null
+    ]
+  ]
+}

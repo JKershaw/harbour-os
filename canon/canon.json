@@ -14,6 +14,7 @@
     {"name": "sheep", "page": "harbour-os/apps/sheep.md", "folder": "sheep"},
     {"name": "doom", "page": "harbour-os/apps/doom.md", "folder": "doom"},
     {"name": "notes", "page": "harbour-os/apps/notes.md", "folder": "notes"},
+    {"name": "stack", "page": "harbour-os/apps/stack.md", "folder": "stack"},
     {"name": "settings", "page": "harbour-os/settings.md", "folder": "settings"},
     {"name": "assistant", "page": "harbour-os/controls/assistant.md", "folder": "assistant"},
     {"name": "outside", "page": "harbour-os/controls/outside.md", "folder": "outside"},

@@ -8,6 +8,7 @@ Built from `canon/harbour-os/files.md`, `parts.md`, and what Settings, Controls 
 - `node --test test/files.test.js`: decisions, pieces, `.zip`. Two seconds.
 - `node test/files.browser.js`: everything in a real browser, with a runtime in memory. About five minutes, mostly because Chrome takes half a minute to believe that there is less room.
 - Nothing here tries the real runtime. `runtime.browser.js` was taken away on 28 December 2026: it took its server from Runtime's tests, and `parts.md` says that a test takes nothing from another part's folder.
+- `test/runtime.browser.js` is there for trying with the real runtime. It needs a built `runtime/`, and wasn't run here.
 - `node test/stand-in/serve.js 3400` shows it with stand-ins, and needs no other part. `os.desktop.open({ screen: 'files' })` in the console opens the screen.
 
 ## Measured
@@ -27,7 +28,11 @@ On WebContainers, which were the runtime before, with stand-ins for the rest and
 - **How a small change stays quick.** `runtime.save({ apart })` is called once for each save, and gives Blobs in which what didn't change is the same object, so it isn't read again. The rest is cut into pieces of 1 to 4 MB, and only new ones are written, all in one transaction. `restore` gets back Blobs cut where they were (`parts` in the row). `pieces.js` also still replaces `Blob` in the page to remember what one was made of.
 - **Somebody's own first** (`write` in `index.js`). One `runtime.save`. If a package folder changed, the row gets everything else at once, with the folders as they were saved before. The new packages are then written 16 MB at a time, and the row takes them in one step. Between two parts, what has changed meanwhile is saved. An earlier folder whose `package-lock.json` differs is marked `behind`: it isn't put back, it is in `waits` and is fetched. Pieces that no row names are taken out at the next start. A save from before `apart`, and a copy being brought back, are still written in one.
 - **After a save of packages that took long**, the next save of packages waits, and somebody's own work doesn't.
-- **How far** is `state().progress`, `{ done, total }` in bytes, `null` in the first 3 seconds. Reading and writing each count for half. The runtime's own `save` says nothing, so until it has answered there is no number. It is approximate after a reload, when unchanged packages are read once more.
+- **How far** is `state().progress`, `{ doing, done, total }`, `null` in the first 3 seconds. `done` and `total` are `null` until the runtime's `save` has answered, and `doing` says what goes on: "reading your files", "saving your work", "saving packages". Reading and writing each count for half. It is approximate after a reload, when unchanged packages are read once more.
+- **One account** (`words.js`): `state().words` is `{ mark, sentence }`. The sentence says whether the tab can be closed. The mark stays short and the answer is in the sentence. "Saved in this browser" is in it only when all is saved. Files tells through `on` whenever the words change, also while `saved` stays the same. Its own cards (another tab taking over) say the same about one's own.
+- **One's own is safe** (`state().own`): `safe` when nothing has been changed since the last look that was saved, and nothing typed was refused by the browser. Typed text that is kept doesn't make it unsafe, since closing loses nothing. `at` is when the last of it was taken. While npm writes packages it can't be told from one's own changes (`watch` gives no path), so it then says "not yet".
+- **A save that has never happened** isn't called `saved`: before the first one of a new workspace it is `saving`.
+- **Another try with everything** is settled as a save begins (`look` in `index.js`), and never inside one. A folder that was left out and is gone is a reason once. It isn't one if it has only got another place: the same `package.json` and `package-lock.json` in a folder that wasn't there like that before, or `apps/.installing-ID/…` found as `apps/ID/…`. What goes to the bin counts as deleted.
 - **No room to start** (`claim` in `index.js`): what was half written goes, then the packages of the last save. If this tab still can't be written down as the holder, it opens all the same: `not saved`, and a notice with **Take a copy**. The first save that succeeds writes the holder.
 - **Whole or not** is one answer: the mark's from `state()`, and the list of workspaces takes the same for the open one. A tab that isn't whole holds the lock `harbour-os-3-files.unsaved-ID`, so that the lists in other tabs say so. Text typed and not saved counts too.
 - **The question before closing** is asked at `not saved`, and when something typed couldn't be kept.
@@ -82,8 +87,15 @@ On WebContainers, which were the runtime before, with stand-ins for the rest and
 - **Desktop** draws the mark and its sentence. It has to word both from `state()` alone, in the order of `files.md`: `saving` is never worded as saved. `typed.length` gives "1 file to save", and `progress` gives "saving, 40 of 75 MB". The owner saw "Saved in this browser" while it was saving. Files had two moments that said `saved` then, both mended. Whether Desktop has one of its own couldn't be seen: it isn't here.
 - **The page of a program** (Notes, or any served page) is closed to Files, and `parts.md` gives no word for text in it. A page that holds text that it hasn't saved has to ask by its own `beforeunload`. Tried: inside this page, such a frame does make Chrome ask.
 - **Starting and Runtime**, for "If it can't even open": the card is Starting's. **Take a copy** there needs the files of the last save without a runtime. Only Runtime knows the form of the saved `pieces`, so it needs a way to read them without starting, and Files would make the `.zip` of that. Neither is in `parts.md`.
-- **Settings** could show `progress` beside "it is being saved now".
 - **Controls**: `status` has no word for typed and unsaved files, so it says `saved` while the mark says "1 file to save". `controls.md` gives it only the four words.
+
+## For other parts, seen on 29 December 2026
+
+- **Desktop**: the mark and the panel must show `state().words.mark` and `.sentence`, have no words of their own (`pressSaved` in `desktop/dock.js`), and draw an open panel again when `files.on` tells. The button to the copies goes with `saved === 'saved'` and nothing in `typed`.
+- **Settings** (`words.js`, `savedness`) still words it itself, so it says "it is being saved now" and never how far. It must show `words.sentence`, and draw it again on `on`.
+- **Controls**: `status.saving` takes `own_files_safe` and `own_files_saved_at` from `state().own`, and `doing`, `done`, `total` from `progress`. `about` takes `words`.
+- **Runtime**, for "If it can't even open": a call that reads what a save holds without starting anything, such as `read(saved)`, taking what `restore` takes and giving `[{ name, bytes, link, run, time }]`, also for saves of earlier versions. `parts.md` has to name it. **Starting** then has **Take a copy** beside its reload button, and Files makes the `.zip` from that call. Files can't read the pieces itself: their form is the runtime's.
+- `parts.md` gives `state()` a `blocked`, for while a card of Files waits for the person. Files doesn't give it yet. It wasn't among what was to be mended here.
 
 ## Doesn't work, or not tried
 
@@ -91,7 +103,7 @@ On WebContainers, which were the runtime before, with stand-ins for the rest and
 - Files whose line ends are mixed get one kind when they are saved. The screen says so.
 - After an attempt to bring back a workspace whose tab was closed halfway, that workspace stays in the list, and opening it tries again.
 - **Aborting a fetch** takes away `node_modules` and, for an app's code, what `code.txt` names and wasn't there before. Tried with pretended npm and git only.
-- The browser tests ran on 28 December 2026 with all 29 passing, and 16 unit tests, on Node 25 with Playwright 1.63.0. Node 22 isn't on this computer. Some take over 30 seconds each.
+- On 29 December 2026 all 38 browser tests and 17 unit tests passed on Node 25. Playwright's library wasn't there, so its headless Chrome was driven by a small substitute, not kept. Node 22 wasn't tried. Some take over 30 seconds each.
 - Not tried with the real runtime (`save({ apart })`, `npm ci`, `git`), with the real Desktop, Programs or Apps, with 500 MB, on a real phone, or with a disk that is really full. No room was tried with Chrome's quota override.
 - Fetching an app's code again was tried only with pretended programs. A private project on GitHub isn't given an account for it.
 - A copy made with `read` only counts what is listed in the `.zip`; `bringBack` checks every file.
@@ -125,6 +137,6 @@ On WebContainers, which were the runtime before, with stand-ins for the rest and
 - The notice after a download is for the Files screen. The browser doesn't tell a page whether the file has really arrived.
 
 **A copy for the version before.** `loadFiles` hears from `restore` that the files were saved while WebContainers were the runtime. Then `keepAsItWas` puts the same pieces and records under a new id, before anything is saved here. It costs the browser the room of one more save.
-- No room to start was tried with Chrome's quota override once (packages given up, then not saved with the notice), and in the tests with writes made to fail. A disk that is really full wasn't tried. The card for "can't even open" isn't made (above).
+- No room to start was tried with Chrome's quota override once (packages given up, then not saved with the notice), and in the tests with writes made to fail. A disk that is really full wasn't tried. The card for "can't even open" has no **Take a copy** (above).
 - With no room to start, the tab isn't written down as the holder. A tab that was taken over while frozen could then still save, if there were room for it.
 

@@ -130,3 +130,6 @@ export function copyOf(what) {
   ].filter(Boolean);
   return [...first, ...inCopy(what, kind)];
 }
+
+/** What "Accounts and keys" says when it lists nothing. GitHub's account is kept too, under its own heading. */
+export const noOtherKey = (github) => (github === null ? 'No key is kept.' : 'Your GitHub account is kept, and stands under GitHub below. No other key is.');

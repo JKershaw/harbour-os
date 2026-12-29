@@ -17,6 +17,11 @@ rest: `npm test` (24 pass, 29 since) and `npm run test:browser` (13 and 8 checks
 runs a line only with the real engine and the real Commands, and says when it leaves that out. For the browser tests
 Playwright has to be found from that folder.
 
+On 29 December the ship, `/stack` and `stack.harbour.cat` were added, with the finished Stack, Apps, Files, Controls,
+Runtime (stand-in engine) and Settings: `npm test` (31) and the browser checks of Starting pass. `settings.browser.js`
+timed out as before. `try/parts/stack` stands in for Stack in the tests. The stand-ins for Desktop and Programs now have
+`open`, `element` and `guard`, so that the real Controls can open Stack and Welcome's buttons with `try/start.js`.
+
 The tests are in `test/` and pretend only from `try/`. `try/assemble.js FOLDER` wants a full path.
 
 Welcome says what a press opened in `.starting-heard`, a line in the body, because Welcome itself closes then.
@@ -47,8 +52,24 @@ function that hands over the last save as a `.zip` with nothing started, and par
 the runtime's business, so **Runtime** may have to read one without starting. Then Starting puts the button on the card.
 starting.md says that such a card has one button, and room.md gives it a second: the page should name the exception.
 
+## The ship
+
+`ship.js` is the drawing's `harbour()`, in a layer over the desktop that takes no press. Windows are cut out of it, by
+`desktop.element(id)`, so that they stand in front. It ends on the dock's height, 56px, or 48px on a phone or tablet, by
+`desktop.layout()`. The plus that pops up and the bar's words fading in, as the drawing has them, are Desktop's.
+
+## `/stack`
+
+The build makes `dist/stack.html` from `page/index.html` and Stack's `head.html`, `page.html`, `page.css` and `page.js`.
+There the desktop's style sheet comes after Stack's element, so that the page doesn't wait for it. The build stops if
+`index.html` loses a line that this goes by.
+
 ## What the other parts have to know, or I assumed
 
+- **Files** doesn't give `blocked` in `state()`, though parts.md has it. So a second tab at `/stack` isn't known to be
+  one: **Open Harbour OS** makes the page a window that waits, where stack.md says that it leads to `/`. Files should give
+  `blocked` while its card waits or another tab has the workspace. Starting passes it on, and hides the ship then.
+- **Desktop** (not finished): windows must be found by `element(id)`, and its dock should be as high as dock.md says.
 - **Runtime** must look at every `run` whether the commands are there, not once at `start`. Starting puts them in after
   `start` and `loadFiles`, and writes `lib/for-node.cjs` after all the other files.
 - **Desktop**: `open({ screen: 'welcome' })` works once `begin` has registered the screen. `desktop/look.css` must exist.
@@ -67,7 +88,7 @@ starting.md says that such a card has one button, and room.md gives it a second:
 
 ## What the build does that a part could trip over
 
-- All 15 folders must be there, Commands included.
+- All 16 folders must be there, Commands and Stack included (Doom may be missing).
 - Folders called `test`, `tests`, `try`, `fixtures`, `stand-in(s)` or `dist` are not built. A part must not keep code it
   needs in one.
 - One bundle: a dynamic `import()` doesn't make a file of its own, so that a new version on the server can't break an
@@ -153,6 +174,7 @@ on the answer to `GET /`, beside `Origin-Trial` with Chrome's token for WebMCP, 
 - `relay/connect.js` changes two lines of `tls/tlspipe.js`, which `wasm-bindgen` wrote for Node, and the build stops if
   they aren't as they were.
 - `doom` may be missing. Every other part has to be there.
+- `starting.state().blocked` is Starting's card as `{ why, choices }`, or else what Files gives, or `null`.
 
 The sign-in's answer goes through `sessionStorage` and a `BroadcastChannel` called `harbour-os-3-github`, as hosting.md
 wants. parts.md, "The server", still says `harbour-os-github`: both can't be true, and the page should be changed.
@@ -162,6 +184,8 @@ wants. parts.md, "The server", still says `harbour-os-github`: both can't be tru
 
 ## Not tried
 
+- The ship with the real Desktop, in Safari or Firefox, or on a real phone.
+- The real hosts `os.harbour.cat` and `stack.harbour.cat`.
 - A disk that is really full.
 - Saving and bringing back with the real Files: the stand-in engine saves nothing, and the stand-in for Records has no
   `snapshot` or `load`, so with `node try/start.js` and the real Files a save fails. For trying, both were added to a copy.

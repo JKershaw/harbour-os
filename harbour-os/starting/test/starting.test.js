@@ -54,6 +54,13 @@ test('programs out of a brought-back file are not started', async () => {
   assert.ok(!calls.includes('open welcome'));
 });
 
+test('Welcome doesn’t open at /stack, also on a first visit', async () => {
+  const { calls, all } = parts();
+  const sequence = createSequence(all, { say() {}, ready() {}, putCommands: async () => {}, fail() {}, atStack: true });
+  assert.equal(await sequence.start(), true);
+  assert.ok(!calls.includes('open welcome'));
+});
+
 test('a start that fails says where, and saves nothing', async () => {
   const { calls, sequence, all } = parts();
   all.files.loadFiles = async () => Promise.reject(new Error('broken'));
@@ -210,6 +217,7 @@ test('the server sends the headers, and only hashed files for a year', async (t)
   t.after(() => fs.rmSync(folder, { recursive: true, force: true }));
   fs.mkdirSync(path.join(folder, 'dist', 'assets'), { recursive: true });
   fs.writeFileSync(path.join(folder, 'dist', 'index.html'), 'page');
+  fs.writeFileSync(path.join(folder, 'dist', 'stack.html'), 'stack');
   fs.writeFileSync(path.join(folder, 'dist', 'version.json'), '{"version":"abc"}');
   fs.writeFileSync(path.join(folder, 'dist', 'assets', 'harbour-ABCDEF12.js'), 'x');
   fs.writeFileSync(path.join(folder, 'package.json'), '{"type":"module"}');
@@ -231,6 +239,10 @@ test('the server sends the headers, and only hashed files for a year', async (t)
   const token = JSON.parse(Buffer.from(page.headers.get('origin-trial'), 'base64').subarray(69));
   assert.deepEqual([token.origin, token.feature], ['https://os.harbour.cat:443', 'WebMCP']);
   assert.equal((await get('/', { headers: { 'if-none-match': page.headers.get('etag') } })).status, 304);
+  const stack = await get('/stack?workspace=abc');
+  assert.equal(await stack.text(), 'stack');
+  const without = (answer) => [...answer.headers].filter(([name]) => !['etag', 'date', 'content-length'].includes(name));
+  assert.deepEqual(without(stack), without(page));
   assert.match((await get('/assets/harbour-ABCDEF12.js')).headers.get('cache-control'), /max-age=31536000/);
   assert.deepEqual(await (await get('/api/version')).json(), { version: 'abc' });
   const missing = await get('/nothing');
@@ -258,6 +270,27 @@ test('the server sends the headers, and only hashed files for a year', async (t)
     asked.end();
   });
   assert.equal(status, 404);
+});
+
+test('every request for stack.harbour.cat is sent on to /stack', async (t) => {
+  const server = serve(0);
+  t.after(() => server.close());
+  await new Promise((done) => server.once('listening', done));
+  const ask = (path, { method = 'GET', headers = {} } = {}) => new Promise((done, failed) => {
+    const request = http.request({ port: server.address().port, path, method, headers: { host: 'stack.harbour.cat', ...headers } }, (answer) => { answer.resume(); done(answer); });
+    request.on('upgrade', failed).on('error', failed).end();
+  });
+  const all = [
+    ask('/'), ask('/stack'), ask('/any/path?q=1'), ask('/auth/github/start'), ask('/relay/word', { method: 'POST' }), ask('/%'),
+    ask('/', { headers: { host: 'Stack.Harbour.Cat.:443', 'x-forwarded-proto': 'http' } }),
+    ask('/socket', { headers: { connection: 'Upgrade', upgrade: 'websocket' } }),
+    ask('/', { headers: { expect: 'something' } }),
+  ];
+  for (const answer of await Promise.all(all)) {
+    assert.deepEqual([answer.statusCode, answer.headers.location], [307, 'https://os.harbour.cat/stack']);
+    assert.equal(answer.headers['cross-origin-opener-policy'], 'same-origin');
+    assert.equal(answer.headers['cross-origin-embedder-policy'], 'credentialless');
+  }
 });
 
 test('the server signs people in with GitHub, and keeps nothing', async (t) => {

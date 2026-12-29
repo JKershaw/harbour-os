@@ -83,7 +83,8 @@ export function createViews(d) {
   const isShown = (id) => shown().includes(id);
   /** Where a window stands on a phone or a tablet. */
   function slot(id) {
-    const whole = d.view.whole();
+    const all = d.view.whole();
+    const whole = { ...all, height: all.height - (d.notices?.below ?? 0) };
     const two = shown();
     if (two.length < 2 || !two.includes(id)) return whole;
     const left = Math.round((whole.width - LINE) * ratio);
@@ -257,10 +258,15 @@ export function createViews(d) {
   }
   const also = h('h2.desktop-also', {}, 'Also open');
 
-  /** The home screen begins below what stands at its top. `bottom`: where that ends, or 0. */
-  function makeWay(bottom) {
-    const padding = bottom && d.root.classList.contains('desktop-at-home') ? `${bottom - homeScreen.offsetTop + 12}px` : '';
-    if (homeScreen.style.paddingTop !== padding) homeScreen.style.paddingTop = padding;
+  /**
+   * The home screen begins below what stands at its top, and it and Open end above what stands at the bottom.
+   * `top`: where the first ends, or 0. `under`: how much of the bottom the second takes, or 0.
+   */
+  function makeWay(top, under) {
+    const set = (element, name, value) => { if (element.style[name] !== value) element.style[name] = value; };
+    set(homeScreen, 'paddingTop', top && d.root.classList.contains('desktop-at-home') ? `${top - homeScreen.offsetTop + 12}px` : '');
+    set(homeScreen, 'paddingBottom', under ? `${under}px` : '');
+    set(strip, 'paddingBottom', under ? `${under}px` : '');
   }
 
   // ---- Open: the windows as cards, the one used last first

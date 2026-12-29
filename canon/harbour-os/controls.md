@@ -21,10 +21,12 @@ One list of actions for using the desktop. A click, an AI and a test script all 
 
 ### Status
 
-`{ version, workspace, stage, ready, saved, layout, front, windows, programs, questions, space }`:
+`{ version, workspace, stage, ready, blocked, saved, saving, layout, front, windows, programs, questions, space }`:
 
 - `workspace` is the name of the one that is open, and `stage` a sentence about starting up.
+- `blocked` is there when the desktop can't open before somebody decides something: `{ why, choices }`, such as that the workspace is open in another tab, with the words on the buttons. Then `ready` is `false`, and an AI needn't take over from somebody to find out.
 - `saved` is `saved`, `without packages`, `saving` or `not saved`.
+- `saving` is there while it isn't `saved`: `{ own_files_safe, own_files_saved_at, doing, done, total, why }`, times in milliseconds and sizes in bytes, each where it is known. `own_files_safe` says whether [the tab could be closed](files.md) without losing anything of one's own.
 - `layout` is `phone`, `tablet` or `desktop`, as [the views](desktop/views.md) say, and `front` the front window's `id`.
 - `windows` counts the open windows and `programs` the programs that haven't ended. `questions` holds the records.
 - `space` is the part of the desktop that can be seen beside the dock, the bars and the keyboard: `{ x, y, width, height, zoom }`, in the same measure as `arrange`. Notices, and the label of whoever uses the desktop, lie over it and don't count. `zoom` is 1 for 100%.

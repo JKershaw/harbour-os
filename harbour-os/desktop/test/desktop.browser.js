@@ -521,12 +521,20 @@ test('the dock, the app list, the command list and the menus', async () => {
   assert.deepEqual((await p.wins()).find((one) => one.shows.screen === 'files').shows.about, '/home/me/notes.txt');
   await p.evaluate(() => os.files.set({ typed: [], saved: 'not saved', why: 'The disk is full.' }));
   await p.click('.desktop-saved');
-  assert.match(await p.locator('.desktop-saved-panel').innerText(), /Not saved\.\s+The disk is full\./);
+  assert.match(await p.locator('.desktop-saved-panel').innerText(), /Files says: Not saved\.\s+The disk is full\./);
+  // The mark and the open panel say what Files says, and say it anew when Files does.
+  await p.evaluate(() => os.files.set({ words: { mark: 'Kept nowhere', sentence: 'Do not close this tab yet.' } }));
+  assert.equal(await p.locator('.desktop-saved').innerText(), 'Kept nowhere');
+  assert.equal(await p.getAttribute('.desktop-saved', 'title'), 'Do not close this tab yet.');
+  assert.match(await p.locator('.desktop-saved-panel').innerText(), /^Do not close this tab yet\./);
+  await p.evaluate(() => os.files.set({ saved: 'saved', why: null }));
+  assert.match(await p.locator('.desktop-saved-panel').innerText(), /^Files says: Saved\.\s+Take a copy$/);
+  await p.evaluate(() => os.files.set({ saved: 'not saved', why: 'The disk is full.' }));
   await p.keyboard.press('Escape');
   // It stays in sight as a notice, by name, with its two buttons and no cross, until a save succeeds.
   await p.evaluate(() => { os.files.calls = []; os.files.tryAgain = async () => os.files.calls.push('again'); os.files.downloadUnsaved = () => os.files.calls.push('zip'); os.files.set({ unsaved: { files: ['/home/me/notes.txt'], more: 0 } }); });
   const standing = p.locator('.desktop-standing');
-  assert.match(await standing.innerText(), /Not saved: notes\.txt\./);
+  assert.match(await standing.innerText(), /Files says: Not saved\.\s+Not saved: notes\.txt\./);
   assert.equal(await standing.locator('[title=Dismiss]').count(), 0);
   await standing.getByText('Try again').click(); await standing.getByText('Download what isn’t saved').click();
   assert.deepEqual(await p.evaluate(() => os.files.calls), ['again', 'zip']);

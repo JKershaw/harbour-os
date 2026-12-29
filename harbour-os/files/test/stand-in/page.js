@@ -15,7 +15,10 @@ os.runtime = (await import('./memory.js')).createMemory();
 const theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 document.documentElement.dataset.look = theme;
 const mark = document.querySelector('.mark');
-const show = () => { const s = os.files.state(); mark.textContent = s.progress ? `saving, ${Math.round(s.progress.done / 1e6)} of ${Math.round(s.progress.total / 1e6)} MB` : s.saved + (s.why ? `: ${s.why}` : ''); };
+// The words are Files', as Desktop would show them. Pressing the mark says the sentence, which stays up to date.
+let pressed = false;
+const show = () => { const { words } = os.files.state(); mark.textContent = pressed ? `${words.mark}. ${words.sentence}` : words.mark; };
+mark.addEventListener('click', () => { pressed = !pressed; show(); });
 window.states = [];
 os.files.on((state) => { show(); window.states.push(state.saved); });
 os.files.begin();

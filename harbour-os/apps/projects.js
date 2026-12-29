@@ -33,13 +33,13 @@ export function createProjects(os, queue, installer) {
     if (account() === null || state.asking || (!again && state.list && Date.now() - askedAt < FRESH)) return;
     state.asking = true;
     state.failed = null;
+    askedAt = Date.now();
     tell();
     const whose = account();
     try {
       const list = await os.permissions.github.projects();
       if (whose === account()) state.list = list;
     } catch (error) { state.failed = sentence(error); }
-    askedAt = Date.now();
     state.asking = false;
     if (whose !== account()) return void load(true);
     await look();
@@ -205,6 +205,8 @@ export function createProjects(os, queue, installer) {
         askedAt = 0;
         tell();
       });
+      // Whoever goes to another window may choose other projects there. Going into a program's page isn't leaving.
+      globalThis.addEventListener?.('blur', () => setTimeout(() => { if (!document.hasFocus()) askedAt = 0; }));
     },
   };
 }

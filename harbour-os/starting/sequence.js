@@ -16,7 +16,8 @@ export function limit(promise, ms, message = 'It took too long.') {
 /**
  * @param {object} os the parts
  * @param {{ say(sentence: string): void, ready(value: boolean): void, putCommands(): Promise<void>,
- *   fail(failure: { phase: string, error: Error, took: number }): void }} hooks
+ *   fail(failure: { phase: string, error: Error, took: number }): void, atStack?: boolean }} hooks `atStack` is for the
+ *   page at `/stack`, where Welcome doesn't open.
  */
 export function createSequence(os, hooks, limits = LIMITS) {
   let phase = 'lock';
@@ -88,7 +89,7 @@ export function createSequence(os, hooks, limits = LIMITS) {
       await os.apps.setUp();
       started = true;
       hooks.ready(true);
-      if (welcome) os.desktop.open({ screen: 'welcome' });
+      if (welcome && !hooks.atStack) os.desktop.open({ screen: 'welcome' });
       // Programs out of a file that may be somebody else's don't start by themselves.
       await programsAndSaving(!strange);
       return true;

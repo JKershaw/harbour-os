@@ -3,12 +3,13 @@
 Open the address, and a few seconds later there is a desktop.
 
 - The desktop appears first, empty and quiet, in the right colours, with one line that says what is happening: "Getting ready", "Bringing back your files". It can be moved around, but nothing can be opened until the runtime is ready.
+- Meanwhile a small sailing ship, drawn in thin teal lines, comes in over a line of waves to the middle, and drops anchor as the desktop is ready. The water sinks and becomes the dock. It never makes anybody wait: when the desktop is ready sooner, it is there sooner. Whoever wants less movement sees the ship lie still. [The drawing](starting/arriving.html) shows it, and how it moves is firm.
 - What happens in which order is in [Parts](../parts.md#starting-and-restarting). Saving begins last.
 - On the first visit there is one window, Welcome. It says what kind of computer this is: "This is a computer that lives in this browser, on this device. What you make stays here until this browser's data is cleared, which the browser may also do by itself when the disk is nearly full." And that it is an experiment.
 - It has buttons that do something: play a game, write a note, try an example that serves a page, open the store, open a terminal. On a phone they stand in this order, and with a keyboard the terminal comes first.
 - It says what a person can do here, and not with which technology. It closes by itself when another window opens, and can be opened again from the app list.
 - If closing or reloading the tab would lose something, the browser asks first.
-- When starting fails, a card says what happened and what to try, with one button, which reloads the page. Known cases:
+- When starting fails, a card says what happened and what to try, with a button that reloads the page, and [Take a copy](files/room.md) beside it when there is no room. Known cases:
   - The runtime's files, which come from the same server as the page, can't be fetched within 30 seconds.
   - The page arrived without the headers it needs.
   - The browser has [no room left](files/room.md#when-there-is-no-room-to-start).

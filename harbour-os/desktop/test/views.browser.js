@@ -175,6 +175,30 @@ test('what can’t be done there is refused, and a question leads to its program
   await p.done();
 });
 
+test('what stands above the bar covers nothing: the home screen, Open and the window end above a question', async () => {
+  for (const options of [phone, tablet]) {
+    const p = await page(options);
+    await p.evaluate(() => { for (let n = 0; n < 40; n++) os.records.add('apps', { id: `more-${n}`, name: `More ${n}`, settings: {}, allowed: [], extraArgs: [] }); });
+    await p.evaluate(() => os.records.add('questions', { id: 'q1', app: 'terminal', text: 'May it read one more project?' }));
+    await p.waitForTimeout(150);
+    const top = () => p.locator('.desktop-questions .desktop-question').evaluate((one) => one.getBoundingClientRect().top);
+    const last = await p.evaluate(() => { const grid = document.querySelector('.desktop-grid'); grid.scrollTop = grid.scrollHeight; return grid.lastElementChild.getBoundingClientRect().bottom; });
+    assert.ok(last <= await top(), `${last} ${await top()}`);
+    const { window: id } = await p.act('open', { screen: 'files' });
+    await p.waitForTimeout(400);
+    const bottom = () => p.locator(`.desktop-window[data-window="${id}"]`).evaluate((one) => one.getBoundingClientRect().bottom);
+    assert.ok(await bottom() <= await top(), `${await bottom()} ${await top()}`);
+    await p.locator('.desktop-open-button').tap();
+    await p.waitForTimeout(150);
+    assert.ok(await p.locator('.desktop-card').evaluate((one) => one.getBoundingClientRect().bottom) <= await top());
+    await p.locator('.desktop-card-open').tap();
+    await p.evaluate(() => os.records.remove('questions', 'q1'));
+    await p.waitForTimeout(400);
+    assert.equal(await bottom(), await p.locator('.desktop-dock').evaluate((one) => one.getBoundingClientRect().top));
+    await p.done();
+  }
+});
+
 test('a window that another program opened stands under Also open, not under Terminal', async () => {
   const p = await page(phone);
   await p.evaluate(() => { const { program } = os.programs.start('terminal'); os.records.change('programs', program, { opened: 'terminal' }); });

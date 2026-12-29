@@ -24,10 +24,10 @@ const action = (name, changes, description, properties = {}, required = []) => (
 
 const ACTIONS = [
   action('about', false,
-    'The short account of this computer, to start with: `text` says it in a few lines. It also has the `workspace` and when it was `saved_at`, the `apps`, the open `windows`, what is `running`, the questions `waiting` for the person, the actions that are `for_you` without a question, and what is `for_the_person` alone.'),
+    'The short account of this computer, to start with: `text` says it in a few lines. It also has the `workspace` and when it was `saved_at`, the `apps`, the open `windows`, what is `running`, the questions `waiting` for the person, the actions that are `for_you` without a question, and what is `for_the_person` alone. `text` says whether the tab can be closed now. While something has to be decided first, such as that the workspace is open in another tab, it says that and what can be chosen, and nothing about apps and windows.'),
 
   action('status', false,
-    'How things stand: `version`, the name of the `workspace`, `stage` (a sentence about starting up), whether it is `ready`, whether the files are `saved` (`saved`, `without packages`, `saving` or `not saved`), the `layout` (`phone`, `tablet` or `desktop`), the `id` of the window in `front`, how many `windows` are open, how many `programs` haven\'t ended, the `questions` that wait for the person, and `space`, the part of the desktop that can be seen beside the dock, the bars and the keyboard (notices, and the label of whoever uses the desktop, lie over it and don\'t count), in pixels of the desktop at 100%, with its `zoom`, 1 for 100%.'),
+    'How things stand: `version`, the name of the `workspace`, `stage` (a sentence about starting up), whether it is `ready`, what it is `blocked` by when somebody has to decide something before it can open (`{ why, choices }`), whether the files are `saved` (`saved`, `without packages`, `saving` or `not saved`), while they aren\'t `saving` (`{ own_files_safe, own_files_saved_at, doing, done, total, why }`, each where it is known, where `own_files_safe` says whether the tab could be closed without losing anything of one\'s own), the `layout` (`phone`, `tablet` or `desktop`), the `id` of the window in `front`, how many `windows` are open, how many `programs` haven\'t ended, the `questions` that wait for the person, and `space`, the part of the desktop that can be seen beside the dock, the bars and the keyboard (notices, and the label of whoever uses the desktop, lie over it and don\'t count), in pixels of the desktop at 100%, with its `zoom`, 1 for 100%.'),
 
   action('list', false,
     'Lists the records of one kind of thing, as `items`. A program\'s record says its `state`, its `exit` code and the `pages` it serves. A window\'s record says what it `shows` and whether its page has `loaded`. `activity` is what has happened. `ais` says which AIs there are, and how each stands. Files aren\'t listed here: they are found with `read_file`, which takes a folder too.',
@@ -136,7 +136,7 @@ const ACTIONS = [
     }, ['window', 'key']),
 
   action('use', true,
-    'Presses something that `look` has listed, or fills it in when `text` is given. The answer has the `text` that its window shows a moment later. A handle is only good for that one thing. When the thing is gone, look again. If the person is using that window, this waits until they are still. `timed_out` then means that nothing was done.',
+    'Presses something that `look` has listed, or fills it in when `text` is given. The answer has the `text` that its window shows a moment later, and `busy`, which is `true` when the page is still loading something then: `look` shows what became of it. A handle is only good for that one thing. When the thing is gone, look again. If the person is using that window, this waits until they are still. `timed_out` then means that nothing was done.',
     {
       handle: text('The `handle` of a thing, from `look`.'),
       text: text('What a field should say from now on, instead of what it says. For a list, the name of one of its choices. For a box, `true` or `false`. Leave it out to press the thing.'),

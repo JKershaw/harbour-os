@@ -1,5 +1,6 @@
 // Quick tests, in plain Node, of what can be decided without a browser.
 
+import { words } from '../words.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -191,4 +192,22 @@ test('a save that is under way is called saving also while saving is being stopp
   assert.equal(saver.state().saved, 'saving');
   finish(); await stopping;
   assert.equal(saver.state().saved, 'saved');
+});
+
+test('the words: the first that fits, how far, and saved in this browser only when it is', () => {
+  const now = new Date(2026, 11, 29, 12, 0).getTime();
+  const at = now - 60000;
+  const say = (more, about = {}) => words({ saved: 'saved', why: null, at, typed: [], waits: [], progress: null, own: { safe: true, at }, ...more }, { packages: false, unkept: false, appName: () => 'Canon', now, ...about });
+  assert.match(say({}, { unopened: true }).sentence, /closing this tab loses nothing/);
+  const waits = [{ folder: '/home/me/apps/c/node_modules', app: 'c', bytes: 100e6 }, { folder: '/home/me/shop/node_modules', app: null, bytes: 19e6 }];
+  assert.deepEqual(say({}), { mark: 'saved', sentence: 'Saved in this browser, on this computer. To go on somewhere else, take a copy with you. You can close this tab. The last save was today at 11:59.' });
+  assert.equal(say({ saved: 'without packages', waits }).sentence, 'Everything of your own is saved. Not saved are the packages of Canon and shop, 119 MB. They are fetched again when they are needed. You can close this tab. The last save was today at 11:59.');
+  assert.equal(say({ saved: 'saving', progress: { doing: 'saving packages', done: 40e6, total: 75e6 } }, { packages: true }).mark, 'saving, 40 of 75 MB');
+  assert.equal(say({ saved: 'saving', progress: { doing: 'reading your files', done: null, total: null } }).mark, 'saving, reading your files');
+  assert.match(say({ saved: 'saving' }, { packages: true }).sentence, /^Saving\. Everything of your own is saved already, and only packages are still on their way\./);
+  assert.match(say({ saved: 'saving', own: { safe: false, at } }).sentence, /^Saving\. Not everything of your own is saved yet: what changed since today at 11:59 isn't\./);
+  assert.match(say({ saved: 'saving', at: null, own: { safe: false, at: null } }).sentence, /Nothing of your own has been saved yet\./);
+  for (const saved of ['saving', 'without packages', 'not saved']) assert.doesNotMatch(say({ saved }).sentence, /Saved in this browser/);
+  assert.equal(say({ saved: 'saving', typed: ['/home/me/a.txt', '/home/me/b.txt'] }).mark, '2 files to save');
+  assert.equal(say({ saved: 'not saved', why: 'No disk', typed: ['/home/me/a.txt'] }).mark, 'not saved');
 });

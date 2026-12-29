@@ -17,6 +17,7 @@ Each has a folder in `harbour-os/`, named in small letters. In brackets: its act
 - **Sheep**: [Sheep](harbour-os/apps/sheep.md)
 - **Doom**: [Doom](harbour-os/apps/doom.md)
 - **Notes**: [Notes](harbour-os/apps/notes.md)
+- **Stack**: [Stack](harbour-os/apps/stack.md)
 - **Settings**: [Settings](harbour-os/settings.md) and its pages (`change`)
 - **Assistant**: [Assistant](harbour-os/controls/assistant.md) and its pages
 - **Outside**: [Outside](harbour-os/controls/outside.md)
@@ -110,10 +111,13 @@ Made elsewhere than the page suggests:
 **`files`**
 
 - `lock()`, `loadFiles()`, `loadRecords()`, which gives `{ welcome, strange }` (`strange`: just out of a `.zip`), `startSaving()`, `save()`. `loadFiles` ends saving until `startSaving`.
-- `state()`: `{ saved, why, at, typed, bytes, savedBytes, waits, unsaved }`. `on(fn)` tells of a change, also for workspaces. Desktop shows this in the dock and as the notice, and Settings shows the numbers.
+- `state()`: `{ saved, why, at, typed, bytes, savedBytes, waits, unsaved, progress, own, words, blocked }`. `on(fn)` tells of a change, also for workspaces. Desktop shows this in the dock and as the notice, and Settings shows the numbers.
   - `saved` is `saved`, `without packages`, `saving` from the first change on, or `not saved`. `typed` are the files with something typed in the Files screen that nobody has saved.
   - `bytes` is how large the workspace is now, and `savedBytes` how large it was when it was last saved, each `null` if it isn't known.
   - `waits` is a list of `{ folder, app, bytes }`, what [can be fetched again](harbour-os/files/room.md#when-there-isnt-room-for-everything) and wasn't saved, with `app` as the `id` of the app or `null`.
+  - `progress` is `null`, or `{ doing, done, total }` while a save takes longer than three seconds: `doing` in a few words, and the sizes in bytes or `null`. `own` is `{ safe, at }`: whether everything of one's own is saved, and since when the last of it is.
+  - `words` is `{ mark, sentence }`, what the mark in the dock says and what is said when it is pressed, with whether the tab can be closed. Desktop, Settings and Controls show these and have none of their own, and draw them again when `on` tells of a change.
+  - `blocked` is `null`, or `{ why, choices }` while its card waits for the person, `choices` being the words on the buttons.
   - `unsaved` is `null`, or `{ files, more }` while something isn't saved: up to five paths, and how many others there are.
 - `tryAgain()` saves everything at once, and `downloadUnsaved()` hands over the `.zip`.
 - `fetchAgain(folder, onStage, { signal })` gets the packages of such a folder, and is done when they are there. When the signal is aborted it stops, and leaves nothing half there. Programs calls it before it starts an app of which `waits` names the folder.
@@ -137,7 +141,13 @@ Made elsewhere than the page suggests:
 
 **`assistant`**: `panel(element)`, `removeSmall()`, `ready()`, a promise of `{ service, small, why }`, the first two as `state` in [`ais.json`](harbour-os/settings/ais.md#for-other-programs), and `ask(which)`, `which` being `service` or `small`: it asks that one once for one word, for **Try it**, and is a promise of `{ ok, text, why }`. **`outside`**: `panel(element)`, `who()`. Each draws its part of Settings, as `draw` does, without the heading, which Settings has.
 
-**`starting`**: `state()`: `{ version, stage, ready }`, `on(fn)`, `installer()`, the event with which the browser offers to install, or `null`, `restart({ unsaved })`, which fails if saving does, unless `unsaved`, and `relay()`, a promise of the list of hosts that the server's relay reaches.
+**`starting`**: `state()`: `{ version, stage, ready, blocked }`, `blocked` from its own card or from Files, `on(fn)`, `installer()`, the event with which the browser offers to install, or `null`, `restart({ unsaved })`, which fails if saving does, unless `unsaved`, and `relay()`, a promise of the list of hosts that the server's relay reaches.
+
+**`stack`** has `page.html`, the whole of its page as one element with the `id` `stack-page`, `page.css`, and `head.html` with the title, the description and what a shared link shows, with its picture `ship.png`. There is one copy of the words, and it is this one.
+
+- Starting's build puts that element, and the style, into the page that `/stack` gives, in front of the same page as at `/`. Until the desktop is there it is an ordinary web page. The two buttons work from the first moment, by a few lines of Stack's in `page.js`, which Starting puts in as well.
+- In `begin()` Stack registers the screen `stack` with Desktop, whose `draw` takes that very element into the window, or a new copy of it where there is none. At `/stack` Stack opens this screen, and does the movement itself: from the whole tab to where Desktop's `element(id)` is.
+- Starting doesn't open Welcome at `/stack`, and draws the ship there only once the page has become a window.
 
 ## Starting and restarting
 
@@ -162,5 +172,5 @@ Made elsewhere than the page suggests:
 - **At `/auth/github/`**, for Permissions: `GET /` with `{ ready }`, and `GET /start` and `GET /start?choose=1` by going to GitHub.
 - `POST /renew`, given `{ renew }`, answers `{ token, renew, ends }` or `{ error }`.
 - `POST /narrow`, given `{ token, project, send }`, answers `{ token, ends }`, a key that GitHub has made for this one project, or `{ error }`.
-- `GET /callback` is a page that puts the same object as `renew` into the `BroadcastChannel` called `harbour-os-github` and closes itself. If it wasn't opened as a small window, it puts it into `sessionStorage` under that name and goes to `/`, where Permissions takes it out.
+- `GET /callback` is a page that puts the same object as `renew` into the `BroadcastChannel` called `harbour-os-3-github` and closes itself. If it wasn't opened as a small window, it puts it into `sessionStorage` under that name and goes to `/`, where Permissions takes it out.
 - **At `/relay/`** answers what [The relay](harbour-os/starting/relay.md) says. Starting serves it, writes `relay.json` once the runtime is ready and before a word ends, and gives Programs its `hosts` as `starting.relay()`. The page's side of it, with rustls, is Starting's too.

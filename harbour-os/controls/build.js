@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const PARTS = ['things', 'read', 'keys', 'act', 'page'];
+const PARTS = ['things', 'read', 'keys', 'act', 'loading', 'page'];
 
 export function build() {
   const parts = PARTS.map((name) => readFileSync(new URL(`inside/${name}.js`, import.meta.url), 'utf8')

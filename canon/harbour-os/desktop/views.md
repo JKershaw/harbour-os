@@ -51,6 +51,7 @@ On a tablet that is at least 900px wide, two apps can share the screen.
 
 - On the home screen a notice never lies over the apps or the field that finds them. They move down for as long as it is there.
 - Notices, crashes and questions behave as [Telling you things](telling.md) says, and stand above the bar. A question about a program that isn't in front names it, and leads there. If both are there, the notices stand above the question, and neither covers the other.
+- While a question waits there, the window or the home screen ends above it, so that nothing lies under it out of reach.
 - While the phone's keyboard is up they stand at the top, right under the title bar, so that they never lie over the line that is being typed.
 - The notice that a script is using the desktop stands in the bar, before the saved state, so that it never covers anything. Pressing it says it in full, with **Stop it**.
 - On a phone it only names who it is, and the saved state is only its dot meanwhile, which a screen reader still hears in words. While the keyboard is up there is no bar, and the teal outline tells it.

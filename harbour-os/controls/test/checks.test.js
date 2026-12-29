@@ -389,3 +389,48 @@ test('each action is a tool of WebMCP, and a browser that refuses hears nothing'
   assert.deepEqual(await tools[0].execute({}), { ok: true, name: 'about', input: {} });
   await sleep(0);
 });
+
+test('status says what the desktop waits for, and how saving stands while it isn\'t saved', async () => {
+  const { os, do: act } = desktop();
+  assert.equal('blocked' in await act('status'), false);
+  assert.equal('saving' in await act('status'), false);
+
+  os.starting.now = { version: 'abc123', stage: 'Getting ready', ready: true, blocked: { why: 'My workspace is open in another tab of this browser', choices: ['Take over here', 'New workspace'] } };
+  const held = await act('status');
+  assert.deepEqual([held.ready, held.blocked], [false, { why: 'My workspace is open in another tab of this browser', choices: ['Take over here', 'New workspace'] }]);
+  await fails(act('run', { command: 'ls' }), 'not_ready', /can't open yet: My workspace is open in another tab of this browser\. Ask the person to choose: “Take over here”, “New workspace”/);
+
+  os.files.now = { saved: 'saving', why: null, progress: { doing: 'Writing', done: 40, total: 75 }, own: { safe: false, at: 1000 } };
+  assert.deepEqual((await act('status')).saving, { own_files_safe: false, own_files_saved_at: 1000, doing: 'Writing', done: 40, total: 75 });
+  os.files.now = { saved: 'not saved', why: 'It broke near s3cret-key-1234', progress: null, own: { safe: false, at: null } };
+  assert.deepEqual((await act('status')).saving, { own_files_safe: false, why: 'It broke near s3cr••••••••1234' });
+  os.files.now = { saved: 'without packages', why: null, progress: null, own: { safe: true, at: 2000 } };
+  assert.deepEqual((await act('status')).saving, { own_files_safe: true, own_files_saved_at: 2000 });
+});
+
+test('about says whether the tab can be closed, and while something is to be decided nothing of apps and windows', async () => {
+  const { os, do: act } = desktop();
+  os.programs.start('hello');
+  const usual = await act('about');
+  assert.match(usual.text, /You can close this tab\./);
+  assert.equal(usual.text.split('\n').length <= 10, true);
+  assert.equal(usual.apps.length, 2);
+
+  os.files.now = { ...os.files.now, words: { mark: 'saving', sentence: 'Saving. Keep the tab open until it is.' } };
+  assert.match((await act('about')).text, /Saving\. Keep the tab open/);
+
+  os.starting.now = { ready: false, blocked: { why: 'My workspace is open in another tab of this browser.', choices: ['Take over here'] } };
+  const held = await act('about');
+  assert.match(held.text, /open in another tab of this browser\./);
+  assert.match(held.text, /What can be chosen: “Take over here”\./);
+  assert.match(held.text, /Keep the tab open/);
+  assert.doesNotMatch(held.text, /Apps|Open windows|Running|`run`/);
+  assert.equal(held.text.split('\n').length <= 10, true);
+  assert.deepEqual([held.apps, held.windows, held.running, held.waiting, held.for_you], [[], [], [], [], ['about', 'status', 'look']]);
+
+  // The address names a workspace that isn't in this browser, so there is no name to give.
+  os.files.workspace = { id: 'gone', name: 'My workspace', missing: 'gone' };
+  const gone = await act('about');
+  assert.equal(gone.workspace, null);
+  assert.doesNotMatch(gone.text, /This is the workspace/);
+});

@@ -21,14 +21,20 @@ export function createNotices(d) {
 
   // With a phone's keyboard up they stand under the title bar, and what the window shows begins below them, so that they
   // don't lie over the line that is being typed, wherever it is.
-  let room = 0;
+  // Questions stand above the bar on a phone and a tablet, and whatever is there ends above them: apps, cards and windows.
+  let room = 0, below = 0;
   function makeRoom() {
-    // On the home screen they stand at the top, and the field and the apps begin below them.
-    d.views?.makeWay(list.childElementCount ? stack.offsetTop + list.offsetTop + list.offsetHeight : 0);
-    const next = d.keyboard && !d.view.showing && list.childElementCount ? list.offsetHeight + 8 : 0;
-    if (next !== room) { room = next; d.windows.placeAll(); }
+    // On the home screen notices stand at the top, and the field and the apps begin below them.
+    const asked = d.compact && !panels.hidden && panels.childElementCount > 0;
+    const under = asked && !d.keyboard ? Math.max(0, Math.round(d.room.top + d.room.height - panels.getBoundingClientRect().top + 8)) : 0;
+    d.views?.makeWay(list.childElementCount ? stack.offsetTop + list.offsetTop + list.offsetHeight : 0, under);
+    // With the keyboard up, the questions stand at the top too, under the notices.
+    const above = (list.childElementCount ? list.offsetHeight + 8 : 0) + (asked ? panels.offsetHeight + 8 : 0);
+    const next = d.keyboard && !d.view.showing ? above : 0;
+    if (next !== room || under !== below) { room = next; below = under; d.windows.placeAll(); }
   }
-  new ResizeObserver(makeRoom).observe(list);
+  const watch = new ResizeObserver(makeRoom);
+  for (const one of [list, panels]) watch.observe(one);
 
   let noticed = 0; // so that two that say the same are still two
   /** Says something at the top right. Gives a function that takes it away. */
@@ -165,6 +171,7 @@ export function createNotices(d) {
     nameAnswers(all);
     panels.hidden = !panels.childElementCount;
     drawLabel();
+    makeRoom();
   }
 
   /** A question's buttons name what it is about. */
@@ -211,6 +218,7 @@ export function createNotices(d) {
   return {
     notice, standing, crashed, forget, questions, makeRoom,
     get room() { return room; },
+    get below() { return below; },
     /** Called at each action of an AI or a script. The label and the outline stay for 5 seconds after the last one. */
     using(from, window_) {
       if (from?.by === 'person') return;

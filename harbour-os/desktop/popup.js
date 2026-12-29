@@ -61,7 +61,9 @@ export function createPopups(d) {
     watch.observe(element);
     open.push(entry);
     d.views?.soon();
-    if (focus) (element.querySelector('[autofocus]') ?? element.querySelector('button:not(:disabled)'))?.focus({ preventScroll: true });
+    // The first button that is there to be pressed: a hidden one can't take the keyboard.
+    const first = () => [...element.querySelectorAll('button:not(:disabled)')].find((one) => !one.closest('[hidden]'));
+    if (focus) (element.querySelector('[autofocus]') ?? first())?.focus({ preventScroll: true });
     return { element, close, place, get closed() { return closed; } };
   }
 

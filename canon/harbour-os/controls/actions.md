@@ -16,7 +16,7 @@ Everything that can be done on this computer, for a program. Each does the same 
 | `start_again` | `program` | `{ window, program }` |
 | `type` | `program`, `text`, where a new line is Enter | `{}` |
 | `press` | `window`, `key`, such as `Enter`, `ArrowDown` or `Ctrl+C`. In an app's page the page is only told about the key, so it types nothing there | `{}` |
-| `use` | `handle`; `text` to fill it in, or none to press it | `{ text }`: what its window shows a moment later |
+| `use` | `handle`; `text` to fill it in, or none to press it | `{ text, busy }`: what its window shows a moment later. `busy` is `true` when the page is still loading something then, and `look` shows what became of it |
 | `write_file` | `path`, `text` | `{}`. If it replaces a file that the same AI or script hasn't written itself, the old one goes to the bin first |
 | `delete_file` | `path` | `{}`. It goes to the bin, as in the Files screen. The folder of an app is refused, and the message names `uninstall` |
 | `install` | `source`: `npm:NAME`, `github:OWNER/PROJECT`, `file:PATH`, or the `https` address of a `.tgz`; `seconds`, 120 if not given | `{ app }`, when every file is there. If not, [as below](#rules) |

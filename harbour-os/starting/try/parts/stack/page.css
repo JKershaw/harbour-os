@@ -1,0 +1,2 @@
+#stack-page { position: fixed; inset: 0; z-index: 2147483100; background: #fff; color: #1a1d27; }
+#stack-page.stack-windowed { position: static; }

@@ -7,6 +7,9 @@ export const sleep = (ms, signal) => new Promise((go) => {
   signal?.addEventListener('abort', done);
 });
 
+/** With a full stop, if it has none. */
+export const sentence = (text) => (/[.!?]$/.test(text) ? text : `${text}.`);
+
 export const hasEnded = (program) => ['stopped', 'crashed'].includes(program.state);
 
 /** The program a window belongs to, or undefined for a screen. */

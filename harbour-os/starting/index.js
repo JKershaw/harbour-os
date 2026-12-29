@@ -8,6 +8,7 @@ import { wouldLose, TELL_TYPED, TYPED_FOR } from './losing.js';
 import { describeFailure } from './failure.js';
 import { showLine, showFailure } from './screen.js';
 import { registerWelcome } from './welcome.js';
+import { startShip } from './ship.js';
 import { watchVersion } from './version.js';
 
 export function create(os) {
@@ -17,7 +18,18 @@ export function create(os) {
   let stage = 'Starting up';
   let ready = false;
 
-  const state = () => ({ version, stage, ready });
+  // At `/stack` the server's page lies over the desktop, which starts without a word behind it.
+  const atStack = page !== null && globalThis.location?.pathname === '/stack';
+  /** What the card says, once a start has failed. Files has its own, while it waits for the person. */
+  let card = null;
+  const inFiles = () => {
+    try {
+      return os.files.state().blocked ?? null;
+    } catch {
+      return null; // It can't say yet.
+    }
+  };
+  const state = () => ({ version, stage, ready, blocked: card ?? inFiles() });
   const tell = () => {
     for (const fn of [...listeners]) {
       try {
@@ -93,6 +105,7 @@ export function create(os) {
   }
 
   const sequence = createSequence(os, {
+    atStack,
     say(sentence) {
       stage = sentence;
       tell();
@@ -110,7 +123,10 @@ export function create(os) {
     },
     fail(failure) {
       console.error(failure.error);
-      if (page) showFailure(page, describeFailure({ ...failure, chromium: Boolean(navigator.userAgentData?.brands.some((b) => b.brand === 'Chromium')) }));
+      const said = describeFailure({ ...failure, chromium: Boolean(globalThis.navigator?.userAgentData?.brands.some((b) => b.brand === 'Chromium')) });
+      card = { why: said.title, choices: ['Reload the page'] };
+      if (page) showFailure(page, said);
+      tell();
     },
   });
 
@@ -118,6 +134,14 @@ export function create(os) {
   function begin() {
     if (!page) return;
     on(() => showLine(page, ready ? null : stage));
+    // Files says when its card comes and goes, and whoever asks here hears of it.
+    let waiting = null;
+    os.files.on?.(() => {
+      const now = inFiles()?.why ?? null;
+      if (now === waiting) return;
+      waiting = now;
+      tell();
+    });
     registerWelcome(os, () => ready);
     // What is typed into a program's page is only in that page until the program has written it down, which nothing
     // here can see. So each page says when somebody types, and for a moment after it the browser asks.
@@ -142,6 +166,10 @@ export function create(os) {
   }
 
   async function launch() {
+    if (page) {
+      const ship = startShip(os, { atStack });
+      on((now) => ship.update(now));
+    }
     tell();
     // Started now, so that it is there when the runtime is.
     commands().catch(() => {});

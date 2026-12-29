@@ -15,6 +15,9 @@ const relay = process.env.RELAY?.trim() ? await import('./relay.js') : null;
 
 // Chrome's token for WebMCP at https://os.harbour.cat, from starting/hosting.md. It ends on 25 May 2027.
 const TRIAL = 'AmzkUeJCg15wu46AwIhbcsYeqKusS4FCDkIQj8164gDQ+K9iE0mJQWL+JwfTuSPRnqtUQ+sSkNwv6A9a8mZr6woAAABOeyJvcmlnaW4iOiJodHRwczovL29zLmhhcmJvdXIuY2F0OjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MTEyMDMyMDB9';
+/** Every request for this host is sent on there (starting/hosting.md). */
+const STACK_HOST = 'stack.harbour.cat';
+const STACK_ADDRESS = 'https://os.harbour.cat/stack';
 const EVERY = { 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'credentialless' };
 /** For what is fetched from another origin than ours. */
 const FOR_ANY = { 'Access-Control-Allow-Origin': '*', 'Cross-Origin-Resource-Policy': 'cross-origin' };
@@ -101,6 +104,7 @@ function ownAddress(req, local) {
 
 async function answer(req, res) {
   const host = nameOf(req);
+  if (host === STACK_HOST) return send(req, res, 307, { Location: STACK_ADDRESS });
   // Behind something that ends the TLS for us, which says how the visitor came.
   if (!isLocal(host) && String(req.headers['x-forwarded-proto'] ?? '').split(',')[0].trim() === 'http') {
     return send(req, res, 308, { Location: `https://${req.headers.host}${req.url.startsWith('/') ? req.url : '/'}` });
@@ -130,7 +134,8 @@ async function answer(req, res) {
     return made ? send(req, res, 200, { 'Content-Type': TYPES.json, 'Cache-Control': 'no-cache' }, made.body) : text(req, res, 503, 'Run `npm run build` first');
   }
   if (where === '/node-in-a-tab/pages.json') return json(req, res, 200, { pages: process.env.PAGES?.trim() || null });
-  if (where === '/') return give(req, res, 'index.html', { Link: '</llms.txt>; rel="help"', 'Origin-Trial': TRIAL });
+  // The same headers for both: the second is the same page with Stack in front of it.
+  if (where === '/' || where === '/stack') return give(req, res, where === '/' ? 'index.html' : 'stack.html', { Link: '</llms.txt>; rel="help"', 'Origin-Trial': TRIAL });
   if (where === '/works-here') return give(req, res, 'works-here.html');
   // Outside's bridge has to know where this desktop is.
   if (where === '/harbour-bridge.mjs') {
@@ -152,8 +157,15 @@ export function handle(req, res) {
   });
 }
 
-const bare = (status) => [`HTTP/1.1 ${status}`, ...Object.entries(EVERY).map(([name, value]) => `${name}: ${value}`), 'Connection: close', 'Content-Length: 0', '', ''].join('\r\n');
-const refuse = (socket, status) => { socket.on('error', () => {}); socket.end(bare(status)); };
+const bare = (status, more = {}) => [`HTTP/1.1 ${status}`, ...Object.entries({ ...EVERY, ...more }).map(([name, value]) => `${name}: ${value}`), 'Connection: close', 'Content-Length: 0', '', ''].join('\r\n');
+const refuse = (socket, status, more) => { socket.on('error', () => {}); socket.end(bare(status, more)); };
+/** Answers a request to upgrade that isn't the relay's to hear, and says whether it did. */
+function turnAway(req, socket) {
+  if (nameOf(req) === STACK_HOST) refuse(socket, '307 Temporary Redirect', { Location: STACK_ADDRESS });
+  else if (isProgramPage(req)) refuse(socket, '404 Not Found');
+  else return false;
+  return true;
+}
 
 export function serve(port = process.env.PORT || 3000) {
   if (process.env.TEST_RELAY && process.env.NODE_ENV === 'production') throw new Error('TEST_RELAY is only for trying it out, and NODE_ENV is production. Take it away.');
@@ -161,12 +173,12 @@ export function serve(port = process.env.PORT || 3000) {
   const server = http.createServer(handle);
   // Node answers these by itself, and would leave the headers out.
   server.on('clientError', (error, socket) => (socket.writable ? refuse(socket, '400 Bad Request') : socket.destroy()));
-  server.on('checkExpectation', (req, res) => send(req, res, 417, {}));
+  server.on('checkExpectation', (req, res) => (nameOf(req) === STACK_HOST ? handle(req, res) : send(req, res, 417, {})));
   if (relay) {
     relay.openRelay({
-      on: (event, fn) => server.on(event, event !== 'upgrade' ? fn : (req, socket, head) => (isProgramPage(req) ? refuse(socket, '404 Not Found') : fn(req, socket, head))),
+      on: (event, fn) => server.on(event, event !== 'upgrade' ? fn : (req, socket, head) => (turnAway(req, socket) ? undefined : fn(req, socket, head))),
     });
-  } else server.on('upgrade', (req, socket) => refuse(socket, '404 Not Found'));
+  } else server.on('upgrade', (req, socket) => turnAway(req, socket) || refuse(socket, '404 Not Found'));
   server.listen(Number(port), () => console.log(`Harbour OS is at http://localhost:${server.address().port}`));
   return server;
 }

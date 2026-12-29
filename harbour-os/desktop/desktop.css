@@ -205,7 +205,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: non
 .desktop-unsaved > .desktop-row { margin-top: 10px; }
 .desktop-saved-panel { max-height: calc(100% - 80px); overflow: auto; }
 .desktop-saved-panel ul { margin: 0 0 .75em; padding-left: 18px; overflow-wrap: anywhere; }
-.desktop-saved-panel ul + button { margin: 0 8px 12px 0; }
+.desktop-saved-panel .desktop-unsaved > button { margin: 0 8px 0 0; }
 .desktop .desktop-dock-end button.desktop-small[aria-pressed="true"]:is(*, :hover) { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); }
 .desktop-tip { position: absolute; max-width: min(320px, 90vw); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 3px 10px; border-radius: var(--corner); background: var(--text); color: var(--window); font-size: 12px; pointer-events: none; }
 
@@ -373,7 +373,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: non
 .desktop-compact .desktop-stack { top: calc(8px + env(safe-area-inset-top, 0px)); left: calc(8px + env(safe-area-inset-left, 0px)); right: calc(8px + env(safe-area-inset-right, 0px)); bottom: calc(56px + env(safe-area-inset-bottom, 0px)); width: auto; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; }
 .desktop-tablet .desktop-stack { left: auto; width: min(400px, calc(100% - 16px)); }
 .desktop-compact .desktop-notices { flex: 0 1 auto; min-height: 0; max-height: none; margin: 0; padding: 0; overflow: auto; }
-.desktop-keyboard .desktop-stack { top: calc(48px + env(safe-area-inset-top, 0px)); bottom: 8px; justify-content: space-between; }
+.desktop-keyboard .desktop-stack { top: calc(48px + env(safe-area-inset-top, 0px)); bottom: 8px; justify-content: flex-start; }
 .desktop-keyboard .desktop-notices { max-height: 45%; }
 .desktop-keyboard .desktop-notice pre { max-height: 56px; }
 /* On the home screen the notices stand at the top, and the field and the apps move down (`makeWay` in views.js). */
@@ -381,6 +381,15 @@ html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: non
 .desktop-at-home .desktop-notices { max-height: 45%; }
 .desktop-compact .desktop-questions { position: static; translate: none; width: auto; margin: 0; padding: 0; max-height: 55%; box-sizing: border-box !important; flex: none; }
 .desktop-at-home .desktop-questions { margin-top: auto; }
+/* What lies under them keeps a part of the screen, however many there are. */
+.desktop-at-home .desktop-stack:has(.desktop-question) .desktop-notices { max-height: 30%; }
+.desktop-at-home .desktop-questions { max-height: max(35%, 170px); }
+@media (max-height: 450px) {
+  .desktop-at-home .desktop-stack:has(.desktop-question) .desktop-notices { max-height: 20%; }
+  .desktop-at-home .desktop-questions { max-height: 35%; }
+}
+.desktop-keyboard .desktop-stack:has(.desktop-question) .desktop-notices { max-height: 30%; }
+.desktop-keyboard .desktop-questions { max-height: 40%; }
 .desktop-compact .desktop-question { max-width: none; }
 .desktop-compact .desktop-asked .desktop-question { max-width: 400px; }
 .desktop-question-where { display: flex; align-items: center; justify-content: space-between; gap: 8px; }

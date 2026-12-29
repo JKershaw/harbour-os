@@ -7,6 +7,7 @@ import * as runtime from '../runtime/index.js';
 import * as programs from '../programs/index.js';
 import * as files from '../files/index.js';
 import * as apps from '../apps/index.js';
+import * as stack from '../stack/index.js';
 import * as settings from '../settings/index.js';
 import * as assistant from '../assistant/index.js';
 import * as outside from '../outside/index.js';
@@ -14,7 +15,7 @@ import * as starting from './index.js';
 import { showFailure } from './screen.js';
 import { describeFailure, checkBrowser } from './failure.js';
 
-const parts = { records, controls, permissions, desktop, runtime, programs, files, apps, settings, assistant, outside, starting };
+const parts = { records, controls, permissions, desktop, runtime, programs, files, apps, stack, settings, assistant, outside, starting };
 
 async function main() {
   window.harbourRunning = true;

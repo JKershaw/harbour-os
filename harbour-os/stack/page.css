@@ -1,0 +1,111 @@
+/* Built from canon/harbour-os/apps/stack.md and apps/stack/landing.html: how the landing page looks. Everything is under
+   #stack-page, so that the desktop's plain styles don't change it, and it changes nothing of the desktop's. */
+#stack-page {
+  color-scheme: light dark;
+  --stack-bg: light-dark(#fff, #14161f); --stack-ink: light-dark(#1a1d27, #e8e8ec); --stack-muted: light-dark(#575e6b, #a6acb8);
+  --stack-line: light-dark(#d9dce1, #323646); --stack-desk: light-dark(#f0f1f3, #0f1117); --stack-teal: light-dark(#0d8478, #2dd4bf);
+  --stack-on: light-dark(#fff, #0f1117); --stack-deep: light-dark(#0b3f3b, #0c2b2a);
+  /* Over the whole tab, also over the card and the line of a desktop that is starting behind it. */
+  position: fixed; inset: 0; z-index: 2147483100; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--stack-bg); color: var(--stack-ink); font: 17px/1.55 Inter, system-ui, sans-serif; letter-spacing: normal;
+  text-align: left; user-select: text;
+}
+html[data-look="light"] #stack-page { color-scheme: light; }
+html[data-look="dark"] #stack-page { color-scheme: dark; }
+
+/* On its way into a window, or waiting for the desktop: under the line that says how far the desktop is. */
+#stack-page.stack-moving { z-index: 2147482000; border-radius: 12px; box-shadow: 0 20px 60px rgb(0 0 0 / .2), 0 0 0 1px var(--stack-line);
+  transition: top .6s cubic-bezier(.5,0,.15,1), left .6s cubic-bezier(.5,0,.15,1), width .6s cubic-bezier(.5,0,.15,1), height .6s cubic-bezier(.5,0,.15,1), border-radius .6s, box-shadow .6s; }
+/* In a window of the desktop, which has the frame. */
+#stack-page.stack-windowed { position: relative; inset: auto; z-index: auto; width: 100%; height: 100%; flex: 1 1 auto; min-height: 0; }
+
+#stack-page * { box-sizing: border-box; min-width: 0; }
+#stack-page :where(h1, h2, h3, p, ol, ul, button, nav, header, section, footer, article, pre, code) { margin: 0; padding: 0; }
+#stack-page :where(h1, h2, h3) { letter-spacing: -.022em; line-height: 1.08; font-family: inherit; color: inherit; }
+#stack-page :where(a) { color: inherit; text-underline-offset: 3px; }
+#stack-page :where(button) { font: inherit; letter-spacing: inherit; }
+#stack-page h1 { font-size: clamp(36px, 6.4cqw, 68px); font-weight: 700; max-width: 13ch; }
+#stack-page h2 { font-size: clamp(27px, 3.6cqw, 40px); font-weight: 700; }
+#stack-page h3 { font-size: 24px; font-weight: 700; letter-spacing: -.015em; }
+#stack-page code { font: 14px/1.5 'JetBrains Mono', ui-monospace, monospace; background: none; }
+#stack-page :focus-visible { outline: 2px solid var(--stack-teal); outline-offset: 3px; border-radius: 4px; }
+
+#stack-page .stack-top { flex: none; display: flex; align-items: center; height: 0; overflow: hidden; padding: 0 16px; font-size: 14px; font-weight: 600; transition: height .5s; }
+#stack-page.stack-moving .stack-top { height: var(--stack-bar, 42px); border-bottom: 1px solid var(--stack-line); }
+#stack-page .stack-scroll { flex: 1; min-height: 0; overflow: auto; container-type: inline-size; overflow-anchor: none; }
+#stack-page .stack-wrap { max-width: 1160px; margin: 0 auto; padding-inline: clamp(20px, 5cqw, 48px); }
+#stack-page .stack-icon { flex: none; width: 44px; height: 44px; min-height: 0; border: 0; background: none; color: var(--stack-muted); display: grid; place-items: center; cursor: pointer; border-radius: 8px; box-shadow: none; }
+#stack-page .stack-icon:hover { color: var(--stack-ink); background: var(--stack-desk); }
+#stack-page .stack-i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#stack-page .stack-nav { display: flex; align-items: center; gap: 26px; height: 68px; font-size: 15px; }
+#stack-page .stack-nav b { display: flex; align-items: center; gap: 9px; font-size: 18px; margin-right: auto; white-space: nowrap; }
+#stack-page .stack-nav b svg { color: var(--stack-teal); width: 24px; height: 24px; }
+#stack-page .stack-nav a { text-decoration: none; color: var(--stack-muted); }
+#stack-page .stack-nav a:hover { color: var(--stack-ink); }
+#stack-page .stack-hero { padding-top: clamp(44px, 9cqw, 104px); }
+#stack-page .stack-hero p { font-size: clamp(18px, 2.1cqw, 22px); line-height: 1.5; color: var(--stack-muted); max-width: 36em; margin: 22px 0 30px; }
+#stack-page .stack-act { display: flex; flex-wrap: wrap; gap: 12px; }
+#stack-page .stack-btn { display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid var(--stack-line); }
+#stack-page .stack-btn.stack-go { background: var(--stack-teal); border-color: var(--stack-teal); color: var(--stack-on); }
+#stack-page .stack-sea { display: block; width: 100%; height: 190px; margin-top: clamp(8px, 3cqw, 40px); }
+#stack-page .stack-sea .stack-fill, #stack-page .stack-sea .stack-ship { fill: var(--stack-bg); }
+#stack-page .stack-sea path, #stack-page .stack-sea g { stroke: var(--stack-teal); }
+#stack-page .stack-sea .stack-fill { stroke: none; }
+#stack-page section { padding-block: clamp(56px, 9cqw, 104px); }
+#stack-page .stack-how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 6cqw, 84px); align-items: center; }
+#stack-page .stack-start { align-items: start; }
+#stack-page ol { list-style: none; margin-top: 30px; display: grid; gap: 20px; }
+#stack-page ol b { display: block; font-size: 19px; }
+#stack-page ol span { color: var(--stack-muted); }
+#stack-page .stack-sheet { border: 1.5px solid var(--stack-teal); border-radius: 14px; padding: clamp(20px, 3.4cqw, 36px); }
+#stack-page .stack-sheet h3 { margin-bottom: 18px; }
+#stack-page .stack-sheet ul { list-style: none; display: grid; gap: 18px; }
+#stack-page .stack-sheet li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; }
+#stack-page .stack-sheet li svg { color: var(--stack-teal); margin-top: 3px; }
+#stack-page .stack-sheet small { display: block; font-size: 14px; color: var(--stack-muted); margin-top: 3px; }
+#stack-page .stack-cap { font-size: 14px; color: var(--stack-muted); margin-top: 12px; }
+#stack-page .stack-four { border-top: 1px solid var(--stack-line); padding-bottom: 0; border-top: 0; }
+#stack-page .stack-tool { display: grid; grid-template-columns: 84px minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(18px, 4cqw, 56px); padding-block: clamp(34px, 5cqw, 56px); border-bottom: 1px solid var(--stack-line); }
+#stack-page .stack-mark { width: 64px; height: 64px; fill: none; stroke: var(--stack-teal); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#stack-page .stack-tool h3 { font-size: 28px; }
+#stack-page .stack-lead { color: var(--stack-muted); margin-top: 8px; }
+#stack-page .stack-more { display: grid; gap: 16px; align-content: start; }
+#stack-page .stack-links { display: flex; flex-wrap: wrap; gap: 6px 22px; font-weight: 600; }
+#stack-page .stack-links a { color: var(--stack-teal); min-height: 32px; }
+#stack-page .stack-cmd { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--stack-desk); border-radius: 10px; padding: 4px 6px 4px 16px; }
+#stack-page .stack-cmd code { overflow-x: auto; white-space: nowrap; }
+#stack-page .stack-copy.stack-done { color: var(--stack-teal); }
+#stack-page .stack-self { background: var(--stack-deep); color: #f1faf8; padding: 0; margin-top: clamp(56px, 9cqw, 104px); }
+#stack-page .stack-self .stack-wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 6cqw, 84px); align-items: center; padding-block: clamp(56px, 8cqw, 92px); }
+#stack-page .stack-self p { font-size: 18px; color: #cfe6e2; }
+#stack-page .stack-self p + p { margin-top: 14px; }
+#stack-page .stack-ways { display: grid; gap: 26px; }
+#stack-page .stack-ways h3 { margin-bottom: 8px; }
+#stack-page .stack-ways p { margin-bottom: 12px; color: var(--stack-muted); }
+#stack-page .stack-foot { padding-block: 36px 48px; font-size: 15px; color: var(--stack-muted); display: flex; flex-wrap: wrap; gap: 10px 26px; }
+#stack-page .stack-foot span { margin-right: auto; }
+/* As small as the drawing has them, and at least 44 high where a thumb takes them. */
+#stack-page .stack-links a, #stack-page .stack-foot a { position: relative; }
+#stack-page .stack-links a::after { content: ''; position: absolute; inset: -6px -8px; }
+#stack-page .stack-foot a::after { content: ''; position: absolute; inset: -10px -8px; }
+#stack-page .stack-scroll:focus:not(:focus-visible) { outline: none; }
+#stack-page .stack-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Once it is a window, there is nothing left to open. */
+#stack-page.stack-moving .stack-open, #stack-page.stack-moving .stack-shrink,
+#stack-page.stack-windowed .stack-open, #stack-page.stack-windowed .stack-shrink { display: none; }
+
+@container (max-width: 820px) {
+  #stack-page .stack-how, #stack-page .stack-self .stack-wrap { grid-template-columns: minmax(0, 1fr); }
+  #stack-page .stack-tool { grid-template-columns: 52px minmax(0, 1fr); }
+  #stack-page .stack-mark { width: 48px; height: 48px; }
+  #stack-page .stack-more { grid-column: 2; }
+  #stack-page .stack-nav a { display: none; }
+  #stack-page .stack-sea { height: 150px; }
+}
+@container (max-width: 480px) {
+  #stack-page .stack-tool { grid-template-columns: minmax(0, 1fr); }
+  #stack-page .stack-more { grid-column: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #stack-page, #stack-page * { transition: none !important; }
+}

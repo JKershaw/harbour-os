@@ -1,0 +1,89 @@
+{
+  "number": 197,
+  "kind": "build",
+  "part": "settings",
+  "pages": [
+    "harbour-os/settings.md",
+    "harbour-os/settings/github.md",
+    "harbour-os/settings/sites.md",
+    "harbour-os/settings/ais.md",
+    "harbour-os/settings/workspaces.md"
+  ],
+  "lines": 1,
+  "again": 1,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-29T11:49:52.293Z",
+  "ended": "2026-12-29T11:54:53.743Z",
+  "state": "done",
+  "why": null,
+  "cost": 0.97,
+  "dollars": 12,
+  "minutes": 90,
+  "in_use": true,
+  "from": 189,
+  "changed": [
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "Then it shows whose account it is, **Your projects**, which leads to [their list](../apps.md#your-projects) in the Store, and **Choose others**, which goes back to GitHub's page. When the person is back in this tab, whoever closed the other window, the list shows what is chosen now."
+    }
+  ],
+  "made_from": {
+    "harbour-os/settings.md": "91b32aeea1e56c922a630dbaea700ae4e8e3f445e7d0a5909cb89334c2710191",
+    "harbour-os/settings/github.md": "72b3228575351b75a537c67d91a0cc3a0374a984871b13743cde40d74d546784",
+    "harbour-os/settings/sites.md": "7ea40a539e55fbe8f20709ab31ebfb00374c471ae505613462ef062d50716e9a",
+    "harbour-os/settings/ais.md": "f1e6c62012f85bb1bb05fd24a7155f181d5d2fd731396972b5d44d863c8ed4c2",
+    "harbour-os/settings/workspaces.md": "a61b0a7aae8b9292e5f9e32f90842446a4d9ec4e2639f4aa5140c8bdff0ea8b0",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "57ca7e7c74451c2db19ea85304026b1bd862faaf992132971fd757478ab71864",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/records": "732d803eb15a35ec5207a49e6c410a56f9369b01b5016b02c8693da8415283cb",
+    "parts/permissions": "16e76e635ad16dfe0b174fd4f98e81d0b063d33ad34d777a7102008f76b7a20a",
+    "parts/desktop": "dad77c699fecb763a944b16308221d98aa6dc96d5b33b192313984ba540c306d",
+    "parts/files": "267c7f37df22536f5be36b8eb556851bb4d146e4767bff41c047c0aa5310b7d9",
+    "parts/apps": "cea3d72af0e6052d633834afbc9d8bfa51ba94e2751de4350682a941f3ead3b6",
+    "parts/assistant": "1807b33a7b118844b3a7d292e4b5865b8f99fa32b920df41e2b051a848ba555e",
+    "parts/outside": "20bac91d1f9a87fa406185b92fa4c9c448e552d7dac9c23a434def6778e488f2",
+    "parts/starting": "598b600ce472f572e01e95d43212a5dc8d620ee933f77320e13794c7e65d6ceb",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f"
+  },
+  "harbour": {
+    "job": "147d329d-8daf-4113-b721-6ce084228b92",
+    "dispatch_id": "eee106b6-477c-4868-9892-8c7245201926",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "c154cc94157263194eb8abc4df04978174fbfa791d35422f42f252a923b06a63",
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "node",
+      "chosen": true
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    }
+  ],
+  "used": [
+    [
+      "2026-12-29T12:08:27.504Z",
+      null
+    ]
+  ]
+}

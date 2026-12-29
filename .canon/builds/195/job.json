@@ -1,0 +1,101 @@
+{
+  "number": 195,
+  "kind": "build",
+  "part": "controls",
+  "pages": [
+    "harbour-os/controls.md",
+    "harbour-os/controls/actions.md",
+    "harbour-os/controls/arriving.md"
+  ],
+  "lines": 5,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-29T11:26:34.775Z",
+  "ended": "2026-12-29T11:39:45.996Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.04,
+  "dollars": 12,
+  "minutes": 90,
+  "in_use": true,
+  "from": 185,
+  "changed": [
+    {
+      "page": "harbour-os/controls.md",
+      "line": "`{ version, workspace, stage, ready, blocked, saved, saving, layout, front, windows, programs, questions, space }`:"
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "`blocked` is there when the desktop can't open before somebody decides something: `{ why, choices }`, such as that the workspace is open in another tab, with the words on the buttons. Then `ready` is `false`, and an AI needn't take over from somebody to find out."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "`saving` is there while it isn't `saved`: `{ own_files_safe, own_files_saved_at, doing, done, total, why }`, times in milliseconds and sizes in bytes, each where it is known. `own_files_safe` says whether [the tab could be closed](files.md) without losing anything of one's own."
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`use`: `handle`; `text` to fill it in, or none to press it: `{ text, busy }`: what its window shows a moment later. `busy` is `true` when the page is still loading something then, and `look` shows what became of it"
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "It says whether the tab can be closed now, as [Files](../files.md) does. While the workspace is open in another tab, or something else has to be decided first, it says that and nothing about apps and windows, with what can be chosen."
+    }
+  ],
+  "made_from": {
+    "harbour-os/controls.md": "20cabf57c107e27daadd6f41d008f8c127977a331074f26f6d9b3ddfb67744b3",
+    "harbour-os/controls/actions.md": "445288dd146d10eb5c366f56c83f4bebec7488e177ac24a9132af6ee54cdb8e3",
+    "harbour-os/controls/arriving.md": "7f3c6950c410986508fcd882dbdcc78ee4df61603bf118b6a972ece3f2ab3e67",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "57ca7e7c74451c2db19ea85304026b1bd862faaf992132971fd757478ab71864",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/records": "732d803eb15a35ec5207a49e6c410a56f9369b01b5016b02c8693da8415283cb",
+    "parts/permissions": "16e76e635ad16dfe0b174fd4f98e81d0b063d33ad34d777a7102008f76b7a20a",
+    "parts/desktop": "018a754f972542533f0d38b8a8ca866c44a1675401317e9af0ab8b884c81c8bb",
+    "parts/files": "267c7f37df22536f5be36b8eb556851bb4d146e4767bff41c047c0aa5310b7d9",
+    "parts/apps": "cea3d72af0e6052d633834afbc9d8bfa51ba94e2751de4350682a941f3ead3b6",
+    "parts/settings": "c945599b08aea7afda26808ce4a09d8d41a1b093cda02ef30a305a4c2756c6ef",
+    "parts/assistant": "1807b33a7b118844b3a7d292e4b5865b8f99fa32b920df41e2b051a848ba555e",
+    "parts/outside": "20bac91d1f9a87fa406185b92fa4c9c448e552d7dac9c23a434def6778e488f2",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f"
+  },
+  "harbour": {
+    "job": "81cea90f-8b0f-4897-86b6-ddaa2a7dc829",
+    "dispatch_id": "8317ddd7-9f0b-4051-8d49-6c98f84e3cd7",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "af3d2afbf4f895fa9bb6ae7a176dec8b29e8f9a24b93ebaafa5fbc2f7bb07128",
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "node",
+      "chosen": true
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    }
+  ],
+  "used": [
+    [
+      "2026-12-29T12:08:27.504Z",
+      null
+    ]
+  ]
+}

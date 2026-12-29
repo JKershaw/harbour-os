@@ -11,7 +11,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const starting = path.resolve(here, '..');
 const above = path.dirname(starting);
 const TOP = ['build.js', 'server.js', 'package.json'];
-const PARTS = ['records', 'controls', 'permissions', 'desktop', 'runtime', 'programs', 'files', 'apps', 'sheep', 'doom', 'notes', 'settings', 'assistant', 'outside', 'commands'];
+const PARTS = ['records', 'controls', 'permissions', 'desktop', 'runtime', 'programs', 'files', 'apps', 'stack', 'sheep', 'doom', 'notes', 'settings', 'assistant', 'outside', 'commands'];
 
 /** The pretend engine of Node in a tab, in the put-together folder's copy of Starting. */
 export const engineStandIn = (into) => path.join(into, 'starting', 'try', 'parts', 'runtime', 'stand-ins', 'engine');

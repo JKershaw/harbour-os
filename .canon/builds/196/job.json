@@ -1,0 +1,91 @@
+{
+  "number": 196,
+  "kind": "build",
+  "part": "desktop",
+  "pages": [
+    "harbour-os/desktop.md",
+    "harbour-os/desktop/views.md",
+    "harbour-os/desktop/around.md",
+    "harbour-os/desktop/look.md",
+    "harbour-os/desktop/windows.md",
+    "harbour-os/desktop/dock.md",
+    "harbour-os/desktop/terminal.md",
+    "harbour-os/desktop/touch.md",
+    "harbour-os/desktop/telling.md",
+    "harbour-os/desktop/activity.md"
+  ],
+  "lines": 2,
+  "again": 2,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-29T11:39:46.361Z",
+  "ended": "2026-12-29T11:49:51.949Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.78,
+  "dollars": 12,
+  "minutes": 90,
+  "in_use": true,
+  "from": 192,
+  "changed": [
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "The bar at the bottom takes the place of the dock. It is 48px high, and has three buttons in words and icons: **Home**, **Open**, with the number of windows that are open, and the state of saving, which leads where it always does. It gives way while the phone's keyboard is up."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "Notices, crashes and questions behave as [Telling you things](telling.md) says, and stand above the bar. A question about a program that isn't in front names it, and leads there. If both are there, the notices stand above the question, and neither covers the other."
+    }
+  ],
+  "made_from": {
+    "harbour-os/desktop.md": "9c6f78c000a80b9892236c3d1372fb2690a454a27fd9ef632573ff7b85a10dc2",
+    "harbour-os/desktop/views.md": "ed298d90e9ae74852212f48c5492f3c853d9e132c0d87c52a47be46764a7ce8d",
+    "harbour-os/desktop/around.md": "61ceb6e328d126b77b04a8845480779e78be15c67f4e27cbf2e073066ffb3885",
+    "harbour-os/desktop/look.md": "5c4e01ca1f6e9f70fe4c74969ce895968dd690835ecd07e69f4f434a8ffccac7",
+    "harbour-os/desktop/windows.md": "ffc05a108568c6a2ec2bde44df7e9c82447fc04a27700cc98bb6ef9171c51e2c",
+    "harbour-os/desktop/dock.md": "acc9cfe02d95aab9bc5821040d305bb5a8132c2089485ce721e41be03c6ea70e",
+    "harbour-os/desktop/terminal.md": "83d688cf4fe54e9eee622db1d28534acd9d7758978be6fb99b4fdd6383c7788d",
+    "harbour-os/desktop/touch.md": "25e17b4810007990b79a49c5e007ff70d223ee026a072ce692b5c1836144af13",
+    "harbour-os/desktop/telling.md": "cb8dbde38ea5dd36addc702e85e7bfb146fcad4112c413ab5af33b19283f0d9f",
+    "harbour-os/desktop/activity.md": "7b2973c31e879df4e7371830ab92311d8f117e3202cc60f64562927410d3ff14",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "57ca7e7c74451c2db19ea85304026b1bd862faaf992132971fd757478ab71864",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/records": "732d803eb15a35ec5207a49e6c410a56f9369b01b5016b02c8693da8415283cb",
+    "parts/controls": "af3d2afbf4f895fa9bb6ae7a176dec8b29e8f9a24b93ebaafa5fbc2f7bb07128",
+    "parts/programs": "ccb728ef7299d26fe66a3a44e365f55ac0ae80542aec20f02d1dcb565385349d",
+    "parts/apps": "cea3d72af0e6052d633834afbc9d8bfa51ba94e2751de4350682a941f3ead3b6",
+    "parts/settings": "c945599b08aea7afda26808ce4a09d8d41a1b093cda02ef30a305a4c2756c6ef",
+    "parts/assistant": "1807b33a7b118844b3a7d292e4b5865b8f99fa32b920df41e2b051a848ba555e"
+  },
+  "harbour": {
+    "job": "a560eda2-2a64-4642-b9d7-0dc4db458b3d",
+    "dispatch_id": "08e8be3d-bc00-4f02-a284-cdb7a002cf2d",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "dad77c699fecb763a944b16308221d98aa6dc96d5b33b192313984ba540c306d",
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "used": [
+    [
+      "2026-12-29T12:08:27.504Z",
+      null
+    ]
+  ]
+}

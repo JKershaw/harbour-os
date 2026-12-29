@@ -14,7 +14,7 @@ const root = path.join(import.meta.dirname, '..');
 const at = (...names) => path.join(root, ...names);
 const DIST = at('dist');
 const OUT = at('dist.new');
-const PARTS = ['records', 'controls', 'permissions', 'desktop', 'runtime', 'programs', 'files', 'apps', 'sheep', 'doom', 'notes', 'settings', 'assistant', 'outside', 'starting', 'commands'];
+const PARTS = ['records', 'controls', 'permissions', 'desktop', 'runtime', 'programs', 'files', 'apps', 'stack', 'sheep', 'doom', 'notes', 'settings', 'assistant', 'outside', 'starting', 'commands'];
 /** Pages of their own, which the server hands to Apps: their styles and names are their own business. */
 const HANDED = ['sheep', 'notes', 'doom'];
 const BUNDLED = PARTS.filter((part) => !HANDED.includes(part));
@@ -244,6 +244,25 @@ ${drawn.join('\n')}
   return undefined;
 }
 
+/**
+ * The page at `/stack` (parts.md, "stack"): the page at `/`, with Stack's element in front of it, its style, its few
+ * lines, and in the head what it says about itself. The desktop's styles come after Stack's page, so that it doesn't wait
+ * for them: a style sheet in the head would hold up the whole page.
+ */
+function stackPage(template, [head, element, css, js], style, filled) {
+  if (/<\/script/i.test(js) || /<\/style/i.test(css)) throw new Error('stack/page.js or page.css can’t be put into a page as it is.');
+  const swap = (html, from, to) => {
+    if (!from.test(html)) throw new Error(`starting/page/index.html has no ${from.source} any more.`);
+    return html.replace(from, () => to);
+  };
+  let html = swap(template, /<title>.*<\/title>\n/, head);
+  html = swap(html, /<meta name="description"[^>]*>\n/, '');
+  html = swap(html, /\{\{STYLE\}\}\n/, '');
+  html = swap(html, /<\/head>/, '<style>\n{{STACK_CSS}}</style>\n</head>');
+  html = swap(html, /<body>\n/, `<body>\n{{STACK}}<script>\n{{STACK_JS}}</script>\n${style}\n`);
+  return filled(html, { STACK: element, STACK_CSS: css, STACK_JS: js });
+}
+
 /** The page itself and what lies beside it. The version is a short hash of everything that was built. */
 function page({ script, style, commandsAt }) {
   const from = (name) => fs.readFileSync(at('starting', 'page', name), 'utf8');
@@ -252,13 +271,17 @@ function page({ script, style, commandsAt }) {
   if (fs.existsSync(at('outside', 'harbour-bridge.mjs'))) fs.copyFileSync(at('outside', 'harbour-bridge.mjs'), path.join(OUT, 'harbour-bridge.mjs'));
 
   const [template, critical, early] = [from('index.html'), from('page.css'), from('page.js')];
-  const hash = createHash('sha256').update(template).update(critical).update(early);
+  const stack = ['head.html', 'page.html', 'page.css', 'page.js'].map((name) => fs.readFileSync(at('stack', name), 'utf8'));
+  fs.copyFileSync(at('stack', 'ship.png'), path.join(OUT, 'stack-ship.png'));
+  const hash = createHash('sha256').update(template).update(critical).update(early).update(stack.join('\0'));
   const all = fs.readdirSync(OUT, { recursive: true }).map(String).filter((name) => fs.statSync(path.join(OUT, name)).isFile()).sort();
   for (const name of all) hash.update(`\0${name}\0`).update(fs.readFileSync(path.join(OUT, name)));
   const version = hash.digest('hex').slice(0, 10);
 
   const fill = { VERSION: version, COMMANDS: commandsAt, CRITICAL: critical, STYLE: `<link rel="stylesheet" href="${style}">`, SCRIPT: script, EARLY: early };
-  write('index.html', template.replace(/\{\{(\w+)\}\}/g, (whole, name) => fill[name] ?? whole));
+  const filled = (html, more = {}) => html.replace(/\{\{(\w+)\}\}/g, (whole, name) => ({ ...fill, ...more })[name] ?? whole);
+  write('index.html', filled(template));
+  write('stack.html', stackPage(template, stack, fill.STYLE, filled));
   write('version.json', JSON.stringify({ version }));
   return version;
 }

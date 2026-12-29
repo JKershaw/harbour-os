@@ -62,7 +62,7 @@ In a `harbour` part of its `package.json`. All of it is optional, and the names 
 ## Built in
 
 - As screens: Welcome, Files, Store, Settings, Activity and the [Assistant](controls/assistant.md).
-- As apps: Terminal, Hello, a small web server that needs no packages, [Sheep](apps/sheep.md), a small game for when you need a break, and [Notes](apps/notes.md), for lists and what you don't want to forget. Their ids are `terminal`, `hello`, `sheep` and `notes`.
+- As apps: Terminal, Hello, a small web server that needs no packages, [Sheep](apps/sheep.md), a small game for when you need a break, and [Notes](apps/notes.md), for lists and what you don't want to forget. Their ids are `terminal`, `hello`, `sheep` and `notes`. [Stack](apps/stack.md) stands among them, although it is a page of the desktop's own, like a screen.
 - One that isn't there from the start: [Doom](apps/doom.md), with the id `doom`. **Install** in the Store writes its folder, as it does for one that is brought back, and then fetches the one package that it needs from npm.
 - Doom's page there says what that package is, how large, and whose. If fetching fails, nothing is left behind, as with any other. When Harbour OS carries a newer one, its code is replaced and its data stays.
 
