@@ -1,0 +1,85 @@
+{
+  "number": 97,
+  "kind": "build",
+  "part": "notes",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-27T23:56:25.958Z",
+  "ended": "2026-12-28T00:16:10.589Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.272593,
+  "dollars": 7.9,
+  "minutes": 90,
+  "from": 82,
+  "changed": [
+    {
+      "page": "harbour-os/apps/notes.md",
+      "line": "**List** turns the line you are in, or all the lines you have chosen, into lines with a box to tick, and back. Enter begins the next box, and Enter in an empty one ends the list."
+    },
+    {
+      "page": "harbour-os/apps/notes.md",
+      "line": "A ticked line stays where it is, paler and struck through. A line that is too long goes on under its words, and not under its box."
+    },
+    {
+      "page": "harbour-os/apps/notes.md",
+      "line": "**Take away the ticked ones** appears as soon as there is one, and for twenty seconds a line offers to put them back."
+    },
+    {
+      "page": "harbour-os/apps/notes.md",
+      "line": "**Delete** takes a note away at once, and for ten seconds a line offers to put it back. An empty note that was begun here goes by itself when you leave it."
+    },
+    {
+      "page": "harbour-os/apps/notes.md",
+      "line": "When something else changes a file, the open note shows it within two seconds. If you wrote in it during the last two seconds, nothing of either is lost, also when the app is saving at that very moment: yours stays, and the other becomes a note of its own beside it, whose title says so."
+    },
+    {
+      "page": "harbour-os/apps/notes.md",
+      "line": "A file that something else is still writing isn't touched until it hasn't changed for a second, so that it is never kept half."
+    }
+  ],
+  "made_from": {
+    "harbour-os/apps/notes.md": "b3a073676a50865796ad36d9757e6d85842bac0520c3bd760bc3561942d12279",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "cebdc5e64d79f413672a2824e91f474a5c2cea3b835db95bd12a3b62ce8191db",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/desktop": "ec682f2b61dede6cbf327c3fef88821f541930ea323335835615d933eb4d24a5",
+    "parts/apps": "427df0e2912ff5c24814a7bfaead0a31fe8529ab428c297b41fb7eede87885fc"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "0228f2f6-e916-41bb-aa47-ecf9944c9d5b",
+    "dispatch_id": "e5ac8874-1827-4df1-a148-8babada5a423",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "314f7c87a693d6cf7ffd1a2211d5e740e5aea2b2368184fab30fd814fd34c2e0",
+  "hashes": {
+    "made": [
+      "7c77be4bd0cc4008d366468bf354391182e7d8aeb0665329e7aae05050c792a1",
+      "314f7c87a693d6cf7ffd1a2211d5e740e5aea2b2368184fab30fd814fd34c2e0"
+    ],
+    "from": [
+      "6251b5ab67f4c9fe7658a7f374824ed778c322504183fda604cac8923cb96582",
+      "69dacf845afa9cd1588226ab5b42f3b71fb5d128ed0a3553fdde915b308eef71"
+    ]
+  },
+  "was_in_use": "2026-12-28T08:08:25.381Z"
+}

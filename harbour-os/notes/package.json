@@ -1,0 +1,8 @@
+{
+  "name": "notes",
+  "version": "1.0.0",
+  "description": "Lists, and what you don't want to forget",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "harbour": { "name": "Notes", "about": "Lists, and what you don't want to forget", "width": 760, "height": 560 }
+}

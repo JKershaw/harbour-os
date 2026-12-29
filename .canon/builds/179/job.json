@@ -1,0 +1,139 @@
+{
+  "number": 179,
+  "kind": "build",
+  "part": "records",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T07:53:31.567Z",
+  "ended": "2026-12-28T07:58:01.629Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 13.74,
+  "minutes": 90,
+  "from": 87,
+  "changed": [
+    {
+      "page": "harbour-os/things.md",
+      "line": "**App**: something installed. It has a record and a folder of files. An app that isn't running is still an app."
+    },
+    {
+      "page": "harbour-os/things.md",
+      "line": "**Program**: one run of an app, together with anything that run starts by itself. Open an app twice and you have two programs. Every program belongs to an app, and that includes every terminal, which belongs to the app called Terminal."
+    },
+    {
+      "page": "harbour-os/things.md",
+      "line": "The dock: from the programs and the windows."
+    },
+    {
+      "page": "harbour-os/things.md",
+      "line": "A terminal that was opened to run one command has the command as its title. In any other terminal it is the title the shell or program sets, or \"Terminal\"."
+    },
+    {
+      "page": "harbour-os/things.md",
+      "line": "An extra page has the title of its page, or its port number until that is known."
+    },
+    {
+      "page": "harbour-os/things.md",
+      "line": "The person's accounts and keys, and the Assistant's AI, so that nobody has to paste a key twice. A secret that was typed for one app is that app's, and belongs to the workspace like the app. Which apps may use them is an answer, and belongs to the workspace."
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`settings`: names and values given to its programs. A secret one is only `{ secret: true }`: the person"
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "How to start an app is never kept as a line of shell text, and never includes installing it, unless the start script of the folder itself does."
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`title`: What its terminal is called, once the shell or the program has set one"
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`state`: One of the states below"
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`asked`: Whether somebody asked for it to end"
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`exit`: Its exit code, once it has ended"
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`not_fetched`: `true` if it never started because its app's packages couldn't be fetched. Its button is then **Try again** and not **Start again**, and does the same"
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`crashed`: Ended by itself with any other code, or never managed to start"
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "A program that another one opened belongs to the app of the one that asked."
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "Ctrl+C typed into a program counts as asking it to end if it ends because of it, however long that takes. A program that says it heard it and carries on wasn't ended by it: what it does later counts by itself. Leaving a shell counts as asking too."
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "What a program has printed is kept with the program, not with the window. The newest million characters are enough, and they go when its window does, or when Harbour OS is opened again."
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`loaded`: Whether its page has loaded"
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`text`: What is asked, in one to three sentences. The first one is the question"
+    }
+  ],
+  "made_from": {
+    "harbour-os/things.md": "9760b1d15828530447b7cfd13354bb6bf02ced2e695848e8b98ba68e83dd0232",
+    "harbour-os/things/records.md": "8879a541ea66bee5a10e8196949a940013dbe554eab372e37c3a50abfdfd158d",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "45c02ea858c6ee7132348e776f85188e6347ed2a38a668c8ddbb89de3933a335",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/settings": "5f0f7a465ca0271906eb9854b01decbb49031202b21ec75190254e8c36b16447",
+    "parts/desktop": "4f78a6ace3ea2f197a7ff8dd6ae19097f35499d858aa4379e5cf22128d610ba9",
+    "parts/apps": "d8d9e916f16d34af90742eed124bfa00e26406996e8391d3b6d51952282ed6da",
+    "parts/programs": "dd3d098cee331548cc2cf7ede586a1a1f4a731aecb8c2931951db26f6e7949a1"
+  },
+  "in_use": true,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "80e0fe57-e81b-4e9f-b4bc-7b11c7e97656",
+    "dispatch_id": "6c001a8c-f8ac-4632-8d01-c2f98067fb0c",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "732d803eb15a35ec5207a49e6c410a56f9369b01b5016b02c8693da8415283cb",
+  "hashes": {
+    "made": [
+      "efcf73e6aed42b0488df2840513ff1d972d9a09b3f2b90b73f3b36c958076014",
+      "732d803eb15a35ec5207a49e6c410a56f9369b01b5016b02c8693da8415283cb"
+    ],
+    "from": [
+      "30eba771048d096a7d2c93c6cc95a510c7d589c8edb023d608db095be315a1ba",
+      "dfcb9778b3905494eb6b034db94a7042acf32210e6269f2faadda35370d20646"
+    ]
+  }
+}

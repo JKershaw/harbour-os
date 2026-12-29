@@ -1,0 +1,296 @@
+{
+  "number": 92,
+  "kind": "build",
+  "part": "programs",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-27T23:41:41.531Z",
+  "ended": "2026-12-27T23:50:58.053Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 6.35,
+  "minutes": 90,
+  "from": 73,
+  "changed": [
+    {
+      "page": "harbour-os/programs.md",
+      "line": "It gets: the app's settings, `PORT` with a number no other program was given, counting up from 4001, `HOME`, `PATH`, and the terminal's size."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "`npm`, `npx`, `pnpm`, `yarn` and `npm install -g` all work with these, from the first start."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "If an app's packages [weren't saved](files/room.md#when-there-isnt-room-for-everything), they are fetched before it starts, and until then its window says \"Fetching its packages again\", with how far it is. If that fails, it says why, with **Try again**."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "The page belongs to the program that opened the port, however many steps below the program it happened. The runtime can usually tell."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "If it can't, go by the `PORT` number that was handed out, then by whichever program was started or typed into last. A page is never dropped because nobody knows whose it is."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "The first page of an app's program goes in its main window, and so does that of a program which `open` started to show a web page."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "A page served from Terminal otherwise, and any second page, gets a window of its own."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "**One page leads to another.** If a page goes to an address of the same program at another port, or opens one after somebody pressed something in it, that is one thing going on: the new page takes the place of the one that led there, in its window."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "That also holds when the page only goes there later, and the new one has had a window of its own until then. That window closes, unless somebody has pressed something in it."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "Until the page has something to show, the terminal stays in front. Wait a quarter of a second more before sliding, to avoid a white flash, and half a second if the program has never shown a page, because that port may only be the way back from [signing in](programs/signing-in.md)."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "Some pages forbid being shown inside another page. Here there is no other way to show them, so that rule is taken out of what a program answers."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "Our own script, which lets [Controls](controls.md) see the page, is let in too, and so are the runtime's own. To a page with a rule about scripts that adds `'self'` and `'unsafe-eval'`. The rest of the page's rules stay as they are."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "A program in a terminal is finished starting when it runs. An empty window never stands there without a word."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "If it has said nothing after a second, its window shows \"Starting `NAME`\" with something that moves. That goes with the first letter it says or the first page it shows, and as soon as somebody types into it, because some programs only wait to be told something."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "If there is still nothing after 30 seconds, the words change and count: \"`NAME` hasn't shown anything for 40 seconds. On a phone, starting can take a minute or more.\" With them is **Start again**."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "Only a program that is known to show a page, because it has shown one before, is said to be late with it."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "Ask first. If the program is still alive after 5 seconds, force it. If even that fails, say that it didn't stop, and offer to restart the runtime."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "Whatever the person closed stays closed all the same, and doesn't come back after a reload either. The program counts as stopped from then on, so its app can be started again and uninstalled."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "Stopping a program stops everything it started, and all of it gets the same 5 seconds. It is asked once and not twice, because the second time ends many programs at once."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "When a Terminal is closed, the shell ends at once, but a server that was running in it still has its time to save what it was doing."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "The same goes for every other reason to stop: uninstalling an app, restarting the runtime, or moving the workspace to another tab."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "The runtime can run out of memory and take every program with it."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "When two or more programs crash within 2 seconds, none are left, and the runtime can't run even a tiny program any more, show one clear message and not a pile of crashes."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "It has a button that restarts the runtime, puts the files back and starts the same programs again. If the files can't be saved first, say so before restarting."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "It can also stop answering while nothing seems to have crashed, because a save or an install took the last of the memory. So while a save, an install or an action has waited for it for 20 seconds, try a tiny program now and then."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "If there is no answer to that either, show the same message, and say that it probably ran out of memory."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "Whatever was waiting ends with that reason. Nothing ever waits for a runtime that has gone."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "Its files can't be saved any more then, so the message itself says how old the last save is, and one press on its button is enough."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "An app's page in the Store has the switch **Start again after a crash**, which is off. With it on, a program that crashes is started again after 2 seconds, in its window, and the window says so."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "After three crashes within a minute it stays as it ended, and is a crash like any other. Until then no notice comes, and each crash is only a line in [Activity](desktop/activity.md)."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "[A program that opens another](programs/opens-another.md): jobs that get a window each."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "[Signing in from a program](programs/signing-in.md): how somebody signs in from a terminal."
+    },
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "That port isn't a page. It gets no window, and nothing slides over the terminal, because what the program says there is what the person needs next."
+    },
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "Most programs open the port first and the address a moment later. So such a port [waits half a second](../programs.md#whose-page-is-it), and if it turns out to be the way back, nothing slides."
+    },
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "Many such programs make two addresses for the same sign-in: one that comes back to `localhost`, which they open, and one whose page shows a code at the end, which they print in the terminal for whoever has no browser there. The second one is what works here."
+    },
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "It is known by its `state`, which is the same in both. A program prints it up to some seconds later, and broken over several lines where the terminal ends."
+    },
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "The address doesn't open by itself, because whoever is taken to another tab doesn't read what this one says. Under the terminal, and never over it, a strip comes at once: \"`NAME` wants you to sign in at `claude.ai`.\""
+    },
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "As soon as the printed address is there, it goes on: \"At the end you get a code. Copy it, come back and paste it here.\""
+    },
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "With it is **Open the page**, which stands there from the start, can be pressed as soon as it is known which page it is, and opens a new tab. After that come a field, **Finish signing in** and **Open the page again**."
+    },
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "The code is typed into the terminal, as if it had been pasted there, with Enter after it. Whoever pastes it there themselves has done the same, and the strip goes."
+    },
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "Some codes end with `#` and the `state` of the sign-in. If that is another one, or only a part of it, nothing is typed, and the strip says that the code isn't whole or belongs to another sign-in."
+    },
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "If no such address has come after 8 seconds, the strip goes on differently: \"At the end, your browser may say that it can't reach localhost. That is all right: copy the address of that page, come back and paste it here.\" Its button opens the first address."
+    },
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "If the other one comes after all and nobody has pressed anything yet, it changes to that."
+    },
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "What is pasted counts only if it is an address on `localhost` or `127.0.0.1` with that port. Harbour OS then asks the program for exactly that, from inside the runtime, as the browser would have. An address of that kind counts in the first case too."
+    },
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "If the program is content, the strip says so and goes. If not, it stays, and says what the program answered."
+    },
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "Anything else that is pasted gets a sentence about what is needed."
+    },
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "The address and the code are covered up for a quarter of an hour, wherever they would show. They aren't kept, aren't in Activity, and no answer to an AI holds them."
+    },
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "At the end the program itself asks the service for its key. Some services refuse that to a web page, and every program here runs inside one. Some refuse web pages later as well, when the program works with its key."
+    },
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "If our server has a [relay](../starting/relay.md), the requests go through it. It is encrypted in the tab and only opened by the service, so neither our server nor anybody else on the way can read it."
+    },
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "What a program asks of the hosts that the relay names goes this way, all of it. For Claude these are `platform.claude.com` and `api.anthropic.com`, so what somebody writes to Claude and what it answers goes through it too."
+    },
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "Without a relay, or when [the sites](../settings/sites.md) are set to **None**, everything goes straight there, as far as the service answers web pages. The strip says beforehand if this service doesn't, and which of the two it is."
+    },
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "The request arrives as the program wrote it, with nothing added and nothing left out, just as from a computer. In particular it has no `Origin`, because programs don't send one."
+    },
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "An answer that comes in pieces reaches the program piece by piece."
+    },
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "No program is changed for it. [The runtime](../runtime.md) leads these requests there, whichever way a program makes them. The program gets the same answer as on a computer, errors included."
+    },
+    {
+      "page": "harbour-os/programs/opens-another.md",
+      "line": "Some programs hand out jobs, and want each one in a terminal of its own that goes on without them. Harbour does, when it has Claude Code do something. On a computer they ask `tmux` for that, and here they ask [ours](../commands/tmux.md). Each session is a window on the desktop, so that somebody sees every job that is running, can read along, and can type into it."
+    },
+    {
+      "page": "harbour-os/programs/opens-another.md",
+      "line": "The window opens behind the one in front, and the keyboard stays where it was. When it was [`open`](../commands.md#open) that asked, somebody wants to see it, so it comes to the front."
+    },
+    {
+      "page": "harbour-os/programs/opens-another.md",
+      "line": "After a reload neither it nor its window comes back. Whoever opened it decides about that, and finds no session there. The same goes for a page that `open` was showing."
+    }
+  ],
+  "made_from": {
+    "harbour-os/programs.md": "147a16e2803b2b81451d1df2b76f2a833ce12b3bd9818d409164065fa47c31c3",
+    "harbour-os/programs/signing-in.md": "c8f38c5905c829aa141a5e0ed803d872b5aefdf07999d07021e0279b5f17f8c6",
+    "harbour-os/programs/opens-another.md": "26ac7c1d4af0262890cfa530dd6a90bdb8be215d4ec03f1f42766160e5634a94",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "cebdc5e64d79f413672a2824e91f474a5c2cea3b835db95bd12a3b62ce8191db",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/files": "84296b81d659276adb583d94599ee5ca8916040c7fb5fdd87f480a3ba7fda9a4",
+    "parts/controls": "29125aabe2c9cefb3b9f0be849cf333c422f6d9634daf05f97356cf2151b9576",
+    "parts/desktop": "6bcc6440de9082e219b1cd2d472260017a1db14672a1375e5d3e30b1582aee9c",
+    "parts/commands": "9ba6adab0437f11390ba97cbaf0de03f9b8900a8d1120c32e697a4eb42366708",
+    "parts/starting": "b0fd1b52ec1c7f2249de0da6ed8c47f45c964bd497974de8f077ce05694095d4",
+    "parts/settings": "b10de67e504fdcecb51141341f36d93f4e1da6be954ca4f5cd4f85cbd96b5470",
+    "parts/runtime": "1b223c191cd0e91da87185f897f79ba88afc1e2b3874a9e5e217e51a08918d9f"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "901c23a8-9c3c-432b-9f2c-6e6721fa9b11",
+    "dispatch_id": "4064b2f8-240e-491d-93c6-785bf97bd8f4",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "245ee1b6f722a5ed98995a49462cf75598add4bb02c00bbdd8cb7ced8656d6f9",
+  "hashes": {
+    "made": [
+      "b25b1096d270368311f75617bebaa113b28f8d4b0b89ce3abbb2a6722a340721",
+      "245ee1b6f722a5ed98995a49462cf75598add4bb02c00bbdd8cb7ced8656d6f9"
+    ],
+    "from": [
+      "c2f62c0ea7aed04a3a29831a3f2d795b83dcf057ae71787989a7fe63c3beccfb",
+      "db7658d206069d8ebf78995d6f317f0dba978d2d145384c90061c4bd22de2794"
+    ]
+  },
+  "was_in_use": "2026-12-28T01:48:14.345Z"
+}

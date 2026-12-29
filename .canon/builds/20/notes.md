@@ -1,0 +1,84 @@
+# Permissions: notes
+
+`index.js` has `create(os)`: `ask`, `allow`, `env`, `secrets`, `github`, `hide`, `begin` (which handles `answer`). It draws
+nothing. Desktop shows questions from the records; Store and Settings show what was allowed and kept.
+
+Checks: `npm test` (under 2 s, stand-ins for the other parts) and `npm run test:browser` (about half a minute:
+the finished `git` in the real runtime; needs Playwright and `npm run build`).
+`stand-ins/` is only for these. `github.browser.js` tries the whole sign-in on the built desktop (`npm run build` first,
+then about 15 seconds).
+
+`stand-ins/github.js` is a pretend GitHub. `node permissions/stand-ins/github.js 4999` starts it, and our server uses it with
+`TEST_GITHUB=http://localhost:4999 GITHUB_APP_CLIENT_ID=Iv1.pretend GITHUB_APP_CLIENT_SECRET=pretend-secret`. The page
+itself asks `https://api.github.com`, so a browser test has to send that to the pretend one's `/api`, as `github.browser.js` does.
+
+## What the pages left open, and what was chosen
+
+- **Who may answer:** the person, or an AI whose `from.mayAnswer` is true. Never the Assistant, never a script
+  (`harbour.do` from the console), never an AI about a question whose `app` is its own name. So an app whose id
+  equals the AI's name can't be answered by that AI either.
+- Answering twice the same way is fine; the other way gives `ended`.
+- **GitHub question:** "Let NAME use your GitHub account? It can then do with it whatever it likes." (for Terminal:
+  "Every program run in a terminal can…"). One answer settles every waiting question about that app. Turning on
+  the switch in Settings (`allow`) answers a waiting one.
+- An app with a `GITHUB_TOKEN` setting that has its own value in it uses that, and isn't asked about the account.
+- With no account connected, such an app starts without asking.
+- `secrets.get` gives `undefined` for what isn't there. Spaces around a secret are trimmed.
+- **`hide`** turns a secret into its first four, dots and last four (all dots under 12 characters), also as written
+  in an address. Under 6 characters it is left alone. It covers every workspace's secrets. If `ai` is kept as JSON,
+  only its `key`, `token` or `secret` fields are covered.
+- Secrets are in `localStorage` (not IndexedDB), so that `hide` answers at once. Not encrypted: whatever could read
+  it could read the key to it too.
+- The `git` folder is watched, and also read every 2 s while a terminal is alive, in case the watch misses a file.
+- **The GitHub account** (`account.js`). The first time in a browser it opens GitHub's page for choosing projects, and once
+  that has worked only the one for signing in, also after Disconnect. `connect({ choose: false })` only signs in.
+- Nothing tells when somebody closes GitHub's window without an answer: with our headers the browser says at once that it is
+  closed. So the button stays, pressing it again opens another one, and after 10 minutes the waiting ends.
+- `connect` refuses without a real click (`navigator.userActivation`), so that no AI can get there by a side door.
+- Connected as somebody else than before, all apps have to ask again. After GitHub ended it, what was allowed stays.
+- Renewing: after a failure in half a minute, then twice as long each time, an hour at most. HTTP 400 from our server is a
+  refusal, anything else a failure. At each start the token is tried once, to hear early that GitHub has ended it.
+- A terminal can outlive its token of 8 hours. So it gets `HARBOUR_ASK` as well as `GITHUB_TOKEN`, and `git` asks for the
+  new one when the old one is refused. An app that isn't `git` keeps the old one until it is started again.
+- `hide` goes on covering tokens that were renewed, until the page is reloaded.
+- What a pasted token sees is asked with `/user/repos`, because `/user/installations` is only for an app's token.
+- Removing the GitHub account also takes `github` out of `allowed` in closed workspaces, the next time each opens.
+- Activity gets one `question` line when asked and one when answered or dropped. `from` is the `from` object of
+  whoever answered.
+
+## Where two lines can't both be true
+
+- Settings says that `git` gets a no at once when there is no token, and also that the clone that asked goes on by itself once
+  GitHub is connected. Chosen: if the server can sign people in, `git` waits. A question stands in its terminal, with
+  **Not now** for a no, and a notice has **Connect GitHub**. Either one is enough, and the notice says that it lets programs
+  in a terminal use the account. If the server can't, `git` gets a no at once, and the notice leads to Settings.
+
+## What the pages don't say, and this counts on
+
+- `desktop.notice` takes one more field than parts.md has, `person: true`, which marks its button as the person's own. A
+  Desktop without it would show the button all the same, and `connect` would still refuse an AI.
+- When a small window is blocked, `sessionStorage['harbour-os-github']` holds `{ "gone": true }` while the page is away, and
+  the server's page goes by that. `harbour-os-3-permissions` there holds the address to come back to.
+
+- `env(app, program)`: ids or records are both accepted. Programs has to call it for every program, and Terminal's
+  id has to be `terminal`.
+- Questions aren't in `env`'s answer, so Programs has to see that one is up (a question with `for` = the program)
+  or that `env` hasn't answered, to show `waiting`.
+- A program that is `stopping` counts as ended for its question, so that stopping a waiting program can't hang.
+- Whoever changes or deletes an app's secret does it with `secrets`, and writes `{ secret: true }` in `settings`.
+  A stored secret without that mark is not handed out (so a brought-back workspace gets none).
+- Apps composes the install question and Outside the one about letting an AI in; both use `ask`.
+- The log line's `from` has no stated shape.
+
+## What doesn't work, or isn't checked
+
+- A `git` killed outright (`kill -9`) leaves its request; its question stays until answered or the terminal closes.
+- The `GITHUB_TOKEN` of an app, or of a terminal, stays in programs already running after it is taken back.
+- `hide` can't recognise a secret that is split, encoded otherwise (base64), or broken over two terminal lines.
+- **Nothing here was tried with the real GitHub**: there is no account and no app here. The pretend one answers as the pack says.
+- **To set in the app at GitHub**, besides what the pack names: “Redirect on update”. Without it, somebody who has installed
+  the app before (**Choose others**, or a second computer) isn't sent back after saving. They can press Connect GitHub and
+  then “only sign in” in Settings, and projects chosen meanwhile are listed when the desktop gets the focus again.
+- When the page had to go to GitHub itself, a clone that was waiting has ended with the page, and has to be typed again.
+- The time of a token's end is the server's. A computer whose clock is wrong renews too early, or when GitHub refuses the token.
+- No screenshots: this part has nothing to look at.

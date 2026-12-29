@@ -1,0 +1,10 @@
+/* A stand-in for desktop/look.css, from the table in canon/harbour-os/desktop/look.md. */
+:root { --desktop: #f0f1f3; --window: #fff; --bar: #fffffff2; --raised: #f0f1f3; --text: #1a1d27; --muted: #6b7280; --border: #d1d5db; --accent: #0d9488; --good: #16a34a; --warning: #d97706; --bad: #dc2626; --font: system-ui, sans-serif; --mono: ui-monospace, "DejaVu Sans Mono", monospace; --shadow-window: 0 4px 24px rgb(0 0 0 / 10%); --shadow-panel: 0 16px 64px rgb(0 0 0 / 15%); --corner-panel: 12px; --corner: 8px; --corner-tile: 10px; --corner-small: 4px; color-scheme: light; }
+[data-look="dark"] { --desktop: #0f1117; --window: #1a1d27; --bar: #0f1117d9; --raised: #2a2d3a; --text: #e4e4e7; --muted: #9ca3af; --border: #2a2d3a; --accent: #2dd4bf; --good: #4ade80; --warning: #f5bf4f; --bad: #ff5f57; --shadow-window: 0 4px 24px rgb(0 0 0 / 40%); --shadow-panel: 0 16px 64px rgb(0 0 0 / 60%); color-scheme: dark; }
+body { margin: 0; height: 100vh; background: var(--desktop); color: var(--text); font: 14px var(--font); overflow: hidden; }
+.window { position: absolute; left: 24px; top: 24px; width: min(calc(100vw - 48px), var(--w, 860px)); height: min(calc(100vh - 80px), 560px); overflow: hidden; border: 1px solid var(--border); border-radius: var(--corner); background: var(--window); box-shadow: var(--shadow-window); }
+.mark { position: absolute; right: 12px; bottom: 8px; color: var(--muted); }
+button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--corner); background: var(--window); color: var(--text); font: 13px var(--font); }
+button.primary { border-color: transparent; background: var(--accent); color: var(--window); }
+input { height: 34px; padding: 0 10px; border: 1px solid var(--border); border-radius: var(--corner); background: var(--window); color: var(--text); font: 13px var(--font); }
+@media (max-width: 600px) { .window { left: 0; top: 0; width: 100vw; height: calc(100vh - 48px); border: 0; border-radius: 0; } }

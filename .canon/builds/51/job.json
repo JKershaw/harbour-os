@@ -1,0 +1,60 @@
+{
+  "number": 51,
+  "kind": "build",
+  "part": "programs",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-26T22:39:36.155Z",
+  "ended": "2026-12-26T22:55:11.527Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.479015,
+  "dollars": 3,
+  "minutes": 30,
+  "from": 49,
+  "changed": [
+    {
+      "page": "harbour-os/programs.md",
+      "line": "The window opens behind the one in front, and the keyboard stays where it was. When it was [`open`](commands.md#open) that asked, somebody wants to see it, so it comes to the front."
+    }
+  ],
+  "made_from": {
+    "harbour-os/programs.md": "80c6c95cb83c700f916ce5fd74df08d56bf9cdeb673f3a7c5b5ab4ae01f0ec43",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "928b7091ea85d740947783f5a6881f016e7f89e0fa42b6d6adfba63f875eae33",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/controls": "16bf2c224f984ce4a3f06c504bd5441978583985c657575ae29b896676cf557d",
+    "parts/commands": "ca6f459a9e6d632a186b7a5360164ad47b4029d66b63db4c600248ddb5c88bf4",
+    "parts/starting": "5e0e336a390599af903a23ebc2a18e22355713b7bce01304bdefaeaa70003b84",
+    "parts/runtime": "6dd66d47981cd4425f4551fa765f9016b2724b62606b763770b08db88aee49fe",
+    "parts/desktop": "df1f85636ff41f8060eafa6f0a309fd55fb17da1f8b010ee7334d877ab18d177"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "hashes": {
+    "made": [
+      "f9cbc7f5f00105e044c792b36055d68fff70c2f2efc73fab81363cf40c37f7f3",
+      "f8f616624c155246f13bcff712b088d76a513ed76d6909b9868c3c572177893c"
+    ],
+    "from": [
+      "dc2024a33640d27953d9b5e2abbb49e0bf4df25053df58c1320b97836f60657b",
+      "fbac599189123b975501738882f4352393d7480e773510a4a717a4b5748d5295"
+    ]
+  },
+  "was_in_use": "2026-12-27T12:04:21.614Z"
+}

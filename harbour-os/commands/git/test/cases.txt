@@ -1,0 +1,114 @@
+git status; echo x >> a.txt; echo new > new.txt; git status; git status -s; git add a.txt; echo y >> a.txt; git status; git status --porcelain; git status -sb; git rm -q --cached src/b.js; git status -s
+---
+#: bare
+git init; git status; echo a > a; git status; git add a; git status; git status -s; git commit -m x; git config user.name N; git config user.email e@x.y; git commit -m 'first one'; git status; git log; git commit -m again; echo $?
+---
+git log; git log --oneline; git log -1; git log --format='%h|%an|%ae|%s|%b|%ad|%cr' --date=short -1; git log --pretty=format:'%H %s'; git log --stat; git log -p; git log --name-only --oneline; git log --name-status -1; git log --oneline --decorate; git log --format=%B -n 1; git log --reverse --format=%s; git log --shortstat --oneline
+---
+sed -i 's/five/FIVE/;$d' a.txt; echo more >> src/deep/c.txt; git diff; git diff --stat; git diff --name-only; git diff --name-status; git diff --numstat; git diff --shortstat; git add a.txt; git diff --cached; git diff --staged --stat; git diff HEAD; git diff HEAD~1 HEAD -- src; git diff HEAD~1..HEAD --stat; git diff --quiet; echo $?; git diff --exit-code >/dev/null; echo $?
+---
+git show; git show --stat; git show HEAD~1 --stat --oneline; git show HEAD:a.txt; git show HEAD~1:src/b.js | head -2; git show --name-only --format=%s; git show HEAD:src; git show nope; echo $?; git show -s --format=%ct
+---
+git mv a.txt b.txt; git status -s; git status; git commit -m 'move it'; git log --stat -1; git show --summary --format=; git mv src lib; git status --porcelain; sed -i 's/one/ONE/' b.txt; git add .; git diff --cached -M; git commit -qm m2; git log --follow --oneline b.txt; git show --stat --format=%s; git mv nope x; echo $?
+---
+git branch; git branch feature; git branch -v; git switch feature; echo f > f.txt; git add f.txt; git commit -m 'Add f'; git switch main; git branch -a; git merge feature; git log --oneline; git branch -d feature; git branch --show-current; git branch -m trunk; git branch; git switch -c n2 HEAD~1; git branch -vv; git branch -D trunk; git switch nope; echo $?
+---
+git checkout -b side; echo s >> src/b.js; git commit -am 'Side work'; git checkout main; echo m >> a.txt; git commit -am 'Main work'; GIT_COMMITTER_DATE='1700009000 +0100' GIT_AUTHOR_DATE='1700009000 +0100' git merge side -m 'Merge it'; git log --oneline --no-merges; git log --merges --format='%s %p' ; git show; git log --first-parent --format=%s; git branch --merged; git merge side; git log -2
+---
+git switch -q -c side; sed -i 's/three/SIDE/' a.txt; c side; git add .; c side; git switch -q main; sed -i 's/three/MAIN/' a.txt; git add .; c main; git merge side; echo $?; git status; git status -s; cat a.txt; git ls-files -u; git diff --name-only; git commit -m x; echo $?; git merge --abort; git status; git merge side; printf 'fixed\n' > a.txt; git add a.txt; git status; git commit -q --no-edit; git log -1 --format='%s|%b|%p'
+---
+git switch -q -c side; git rm -q a.txt; echo new > n; git add .; c side; git switch -q main; echo more >> a.txt; echo other > n; git add .; c main; git merge side; echo $?; git status; cat n; git merge --abort; git reset --hard HEAD~1; git status -s
+---
+echo 1 >> a.txt; echo u > u.txt; git stash; git status -s; git stash list; git stash show; git stash show -p; git stash pop; git status -s; git stash -u; ls; git stash list; git stash apply; git stash drop; git stash pop; echo $?; git add a.txt; git stash push -m 'my work'; git stash list; git stash pop -q; git status -s; git stash push -q -- src; git status -s
+---
+echo x >> a.txt; git restore a.txt; git status -s; echo x >> a.txt; git add a.txt; git restore --staged a.txt; git status -s; git checkout -- a.txt; git status -s; git restore --source=HEAD~1 a.txt; git status -s; git checkout HEAD~1 -- src/b.js; git status -s; git checkout .; git restore nope; echo $?; git checkout nope; echo $?; rm a.txt; git checkout a.txt; ls
+---
+echo x >> a.txt; git add .; git reset; git reset --soft HEAD~1; git status -s; git reset --hard; git status -s; git log --oneline; echo y >> a.txt; git reset HEAD a.txt; git reset --hard nope; echo $?; git reset -q --hard ORIG_HEAD; git log --oneline; git add a.txt; git reset -q; git status -s
+---
+git tag v1; git tag -a v2 -m 'Version two' HEAD~1; git tag; git tag -n; git show v2 --stat; git tag -d v1; git tag v2; echo $?; git log --oneline --decorate; git rev-parse v2 'v2^{}' 'v2^{commit}'; git tag -l 'v*'; git tag --points-at HEAD~1
+---
+#: differs commands the page doesn't name end with 1 and say so
+git rebase main; git cherry-pick HEAD; git bisect start; git show-ref; echo $?
+---
+git rev-parse HEAD; git rev-parse --short HEAD; git rev-parse --abbrev-ref HEAD; git rev-parse --show-toplevel; git rev-parse --git-dir; cd src; git rev-parse --show-prefix; git rev-parse --git-dir; git rev-parse --is-inside-work-tree; git status -s; echo z >> b.js; git status -s; git status; git diff --name-only; git add b.js; git diff --cached --name-only; git ls-files; git rev-parse nope; echo $?; git rev-parse --verify -q nope; echo $?; git rev-parse HEAD~1 HEAD^ main@{0}
+---
+git ls-files; git ls-files -s; echo t > t.log; echo k > keep.log; mkdir dist node_modules; echo 1 > dist/x; echo 1 > node_modules/y; echo o > 'with space'; echo é > é.txt; git status -s; git status; git ls-files -o --exclude-standard; git ls-files -o -i --exclude-standard; git status -s --ignored; git add t.log; echo $?; git add -f t.log; git status --porcelain; git add -A; git status --porcelain; git ls-files; rm a.txt; git ls-files -d; git ls-files -m
+---
+git rm a.txt; git status -s; git commit -qm rm; git rm src; echo $?; git rm -r src; echo q > q; git add q; git rm q; echo $?; git rm -f q; git rm --cached .gitignore; git status -s; git rm nope; echo $?; git add nope; echo $?; git add; echo $?
+---
+git config user.name; git config --get nope.x; echo $?; git config a.b 'c d'; git config --get a.b; git config --list --local; git config --unset a.b; git config --global alias.x y; cat ~/.gitconfig; git config --global --get alias.x; git config core.editor "vi -x # y"; git config core.editor; git config --add r.x 1; git config --add r.x 2; git config --get-all r.x; git config r.x; git config bad; echo $?; git config --bool core.bare; git config branch.a/b.remote o; cat .git/config
+---
+GIT_AUTHOR_DATE='1700005000 +0100' git commit --amend -m 'Better words'; git log -1; git commit --amend --no-edit --author='Bob <b@c.d>' --date='2024-01-02T03:04:05Z'; git log -1 --format='%an %ae %ad %cn'; git commit --allow-empty -m empty; git commit -m nothing; echo $?; git commit -m 'a' -m 'b c'; echo k > k; git add k; git commit -m 'a' -m 'b c'; git log -1 --format=%B; echo 'from file' > ../m; echo j > j; git add j; git commit -F ../m; echo i >i; git add i; echo 'on stdin' | git commit -F - ; git commit -m ''; git log -3 --oneline
+---
+git blame a.txt; git blame -s src/b.js; git blame -L 2,3 a.txt; echo mine >> a.txt; git blame -s a.txt | tail -1; git commit -qam 'mine'; git mv a.txt z.txt; git commit -qm mv; git blame -s z.txt; git blame nope; echo $?; git blame --date=short -e z.txt | head -2
+---
+git log --author=Ann --oneline; git log --author=Zed --oneline; git log --grep=body --oneline; git log -S TWO --oneline; git log -- src/deep --oneline; git log --oneline -- src/deep; git log --oneline HEAD~1..HEAD; git log --oneline HEAD^; git log main -1 --format='%H%n%T%n%P%n%an%n%cI%n%ai%n%aD%n%f'; git log nope; echo $?; git log --since='2023-11-14 22:15:30 +0000' --oneline; git log --until=2000-01-01; git log --oneline -n0; git log --max-count=1 --skip=1 --oneline
+---
+git init -q -b main --bare ../r.git; git remote add origin ../r.git; git remote -v; git push; echo $?; git push -u origin main; git status; git push; echo a >> a.txt; git commit -qam ahead; git status -sb; git status; git push; cd ..; git clone -q r.git w2; cd w2; git log --oneline; git branch -a; git config user.name B; git config user.email b@b; echo b > bb; git add bb; git commit -qm 'From B'; git push; cd "$TOP"; git fetch; git status; git pull; git log --oneline; git branch -vv
+---
+git init -q -b main --bare ../r.git; git push -q ../r.git main; git clone ../r.git ../w2; cd ../w2; git config user.name B; git config user.email b@b; echo b > bb; git add bb; git commit -qm 'From B'; git push -q; cd "$TOP"; git remote add origin ../r.git; git push -u origin main; echo c > cc; git add cc; git commit -qm mine; git push origin main; echo $?; git pull; echo $?; git pull --no-rebase origin main; git log --oneline | wc -l; git tag v9; git push --tags; git push origin main:other; git push origin --delete other; git fetch --prune; git branch -r; git remote rename origin up; git remote; git remote get-url up; git remote remove up; git remote; git branch -a
+---
+chmod +x a.txt; git status -s; git diff; git diff --summary; git commit -am mode; ln -s a.txt link; git add link; git commit -m link; git ls-files -s link; rm link; echo f > link; git diff; printf 'a\0b' > bin; git add bin; git commit -m bin; printf 'a\0bc' > bin; git diff; git diff --stat; git commit -am bin2; git show --stat; printf 'no newline' > nn; git add nn; git diff --cached nn; git commit -qm nn; printf 'now one\n' > nn; git diff nn
+---
+for i in $(seq 1 60); do echo "line $i"; done > long.txt; mkdir -p a/very/long/path/that/goes/on/and/on/for/a/while/to/make/the/name/short; for i in $(seq 1 200); do echo $i; done > a/very/long/path/that/goes/on/and/on/for/a/while/to/make/the/name/short/file.txt; git add .; git commit -m big; git show --stat; sed -i '5d;30s/$/ x/;58,60d' long.txt; git diff; git diff -U1; git diff -U0; git diff --stat; git diff -w; sed -i 's/^/ /' long.txt; git diff -w --stat; git diff -b --shortstat
+---
+git checkout HEAD~1; git status; git branch; echo d > d; git add d; git commit -m detached; git switch main; git switch -; git switch main 2>&1 | head -2; git checkout -; git log -1 --format=%s; git switch --detach main; git checkout -q main; git checkout main; git checkout -b main; echo $?; git branch 'bad name'; echo $?
+---
+echo dirty >> a.txt; git switch -c other; git commit -qam o; git switch main; echo local >> a.txt; git switch other; echo $?; git merge other; echo $?; git checkout -f; git status -s; echo un > un; git add un; git stash -q; git status -s; git stash pop; git diff --cached --name-only; git reset -q --hard; git switch other; echo z > zz; git switch main; git status -s; git add .; git commit -qm z; git switch -q other; echo clash > zz; git merge main; echo $?
+---
+cd ..; git status; echo $?; git log; echo $?; git nosuch 2>/dev/null; echo $?; git diff --no-index w/a.txt w/src/b.js | head -5; git -C w log --oneline; git -C nope status; echo $?; git -c user.name=Zed -C w commit --allow-empty -qm zed; git -C w log -1 --format='%an %cn'; git rev-parse --show-toplevel; echo $?; git clone nope x; echo $?; git clone w; echo $?; git clone -q w copy; git -C copy log --oneline
+---
+printf '*.o\nbuild/\n!build/keep\ndoc/*.txt\n**/tmp\nfoo/**/bar\n\\#x\n' > .gitignore; mkdir -p build doc/sub a/tmp foo/x/y foo/x/bar; touch x.o build/keep doc/a.txt doc/sub/b.txt a/tmp/z foo/x/bar/q foo/x/y/w '#x' a/ok; git status --short -uall; git status --short; git ls-files -o --exclude-standard; git add .; git status --short; mkdir -p src/sub; printf '!*.o\n' > src/.gitignore; touch src/k.o; git status --short
+---
+printf 'def f():\n    a = 1\n    return a\n\n\ndef g():\n    b = 2\n    return b\n' > p.py; git add p.py; git commit -qm py; printf 'def f():\n    a = 1\n    return a\n\n\ndef h():\n    c = 3\n    return c\n\n\ndef g():\n    b = 22\n    return b\n' > p.py; git diff; git commit -am py2; git log -p -1 --format=%s; git diff HEAD~2 --stat; git diff HEAD~1 HEAD~2; git diff main...HEAD; cp p.py q.py; git add .; git rm -q --cached p.py; rm p.py; echo '# more' >> q.py; git add q.py; git status -s; git diff --cached --stat; git diff --cached --no-renames --stat; git diff --cached --diff-filter=R --name-status
+---
+#: bare
+git init -q --bare r.git; git clone r.git e; cd e; git status; git config user.name N; git config user.email e@x.y; echo 1 > 1; git add .; git commit -qm one; git push -u origin HEAD; git push origin HEAD:dev; cd ..; git clone r.git f; git clone -b dev r.git g; git -C g branch -vv; git -C f branch -a; git -C f switch dev; git -C f log --oneline --decorate
+---
+echo 1 > n1; git add n1; echo 2 >> n1; echo w >> a.txt; git stash; git stash show --stat; git stash pop --index; git status -s; git stash; git stash apply; git status -s; git reset -q --hard; echo zzz > a.txt; git commit -qam big; git stash pop; echo $?; git status -s; git checkout --theirs a.txt; git stash list
+---
+git switch -q -c topic; git mv a.txt moved.txt; sed -i 's/ten/TEN/' moved.txt; c mv; git switch -q main; sed -i 's/one/ONE/' a.txt; git add .; c edit; git merge topic -m m; git status -s; head -1 moved.txt; tail -1 moved.txt; git log --oneline -3; git log --oneline topic..main; git log --oneline main...topic; git diff topic...main --stat; git merge --no-ff topic
+---
+git switch -q -c t2; printf 'one\ntwo\n3\nfour\nfive\nsix\nseven\neight\n9\nten\n' > a.txt; git add .; c t2; git switch -q main; printf 'zero\none\nTWO\nthree\nfour\nfive\nsix\nseven\n8\nnine\nten\neleven\n' > a.txt; git add .; c m2; git merge t2; cat a.txt; git checkout --ours a.txt; git add a.txt; git commit --no-edit; git log -1 --format=%p; git merge --squash t2; git reset -q --hard; echo $?
+---
+echo 2 >> a.txt; git stash -q; echo 3 >> a.txt; git stash -q; git log --all --format='%H %P %s'; git log --all --oneline | wc -l
+---
+git init -q -b main --bare ../r.git; git push -q ../r.git main; git clone -q ../r.git ../w2; cd ../w2; git config user.name B; git config user.email b@b; git switch -q -c theirs; echo b > bb; git add bb; c theirs; git push -q origin theirs; cd ../w; echo m > mm; git add mm; c mine; git fetch -q ../r.git theirs; git rev-parse FETCH_HEAD; git log --oneline -1 FETCH_HEAD; git merge --no-edit FETCH_HEAD; git log -1 --format='%H %P %B'
+---
+echo a > a; git add a; c one; echo b >> a; git mv a b; c two; git checkout -qb side HEAD~1; echo s > s; git add s; c side; git checkout -q main; git merge -q --no-ff side -m merge; git tag -a v1 -m tagged; git log --raw -z --no-abbrev; git log --raw -z; git log -z --oneline; git log -z --raw --format=H%h; git log -z --raw --pretty=format:H%h; git log -z -p --stat --format=H%h; git log --raw --pretty=format:H%h; git log --name-only --pretty=format:; git log --no-abbrev --oneline; git log --no-abbrev --format=%h_%p_%t; git log --no-abbrev -g --oneline; git show -z --raw --no-abbrev HEAD~1 v1; git show -z --oneline HEAD HEAD~1; git diff -z --raw --no-abbrev HEAD~2 HEAD
+---
+echo u > u.txt; mkdir -p new/sub src/more node_modules; echo n > new/sub/f; echo m > src/more/g; echo l > x.log; echo k > keep.log; echo o > node_modules/p; git clean; echo $?; git clean -n; git clean -nd; git clean -ndx; git clean -ndX; git clean -n src; cd src; git clean -nd; cd ..; git clean -nd -e u.txt; git clean -fdq; git status -s --ignored; git clean -fdx
+---
+git grep two; git grep -n -i TWO; git grep -l o; git grep -L deep; git grep -c e; git grep -w three; git grep -v -n e -- a.txt; git grep -E 'tw|thr'; git grep -F 'log(' ; git grep 'T.O' HEAD~1 HEAD; git grep -h -e one -e two; git grep -n -C1 five a.txt; git grep nothing; echo $?; cd src; git grep -n deep
+---
+git shortlog HEAD; git shortlog -s HEAD; git shortlog -sne HEAD; git shortlog -sn --all; printf '' | git shortlog; git log | git shortlog
+---
+git describe; echo $?; git describe --always; git tag light HEAD~1; git describe; git describe --tags; git tag -a v1 -m v1 HEAD~1; git describe; git describe --long HEAD~1; git describe --abbrev=12; git describe --abbrev=0; git describe --all; git describe --all HEAD~1; echo z >> a.txt; git describe --dirty; git describe --exact-match; echo $?
+---
+git tag -a v1 -m 'ver one' HEAD~1; git cat-file -t HEAD; git cat-file -s HEAD; git cat-file -p HEAD; git cat-file -p HEAD^{tree}; git cat-file -p v1; git cat-file -t v1; git cat-file -p HEAD:a.txt; git cat-file blob HEAD:a.txt; git cat-file -e HEAD; echo $?; git cat-file -e 0123456789012345678901234567890123456789; echo $?; git cat-file -t nope; echo $?
+git ls-tree HEAD; git ls-tree -r HEAD; git ls-tree -r --name-only HEAD; git ls-tree HEAD src; git ls-tree HEAD src/; git ls-tree --abbrev=10 HEAD; cd src; git ls-tree HEAD; git ls-tree -r --name-only HEAD
+---
+git branch side HEAD~1; git tag t1; git rev-list HEAD; git rev-list --count HEAD; git rev-list --count HEAD~1..HEAD; git rev-list --left-right --count side...HEAD; git rev-list -n1 --abbrev=9 HEAD; git merge-base side main; git merge-base --is-ancestor side main; echo $?; git merge-base --is-ancestor main side; echo $?; git show-ref; git show-ref --heads; git show-ref --tags -d; git show-ref --verify refs/heads/side; git show-ref --hash=8 side; git show-ref nope; echo $?; git show-ref --verify nope; echo $?; git symbolic-ref HEAD; git symbolic-ref --short HEAD; git symbolic-ref -q HEAD; git symbolic-ref HEAD refs/heads/side; git branch
+---
+git branch side HEAD~1; git tag -a v1 -m 'ver one'; git for-each-ref; git for-each-ref --format='%(refname:short) %(objectname:short) %(objectname:short=12) %(objecttype) %(subject) %(authorname) %(committerdate:iso) %(HEAD)' refs/heads; git for-each-ref --sort=-committerdate --count=1 --format='%(refname:lstrip=2) %(*objectname)' refs/tags; git for-each-ref --sort=refname --format='%(taggername) %(contents:subject) %(creatordate:short)'
+git diff-tree HEAD; git diff-tree -r HEAD; git diff-tree -r --name-only HEAD; git diff-tree --no-commit-id --name-status -r HEAD; git diff-tree -p HEAD; git diff-tree -r --root HEAD~1; git diff-tree HEAD~1 HEAD; git diff-tree -r HEAD~1 HEAD -- src
+---
+git branch -v --abbrev=12; git branch -v --no-abbrev; git log --oneline --abbrev=12; git log --oneline --no-abbrev; git log -1 --format='%h %t %p' --abbrev=5; git log -1 --no-abbrev --format=%h; git log --raw -z --no-abbrev; echo; git show --abbrev=10 --oneline; git diff --abbrev=10 HEAD~1; git diff --no-abbrev HEAD~1; git blame --abbrev=12 a.txt; git ls-files -s --abbrev=9
+---
+git switch -q -c side; sed -i 's/TWO/SIDE/' a.txt; git commit -qam side; git switch -q main; sed -i 's/TWO/MAIN/' a.txt; git commit -qam main; git switch -q -c other HEAD~1; echo f > f.txt; git add f.txt; git commit -qm addf; git switch -q main; git merge --no-ff -q -m m1 other; git log --graph --oneline --all; git log --graph --stat; git log -m --oneline --stat -3; git log -m -1
+---
+git switch -q -c side; sed -i 's/TWO/SIDE/' a.txt; git commit -qam side; echo s > s.txt; git add .; git commit -qm s2; git switch -q main; git cherry-pick side; git log --oneline; git revert --no-edit HEAD; git log -1 --format=%B; git cherry-pick -x side; git log -1 --format=%B; git cherry-pick side~1..side
+---
+git switch -q -c side; sed -i 's/TWO/SIDE/' a.txt; git commit -qam side; git switch -q main; sed -i 's/TWO/MAIN/' a.txt; git commit -qam main; git cherry-pick side; echo $?; cat a.txt; git status; git cherry-pick --abort; echo $?; git status; git cherry-pick side; printf 'res\n' > a.txt; git add a.txt; git status; git cherry-pick --continue; git log -1 --format='%an %B'
+---
+sed -i 's/TWO/two2/' a.txt; git commit -qam c3; git revert --no-edit HEAD~1; echo $?; cat a.txt; git status; git revert --abort; git status -s; git revert --no-edit HEAD~1; echo ok > a.txt; git add a.txt; git revert --continue; git log -2 --format=%B
+---
+git diff HEAD~1 > ../p.diff; git apply --check ../p.diff; echo $?; git apply -R ../p.diff; git status -s; git apply ../p.diff; git status -s; git apply -R --cached ../p.diff; git status -s; git reset -q; git apply --reverse ../p.diff; git apply ../nope; echo $?; git apply ../p.diff; git apply ../p.diff; echo $?
+---
+git diff HEAD~1 -- a.txt > ../p.diff; git reset -q --hard HEAD~1; sed -i 's/^one/uno/;s/two/zwei/' a.txt; git commit -qam mine; git apply ../p.diff; echo $?; git apply -3 ../p.diff; echo $?; cat a.txt; git status
+---
+git switch -q -c side; sed -i 's/TWO/SIDE/' a.txt; git commit -qam s1; echo s > s.txt; git add .; git commit -qm s2; git switch -q main; sed -i 's/TWO/MAIN/' a.txt; git commit -qam m; git cherry-pick side~1 side; echo $?; git status; git commit -m x; printf 'res\n' > a.txt; git add a.txt; git cherry-pick --continue; echo $?; git log --format=%s; git reset -q --hard HEAD~2; git cherry-pick side~1 side; git cherry-pick --skip; echo $?; git log --format=%s; git status -s
+---
+git switch -q -c side; sed -i 's/TWO/SIDE/' a.txt; git commit -qam s1; echo s > s.txt; git add .; git commit -qm s2; git switch -q main; sed -i 's/TWO/MAIN/' a.txt; git commit -qam m; git cherry-pick side~1 side; git cherry-pick --abort; git log --format=%s; git status; git cherry-pick side~1; printf 'res\n' > a.txt; git add a.txt; git commit --no-edit; echo $?; git log -1 --format='%an %B'; git status
+---
+echo more >> src/b.js; sed -i 's/TWO/two/' a.txt; git diff > ../p.diff; git checkout -q .; cd src; git apply ../../p.diff; echo $?; cd ..; git status -s

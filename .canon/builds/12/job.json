@@ -1,0 +1,58 @@
+{
+  "number": 12,
+  "kind": "build",
+  "part": "assistant",
+  "worker": null,
+  "model": null,
+  "started": "2026-12-26T20:56:17.397Z",
+  "ended": "2026-12-26T20:56:17.397Z",
+  "state": "done",
+  "why": "It was there already, and somebody said that it was built from these pages.",
+  "cost": null,
+  "dollars": null,
+  "minutes": null,
+  "in_use": false,
+  "opened": "2026-12-26T20:56:17.397Z",
+  "made_from": {
+    "harbour-os/controls/assistant.md": "5cb2fb65d31fab8b9930513cc9a43308395ab6f1a5abd99df3ad63540b0a56a2",
+    "harbour-os/controls/assistant/talk.md": "ec68724b951b6df558d42cd1ab49c3748ec7de94aea3077bf670e7695c456ae8",
+    "harbour-os/controls/assistant/small.md": "a8923139aa5c1299bb544882f98905f8827cd709080f0008ab3e2628da7b7508",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "bd6e388c645530b1b329ed3198dbef569a44991a033fdb2091e5235af4ff0d60",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/browser-ai.md": "f588edba5bfaf2442871cc973e0dfc3a0b7f3c59b06c0ddef49b1d687f97b4c7",
+    "packs/ai-services.md": "56e724cf98758e5b6a75dde7d1879f40a6e7bcc241467a17e5c6d5a4f160bfdc",
+    "parts/controls": "16bf2c224f984ce4a3f06c504bd5441978583985c657575ae29b896676cf557d"
+  },
+  "hashes": {
+    "made": [
+      "3813fba8633d22d8cb53b9c07d0564da1b8caa54ab4f7da1784aabe6b63917b4",
+      "3c44815282735d26f844643af21f3dff3f05216c03c101859b5bd5895b029c65"
+    ]
+  },
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "browser-ai",
+      "chosen": false
+    },
+    {
+      "name": "ai-services",
+      "chosen": false
+    }
+  ],
+  "was_in_use": "2026-12-26T21:22:43.532Z"
+}

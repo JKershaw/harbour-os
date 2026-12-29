@@ -1,0 +1,80 @@
+{
+  "number": 99,
+  "kind": "build",
+  "part": "assistant",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-27T23:59:51.371Z",
+  "ended": "2026-12-28T00:05:18.383Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.221922,
+  "dollars": 3.43,
+  "minutes": 90,
+  "from": 83,
+  "changed": [
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "**It never writes over a file.** A small AI that was asked to rename a file wanted to write the new name into the old one. So before `write_file` is done, `act('read_file', { path })` finds out whether the file exists, and only when the answer is `not_found` is it written."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "Otherwise nothing is done, and the AI gets `{ ok: false, code: \"failed\", message }`, which says that the file is there already and nothing was changed. This look isn't shown and doesn't count."
+    }
+  ],
+  "made_from": {
+    "harbour-os/controls/assistant.md": "5cb2fb65d31fab8b9930513cc9a43308395ab6f1a5abd99df3ad63540b0a56a2",
+    "harbour-os/controls/assistant/talk.md": "ec68724b951b6df558d42cd1ab49c3748ec7de94aea3077bf670e7695c456ae8",
+    "harbour-os/controls/assistant/small.md": "2f822b7aa0bf7634a28ad48946c746eb2dd9788588799f725d2dcfdbacd0dfeb",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "cebdc5e64d79f413672a2824e91f474a5c2cea3b835db95bd12a3b62ce8191db",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/browser-ai.md": "f588edba5bfaf2442871cc973e0dfc3a0b7f3c59b06c0ddef49b1d687f97b4c7",
+    "packs/ai-services.md": "56e724cf98758e5b6a75dde7d1879f40a6e7bcc241467a17e5c6d5a4f160bfdc",
+    "parts/controls": "34f6eedc5626ce4654f112556d0bd2d5181a5fe158203ce393f2a5a3647df1b5"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "browser-ai",
+      "chosen": false
+    },
+    {
+      "name": "ai-services",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "626f5c96-2a42-4526-ae25-8708d4a010b5",
+    "dispatch_id": "720589d2-2c2f-48df-8aeb-e2013c61942b",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "fd7048f33f8773f7db3b045bc86d0d22f3fdae117b1b2c67efb90f8b49228e14",
+  "hashes": {
+    "made": [
+      "42bee238a5b3f2564111bce9e868b876f6c9d049c9e23078dc49c1f3214b73a3",
+      "fd7048f33f8773f7db3b045bc86d0d22f3fdae117b1b2c67efb90f8b49228e14"
+    ],
+    "from": [
+      "e89a9effe723325d02860d3d96cefde6495687538e240ff4b0b48cb8e1d10ae9",
+      "7b64b04ee71c117e4ca5b9a95f6ea75877f3222dbb33c28ab224d5fdf038e2ea"
+    ]
+  },
+  "was_in_use": "2026-12-28T01:39:03.649Z"
+}

@@ -1,0 +1,95 @@
+{
+  "number": 189,
+  "kind": "build",
+  "part": "settings",
+  "pages": [
+    "harbour-os/settings.md",
+    "harbour-os/settings/github.md",
+    "harbour-os/settings/sites.md",
+    "harbour-os/settings/ais.md",
+    "harbour-os/settings/workspaces.md"
+  ],
+  "lines": 5,
+  "again": 5,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-28T19:11:17.198Z",
+  "ended": "2026-12-28T19:18:15.312Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.61,
+  "dollars": 12,
+  "minutes": 90,
+  "in_use": true,
+  "from": 123,
+  "changed": [
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "Then it shows whose account it is, **Your projects**, which leads to [their list](../apps.md#your-projects) in the Store, and **Choose others**, which goes back to GitHub's page. When the person is back in this tab, whoever closed the other window, the list shows what is chosen now."
+    },
+    {
+      "page": "harbour-os/settings/ais.md",
+      "line": "One place that shows every AI there could be on this computer, and whether it can be used right now. It is a heading in Settings, and the Assistant and the Store lead to it."
+    },
+    {
+      "page": "harbour-os/settings/ais.md",
+      "line": "The [small one](../controls/assistant.md#the-small-one-in-this-browser) in this browser: using the desktop, one or two steps at a time"
+    },
+    {
+      "page": "harbour-os/settings/ais.md",
+      "line": "**The Assistant's AI:** which service, which model and which key, in the same form as in the [Assistant](../controls/assistant.md)'s own window, and how many actions one request may take. A key is tried before it is kept, and can be removed."
+    },
+    {
+      "page": "harbour-os/settings/workspaces.md",
+      "line": "**New** asks for a name and opens it. It starts as on the first visit, but without Welcome."
+    }
+  ],
+  "made_from": {
+    "harbour-os/settings.md": "91b32aeea1e56c922a630dbaea700ae4e8e3f445e7d0a5909cb89334c2710191",
+    "harbour-os/settings/github.md": "72b3228575351b75a537c67d91a0cc3a0374a984871b13743cde40d74d546784",
+    "harbour-os/settings/sites.md": "7ea40a539e55fbe8f20709ab31ebfb00374c471ae505613462ef062d50716e9a",
+    "harbour-os/settings/ais.md": "f1e6c62012f85bb1bb05fd24a7155f181d5d2fd731396972b5d44d863c8ed4c2",
+    "harbour-os/settings/workspaces.md": "a61b0a7aae8b9292e5f9e32f90842446a4d9ec4e2639f4aa5140c8bdff0ea8b0",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "45c02ea858c6ee7132348e776f85188e6347ed2a38a668c8ddbb89de3933a335",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/records": "732d803eb15a35ec5207a49e6c410a56f9369b01b5016b02c8693da8415283cb",
+    "parts/permissions": "16e76e635ad16dfe0b174fd4f98e81d0b063d33ad34d777a7102008f76b7a20a",
+    "parts/desktop": "b87a2e566754edc6be7ab9893fc1200ad6a9680c6d2e6f42276a40f7cebe5501",
+    "parts/files": "29f29b8b186d934fbc95c057471220b7c2c54d12e0e6f524c443f452c35972e3",
+    "parts/apps": "cea3d72af0e6052d633834afbc9d8bfa51ba94e2751de4350682a941f3ead3b6",
+    "parts/assistant": "1807b33a7b118844b3a7d292e4b5865b8f99fa32b920df41e2b051a848ba555e",
+    "parts/outside": "20bac91d1f9a87fa406185b92fa4c9c448e552d7dac9c23a434def6778e488f2",
+    "parts/starting": "598b600ce472f572e01e95d43212a5dc8d620ee933f77320e13794c7e65d6ceb"
+  },
+  "harbour": {
+    "job": "1b0452e1-0af9-4723-a8fa-420cacfa0b52",
+    "dispatch_id": "dc381220-3376-4644-a2eb-4f9b73648a0a",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "c945599b08aea7afda26808ce4a09d8d41a1b093cda02ef30a305a4c2756c6ef",
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "used": [
+    [
+      "2026-12-28T20:18:45.675Z",
+      null
+    ]
+  ]
+}

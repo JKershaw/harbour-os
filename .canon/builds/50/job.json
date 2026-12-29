@@ -1,0 +1,93 @@
+{
+  "number": 50,
+  "kind": "build",
+  "part": "commands",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-26T22:14:49.263Z",
+  "ended": "2026-12-26T22:37:05.121Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.282015,
+  "dollars": 4,
+  "minutes": 30,
+  "from": 48,
+  "changed": [
+    {
+      "page": "harbour-os/commands.md",
+      "line": "The ones we need: `awk`, `base64`, `basename`, `bash` (also as `sh`), `cat`, `curl`, `cut`, `date`, `df`, `diff`, `dirname`, `du`, `file`, `find`, `git`, `grep` (also as `rg`), `gzip`, `head`, `less`, `ls`, `lsof`, `mktemp`, `nohup`, `open` (also as `xdg-open`), `printf`, `readlink`, `realpath`, `sed`, `seq`, `setsid`, `sha256sum`, `sleep`, `sort`, `stat`, `tac`, `tail`, `tar`, `tee`, `test` (also as `[`), `time`, `timeout`, `tmux`, `tr`, `tree`, `uname`, `uniq`, `unzip`, `wc`, `whoami`, `xargs`, `yes`."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "Agents and programs use it to speak to a server, most often to one that runs beside them, and what hands out work to an agent does it with `curl`. So it is a command like the others, which any program can start, and `which` finds it where it is. All of this is firm."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "It fetches one or more addresses and prints what comes, byte for byte. Without a scheme it is `http://`."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "`-X`, `-H`, `-A`, `-e`, `-u`, `-b`, `-d` with `--data-raw`, `--data-binary` and `--data-urlencode`, `--json`, `-G`, `-T` and `-F` say what is sent. `@FILE` and `@-` take it from a file or from the input, for headers too."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "`-o`, `-O`, `-i`, `-I`, `-D`, `-s`, `-S`, `-v`, `-N` and `-w` say what is shown, `-w` with `%{http_code}`, `%{content_type}`, `%{size_download}`, `%{time_total}`, `%{url_effective}`, `%{redirect_url}`, `%{num_redirects}`, `%{header_json}`, `\\n` and `\\t`."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "`-L`, `--max-redirs`, `-f`, `--fail-with-body`, `-m`, `--connect-timeout`, `--retry`, `--retry-delay`, `--compressed`, `-q` and `-V` do what they do in the original, and short options may stand together, as in `-fsSL`."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "`--unix-socket PATH` goes through that socket, and the address then only names the host and the path."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "Its exit codes and the words after `curl: (N)` are the original's, among them 3 for an address that makes no sense, 6 for a name that isn't known, 7 for nobody listening, 22 with `-f` for 400 and above, and 28 when the time is up. When the browser doesn't let it reach a site, it ends with 7 and says that this is why."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "What it doesn't know ends with 2 and `curl: option NAME: is unknown`. It never leaves one out without saying so."
+    }
+  ],
+  "made_from": {
+    "harbour-os/commands.md": "250c11b956dd190677bd0ac9a1f49cb292b29a43dc89fe3c71af6d0e7189c92e",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "928b7091ea85d740947783f5a6881f016e7f89e0fa42b6d6adfba63f875eae33",
+    "packs/shell-commands.md": "ce2bf27909071215e0c291d9fa413a35cceaa53589099ac719837a7ed104f18e",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/programs": "dc2024a33640d27953d9b5e2abbb49e0bf4df25053df58c1320b97836f60657b"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "shell-commands",
+      "chosen": false
+    },
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "hashes": {
+    "made": [
+      "d1668ddc08a70f4a72559225e412d1e821f9ee64ae3bee59c5d6efab6d6e1862",
+      "0b0ac98971f5f40c87d445ed45ae09c959b69f67397d471aa13209a670ba120f"
+    ],
+    "from": [
+      "efca9cde0a78927d62ecb552b7e65afd4d5b65c75e5f66720be2d23ffc44999f",
+      "af3ce0902d786acd8635da62c13250b468cfbb0bc1d8feada60c77bd6803f522"
+    ]
+  },
+  "was_in_use": "2026-12-26T23:25:07.073Z"
+}

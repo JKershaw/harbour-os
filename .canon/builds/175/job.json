@@ -1,0 +1,143 @@
+{
+  "number": 175,
+  "kind": "build",
+  "part": "controls",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T07:41:19.008Z",
+  "ended": "2026-12-28T07:53:30.310Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.30804,
+  "dollars": 20,
+  "minutes": 90,
+  "from": 106,
+  "changed": [
+    {
+      "page": "harbour-os/controls.md",
+      "line": "What changes something is in [Actions](controls/actions.md), with the rules for all of them. What only looks is below."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "`find`: `words`, with `window` to look [in that window](#look): Without a window `{ items }`, what npm's search found, each `{ source, name, version, about, downloads, starts }`, ready for `install`. `starts` is false for a library. With one `{ things, lines }`"
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "`read_terminal`: `program`, `what`: `screen` or `all`, `last`: a number of lines: `{ text }`, without colour codes"
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "`space` is the part of the desktop that can be seen beside the dock, the bars and the keyboard: `{ x, y, width, height, zoom }`, in the same measure as `arrange`. Notices, and the label of whoever uses the desktop, lie over it and don't count. `zoom` is 1 for 100%."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "An AI works in the workspace that it was let into. [Permissions](permissions.md#for-the-person-alone) lists what only the person can do, and [Records](things/records.md) which fields only the person changes, such as whether an app starts again after a crash and where it hands out files. These are the exceptions to the rule that the actions can do everything a click can."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "It tells the desktop what would otherwise never leave the page: that it has loaded and what its title is, that it was clicked, so that the window comes to the front, that somebody is using it, at most once a second, that Ctrl+K or Ctrl+wheel was used, that it wants to go to a port on `localhost`, and that somebody [downloads a file](apps/handing-out.md)."
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`open`: `app`, with `args` to add and `new`: true for another one; or `screen`, with `about`; or `port`, for a page that is being served: `{ window, program, was_open }`. An app that lacks a [setting it needs](../apps.md#what-an-app-can-say-about-itself) opens on its settings in the Store, and then `program` is `null`"
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`change`: `app`, `settings`, `extraArgs`; or `look`: `light`, `dark` or `system`: `{ restart }`: the programs that need starting again"
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "**`run`** opens a terminal that runs this and then ends, so its exit code is the command's. A line that ended well in the time it was given has said everything, so its window makes room: the next `run` by the same AI or script opens in its place."
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "**`install`** waits for the person if they have to be asked first. When the time runs out it answers `waiting`, with the question, or `timed_out`, and the installing goes on. Asking for the same source again carries on waiting. After a \"Not now\" it answers `not_allowed`."
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "An `id` is text. `window`, `program`, `app` and `question` in an input or an answer are such an `id`, and so are `stopped` and what is in `restart`, except where it says \"record\". The `question` that comes with `waiting` is the whole record, so that whoever asked can say what is being asked."
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "For `wait`, `page` means that the page has loaded, and `text` includes what was printed before the question was asked. If the program ends first, the answer comes at once."
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "No action reads or sets a secret. In whatever an answer holds, a secret is covered up, also where a narrow terminal cuts it in two, except in a file that the person reads. `wait` for a text that is a secret, or a piece of one, says no, whether it was printed or not. A program that has a secret and prints it changed or in pieces can't be kept from that."
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`timed_out`: The time ran out. What was begun goes on, unless the message says that nothing was done"
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "No two buttons that do different things have the same name for a screen reader. A window's buttons name their window: \"Close Store\", \"Minimise Notes\". Two buttons for the same app name what they belong to: \"Open Canon\", and \"Open the project Bakery in Canon\". A question's have its first sentence: \"Allow: Install Marp from npm?\""
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "What is written on a button comes first in its name: \"Start again: Terminal\", \"Delete it: Garden\", \"Esc: Terminal 2\". One with only a picture has the words of the line above, such as \"Close Store\". So somebody who speaks to their computer can say what they read."
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "What changed after a press is said in a line that screen readers hear."
+    }
+  ],
+  "made_from": {
+    "harbour-os/controls.md": "1ced4b763cee927e481c1e0cc11751eeefd6ea87fcaf3ea83797e921a8c0c389",
+    "harbour-os/controls/actions.md": "b28db2608395c854b3295d7dd7adf74f4239ab213fa778eca053e4dc4dc39e71",
+    "harbour-os/controls/arriving.md": "73e8b9359f09b8de9a3bd7960b83a03ca32810befb87767aa6228adc3e0fe1c9",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "45c02ea858c6ee7132348e776f85188e6347ed2a38a668c8ddbb89de3933a335",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/records": "30eba771048d096a7d2c93c6cc95a510c7d589c8edb023d608db095be315a1ba",
+    "parts/settings": "5f0f7a465ca0271906eb9854b01decbb49031202b21ec75190254e8c36b16447",
+    "parts/desktop": "4f78a6ace3ea2f197a7ff8dd6ae19097f35499d858aa4379e5cf22128d610ba9",
+    "parts/permissions": "5c8c80d0ba0fd450c28b28922826d2067d022ffdf266861b70d6ee9eb962f264",
+    "parts/apps": "d8d9e916f16d34af90742eed124bfa00e26406996e8391d3b6d51952282ed6da",
+    "parts/assistant": "aa494028b1d2ec541de66afcb0fb769115c05ce0eba2925716c263bd68c49054",
+    "parts/outside": "8c963e64d6c7d593ef3c217f9714fd34560f1e1998065eea1ebd7587fedfb901"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "800c63b8-1902-4451-bf6a-a7bd03482231",
+    "dispatch_id": "36ddfca1-fbe4-4f5d-98be-247dd4c6d8ef",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "39cbacbb8745660fc026d1ef2d555e35c652c6610379506f13d211eda99de0e1",
+  "hashes": {
+    "made": [
+      "bec0cec81f317623fe9e545558d857a79b6b3fceaaffec8149b3398feca0d31d",
+      "39cbacbb8745660fc026d1ef2d555e35c652c6610379506f13d211eda99de0e1"
+    ],
+    "from": [
+      "222c91fd777dd2b6bd665113aed3a6d71f57e00b83227570477c8cd091176d2d",
+      "63c30d0f35698032798b5a5d0e15370d7f1d970fdab289573127290835c377e7"
+    ]
+  },
+  "extra": true,
+  "was_in_use": "2026-12-28T20:18:45.675Z",
+  "used": [
+    [
+      "2026-12-28T07:53:30.310Z",
+      "2026-12-28T20:18:45.675Z"
+    ]
+  ]
+}

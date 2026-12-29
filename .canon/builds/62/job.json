@@ -1,0 +1,71 @@
+{
+  "number": 62,
+  "kind": "build",
+  "part": "starting",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T12:01:09.074Z",
+  "ended": "2026-12-27T12:10:54.453Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.154571,
+  "dollars": 12,
+  "minutes": 60,
+  "from": 55,
+  "changed": [
+    {
+      "page": "harbour-os/starting.md",
+      "line": "It is switched on by naming the hosts in `RELAY`, separated by commas: `RELAY=platform.claude.com,api.anthropic.com`. For anybody who opens the page it connects to these and to nothing else, always on port 443. Without `RELAY`, or with an empty one, nothing is connected and no word is given. When it's on, it also goes to every host that the apps on [our own list](apps.md#our-own-list) name as one that refuses web pages, so that a new app brings its sites along and nobody has to change the server. Only services where everybody needs an account or a key of their own belong there."
+    },
+    {
+      "page": "harbour-os/starting.md",
+      "line": "`POST /relay/word` gives `{ word, ends, owner }` to our own page, `owner` being `true` if that word is good for every host, and 403 to any other. Only with such a word does the relay open a connection. It is good for a day, and after a restart of the server the old ones aren't good any more, and the page gets a new one by itself. No program needs it, so none can find it. Only which hosts there are stands in `/home/me/.harbour-os/relay.json`, as `{ hosts }`, so that an error can say what is missing."
+    },
+    {
+      "page": "harbour-os/starting.md",
+      "line": "`TEST_RELAY=HOST=127.0.0.1:PORT`, separated by commas, puts other places behind the hosts, for trying it out. `TEST_GITHUB=ADDRESS` does the same for GitHub. The server refuses to start with either of them when `NODE_ENV` is `production`."
+    }
+  ],
+  "made_from": {
+    "harbour-os/starting.md": "6d6e7de24e43df1384c90fb07fd8ba35db0606be23ec55227b0809df240fe7fc",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "d17ab1f16ac60b37bd3307c8e1b48c7d77077140da9cb27382aa2d831623d051",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/settings": "2b89c57ff21fbb516d7c6dfe31bee7919881b42dd78d34a46e61f04112858b08",
+    "parts/apps": "bc58d9fa20844b8123d45f46f186865dcadc6b13db36ae7b77fbd6a7b3a0b76a",
+    "parts/runtime": "8d27ba79c1642d6bed2cba987ce2a0ec04ba2961e9736706eae916d0fc0b3b0c",
+    "packs/github-sign-in.md": "5959ef9759f1437ab0e5bfe88849ebec595c050122634328a920930cd020da1d"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "github-sign-in",
+      "chosen": true
+    }
+  ],
+  "hashes": {
+    "made": [
+      "ad42923ed834e19ceee2ae4e47eb1d1ef04a2315de1295c0d4431a1df368463e",
+      "1def42701b9738df206968ac6371af19457cb8735b0f61ad5c55f201648bb021"
+    ],
+    "from": [
+      "0b3352b290df2b7843f094681793a0d9aa7d776c84c8c6aa9fda617be3277327",
+      "75638b1f323b0f4d2870ee0bcf4e66c377cb362897914728b329d9e7c2556def"
+    ]
+  },
+  "was_in_use": "2026-12-27T23:37:02.064Z"
+}

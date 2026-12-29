@@ -1,0 +1,69 @@
+{
+  "number": 188,
+  "kind": "build",
+  "part": "notes",
+  "pages": [
+    "harbour-os/apps/notes.md"
+  ],
+  "lines": 2,
+  "again": 2,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-28T19:11:17.198Z",
+  "ended": "2026-12-28T19:30:49.691Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.42,
+  "dollars": 12,
+  "minutes": 90,
+  "in_use": true,
+  "from": 172,
+  "changed": [
+    {
+      "page": "harbour-os/apps/notes.md",
+      "line": "What you write saves itself, and a small word says so. The first letter after a pause is saved at once, and what follows at the latest a second after the last letter. The word says \"Saving\" from the first letter on, so nobody is told that something is safe when it isn't yet. If it can't be saved, the word says \"Not saved\" and why, and it is tried again every second. There is no button for it. Going away, closing the window or reloading never loses a letter that was there a second before, as long as it could be saved."
+    },
+    {
+      "page": "harbour-os/apps/notes.md",
+      "line": "Ctrl or Cmd+Z undoes and Ctrl or Cmd+Shift+Z redoes, wherever the focus is in Notes while the note is shown, except in the field that finds words, which keeps its own."
+    }
+  ],
+  "made_from": {
+    "harbour-os/apps/notes.md": "ef3fb4e608cdbad083f3cad0ef66e95149daf24f880b3a71a61a83af2d7a3be1",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "45c02ea858c6ee7132348e776f85188e6347ed2a38a668c8ddbb89de3933a335",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/desktop": "b87a2e566754edc6be7ab9893fc1200ad6a9680c6d2e6f42276a40f7cebe5501",
+    "parts/apps": "cea3d72af0e6052d633834afbc9d8bfa51ba94e2751de4350682a941f3ead3b6"
+  },
+  "harbour": {
+    "job": "051aa61e-d32a-4900-b699-beebe822d428",
+    "dispatch_id": "0bc04cda-3d06-4f5e-b677-f31635fe79b5",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "733b8531f37b17984d0bb286cb265fe6ba4e9b2efe49b8182ad2d8f2c8464bcc",
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "used": [
+    [
+      "2026-12-28T20:18:45.675Z",
+      null
+    ]
+  ]
+}

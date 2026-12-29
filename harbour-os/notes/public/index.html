@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="color-scheme" content="light dark">
+<title>Notes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="notes-app" id="app" data-view="note">
+  <aside class="notes-side" aria-label="All notes">
+    <div class="notes-top">
+      <button type="button" id="new" class="primary">New note</button>
+      <input type="search" id="find" placeholder="Find in all notes" aria-label="Find in all notes" autocomplete="off">
+    </div>
+    <ul class="notes-list" id="list"></ul>
+    <p class="notes-empty muted" id="none" hidden></p>
+  </aside>
+  <main class="notes-main">
+    <div class="notes-tools" role="toolbar" aria-label="Note">
+      <button type="button" id="back" class="notes-back" aria-label="Back to all notes" title="All notes">←</button>
+      <button type="button" id="list-it" title="Turn the line, or the chosen lines, into lines with a box, and back. Ctrl+Enter ticks a box.">List</button>
+      <button type="button" id="clear-ticked" hidden>Take away the ticked ones</button>
+      <span class="notes-count muted" id="count" aria-live="polite"></span>
+      <span class="notes-spacer"></span>
+      <span class="notes-saved muted" id="saved" role="status" aria-live="polite"></span>
+      <button type="button" id="download">Download</button>
+      <button type="button" id="delete">Delete</button>
+    </div>
+    <div class="notes-bar" id="bar" role="status" aria-live="polite" hidden><span id="bar-text"></span><button type="button" id="bar-do"></button></div>
+    <div class="notes-editor" id="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Note. The first line is its title." spellcheck="true"></div>
+  </main>
+</div>
+<script src="history.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+{
+  "number": 91,
+  "kind": "build",
+  "part": "runtime",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-27T23:39:01.756Z",
+  "ended": "2026-12-27T23:44:57.375Z",
+  "state": "done",
+  "why": null,
+  "cost": 0.946223,
+  "dollars": 5.08,
+  "minutes": 90,
+  "from": 72,
+  "changed": [
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "`save({ apart })` and `restore({ pieces, apart })`: The whole home folder as `Blob`s, and back again, [as below](#saving)"
+    },
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "Every program gets `HOME`, and the environment that [What the desktop does for the commands](commands/desktop.md#at-the-start) lists. Until the commands are in place, it works without them, and it looks at each `run` whether they are."
+    },
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "What `list` doesn't tell, such as sizes, days, links and what may be run, a part finds out with a small program of its own."
+    },
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "What any program sends to one of [the sites](settings/sites.md) that may be reached through [our server](starting/relay.md) goes through the relay."
+    },
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "The runtime gets the list of them, and the page's side of the relay as its `module`, when it starts, as Node in a tab's page about its network says: `relay: { hosts, module, answer, refused }`. If the list isn't there after 2 seconds, it starts without one."
+    },
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "`save` gives `{ pieces, apart }`. `pieces` is a list of `Blob`s with everything but the folders that `apart` names, and the `apart` that comes back is a list of `{ folder, pieces }`, one for each of them that is there. So one save serves both, somebody's own work alone and all of it."
+    },
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "Folders are named with full paths, as everywhere here. Node in a tab gets them as it [wants them](https://github.com/JKershaw/node-in-a-tab/blob/main/canon/node-in-a-tab/files.md#keeping-them), below the home folder. A folder that can't be left out is an error and never ignored, because then somebody's work could seem saved and not be."
+    },
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "Each piece in which nothing changed is the very same object as last time, so that whoever keeps them only has to write the others."
+    },
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "`restore` takes what `save` gave, in any form that a browser can keep, and any of `apart` can be missing. It leaves alone what is there already under other names. What earlier versions of Harbour OS saved is a list of pieces without `apart`, and comes back too."
+    },
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "It answers `{ older: true }` if it was saved while WebContainers were the runtime."
+    },
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "Links and the \"may be run\" marks survive. `.harbour-os` isn't in it."
+    },
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "`figures()` gives a promise of `{ memory, most, programs }`: how much memory all of it uses and the most it can have, in bytes, each `null` if the browser doesn't tell, and for each process `{ pid, parent, command, since }`."
+    }
+  ],
+  "made_from": {
+    "harbour-os/runtime.md": "268023d336e447833a8272f9f334a133e868bac01cc8b060b02acc31a773a38c",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "cebdc5e64d79f413672a2824e91f474a5c2cea3b835db95bd12a3b62ce8191db",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/programs": "c2f62c0ea7aed04a3a29831a3f2d795b83dcf057ae71787989a7fe63c3beccfb",
+    "parts/commands": "9ba6adab0437f11390ba97cbaf0de03f9b8900a8d1120c32e697a4eb42366708",
+    "parts/settings": "b10de67e504fdcecb51141341f36d93f4e1da6be954ca4f5cd4f85cbd96b5470",
+    "parts/starting": "b0fd1b52ec1c7f2249de0da6ed8c47f45c964bd497974de8f077ce05694095d4"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "89a2b18d-672d-4874-99a4-3b3eb0eab242",
+    "dispatch_id": "6375078a-2554-4e0d-ae3d-897d62d3e375",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "8ce16af67730d851863f74ca9fd000c49a335c11d2d20f5f58951a8f87f0869e",
+  "hashes": {
+    "made": [
+      "d4548508d725e1ea6b95084d7dbefc749bab11a35fe5d64ffa5634d491a0ae40",
+      "8ce16af67730d851863f74ca9fd000c49a335c11d2d20f5f58951a8f87f0869e"
+    ],
+    "from": [
+      "1b223c191cd0e91da87185f897f79ba88afc1e2b3874a9e5e217e51a08918d9f",
+      "6ee56b11c778a9c050798ce102001d597af0b65015be511c8ad72ed1a9389766"
+    ]
+  },
+  "was_in_use": "2026-12-28T01:32:37.757Z"
+}

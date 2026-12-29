@@ -1,0 +1,362 @@
+{
+  "number": 90,
+  "kind": "build",
+  "part": "desktop",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-27T23:39:00.609Z",
+  "ended": "2026-12-27T23:55:08.390Z",
+  "state": "done",
+  "why": null,
+  "cost": 3.146714,
+  "dollars": 20,
+  "minutes": 90,
+  "from": 74,
+  "changed": [
+    {
+      "page": "harbour-os/desktop.md",
+      "line": "The surface has no edges. Its point 0,0 is the top left corner of the first view."
+    },
+    {
+      "page": "harbour-os/desktop.md",
+      "line": "Drag the empty background to move around it, or turn the wheel there, or drag anywhere outside a page with the middle mouse button."
+    },
+    {
+      "page": "harbour-os/desktop.md",
+      "line": "Hold Ctrl and turn the wheel, or pinch, to zoom between 25% and 300%. Everything zooms around the pointer. The figure in the [dock](desktop/around.md) shows the zoom, and pressing it goes back to 100%."
+    },
+    {
+      "page": "harbour-os/desktop.md",
+      "line": "[Activity](desktop/activity.md): what is running now, and what has happened."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "**Automatic** goes by two things: whether the main way of pointing is a finger (`pointer: coarse`), and how wide and high the tab is."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "The apps stand in a grid, with their name under them, in the order of the [app list](dock.md#the-app-list): first the apps, and then the screens. If they don't all fit, the grid moves up and down."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "There are four in a row on a phone held upright, six on one held sideways or on a tablet held upright, and eight on a tablet held sideways. The icons are 60px, and what a finger can press is the whole field with the name."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "Pressing an app opens it, or goes back to it if it is open."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "If several of its programs are open, it shows them to choose from, with their titles and **New**. That is how several terminals are told apart, and Terminal shows them as soon as there is one."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "Holding a finger on an app offers what can be done with [an app](../apps.md#what-can-be-done-with-an-app). A window that belongs to no app in the grid, such as one that [a program opened](../programs/opens-another.md), stands after the apps under **Also open**, with its title."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "**Open** shows all the open windows as cards, the one used last first and in sight, wherever the row was left before, each with its title and a picture or, if there is none, its icon. It takes the place of Show all."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "Pressing a card goes to it. Its cross closes it, and so does pushing the card up. After the last one the home screen is there."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "**Back.** The browser's own way back, which on many phones is a push from the edge of the screen, goes one step back here: from a menu to what it stood over, from Open or an app to the home screen. On the home screen with nothing open over it, it does what it does on every site."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "Every step forward is one entry in the browser's history. A page in a window can add steps of its own there. Then Back goes back inside that page first, as on any site, and after that here."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "Notices, crashes and questions behave as [Telling you things](telling.md) says, and stand above the bar. A question about a program that isn't in front names it, and leads there. If both are there, the notices stand above the question, and neither covers the other."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "While the phone's keyboard is up they stand at the top, right under the title bar, so that they never lie over the line that is being typed."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "The notice that a script is using the desktop stands in the bar, before the saved state, so that it never covers anything. Pressing it says it in full, with **Stop it**."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "On a phone it only names who it is, and the saved state is only its dot meanwhile, which a screen reader still hears in words. While the keyboard is up there is no bar, and the teal outline tells it."
+    },
+    {
+      "page": "harbour-os/desktop/around.md",
+      "line": "**Show all** is for looking. It moves and zooms the desktop until every window that isn't minimised is in view, with 40px to spare, and never larger than 100%. If any of them covers another, they move apart for as long as this lasts, so that each can be seen whole."
+    },
+    {
+      "page": "harbour-os/desktop/around.md",
+      "line": "Meanwhile the button is lit. Pressing it again, or Escape, goes back to where one was before. Pressing a window goes to that one, and its cross closes it, also with a finger."
+    },
+    {
+      "page": "harbour-os/desktop/around.md",
+      "line": "Either way every window is where it stood, because nothing was really moved, and nothing about it is saved."
+    },
+    {
+      "page": "harbour-os/desktop/around.md",
+      "line": "**Tidy up** puts the windows side by side in rows, so that none covers another. Each keeps its size, and they stay in the order in which they stood, from the left to the right and from the top down. Then it shows them all."
+    },
+    {
+      "page": "harbour-os/desktop/around.md",
+      "line": "A notice says so and offers **Put them back**. Until somebody moves a window or opens one, the button in the dock is lit and does the same. Then the same window is in front as before."
+    },
+    {
+      "page": "harbour-os/desktop/around.md",
+      "line": "**Halves.** Dragging a window by its title bar until the pointer is at the left or right edge of the tab makes it fill that half of the space above the dock, and at the top edge it maximises it. A pale outline shows where it will go before it is let go."
+    },
+    {
+      "page": "harbour-os/desktop/around.md",
+      "line": "Dragging it away again gives it its old size back. The first time that somebody moves a window, a notice says once that it can be dragged to an edge."
+    },
+    {
+      "page": "harbour-os/desktop/look.md",
+      "line": "Every colour, corner and shadow below has one name in one list. Using a name that isn't in the list stops the build."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "A page that comes up when somebody has gone on to something else stays behind."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "It opens in the part of the desktop that the person can see, as near to its middle as there is room without covering another window. If there is no such room, it opens in the middle."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "An extra page opens beside its program's main window, without covering it if there is room. The desktop may slide a little to make both fit, and the extra page may be narrower than usual, down to 480px. That is enough on a laptop that is 1280 wide."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "If a new window of any kind would cover 60% or more of another one, that one slides 30px away, upward and to a side that isn't always the same, or another way if there's no room. So an edge stays visible, like papers on a table."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "The [Assistant](../controls/assistant.md)'s window stands at the right, and nothing opens over it as long as the tab is at least 900px wide. The part next to it is then the part that can be seen, for everything that opens."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "Two windows that don't fit there side by side lie over each other instead, with the title bar of the lower one in sight. The person can still put any window anywhere."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "The browser tab's title is the front window's title, then the workspace's name if there are several, then \"Harbour OS\", with dots between them: \"Notes · Garden · Harbour OS\"."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "**Smaller**, the size as a figure, and **Larger** stand behind the three dots of the title bar on a phone and a tablet. In the view called Desktop they are in the menu that a press with the right button on the title bar opens."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "In every view they are in the [command list](dock.md#the-command-list), for the window in front. Pressing the figure goes back to where it started."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "**As on a computer**, in the same place, is for pages on a phone or a tablet. The page is laid out as if its window were 1280 wide, and shown small enough to fit. Pressing it again goes back."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "**Larger** then brings it closer without laying it out again, and one finger moves it. Two fingers on a page go on doing what [the table](touch.md) says."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "A page is never taken out of the document or moved inside it, because that reloads it and loses the person's work. The order of windows is a number, not their order in the document."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "Minimised windows are hidden, not removed, and with `display: none`, because that is how the page inside learns that nobody sees it and stops drawing."
+    },
+    {
+      "page": "harbour-os/desktop/dock.md",
+      "line": "Choosing a tile brings its window to the front and into view, wherever it was. If a program has several, it is the one used last."
+    },
+    {
+      "page": "harbour-os/desktop/dock.md",
+      "line": "If that one is in front already, choosing the tile goes on to its next window, and a program with only one is turned over, from its page to its terminal and back."
+    },
+    {
+      "page": "harbour-os/desktop/dock.md",
+      "line": "A crashed program's tile does the same. It doesn't restart anything."
+    },
+    {
+      "page": "harbour-os/desktop/dock.md",
+      "line": "It finds open windows, pages being served, and files, by their names."
+    },
+    {
+      "page": "harbour-os/desktop/terminal.md",
+      "line": "It shows what the program has printed since it started, as much as is [kept](../things/records.md#a-programs-record), including before the window was opened or while it was hidden."
+    },
+    {
+      "page": "harbour-os/desktop/terminal.md",
+      "line": "The person's typing and an AI's typing go to the program through the same place, in the order in which they arrive there. Several lines at once, typed by an AI or pasted, reach a shell that is waiting for a command one by one, each after the one before has ended. Any other program gets them all at once, as a paste."
+    },
+    {
+      "page": "harbour-os/desktop/terminal.md",
+      "line": "Nothing that is typed is ever lost or mixed up, however quickly it follows an Enter."
+    },
+    {
+      "page": "harbour-os/desktop/terminal.md",
+      "line": "A link that runs on to the next line because the terminal is narrow is still one link. A link to `localhost` opens the window with that page. Any other link opens a new browser tab when somebody presses it."
+    },
+    {
+      "page": "harbour-os/desktop/terminal.md",
+      "line": "**What stands in the field of a phone's keyboard is what the program has.** Such a keyboard changes what it has typed already: it corrects a word, puts another one in its place, or takes one up again. By itself xterm.js then sends the whole line once more, and again with each letter after it. It was seen on the owner's phone when `youre` became `you're`."
+    },
+    {
+      "page": "harbour-os/desktop/terminal.md",
+      "line": "When the program ends, a line drawn by the window, and not printed into the terminal, says so: \"Finished\", \"Finished (code 1)\" for a line whose code whoever asked for it has been told, \"Stopped\", or \"Crashed (code 1)\", with a **Start again** button."
+    },
+    {
+      "page": "harbour-os/desktop/touch.md",
+      "line": "The home screen's grid: `pan-y`"
+    },
+    {
+      "page": "harbour-os/desktop/touch.md",
+      "line": "The row of cards in **Open**: `pan-x`, and pushing a card up closes it"
+    },
+    {
+      "page": "harbour-os/desktop/touch.md",
+      "line": "The line between two apps: `none`"
+    },
+    {
+      "page": "harbour-os/desktop/touch.md",
+      "line": "A page in a window: what the page says. One finger is the page's, and so are two"
+    },
+    {
+      "page": "harbour-os/desktop/telling.md",
+      "line": "**Notices** appear at the top right, 360px wide, one under the other. A notice that only informs goes away after 8 seconds. One about a failure, or with a button, stays until it is dismissed, or until all that it is about has been closed."
+    },
+    {
+      "page": "harbour-os/desktop/telling.md",
+      "line": "The one that offers to open an app that has just been installed goes once the app is open, in whatever way, so that it never lies over it, and also when the app is uninstalled again."
+    },
+    {
+      "page": "harbour-os/desktop/telling.md",
+      "line": "One that [starts again by itself](../programs.md#by-itself-again) is told only after the third time."
+    },
+    {
+      "page": "harbour-os/desktop/telling.md",
+      "line": "**A question** shows in the window it is about, over the terminal, and as an amber dot in the dock. If it isn't about a window, it shows as a panel. It names who is asking and what for in one sentence, with **Allow** and **Not now**, or **Connect GitHub** where that comes first."
+    },
+    {
+      "page": "harbour-os/desktop/telling.md",
+      "line": "What has happened can be read later in [Activity](activity.md)."
+    },
+    {
+      "page": "harbour-os/desktop/telling.md",
+      "line": "While an AI or a script is using the desktop, and for 5 seconds after, a small label at the top says who it is, with **Stop it**, and the window it is using has a teal outline."
+    },
+    {
+      "page": "harbour-os/desktop/activity.md",
+      "line": "A screen that says what is running now and what has happened, in this order. It is where one looks when the computer is slow, or when something didn't work."
+    },
+    {
+      "page": "harbour-os/desktop/activity.md",
+      "line": "A row for each program that hasn't ended: its icon and title, how it stands, since when, the ports that it serves, and how many processes are under it. Opening the row lists those, each with its command and its number."
+    },
+    {
+      "page": "harbour-os/desktop/activity.md",
+      "line": "Each row has **Go to it**, **Start again** and **Stop**. Above the list stand **Stop all** and **Start all again**. Both ask first and say how many programs that is."
+    },
+    {
+      "page": "harbour-os/desktop/activity.md",
+      "line": "Above the list stand three figures: how large the workspace is, how much memory the runtime uses, and how many ports are open. A figure that the browser doesn't give isn't shown, and nothing is estimated."
+    },
+    {
+      "page": "harbour-os/desktop/activity.md",
+      "line": "When the memory has nearly reached what a tab can have, the figure is amber and says so, and which program came last."
+    },
+    {
+      "page": "harbour-os/desktop/activity.md",
+      "line": "It is brought up to date once every 2 seconds, and only while somebody can see it."
+    },
+    {
+      "page": "harbour-os/desktop/activity.md",
+      "line": "The newest is first. It is kept with the workspace, the newest 500 lines."
+    },
+    {
+      "page": "harbour-os/desktop/activity.md",
+      "line": "It can be filtered: programs that started and ended, errors inside pages, installs, questions and answers, requests that a site refused, files that an app handed out, and actions by an AI."
+    },
+    {
+      "page": "harbour-os/desktop/activity.md",
+      "line": "An error that comes again and again is one line with a number."
+    },
+    {
+      "page": "harbour-os/desktop/activity.md",
+      "line": "A program that was started with `run` is called by its line, `node server.js`, and not \"Terminal\"."
+    },
+    {
+      "page": "harbour-os/desktop/activity.md",
+      "line": "**A request that didn't get through** is a line that names the program, the site and what happened, in words that somebody understands who has never heard of it: \"Kimi Code couldn't reach `api.example.com`. That site refuses web pages.\" If the site isn't there at all, it says that instead."
+    },
+    {
+      "page": "harbour-os/desktop/activity.md",
+      "line": "If there is something one can do, it stands in the same line as a button: **Allow it through our server**, or **Look at the sites**, which leads to [Settings](../settings/sites.md)."
+    },
+    {
+      "page": "harbour-os/desktop/activity.md",
+      "line": "What the site itself answered, such as a wrong password, isn't one of these. Nothing of what was sent is shown, and of the address only the name of the site."
+    }
+  ],
+  "made_from": {
+    "harbour-os/desktop.md": "322290ce20d59f6592f2982217714bd1f2948b7c55d4de751e8f4d54e20ff5b2",
+    "harbour-os/desktop/views.md": "1ea09edcb525d06ec0bee4e13be8f0fbe242261e038c9d235b8f0e726d8463c0",
+    "harbour-os/desktop/around.md": "61ceb6e328d126b77b04a8845480779e78be15c67f4e27cbf2e073066ffb3885",
+    "harbour-os/desktop/look.md": "b6322cabb481b38d58a0c30e8c21fd4365c032d2cf6c344e5c2205eef6317c31",
+    "harbour-os/desktop/windows.md": "eb20d613a6e8b45c208903bf9951ba9593ef8d4c269646b1acad84a4e1fb4839",
+    "harbour-os/desktop/dock.md": "20d8986bd1d4170ac3dd5930ceb5e79922812686d417536fccd3d8199e5096e4",
+    "harbour-os/desktop/terminal.md": "7c0598f2cd2b285876d1696894d1db5fe83b1c00d1c9601eee3d33d3a5cf42a8",
+    "harbour-os/desktop/touch.md": "25e17b4810007990b79a49c5e007ff70d223ee026a072ce692b5c1836144af13",
+    "harbour-os/desktop/telling.md": "095679f440c84d161737874a77392ffee56a1eb7264800865749e82d8af13166",
+    "harbour-os/desktop/activity.md": "538c8c92e1671176eaf2adc66f13de2a1afd57d5f9bb72e1aabe11b63b4e76ff",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "cebdc5e64d79f413672a2824e91f474a5c2cea3b835db95bd12a3b62ce8191db",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/controls": "29125aabe2c9cefb3b9f0be849cf333c422f6d9634daf05f97356cf2151b9576",
+    "parts/settings": "b10de67e504fdcecb51141341f36d93f4e1da6be954ca4f5cd4f85cbd96b5470",
+    "parts/apps": "427df0e2912ff5c24814a7bfaead0a31fe8529ab428c297b41fb7eede87885fc",
+    "parts/programs": "c2f62c0ea7aed04a3a29831a3f2d795b83dcf057ae71787989a7fe63c3beccfb",
+    "parts/assistant": "e89a9effe723325d02860d3d96cefde6495687538e240ff4b0b48cb8e1d10ae9",
+    "parts/records": "c0bc687269d02c3623972023d208e86e17daf6aa124e51e8ff6cc5cb1937f160"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "93221af4-75f2-4df9-b67a-bfd88ac3be06",
+    "dispatch_id": "23053cdf-4e42-4896-a08b-70db7b2573b8",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "2327ae9e7a5a1c5c79b83ab2c3972b81d9f5319a2fa8ca3674b29ab5ca6be0d1",
+  "hashes": {
+    "made": [
+      "ec682f2b61dede6cbf327c3fef88821f541930ea323335835615d933eb4d24a5",
+      "2327ae9e7a5a1c5c79b83ab2c3972b81d9f5319a2fa8ca3674b29ab5ca6be0d1"
+    ],
+    "from": [
+      "6bcc6440de9082e219b1cd2d472260017a1db14672a1375e5d3e30b1582aee9c",
+      "1012595c1592deeb95f18d05d66fd1ec079a0376d331ee683f7579b461abb50d"
+    ]
+  },
+  "was_in_use": "2026-12-28T01:39:53.836Z"
+}

@@ -1,0 +1,108 @@
+{
+  "number": 52,
+  "kind": "build",
+  "part": "commands",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-26T22:40:03.542Z",
+  "ended": "2026-12-26T22:56:38.489Z",
+  "state": "stopped",
+  "why": "Somebody stopped it.",
+  "cost": null,
+  "dollars": 6,
+  "minutes": 45,
+  "from": 50,
+  "changed": [
+    {
+      "page": "harbour-os/commands.md",
+      "line": "The ones we need: `awk`, `base64`, `basename`, `bash` (also as `sh`), `cat`, `cmp`, `curl`, `cut`, `date`, `df`, `diff`, `dirname`, `du`, `file`, `find`, `fmt`, `free`, `git`, `grep` (also as `rg`), `gzip`, `head`, `id`, `less`, `ls`, `lsof`, `mktemp`, `nohup`, `nproc`, `open` (also as `xdg-open`), `patch`, `pgrep` (also as `pkill`), `printf`, `readlink`, `realpath`, `sed`, `seq`, `setsid`, `sha256sum`, `shuf`, `sleep`, `sort`, `stat`, `tac`, `tail`, `tar`, `tee`, `test` (also as `[`), `time`, `timeout`, `tmux`, `tr`, `tree`, `truncate`, `tty`, `uname`, `uniq`, `unzip`, `uuidgen`, `wc`, `wget`, `whoami`, `xargs`, `xxd`, `yes`, `zip`."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "**`open`** hands a link to the runtime's own `xdg-open`, and so it arrives at the runtime's `onLink`. For a file it asks the desktop, in the way that `tmux` does: `{ do: \"open\", line, folder, title, front: true }` for a window that comes to the front, as one does that a person opens, and `{ do: \"show\", path }` for the Files screen at that file or folder, answered with `{ ok: true }` once it is there."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "`open` shows what somebody names, as on a computer with a screen. Programs use it too, to see whether what was made can be opened. All of this is firm."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "A link opens as described above."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "A web page, which is a file ending in `.html`, `.htm` or `.svg`, opens in a window of its own, with the file's name as its title. A small server of ours shows the folder that the file is in, to this window only, so its pictures, styles and other pages work. It ends when the window is closed."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "Anything else, a folder too, opens in Files."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "It is done, with 0, as soon as the window is there, and prints nothing. It takes several at once."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "If there is no such file, it ends with 2 and says so. Where there is no desktop to ask, it says so after 5 seconds and ends with 1."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "`wget` is there for those who are used to it, and fetches a file in the same way: `-O`, `-q`, `-P`, `-c`, `-T`, `-t`, `--header` and `--post-data`. Without `-O` the file gets its name from the address."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "It does what people and coding agents use every day: `init`, `clone`, `status` (also `--porcelain` and `-s`), `add`, `rm`, `mv`, `commit`, `log`, `show`, `diff` (also `--cached`, `--stat` and `--name-only`), `branch`, `switch`, `checkout`, `restore`, `reset`, `merge`, `tag`, `remote`, `fetch`, `pull`, `push`, `stash`, `config`, `rev-parse`, `ls-files`, `revert`, `cherry-pick`, `apply` (also `--reverse`, `--check` and `--cached`), `clean`, `grep`, `shortlog`, `describe` and `blame`."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "Programs also ask for what lies beneath: `cat-file` with `-e`, `-t`, `-s` and `-p`, `ls-tree` with `-r` and `--name-only`, `rev-list` with `--count`, `merge-base`, `show-ref`, `symbolic-ref`, `for-each-ref` with `--format` and `diff-tree`."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "`log --graph` draws the lines at the side. `log -m` shows a merge once for each parent. `--abbrev=N` and `--no-abbrev` hold wherever a name is shown, in `branch -v` too."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "`revert`, `cherry-pick` and `apply` stop at a conflict as the original does, with the marks in the file, and `--continue` and `--abort` go on from there or back."
+    }
+  ],
+  "made_from": {
+    "harbour-os/commands.md": "710b71c54a88c0db1d23807ad620c968113b92f4cf3da99bc0890b2c1f7ff30c",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "928b7091ea85d740947783f5a6881f016e7f89e0fa42b6d6adfba63f875eae33",
+    "packs/shell-commands.md": "ce2bf27909071215e0c291d9fa413a35cceaa53589099ac719837a7ed104f18e",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/programs": "dc2024a33640d27953d9b5e2abbb49e0bf4df25053df58c1320b97836f60657b"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "shell-commands",
+      "chosen": false
+    },
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "hashes": {
+    "made": [
+      "d1668ddc08a70f4a72559225e412d1e821f9ee64ae3bee59c5d6efab6d6e1862",
+      "0b0ac98971f5f40c87d445ed45ae09c959b69f67397d471aa13209a670ba120f"
+    ],
+    "from": [
+      "d1668ddc08a70f4a72559225e412d1e821f9ee64ae3bee59c5d6efab6d6e1862",
+      "0b0ac98971f5f40c87d445ed45ae09c959b69f67397d471aa13209a670ba120f"
+    ]
+  }
+}

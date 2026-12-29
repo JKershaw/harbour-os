@@ -1,0 +1,60 @@
+{
+  "number": 59,
+  "kind": "build",
+  "part": "programs",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T11:51:10.534Z",
+  "ended": "2026-12-27T12:02:00.369Z",
+  "state": "failed",
+  "why": "Something went wrong in the app: ENOSPC: no space left on device, copyfile '/tmp/canon-worker-nqXjvF/parts/commands/node_modules/typescript/lib/_tsc.js' -> '/tmp/canon-start-xzGpae/commands/node_modules/typescript/lib/_tsc.js'",
+  "cost": 1.282983,
+  "dollars": 3.87,
+  "minutes": 60,
+  "from": 51,
+  "changed": [
+    {
+      "page": "harbour-os/programs.md",
+      "line": "The first page of an app's program goes in its main window, and so does that of a program which `open` started to show a web page. A page served from Terminal otherwise, and any second page, gets a window of its own. But if a page itself goes to an address of the same program at another port, or opens one after somebody pressed something in it, that is one thing going on: the new page takes the place of the one that led there, in its window. That also holds when the page only goes there later, and the new one has had a window of its own until then. That window closes, unless somebody has pressed something in it. A page is never dropped because nobody knows whose it is."
+    }
+  ],
+  "made_from": {
+    "harbour-os/programs.md": "f5cafe38a232f102b2e7d7b229135962423453a9a13396e081971fc9f1aeff42",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "d17ab1f16ac60b37bd3307c8e1b48c7d77077140da9cb27382aa2d831623d051",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/controls": "11248300c78311868a028eaaf43fdc878ea4483fdfe5d6d1b6665f825a58710c",
+    "parts/commands": "9ba6adab0437f11390ba97cbaf0de03f9b8900a8d1120c32e697a4eb42366708",
+    "parts/starting": "0b3352b290df2b7843f094681793a0d9aa7d776c84c8c6aa9fda617be3277327",
+    "parts/runtime": "6dd66d47981cd4425f4551fa765f9016b2724b62606b763770b08db88aee49fe",
+    "parts/desktop": "b38e429ee87231982887a9c97de67b1b1450ad28b9f0f3e874fa5352ef59a34f"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "hashes": {
+    "made": [
+      "f39d74c753285ee3121471c5aa2b21bf016afe60883268ffc1354d30f3a91d48",
+      "0fed281dac6e06a1abe3043e8e1f01cb60c34f412ae5ff3f2b2a7eaffd3c9de4"
+    ],
+    "from": [
+      "d847a230ccdf516dd999d83d29ae09e9ec830e6ffd9cfbcf1075be5c2485c1e0",
+      "092e4df58145ae5defc35f2c9ef698ff525144abe2b8a7d3cca63e101f5d32ec"
+    ]
+  },
+  "was_in_use": "2026-12-27T22:58:34.910Z"
+}

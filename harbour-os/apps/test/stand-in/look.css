@@ -1,0 +1,21 @@
+/* Stands in for desktop/look.css, with the colours of canon/harbour-os/desktop/look.md. */
+:root { color-scheme: light; --desktop: #f0f1f3; --window: #fff; --bar: #fffd; --raised: #f0f1f3; --text: #1a1d27; --muted: #6b7280; --border: #d1d5db; --accent: #0d9488; --good: #16a34a; --warning: #d97706; --bad: #dc2626; --font: system-ui, sans-serif; --mono: ui-monospace, monospace; --shadow-window: 0 4px 24px #0000001a; --shadow-panel: 0 16px 64px #00000026; --corner-panel: 12px; --corner: 8px; --corner-tile: 10px; --corner-small: 4px; }
+:root[data-look="dark"] { color-scheme: dark; --desktop: #0f1117; --window: #1a1d27; --bar: #0f1117d9; --raised: #2a2d3a; --text: #e4e4e7; --muted: #9ca3af; --border: #2a2d3a; --accent: #2dd4bf; --good: #4ade80; --warning: #f5bf4f; --bad: #ff5f57; }
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; overflow: hidden; background: var(--desktop); color: var(--text); font: 14px/1.45 var(--font); }
+button { min-height: 30px; padding: 4px 12px; border: 1px solid var(--border); border-radius: var(--corner); background: var(--window); color: var(--text); font: inherit; cursor: pointer; }
+button:hover { background: var(--raised); }
+button:disabled { opacity: .5; }
+button.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
+[data-look="dark"] button.primary { color: #0f1117; }
+input:not([type=checkbox]) { min-height: 32px; padding: 4px 10px; border: 1px solid var(--border); border-radius: var(--corner); background: var(--window); color: var(--text); font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.muted { color: var(--muted); }
+#desktop { display: flex; gap: 12px; height: 100vh; padding: 12px; }
+.window { display: flex; flex: 1 1 0; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--corner); background: var(--window); box-shadow: var(--shadow-window); }
+.window header { flex: none; height: 32px; padding: 6px 12px; border-bottom: 1px solid var(--border); font-size: 13px; }
+.window .body { flex: 1; min-height: 0; overflow: auto; }
+.body pre { margin: 0; padding: 8px; font: 12px var(--mono); white-space: pre-wrap; }
+.body iframe { width: 100%; height: 70%; border: 0; }
+.question { position: fixed; right: 16px; bottom: 16px; max-width: 420px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--window); box-shadow: var(--shadow-panel); }
+@media (max-width: 500px) { #desktop { padding: 0; } }

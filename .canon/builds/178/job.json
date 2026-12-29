@@ -1,0 +1,112 @@
+{
+  "number": 178,
+  "kind": "build",
+  "part": "apps",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T07:50:22.482Z",
+  "ended": "2026-12-28T07:57:15.267Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 8.27,
+  "minutes": 90,
+  "from": 124,
+  "changed": [
+    {
+      "page": "harbour-os/apps/store.md",
+      "line": "how much there is to download and how much room it takes, as far as npm or our list knows"
+    },
+    {
+      "page": "harbour-os/apps/store.md",
+      "line": "for one that [we have tried](works-here.md#what-has-been-tried): which version, on which day, and how far. \"Tried on 27 December, version 2.1.112: it starts, does its job, signs in, and comes back after a reload.\""
+    },
+    {
+      "page": "harbour-os/apps/store.md",
+      "line": "When npm finds nothing or can't be reached, say which of the two it is."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "Each of these was installed and opened in Harbour OS, and [what has been tried](works-here.md#what-has-been-tried) says when and how far. Their entries can hold words to add after the command, which the person can change later."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "AI that codes: Claude Code, Pi, Kimi Code"
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "A project that was fetched with `git clone` opens as a folder, a private one too. By its address on GitHub none opens in here yet, and the app says so."
+    },
+    {
+      "page": "harbour-os/apps/works-here.md",
+      "line": "**A window that a page wants to open** is a new browser tab if it leads away, and stays here if it is a port of this computer, [in the same window](../programs.md#whose-page-is-it) if it is the same program's."
+    },
+    {
+      "page": "harbour-os/apps/works-here.md",
+      "line": "**Downloads** go [the way that is said here](handing-out.md)."
+    },
+    {
+      "page": "harbour-os/apps/handing-out.md",
+      "line": "A file that goes from an app's page to a person, and a file that goes the other way. Nobody presses a button and then wonders where it went."
+    },
+    {
+      "page": "harbour-os/apps/handing-out.md",
+      "line": "If the file can't be read, the notice says that, with **Try again**. If it is larger than 200 MB, it is left to the browser alone, and the notice says so."
+    }
+  ],
+  "made_from": {
+    "harbour-os/apps.md": "0c7764705db65289b49dbce4da564a860a08e78ea53f1e89da7c05c86fb99534",
+    "harbour-os/apps/store.md": "9f6d40681b8c8984a11213306f49b4950447f8d3584ab32dae31060c1c289f3e",
+    "harbour-os/apps/list.md": "1cbb4bebd621d8a2fdd123a30ffd1a4f76d02edb498675c949981c50478710a8",
+    "harbour-os/apps/works-here.md": "d21f9df7b773ab4e4391a91d0785127b05a02ca07f9724b123d22b15e4f0136c",
+    "harbour-os/apps/handing-out.md": "ecfc430f339396ac7cd2446df42c929b7982d95ef9018cb89f1072700cad07e3",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "45c02ea858c6ee7132348e776f85188e6347ed2a38a668c8ddbb89de3933a335",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/settings": "5f0f7a465ca0271906eb9854b01decbb49031202b21ec75190254e8c36b16447",
+    "parts/assistant": "aa494028b1d2ec541de66afcb0fb769115c05ce0eba2925716c263bd68c49054",
+    "parts/sheep": "f8365f1bd2df17cd46d09e62aa701e2e797d426cf728cb8d6c5681fceb1a0c1d",
+    "parts/notes": "7c77be4bd0cc4008d366468bf354391182e7d8aeb0665329e7aae05050c792a1",
+    "parts/doom": "0f62db84d4da1e9ce30baafae9f49f14df8e3048ef0d3c6c35f59f8134f161d0",
+    "parts/programs": "dd3d098cee331548cc2cf7ede586a1a1f4a731aecb8c2931951db26f6e7949a1",
+    "parts/starting": "e8eec85fee2244c9dee726354b03ef76a1e6ee51081bed5114f6ee2a5b896760",
+    "parts/commands": "c15af1daa215552a81f71f515fc1e125a80c2263a301c1051c5331a163ce0853",
+    "parts/files": "a1d18c67f479ea33cbfb2df32cada02f0f96c8fa73a237226d27703e6229fdf3",
+    "parts/runtime": "8cde2bd49da66258d2b1702fa7cd88006e6fe4e14c90573eec12af29ff526df1"
+  },
+  "in_use": true,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "0c872a8f-319e-4cf1-b509-05e63dd142fa",
+    "dispatch_id": "4fa422a3-3470-4d4c-803e-f5e631130a85",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "cea3d72af0e6052d633834afbc9d8bfa51ba94e2751de4350682a941f3ead3b6",
+  "hashes": {
+    "made": [
+      "e61df3909d0b4dff0afa634b58750a20b8d5330a1f27bcfb33560c75bbae95b3",
+      "cea3d72af0e6052d633834afbc9d8bfa51ba94e2751de4350682a941f3ead3b6"
+    ],
+    "from": [
+      "d8d9e916f16d34af90742eed124bfa00e26406996e8391d3b6d51952282ed6da",
+      "76586b2354cf9eeefb424a5d86b630f28c681f6d892e491d854dd853a3228a37"
+    ]
+  }
+}

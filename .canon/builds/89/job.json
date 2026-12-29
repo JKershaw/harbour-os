@@ -1,0 +1,137 @@
+{
+  "number": 89,
+  "kind": "build",
+  "part": "permissions",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-27T23:39:00.398Z",
+  "ended": "2026-12-27T23:49:43.406Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 8.88,
+  "minutes": 90,
+  "from": 78,
+  "changed": [
+    {
+      "page": "harbour-os/permissions.md",
+      "line": "There is one real wall, and it is the browser: programs can't touch the person's real computer, files or other tabs. Inside it, programs in the same workspace can see and change each other's files, and can use the internet as far as a web page can, and some more sites [through our server](settings/sites.md). Harbour OS says that plainly, and only asks about things it can really refuse."
+    },
+    {
+      "page": "harbour-os/permissions.md",
+      "line": "**Giving an app a saved account or key.** \"Let `NAME` use your GitHub account?\" For `git` it is [about one project](settings/github.md#what-git-may-do)."
+    },
+    {
+      "page": "harbour-os/permissions.md",
+      "line": "**Reaching another site through our server.** \"Let `NAME` reach `HOST` through our server? That site refuses web pages. Our server passes everything on encrypted and can't read it. Whether the site allows it is between you and them.\" Only when [the sites](settings/sites.md) are set to ask."
+    },
+    {
+      "page": "harbour-os/permissions.md",
+      "line": "**Letting something outside control the desktop,** in the words that [An AI on your own computer](controls/outside.md) has."
+    },
+    {
+      "page": "harbour-os/permissions.md",
+      "line": "A command the person typed is permission already. `npm install` never waits for an answer. An AI that may run commands can get packages with `npx` too."
+    },
+    {
+      "page": "harbour-os/permissions.md",
+      "line": "A question has two answers, **Allow** and **Not now**. For a site it says that this counts for every program in this browser. \"Allow\" is remembered, except for letting an outside AI in, which ends with the connection or a reload. It can be seen and taken back on the app's page in the Store, for `git` under [GitHub](settings/github.md) and for a site under [Sites](settings/sites.md)."
+    },
+    {
+      "page": "harbour-os/permissions.md",
+      "line": "\"Not now\" means that it asks next time. For a site that is the next time the program is started, because a program that is told no often tries again at once."
+    },
+    {
+      "page": "harbour-os/permissions.md",
+      "line": "An account is connected on the other site's own page, as [GitHub](settings/github.md) says. Only the person can press that, and we never see their password."
+    },
+    {
+      "page": "harbour-os/permissions.md",
+      "line": "The Store says beside the sites that an app's maker names that nobody checks this."
+    },
+    {
+      "page": "harbour-os/permissions.md",
+      "line": "Some buttons, boxes and fields are for the person alone:"
+    },
+    {
+      "page": "harbour-os/permissions.md",
+      "line": "a question's answers, unless they said otherwise when they let the AI in"
+    },
+    {
+      "page": "harbour-os/permissions.md",
+      "line": "everything about accounts and keys, what `git` may do, and the [sites](settings/sites.md), also **Allow it through our server** in Activity"
+    },
+    {
+      "page": "harbour-os/permissions.md",
+      "line": "letting an AI in, and **Stop it**"
+    },
+    {
+      "page": "harbour-os/permissions.md",
+      "line": "**Try it** at an [AI](settings/ais.md), because it costs money"
+    },
+    {
+      "page": "harbour-os/permissions.md",
+      "line": "making, naming, duplicating, opening, bringing back and deleting [workspaces](settings/workspaces.md), taking one over from another tab, and erasing everything"
+    },
+    {
+      "page": "harbour-os/permissions.md",
+      "line": "the Assistant's chat. An AI that could write there would be giving orders in their name"
+    },
+    {
+      "page": "harbour-os/permissions.md",
+      "line": "Pressing or filling them in through [Controls](controls.md) with `use` or `press` gives an AI `not_allowed`, and a message that says to ask the person. Otherwise the rule above would be one `look` away from being useless."
+    }
+  ],
+  "made_from": {
+    "harbour-os/permissions.md": "c08e427e0a0e1e0e335062de5a806f0f873df1aced30d119b6716e021836d3ed",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "cebdc5e64d79f413672a2824e91f474a5c2cea3b835db95bd12a3b62ce8191db",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/settings": "b10de67e504fdcecb51141341f36d93f4e1da6be954ca4f5cd4f85cbd96b5470",
+    "parts/outside": "c47833cb986b52001b2c8ff20cfb7ede125495e047aa00385a81ebc1c856d6bd",
+    "parts/desktop": "6bcc6440de9082e219b1cd2d472260017a1db14672a1375e5d3e30b1582aee9c",
+    "parts/programs": "c2f62c0ea7aed04a3a29831a3f2d795b83dcf057ae71787989a7fe63c3beccfb",
+    "parts/controls": "29125aabe2c9cefb3b9f0be849cf333c422f6d9634daf05f97356cf2151b9576",
+    "packs/github-sign-in.md": "5959ef9759f1437ab0e5bfe88849ebec595c050122634328a920930cd020da1d"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "github-sign-in",
+      "chosen": true
+    }
+  ],
+  "harbour": {
+    "job": "67dfa233-96d5-49ea-a7b9-10a7f93d54d6",
+    "dispatch_id": "45c7297f-f45c-452c-b6b0-4d62d8d9360f",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "052f79787266f19143bee0b1464514cbbcacf5a432163ee4d8a24fd899fd3193",
+  "hashes": {
+    "made": [
+      "d5348423bcbe0e506abb339084e7ed8d7e0df6e49ba52b82d97c172f0dc550ad",
+      "052f79787266f19143bee0b1464514cbbcacf5a432163ee4d8a24fd899fd3193"
+    ],
+    "from": [
+      "0af938a546edddad902ffc72160006be1f48e1629f49e3b970594de8db5079d2",
+      "b74ee1fe2520aa44ceb80e21ed487a71c9ad8e167c4631b9b2c2e3d88cbccf85"
+    ]
+  },
+  "was_in_use": "2026-12-28T02:51:36.704Z"
+}

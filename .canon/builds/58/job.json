@@ -1,0 +1,67 @@
+{
+  "number": 58,
+  "kind": "build",
+  "part": "runtime",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T11:51:10.438Z",
+  "ended": "2026-12-27T11:58:27.276Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.489339,
+  "dollars": 12,
+  "minutes": 60,
+  "from": 37,
+  "changed": [
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "`onNoAnswer(fn)`: `fn({ host, program, why })` when a program's request gets no answer. `why` is `refuses` if the site is there and refuses web pages, and `gone` if nobody is there"
+    },
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "What any program sends to one of [the sites](settings.md#sites) that may be reached through [our server](starting.md#the-relay) goes through the relay. The runtime gets the list of them, and the page's side of the relay as its `module`, when it starts. If the list isn't there after 2 seconds, it starts without one."
+    },
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "When a program wants a site that isn't on the list and refuses web pages, Permissions decides, and the request waits for that. Before each connection the page's side asks Permissions again, so that a site which has been taken off the list is out of reach at once."
+    }
+  ],
+  "made_from": {
+    "harbour-os/runtime.md": "5667bf924624d6e52be0679986a7527defab6322e5dc45b1aadc35dbfd3419d2",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "d17ab1f16ac60b37bd3307c8e1b48c7d77077140da9cb27382aa2d831623d051",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/programs": "d847a230ccdf516dd999d83d29ae09e9ec830e6ffd9cfbcf1075be5c2485c1e0",
+    "parts/commands": "9ba6adab0437f11390ba97cbaf0de03f9b8900a8d1120c32e697a4eb42366708",
+    "parts/settings": "d28c3981cae2817dc5e99ad1aacd845abad95c211deda0214cf3980dcdd4dabd",
+    "parts/starting": "0b3352b290df2b7843f094681793a0d9aa7d776c84c8c6aa9fda617be3277327"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "hashes": {
+    "made": [
+      "8d27ba79c1642d6bed2cba987ce2a0ec04ba2961e9736706eae916d0fc0b3b0c",
+      "c61aff70401f92df2babb9572544f0e086a25671018015c2e42dcb6c9c2b146b"
+    ],
+    "from": [
+      "6dd66d47981cd4425f4551fa765f9016b2724b62606b763770b08db88aee49fe",
+      "3f661d3d25a981c43244aaa9771a219faad979b2d7d2ad79138517c4e342e17d"
+    ]
+  },
+  "was_in_use": "2026-12-27T22:58:34.774Z"
+}

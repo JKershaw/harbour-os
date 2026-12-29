@@ -1,0 +1,57 @@
+{
+  "number": 57,
+  "kind": "build",
+  "part": "records",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T11:51:10.313Z",
+  "ended": "2026-12-27T11:53:34.515Z",
+  "state": "done",
+  "why": null,
+  "cost": 0.57056,
+  "dollars": 4.35,
+  "minutes": 60,
+  "from": 33,
+  "changed": [
+    {
+      "page": "harbour-os/things.md",
+      "line": "`opened`: Only when [another program opened it](programs.md#a-program-that-opens-another): `page` if it is there to show a web page, as with `open`, and otherwise `terminal`"
+    }
+  ],
+  "made_from": {
+    "harbour-os/things.md": "23eea0c9704912b37f2be0e03468bdeee6e73ea6e15001ce7214edd58b81682f",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "d17ab1f16ac60b37bd3307c8e1b48c7d77077140da9cb27382aa2d831623d051",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/apps": "bc58d9fa20844b8123d45f46f186865dcadc6b13db36ae7b77fbd6a7b3a0b76a",
+    "parts/programs": "d847a230ccdf516dd999d83d29ae09e9ec830e6ffd9cfbcf1075be5c2485c1e0"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "hashes": {
+    "made": [
+      "c0bc687269d02c3623972023d208e86e17daf6aa124e51e8ff6cc5cb1937f160",
+      "a6b794ad269655bc93155b9742ad137780741631d399fe181d6765f7541a639b"
+    ],
+    "from": [
+      "f8dae327668c8faaa672a99191f7552c12a8ab38cbd3c2cd864be3abcb5927bd",
+      "4ba5f2a11a449533e74cc9d0e94d7d0270327cee369ba0d46a3a280e4da1f2dc"
+    ]
+  },
+  "was_in_use": "2026-12-27T23:37:01.633Z"
+}

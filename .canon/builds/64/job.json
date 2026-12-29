@@ -1,0 +1,45 @@
+{
+  "number": 64,
+  "kind": "build",
+  "part": "doom",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T13:32:25.804Z",
+  "ended": "2026-12-27T13:54:36.065Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.920253,
+  "dollars": 12,
+  "minutes": 60,
+  "made_from": {
+    "harbour-os/apps/doom.md": "31ba6e40c659bd124435557e0aea9b730956c02a1d5f93138aab1a119e22ae99",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "5afcdd372d0dcb6f391e626311e0f98d758da10da72de5626642c23800f081bc",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/apps": "1d87e9d6ee40dafb1e13d38d99f9f0586ef4c7ed3a0956264650f13569d18690"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "hashes": {
+    "made": [
+      "55c46a477c2d745248885bede52a50dbdf91d9351541bad9a6baecd9ca32ff6f",
+      "c1c08746e504b9ef15c7159b4230cdc61ab660bf837da9b3f62c06f4604d06e3"
+    ]
+  },
+  "was_in_use": "2026-12-27T23:37:01.905Z"
+}

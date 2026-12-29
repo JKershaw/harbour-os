@@ -1,0 +1,98 @@
+Start: node --test test/*.test.js
+Packs: plain-javascript, plain-words
+
+# Desktop: notes
+
+`index.js` exports `create(os)`. `views.js` is Phone and Tablet. `sizes.js` is Larger and smaller. `place.js` and `steps.js` are only sums. `running.js` is the upper half of Activity, `handing.js` what an app's page hands out. `saving.js` is what isn't saved and what waits to be fetched again, as `files.state()` in parts.md has it. `needs.json` has xterm.js 5.5.0 and two of its add-ons.
+
+Desktop doesn't run by itself. The start line runs the tests that need nothing. The browser tests are `test/desktop.browser.js` and `test/views.browser.js` (stand-ins for the other parts), `test/keyboard.browser.js`, `test/sizes.browser.js` (larger and smaller, refused requests, the 44px of a finger), and `test/real.browser.js` (a real shell and real servers). They need `desktop/` beside `runtime/` (for `runtime/test/real-server.js`), and esbuild, xterm.js and Playwright.
+
+## What the pages left open, and what was decided
+
+- **Starting line.** "One line that says what is happening" is on the page of Starting, so Starting draws it, and the card when starting fails. Desktop is the first thing in `<body>`, so whatever Starting puts there with a `position` lies above it. Until things are ready, the app list says the stage and opens nothing.
+- **Welcome** closing by itself is left to Starting for the same reason. New windows are placed as if Welcome weren't there.
+- **The +** stands still and so can't be the middle of a growing row. It has a fixed place left of the middle, and the tiles grow to its right.
+- **The Assistant's window** is 380 wide and as high as there is room, because 640 would leave no room beside it in a tab of 900. It is a window on the desktop like others, so it moves when the desktop is moved. If a page needs room beside its main window there, the main window moves, and not the desktop.
+- **`at.below`** in `appMenu` and `askUninstall`: `true` opens downwards from `y`, `false` upwards, a number is where "below" starts when `y` is where "above" ends, and without it it goes where there is room.
+- **`open` with `args`** and without `new` starts another one, because otherwise the words would be ignored.
+- **What a phone or a tablet doesn't have** is refused with the code `failed`.
+- **A page that led to another port**: the page loaded something by itself just as the port opened, or somebody pressed something in it in the 10 seconds before. The desktop can't see a frame's address, so this is as close as it gets.
+- **A page without HTML** counts as loaded when nothing more has arrived in its frame for 3 seconds. If such a server needs longer than that for its first answer, it is called loaded too early.
+- **Errors of a page that loads itself again**: only those from the last 3 seconds stay, because nobody says when the loading began.
+- **Many crashes**: if two or more come within 2 seconds and nothing is alive, they are one notice. A failure notice with a button from another part, such as "Restart the runtime", takes its place.
+- **A terminal whose shell calls itself `~`** has that as its title, as the pages say, but a crash and the sign-in strip then say "Terminal".
+- **Closing every window that has nothing running in it** means programs that have ended. Screens stay.
+- **Ctrl+K** in a terminal opens the command list, so the shell doesn't get that key.
+- A minimised window that was maximised comes back maximised. A window whose terminal was chosen although it has a page comes back that way after a reload.
+- Holding a finger on a tile shows the title as the first line of its menu, and not as a second thing besides.
+- `Put them back` isn't an action. An AI can do the same with `arrange`.
+- Notices: no more than six at once. The oldest goes.
+- **A phone's keyboard** counts as up when the tab has lost more than 120px of height at the same width while a field, a terminal or a page has the keyboard. While notices stand under the title bar then, what the window shows begins below them. Otherwise they would cover the first lines, which is where a fresh shell is typed into. They take at most 45% of the height, and scroll.
+- A notice about several crashes goes when each of them has been closed or started again.
+- **A tile** goes to the program's next window only if the one in front can be seen: at least half of it, at 75% or more. Otherwise it first brings that one into view.
+- **A cross in Show all**: a finger has 44px around it, also over the gap and the edge of the window beside it. In its own window it gets at most the upper right quarter, so the rest of even a small one leads to it. A mouse has at least 20px.
+- The names of the buttons beside the zoom are the browser's own labels (`title`), which pictures of the page don't show.
+- Values it keeps in the workspace are listed at the top of `index.js`.
+- **Larger and smaller** is for pages and terminals, not for screens. It is kept for each app in `harbour-os-3-desktop` (`sizes.js`) and shows at once in every window of the app. A terminal's figure is in pixels. While "As on a computer" is on, Smaller, the figure and Larger are off. The old value `desktop-text`, one size for each window, is no longer read.
+- **A refused request** (`remedy` in `activity.js`): only a line that says "refuses web pages" gets a button. It is **Allow** if this person's server can reach the site and it only has to be put on the list or taken off it, **Look at the sites** if something else is in the way, and nothing if the server has no relay or the site is let through by now. The button is `data-person`, so no AI can press it.
+- With a title bar of 32px under a finger, what answers for its buttons reaches 6px into the window below.
+
+- **The strip for signing in**: until it is known which page it is to be, **Open the page** is there and can't be pressed. An address without a `state` isn't waited for. Once somebody has pressed, nothing changes any more.
+- **An empty window**: only something that can be read counts as shown. Codes for the screen don't, and Claude Code sends some long before its first letter. That is why its window stood empty without a word. An answer that the terminal gives by itself isn't typing.
+- **A terminal that shows its end goes on showing it**, when a program clears the screen or the strip comes and goes. xterm.js took the browser's own moving for the person's scrolling, and "Login successful" stood below what could be seen. Only what comes after a wheel, a finger or a key counts as scrolling now.
+
+- **Keyboards that change the field** (`keyboard.js`): xterm.js keeps the real keys. Everything else is found by comparing its field with what the program has of it. Two functions of xterm.js 5.5.0 that nobody promises, `_handleAnyTextareaChanges` and `_finalizeComposition`, are replaced in the running terminal. `keyboard.browser.js` fails if another version doesn't have them.
+- With a finger as the main pointer, letters go to the program while a word is still being composed, because nearly every word is, and Claude Code's list after `/` needs them. With a mouse, a word goes when it is finished, as with Japanese before. Until then it is shown by xterm.js.
+- What xterm.js itself puts into the field, which is the selected text on Linux and Android, isn't typing.
+- To begin anew, the field is emptied. While something is being composed with a mouse, it isn't, or the word would be lost.
+- An Enter that comes as a new line in the field is an Enter. Several lines at once are pasted.
+- `os.programs.onType(id, fn)` tells that something is typed, by whomever. Without it Desktop can't know that an AI typed.
+
+## Changed on 27 December 2026, with the new `files.state()`
+
+- The mark showed nothing for `without packages`, and `not saved` had no notice, names, numbers or buttons: Desktop was built for the older state. Now: `saving.js`, `notices.standing`, and the panel in `dock.js`.
+- A card pushed up with a mouse in Open took no pointer capture, and a cancelled push left it pushed away.
+- Not decided here: "Fetching its packages again" in a window is Programs' (`fetchAgain` with `onStage`). Desktop has nothing for it in parts.md.
+
+Tried in headless Chrome with `test/stand-ins.js` and a small stand-in for xterm.js, because Playwright, esbuild and xterm.js weren't there. So the `*.browser.js` tests weren't run, the ones added to `desktop.browser.js` neither.
+
+In that Chrome, after a two-finger pinch, holding an app in the list over a page lost its menu when the finger was lifted, because the page took the focus. Without the pinch it stayed. It hasn't been seen on a device.
+
+## Phone and Tablet
+
+- `d.compact` is true for Phone and Tablet, `d.phone` only for Phone. `d.view` stands still there, and `views.js` says which windows are on the screen. The window with the highest layer is the front one, as on the desktop. Home, the pair and where its line stands are in the value `desktop-shown`.
+- Whatever comes to the front by itself is shown, a moment later, so that a window which Programs puts behind straight away stays behind.
+- Back counts one history entry for "not at home", and one for each menu or panel. On a phone and a tablet a page is loaded again with `location.replace`, so that it adds no entry.
+- While the keyboard is up and the width is the same, the view stays. Turned with the keyboard up, the width alone decides until it goes.
+- Closing what is in front leads to its pair, or to its program's main window, or home.
+- A card pictures a terminal by its last lines, as text. A page of another site can't be pictured, so it has its icon.
+
+## Wrong, missing or impossible
+
+- **Two fingers can't bring a page closer** (desktop/windows.md, "As on a computer"). The touch page gives everything around a page `pan-x pan-y`, and Chromium then refuses a pinch in the page's frame too. With `pinch-zoom` added to `.desktop` it worked, but it zoomed the whole tab, and the touch page is firm, so it wasn't added. The desktop can't see the fingers inside a page, and the page script of Controls doesn't tell of them.
+- **Back in a page that has moved by itself** goes back inside that page first. The browser does that, and the desktop can't see or prevent it.
+
+- **The runtime's shell takes back one code point for each DEL**, and not one letter: `👍🏽` needs two, a flag too, and a family of three needs five. That is so with a computer's keyboard too. When a phone's keyboard changes something before such an emoji, the shell's line isn't right any more. Claude Code counts as the page says.
+- Emoji joined from several people, or with a colour of skin, are drawn wider by xterm.js than Claude Code thinks, so remains of the line can stay on the screen. What Claude Code has is right.
+
+- Nothing tells Desktop when `bringBack` has ended, so it goes by each window. An empty shell is back when it runs, an app or a line when its pages are there again. From then on a new page comes to the front. Only a program that never shows its page again is waited for, for 2 minutes after `ready`.
+- Beside the Assistant, a page that finishes loading brings its window to the front, and that can cover the title bar of one opened in the meantime.
+- Nobody says when a page was pressed if our script can't get in, such as in plain text. The first press still brings the window to the front, because the frame gets the keyboard.
+- "Nothing opens over the Assistant" isn't kept when less than 360px would be left beside it, as when it has been made very wide.
+- The new text size of a terminal, a half's old size and the chosen side aren't in a window's record, which is firm. They are in values of Desktop's own.
+
+## Not true yet, or not tried
+
+- Phones and tablets were only imitated: touch, holding, pinching and scrolling were sent to Chromium, and keyboards were played. A real keyboard, notches, a phone's edge gesture for Back, and two beside each other on a real tablet weren't tried. If a keyboard says nothing but the code 229 when something is to be deleted in an empty field, nothing happens, because that can't be told from other keys.
+- iOS and Firefox weren't tried.
+
+## Tried with the real parts
+
+On 27 December 2026, with the finished Records, Controls, Programs, Apps, Assistant and Settings from `parts/`, stand-ins for Runtime, Permissions, Files and Starting, and the real page script in the served pages, in all three views. A window that `tmux` asked for through the real Programs stood under Also open. Runtime and Starting weren't there, so `real.browser.js` wasn't run.
+
+## Changed on 27 December 2026, with the newer pages and the new Settings and Programs
+
+- Added: what is running in Activity, files that an app hands out (`onPage` with `download`), **Stop it**, **Connect GitHub**, holding the notice for one that starts again by itself, dots in the tab's title, `touch-action` of the home grid and the cards.
+- Mended: on a touch screen the rows of the home screen were squashed when the apps didn't fit, because every button there has `min-height: 44px !important`. The grid now has `grid-auto-rows: max-content`.
+- Waits for others: Programs has no `figures()` (no process counts) and starts nothing again by itself; Records refuses `type: 'file'`; Controls never calls `label()` for a script, so it has no **Stop it**, and hears of no `download` from a page. `look`'s `handed_out` has no way from Desktop to Controls in parts.md.
+- Tried in headless Chrome with the finished Records, Controls, Programs and Settings, stand-ins for the rest and for xterm.js, without a build. A download from a real app page, a real shell, a real device, and the `*.browser.js` tests were not tried.

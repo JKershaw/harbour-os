@@ -1,0 +1,19 @@
+{
+  "name": "sheep",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small game for when you need a break. Bring the sheep home before it gets dark.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "test:browser": "node test/browser/play.cjs"
+  },
+  "harbour": {
+    "name": "Sheep",
+    "about": "A small game for when you need a break. Bring the sheep home before it gets dark.",
+    "icon": "icon.svg",
+    "width": 720,
+    "height": 660
+  }
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stand-in desktop</title>
+<style>
+  :root { --desktop:#f0f1f3; --window:#fff; --bar:rgb(255 255 255 / .85); --raised:#f0f1f3; --text:#1a1d27; --muted:#6b7280; --border:#d1d5db; --accent:#0d9488; --good:#16a34a; --warning:#d97706; --bad:#dc2626; --font:system-ui,sans-serif; --mono:ui-monospace,monospace; --shadow-window:0 4px 24px rgb(0 0 0 / .1); --shadow-panel:0 16px 64px rgb(0 0 0 / .15); --corner-panel:12px; --corner:8px; --corner-tile:10px; --corner-small:4px; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --desktop:#0f1117; --window:#1a1d27; --bar:rgb(15 17 23 / .85); --raised:#2a2d3a; --text:#e4e4e7; --muted:#9ca3af; --border:#2a2d3a; --accent:#2dd4bf; --good:#4ade80; --warning:#f5bf4f; --bad:#ff5f57; color-scheme: dark; } }
+  body { margin:0; background:var(--desktop); color:var(--text); font-family:var(--font); height:100dvh; overflow:hidden; }
+  .win { position:absolute; top:16px; right:16px; width:420px; height:calc(100dvh - 90px); background:var(--window); border-radius:var(--corner); box-shadow:var(--shadow-window); display:flex; flex-direction:column; overflow:hidden; }
+  .win > header { height:32px; flex:none; border-bottom:1px solid var(--border); padding:0 12px; display:flex; align-items:center; justify-content:space-between; font-size:13px; }
+  .win > div { flex:1; min-height:0; }
+  #settings { left:16px; right:auto; width:460px; } #settings > div { overflow:auto; padding:16px; }
+  @media (max-width: 600px) { .win { top:0; right:0; left:0; width:auto; height:100dvh; border-radius:0; } #settings { width:auto; } }
+  /* What Desktop does for plain things. */
+  button, input, textarea { font:inherit; color:inherit; border:1px solid var(--border); border-radius:var(--corner); background:var(--window); padding:6px 12px; }
+  button { cursor:pointer; } button.primary { background:var(--accent); border-color:var(--accent); color:var(--window); font-weight:600; }
+  .muted { color:var(--muted); }
+</style>
+<link rel="stylesheet" href="/assistant.css">
+<body>
+<script type="module">
+  import { standinOs } from '/test/standin/os.js';
+  import { create } from '/index.js';
+  const os = standinOs();
+  const part = os.assistant = create(os);
+  part.begin();
+  const win = (id, title, draw) => {
+    const box = document.createElement('section');
+    box.className = 'win'; box.id = id;
+    box.innerHTML = `<header><span>${title}</span><button style="border:0;padding:2px 6px">✕</button></header><div></div>`;
+    document.body.append(box);
+    const end = draw(box.lastElementChild);
+    box.querySelector('button').onclick = () => { end(); box.remove(); };
+  };
+  window.os = os;
+  window.openChat = () => win('chat', 'Assistant', (el) => os.desktop.screens.assistant.draw(el));
+  window.openSettings = () => win('settings', 'Settings', (el) => part.panel(el));
+  window.openChat();
+  if (location.search.includes('settings')) window.openSettings();
+</script>

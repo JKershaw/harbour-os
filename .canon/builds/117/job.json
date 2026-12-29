@@ -1,0 +1,76 @@
+{
+  "number": 117,
+  "kind": "build",
+  "part": "programs",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T02:52:02.300Z",
+  "ended": "2026-12-28T02:58:37.103Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 16.1,
+  "minutes": 90,
+  "from": 105,
+  "changed": [
+    {
+      "page": "harbour-os/programs.md",
+      "line": "If an app's packages [weren't saved](files/room.md#when-there-isnt-room-for-everything), they are fetched before it starts, and until then its window says \"Fetching its packages again\", with how far it is. If that fails, it says why, with **Try again**."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "After three crashes within a minute, counted from when the switch was turned on, it stays as it ended, and is a crash like any other. Until then no notice comes, and each crash is only a line in [Activity](desktop/activity.md)."
+    }
+  ],
+  "made_from": {
+    "harbour-os/programs.md": "87cb9e2e3338ec3ad5fce1672c721db06dc03e73f0ca9562c90bf71ff9d96232",
+    "harbour-os/programs/signing-in.md": "c8f38c5905c829aa141a5e0ed803d872b5aefdf07999d07021e0279b5f17f8c6",
+    "harbour-os/programs/opens-another.md": "26ac7c1d4af0262890cfa530dd6a90bdb8be215d4ec03f1f42766160e5634a94",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "a454a2694f24ce9d6ffcfc6b9afeed9f86ddc06d99e776ae963edea0f5599e98",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/files": "a4042249acdbc618584d5603b4d45c999578aa6606b968f8b6b8314cd404cc29",
+    "parts/controls": "222c91fd777dd2b6bd665113aed3a6d71f57e00b83227570477c8cd091176d2d",
+    "parts/desktop": "aa7de7ca252417e67237a5d06568f9467b67bf3d273e5a893d66d65eebcaf65a",
+    "parts/commands": "c15af1daa215552a81f71f515fc1e125a80c2263a301c1051c5331a163ce0853",
+    "parts/starting": "10c3ffea43b3798477f4464f2e8cbe88d254f9634c1478657e34c65d4aef2a62",
+    "parts/settings": "f6b32a3e792bc3b5a53db8bcd3b3a260a8cb001f51bd3d1366be2fa64a419875",
+    "parts/runtime": "6a0516b61ba60d52ab84dc93770b04772a66ad5fe637ef564d90ab420523a2f5"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "0d06a898-3d18-4d35-abbb-0eeada4de79b",
+    "dispatch_id": "ed0f732a-7787-4963-a424-d2ddc7b0b17a",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "c575e82d0797c0e0130e4e14dcf20c25236a84fcbfbb2b4d7406b9bb575af453",
+  "hashes": {
+    "made": [
+      "a36e7cc9464dff252e887c2ce59e7e2661bc14a4c623287f29017bac6c799603",
+      "c575e82d0797c0e0130e4e14dcf20c25236a84fcbfbb2b4d7406b9bb575af453"
+    ],
+    "from": [
+      "7ae712bee2ddb1e7f69a10f7c83305b8f9bf8401a968c8bd788ad9288ce8e02e",
+      "8f68b624afd74de404822c295587e9971020967ca3b60c6aa818ce3e80d4f9fc"
+    ]
+  },
+  "was_in_use": "2026-12-28T04:13:06.358Z"
+}

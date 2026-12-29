@@ -1,0 +1,47 @@
+{
+  "number": 81,
+  "kind": "build",
+  "part": "doom",
+  "worker": null,
+  "model": null,
+  "started": "2026-12-27T23:37:01.905Z",
+  "ended": "2026-12-27T23:37:01.905Z",
+  "state": "done",
+  "why": "It was there already, and somebody said that it was built from these pages.",
+  "cost": null,
+  "dollars": null,
+  "minutes": null,
+  "in_use": false,
+  "opened": "2026-12-27T23:37:01.905Z",
+  "made_from": {
+    "harbour-os/apps/doom.md": "31ba6e40c659bd124435557e0aea9b730956c02a1d5f93138aab1a119e22ae99",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "d4d643bfadefb9439a95032689bea26a6b9aa6231e10b0a1d43628779af951ca",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/apps": "427df0e2912ff5c24814a7bfaead0a31fe8529ab428c297b41fb7eede87885fc"
+  },
+  "files": "c1c08746e504b9ef15c7159b4230cdc61ab660bf837da9b3f62c06f4604d06e3",
+  "hashes": {
+    "made": [
+      "55c46a477c2d745248885bede52a50dbdf91d9351541bad9a6baecd9ca32ff6f",
+      "c1c08746e504b9ef15c7159b4230cdc61ab660bf837da9b3f62c06f4604d06e3"
+    ]
+  },
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "was_in_use": "2026-12-28T00:16:06.652Z"
+}

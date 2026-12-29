@@ -1,0 +1,60 @@
+{
+  "number": 49,
+  "kind": "build",
+  "part": "programs",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-26T21:31:23.482Z",
+  "ended": "2026-12-26T21:37:26.966Z",
+  "state": "done",
+  "why": null,
+  "cost": 0.749969,
+  "dollars": 1.99,
+  "minutes": 30,
+  "from": 38,
+  "changed": [
+    {
+      "page": "harbour-os/programs.md",
+      "line": "The program that opened it can type into it too. That takes its turn with what a script types, and shows nobody as using the desktop."
+    }
+  ],
+  "made_from": {
+    "harbour-os/programs.md": "b24459e5214a89922c0deb3ca020b3d1c764f3973d3360f47c3080fa1781d7f0",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "928b7091ea85d740947783f5a6881f016e7f89e0fa42b6d6adfba63f875eae33",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/controls": "16bf2c224f984ce4a3f06c504bd5441978583985c657575ae29b896676cf557d",
+    "parts/commands": "3c0a403c1e4c09ae236ee542b176b5434983fb7c2c5145c698959ce6ad0e017e",
+    "parts/starting": "5e0e336a390599af903a23ebc2a18e22355713b7bce01304bdefaeaa70003b84",
+    "parts/runtime": "6dd66d47981cd4425f4551fa765f9016b2724b62606b763770b08db88aee49fe",
+    "parts/desktop": "df1f85636ff41f8060eafa6f0a309fd55fb17da1f8b010ee7334d877ab18d177"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "hashes": {
+    "made": [
+      "dc2024a33640d27953d9b5e2abbb49e0bf4df25053df58c1320b97836f60657b",
+      "fbac599189123b975501738882f4352393d7480e773510a4a717a4b5748d5295"
+    ],
+    "from": [
+      "637aba6c02ef64fa4201423f4cba146cacbf14bbe6aa65af42b364df7ce14aa3",
+      "de551bd3af5ff597255b9c1bdabcc05c938598f3af1b655a27d7f48b8d7bb59e"
+    ]
+  },
+  "was_in_use": "2026-12-26T22:55:11.557Z"
+}

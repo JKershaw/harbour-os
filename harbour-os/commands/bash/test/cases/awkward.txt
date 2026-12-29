@@ -1,0 +1,232 @@
+npm test 2>&1 | head -3; npm test 2>&1 >/dev/null | cat >/dev/null; echo ${PIPESTATUS[0]}
+---
+cat > new.js <<'EOF'
+const a = `x ${1+1}`;
+console.log(a, "$HOME", '\n'.length);
+EOF
+node new.js && rm new.js; ls new.js 2>/dev/null; echo $?
+---
+mkdir -p a/b && cd a/b && touch x y && cd - >/dev/null && find a -type f | sort && rm -rf a && [ ! -d a ] && echo gone
+---
+for f in *.txt; do [[ -s "$f" ]] || continue; n=$(wc -l < "$f"); printf '%-10s %3d\n' "$f" "$n"; done
+---
+#: script
+#!/usr/bin/env bash
+set -euo pipefail
+IFS=$'\n\t'
+readonly DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+log() { printf '[%s] %s\n' "$1" "${*:2}" >&2; }
+usage() { cat <<USAGE
+Usage: ${0##*/} [-v] name
+USAGE
+}
+verbose=false
+while (( $# )); do
+  case "$1" in
+    -v|--verbose) verbose=true; shift ;;
+    -*) usage; exit 2 ;;
+    *) break ;;
+  esac
+done
+log info "dir ok" "${DIR##*/}"
+[[ $verbose == true ]] && log debug on
+files=()
+while IFS= read -r -d '' f; do files+=("$f"); done < <(find src -name '*.js' -print0 | sort -z)
+echo "${#files[@]} files: ${files[*]}"
+declare -A sizes
+for f in "${files[@]}"; do sizes["$f"]=$(wc -c < "$f" | tr -d ' '); done
+for k in $(printf '%s\n' "${!sizes[@]}" | sort); do echo "$k -> ${sizes[$k]}"; done
+echo "args: $# $1 $2"
+trap 'echo "exit $?"' EXIT
+false
+echo unreachable
+---
+#: script
+echo "$0 $1 $2 $#"; echo $LINENO
+f() {
+  echo "line $LINENO"
+  nosuch
+}
+f
+if [[ -z "${3:-}" ]]; then echo "no third"; fi
+echo "${@: -1}" "${@:1:1}"
+exit 12
+---
+#: script
+echo before
+echo "unclosed
+---
+#: script
+echo $((1/0))
+echo ${x?gone}
+echo never
+---
+#: script
+echo $((1/0))
+echo goes on $?
+readonly q=1
+q=2
+echo after $?
+---
+#: stdin
+read line
+this is data
+echo "got: $line $1"
+for i in 1 2; do
+  echo $i
+done
+cat <<X
+doc $i
+X
+---
+#: stdin
+cat
+rest of the script
+is data
+---
+#: sh
+echo $0; [ a = a ] && echo ok; x=5; : $((x+=1)); echo $x; echo 'a\nb'; f() { echo f; }; f; . ./plain.sh q; export A=1; sh -c 'echo $A'; command -v echo
+---
+#: sh
+set -e; test -f nope || echo no; if ! grep -q zzz fruit.txt; then echo none; fi; (exit 3); echo never
+---
+x="$(cat <<EOF
+{"a": "$(echo b)"}
+EOF
+)"; echo "$x" | jq -r .a; echo "$x"
+---
+echo '{"a":1}' > j; tmp=$(mktemp); jq '.b=2' j > "$tmp" && mv "$tmp" j; cat j; stat -c %a j
+---
+a=1; { a=2; echo $a; } | cat; echo $a; a=3 | true; echo $a; echo x | { a=4; cat; }; echo $a
+---
+echo "a b c" | { read -r first rest; echo "$rest|$first"; }; IFS=, read -r a b <<< "x,y,z"; echo "$a/$b"; printf '%s,' a b | { IFS=, read -ra v; echo ${#v[@]}; }
+---
+function outer() { local v=1; inner; echo "$v"; }; inner() { v=2; }; outer; echo "[${v:-}]"
+---
+s='a,b,,c'; IFS=,; set -- $s; echo $#; printf '<%s>' "$@"; echo; unset IFS; arr=($(echo "3 1 2" | tr ' ' '\n' | sort)); echo "${arr[*]}"; IFS=-; echo "${arr[*]}"
+---
+v="x y"; echo ${v:+"$v z"}; echo ${v:+$v z}; w=; echo "[${w:+no}]" "${#v}" "${v:$((1+1))}"; echo "${v//[^a-z]/}" "${v/ /$'\n'}"; echo "${v:0:$((${#v}-1))}"
+---
+path=/a/b/c.tar.gz; echo "${path##*/}" "${path%/*}" "${path%%.*}" "$(basename "${path}" .gz)" "${path//\//:}" "${path/\/a/}"; f=$'x\ty'; echo "${f/$'\t'/_}"
+---
+echo "${s:=default}" "${undefined:-$(echo sub)}" "${undefined:-${s}}"; : "${n:=5}"; echo $((n)) $((n*n)) $(( n > 3 && n < 10 )); echo "$(( $(echo 3) + ${#s} ))"
+---
+[[ "abc" == abc && ( 1 -eq 1 || 1 -eq 2 ) ]] && echo t; [[ a.b =~ ^a\.b$ ]] && echo dot; [[ "a+b" =~ \+ ]] && echo plus; [[ "x" =~ ^(y|x)$ ]] && echo ${BASH_REMATCH[1]}; p='*.txt'; [[ f.txt == $p ]] && echo pat; [[ f.txt == "$p" ]] || echo lit
+---
+if [[ ! -e /nope && -d . ]]; then echo a; elif false; then echo b; else echo c; fi; [[ -z $nothing ]] && echo z; [[ 10 -gt 9 ]] && echo n; [[ 10 > 9 ]] || echo s; [[ a ]]; echo $?; [[ "" ]]; echo $?
+---
+! grep -q zzz fruit.txt && echo absent; if ! false; then echo nf; fi; ! { true; }; echo $?; ! (exit 1); echo $?
+---
+exec 5>&1; x=$(echo to-five >&5; echo captured); echo "x=$x"; exec 5>&-; { echo a; echo b >&2; } 3>&1 1>&2 2>&3 | sed 's/^/out: /'
+---
+echo x > 'we ird'; cat we\ ird; cat "we ird" > "$(echo out).txt"; cat out.txt; > cleared; [ -f cleared ] && echo c; echo y >> cleared; cat < cleared; set -C; echo z > cleared; echo $?; echo z >| cleared; cat cleared
+---
+echo $(ls *.txt | head -2) "$(ls | wc -l | tr -d ' ')"; n=$(grep -c a fruit.txt || true); echo $n; if out=$(grep zzz fruit.txt); then echo y; else echo "n $?"; fi
+---
+echo a; exit 3; echo b
+---
+(echo a; exit 3); echo $?; { echo b; exit 4; }; echo c
+---
+bash -e -c 'false; echo no'; echo $?; bash -c 'set -e; f() { return 2; }; f; echo no'; echo $?; bash -xc 'echo t' 2>&1; bash -n -c 'echo no'; echo $?; bash -c 'if'; echo $?; bash nofile.sh; echo $?; bash -c; echo $?
+---
+bash <<'EOF'
+echo from stdin
+x=3
+echo $((x*2))
+EOF
+echo 'echo piped $1' | bash -s arg; echo 'exit 7' | bash; echo $?
+---
+eval "f() { echo made; }"; f; eval 'echo "$(eval echo deep)"'; n=v1; eval "$n=5"; echo $v1; declare "dyn_$n=7"; echo $dyn_v1; printf -v "$n" %s 9; echo $v1; ref=dyn_v1; echo ${!ref}
+---
+i=0; while ((i < 3)); do ((i++)) || true; done; echo $i; for ((a=1, b=10; a < b; a*=2, b--)); do echo "$a $b"; done; echo $((a=5, a+1)) $((1,2)); echo $((  -5 % 3 )) $((2**3**2)) $(( (1+2)*3 )); echo $((1<2?10:20)) $((0x10|3)) $((5^1)) $((!5))
+---
+echo $((08)); echo $?
+---
+echo $((1 +)); echo $?
+---
+x=abc; echo $((x)); y=x1; x1=4; echo $((y+1)); a=(4 5); echo $((a[1]*2)) $((${a[0]}+1)); ((a[0]+=10)); echo ${a[0]}
+---
+printf '%s\n' {a..c}{1..2} | paste -sd' '; echo {1,2}{,-x}; echo "{1..3}"; n=3; echo {1..$n}; eval "echo {1..$n}"; echo a{1}b a{} {a,b}{ x{a,b
+---
+echo ${PWD/#$HOME/\~}; cd src; echo ${PWD/#$HOME/~}; echo ~+/x | grep -c src; cd ../"a dir"; pwd; ls "$PWD"; cd "$OLDPWD"; basename "$PWD"
+---
+echo "tab	in" | cat -A; echo -e "a\0b" | wc -c; printf 'a\0b\0' | xargs -0 -n1 echo; printf 'x\0y\0' | while IFS= read -r -d '' p; do echo "p=$p"; done; printf '\xff\xfe' | od -An -tx1; x=$(printf '\303\251'); echo "$x ${#x}"
+---
+sort <(echo b; echo a) - <<< c; cat <(cat <(echo inner)); while read -r x <&3; do echo "r $x"; done 3< nums.txt; paste <(seq 3) <(seq 4 6)
+---
+nums=(5 3 9 1); max=${nums[0]}; for n in "${nums[@]}"; do ((n > max)) && max=$n; done; echo $max; echo "${nums[@]:1:2}" "${#nums[*]}"; nums=("${nums[@]/#/n}"); echo "${nums[@]}"; unset nums; echo "${nums[@]:-empty}"; e=(); echo "${#e[@]}"; for x in "${e[@]}"; do echo no; done; set -u; echo "${e[@]}" ok
+---
+declare -A h; h[a]=1; h[b]=2; unset 'h[a]'; echo "${!h[@]}" "${h[a]:-gone}"; k=b; echo "${h[$k]}"; h[$k]+=x; echo "${h[b]}"; declare -p h; [[ -n ${h[zz]+set} ]] || echo nokey
+---
+trap 'echo int' INT; kill -INT $$; echo after; trap - INT; trap 'echo usr' USR1; kill -USR1 $$; sleep 0.1; echo end; trap
+---
+(sleep 0.2; echo slow) & (echo fast) & wait; for i in 3 1 2; do (sleep 0.$((i*3)); echo $i) & done; wait; jobs; echo $(sleep 0.1 & echo inside; wait)
+---
+#: errors bash also says "Killed"
+timeout 1 cat <<< quick; echo $?; timeout 0.2 yes > /dev/null; echo $?; timeout 1.5 sh -c 'echo started; sleep 6'; echo $?; sleep 0.1 && echo slept; timeout -s KILL 0.2 sleep 3; echo $?
+---
+cat nope.txt || exit 5; echo no
+---
+ls -la nope 2>/dev/null; echo "rc=$?"; cd nope 2>/dev/null || echo "no cd"; rm nope 2>&1; cat < nope; echo $?; echo hi > src; echo $?; source nope; echo $?
+---
+"$undefined"; echo $?; ''; echo $?; $undefined; echo $?; $undefined echo ran; ./nums.txt; echo $?; /nope/cmd; echo $?; nums.txt; echo $?
+---
+f() { echo $#; }; f "" '' ; f $undefined; f "$undefined"; f "a b" c; f $(echo 1 2 3); f "$(echo 1 2 3)"; x='*'; f $x > /dev/null; echo "$x"; g() { f "$@"; f "$*"; f $@; }; g "a b" "" c
+---
+echo one \
+| cat; true &&
+echo two; echo a ||
+echo b; if true
+then echo c
+fi; case a in
+a) echo d
+;;
+esac
+---
+if true; then
+  # only a comment
+  :
+fi; { :; }; for x in; do echo no; done; for x in a \
+ b; do echo $x; done; while false; do :; done; echo $?
+---
+#: script
+main() {
+  local -r name=${1:?need name}
+  local count=0 item
+  for item in "$@"; do count=$((count + 1)); done
+  echo "$name $count"
+  return $((count - 2))
+}
+main "$@" || echo "rc $?"
+main "$@" && echo zero
+main one; echo "rc $?"
+main
+echo not here
+---
+git init -q -b main . && git config user.email a@b.c && git config user.name n && git add -A && git commit -qm x && git status --porcelain | wc -l; git diff --stat; echo z >> nums.txt; git diff --name-only; [ -n "$(git status --porcelain)" ] && echo dirty; git rev-parse --abbrev-ref HEAD; git stash -q; git diff --quiet && echo clean
+---
+node -e 'process.stdout.write("no newline")' | wc -c; node -e 'console.log(process.argv.slice(1))' -- 'a"b' "c'd" '$x' 'e\f' ''; node <<'EOF'
+console.log("script on stdin", 1 + 1);
+EOF
+node - a b <<< 'console.log(process.argv.slice(2))'
+---
+node -e 'for(let i=0;i<50000;i++)console.log(i)' | head -2; node -e 'for(let i=0;i<50000;i++)console.log(i)' | tail -1; node -e 'for(let i=0;i<50000;i++)console.log(i)' | grep -c 7; node -e 'for(let i=0;i<50000;i++)console.log(i)' > big; wc -l < big; sort -n big | sed -n '100p'
+---
+npx --no-install nosuchthing >/dev/null 2>&1; [ $? -ne 0 ] && echo failed; npm pkg get name; npm run 2>&1 | head -1; npm run nope >/dev/null 2>&1; echo $?
+---
+printf 'y\n' | { read -p 'Sure? ' a; [[ $a =~ ^[Yy] ]] && echo yes; }; yes | { read a; echo $a; }; select_=1; echo $select_
+---
+printf '%5s|%-5s|%05d|%+d|% d|%x|%X|%#x|%o|%e\n' ab cd 42 5 5 255 255 255 8 1234.5; printf '%s %s\n' a b c; printf '%q ' 'a b' "it's" '$x' '' 'é' $'a\nb'; echo; printf '%c%c\n' abc def; printf '\x41\101\t|\n'; printf '%.2f %.0f %5.1f\n' 1.005 2.5 3.14159; printf '%s'; printf '%%\n'
+---
+: > e; while read -r l; do echo no; done < e; tail -n1 e; head -c0 fruit.txt; cat e e; sort e; wc -l e; grep x e; echo $?; awk 'END{print NR}' e; sed p e; uniq e; cut -c1 e; tr a b < e
+---
+x=1; x=2 true; echo $x; f() { echo "x=$x"; }; x=3 f; echo $x; export x; x=4 node -p process.env.x; node -p process.env.x; env x=5 node -p process.env.x; unset x; node -p process.env.x; PATH=/nope:$PATH node -p 1
+---
+alias; type -a echo | head -1; type ls | wc -l; which node | wc -l; command -V cd; type for; hash -r; help >/dev/null; echo $?; enable -n echo 2>/dev/null; enable echo; builtin nope; echo $?
+---
+echo "nested: $(echo "a $(echo "b $(echo "c")")")"; echo "$(echo ')')" $(echo "(") $( (echo sub) ) $(case a in a) echo cs;; esac); echo `echo "bt $(echo x)"`; echo "${x:-$(echo "d}")}"; echo $(( $(echo 2) * (3 + 1) ))
+---
+echo "#!/bin/sh
+echo gen \$1" > g.sh; chmod +x g.sh; ./g.sh a; sh g.sh b; PATH=$PWD:$PATH g.sh c; echo 'no shebang $0' > h; chmod +x h; echo 'echo plain "$1"' > h; ./h z; printf '#!/bin/bash -e\nfalse\necho no\n' > i; chmod +x i; ./i; echo $?
+---
+find . -name '*.txt' -not -path './a dir/*' | sort | while read -r f; do sed -n 1p "$f"; done; find . -name '*.js' | xargs -I{} sh -c 'echo "$(basename {}) $(wc -l < {})"' | sort; find src -type f -exec sh -c 'for f; do echo "F $f"; done' _ {} + | sort

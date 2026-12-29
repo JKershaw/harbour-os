@@ -1,0 +1,24 @@
+{
+  "first": "harbour-os.md",
+  "meet": "parts.md",
+  "made": "harbour-os",
+  "parts": [
+    {"name": "records", "page": "harbour-os/things.md", "folder": "records"},
+    {"name": "controls", "page": "harbour-os/controls.md", "folder": "controls"},
+    {"name": "permissions", "page": "harbour-os/permissions.md", "folder": "permissions"},
+    {"name": "desktop", "page": "harbour-os/desktop.md", "folder": "desktop"},
+    {"name": "runtime", "page": "harbour-os/runtime.md", "folder": "runtime"},
+    {"name": "programs", "page": "harbour-os/programs.md", "folder": "programs"},
+    {"name": "files", "page": "harbour-os/files.md", "folder": "files"},
+    {"name": "apps", "page": "harbour-os/apps.md", "folder": "apps"},
+    {"name": "sheep", "page": "harbour-os/apps/sheep.md", "folder": "sheep"},
+    {"name": "doom", "page": "harbour-os/apps/doom.md", "folder": "doom"},
+    {"name": "notes", "page": "harbour-os/apps/notes.md", "folder": "notes"},
+    {"name": "settings", "page": "harbour-os/settings.md", "folder": "settings"},
+    {"name": "assistant", "page": "harbour-os/controls/assistant.md", "folder": "assistant"},
+    {"name": "outside", "page": "harbour-os/controls/outside.md", "folder": "outside"},
+    {"name": "starting", "page": "harbour-os/starting.md", "folder": "starting"},
+    {"name": "commands", "page": "harbour-os/commands.md", "folder": "commands"}
+  ],
+  "limits": {"dollars": 12, "minutes": 60, "at_once": 3}
+}

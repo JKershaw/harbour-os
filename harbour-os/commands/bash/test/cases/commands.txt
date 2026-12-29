@@ -1,0 +1,125 @@
+grep apple fruit.txt; grep -n an fruit.txt; grep -c a fruit.txt; grep -v a fruit.txt; grep -i DATE fruit.txt; grep -w one 'a dir/with space.txt'; grep zzz fruit.txt; echo $?
+---
+grep -rn TODO src; grep -rl TODO src; grep -rn --include='*.ts' TODO .; grep -r --exclude-dir=deep TODO src; grep -L TODO src/*.js; grep -H a nums.txt; echo $?
+---
+grep -E '^(a|b)' fruit.txt; grep -o 'an' fruit.txt; grep -oE '[a-z]+rr' fruit.txt; grep -A1 cherry fruit.txt; grep -B1 -n cherry fruit.txt; grep -C1 Date fruit.txt; grep -m1 a fruit.txt; grep -q a fruit.txt && echo q
+---
+grep -P '\d+' nums.txt; grep -F '.' data.csv; echo $?; grep -e ann -e bob data.csv; grep 'a\|b' data.csv; grep 'ap\{0,1\}ple\?' fruit.txt; grep -x 9 nums.txt; grep a missing.txt; echo $?; grep a missing.txt fruit.txt; echo $?
+---
+grep -n 'a' fruit.txt nums.txt data.csv; grep -h a fruit.txt data.csv; grep -c a fruit.txt nums.txt; grep -s a nope; echo $?; echo abc | grep -o b; echo abc | grep --color=never b; grep -E 'a{2}|p{2}' fruit.txt; grep '' empty; echo $?
+---
+grep -rn "console" . --include=*.js | sort; grep -nE "function|export" src/app.js src/x.js; grep "[[:upper:]]" fruit.txt; grep -v '^$' uni.txt; grep é uni.txt; grep -b a fruit.txt; grep -a x noeol; grep new noeol
+---
+sed 's/a/X/' fruit.txt; sed 's/a/X/g;s/p/_/2' fruit.txt; sed -n '2,3p' fruit.txt; sed '1d;$d' fruit.txt; sed -n '/ch/,/Da/p' fruit.txt; sed -n '$=' fruit.txt; sed 2q fruit.txt
+---
+sed -E 's/([a-z]+)e/<\1>/' fruit.txt; sed 's|/|-|g' <<< a/b/c; sed 's/.*/"&"/' nums.txt; sed -e '1i\top' -e '$a\end' nums.txt; sed '2c\changed' nums.txt; sed 'y/abc/xyz/' fruit.txt; sed -n 'l' tabs.txt
+---
+sed -i 's/apple/pear/' fruit.txt; cat fruit.txt; sed -i.bak 's/9/nine/' nums.txt; cat nums.txt nums.txt.bak; sed -i '/^2$/d' nums.txt; cat nums.txt; sed -i -e '1s/^/X/' -e '2,$s/$/!/' data.csv; cat data.csv
+---
+sed '/^\s*$/d' uni.txt; sed 's/\bmain\b/MAIN/g' src/app.js; sed -n '/TODO/{p;q}' src/app.js; sed 's/a/b/I;s/D/d/w out' fruit.txt; cat out; sed '1!G;h;$!d' nums.txt; sed ':a;N;$!ba;s/\n/,/g' nums.txt; sed 's/x/\n/' <<< axb
+---
+sed s/a/b/ missing; echo $?; sed 's/a' fruit.txt; echo $?; sed --expression='s/1/one/' nums.txt; sed -n '2~2p' nums.txt; sed '0,/apple/s//first/' fruit.txt; sed 's/no/yes/' noeol
+---
+awk '{print $1}' fruit.txt; awk -F, '{print $2, $1}' data.csv; awk -F, 'NR>1{s+=$2} END{print s, s/3, NR}' data.csv; awk '/an/{print NR": "$0}' fruit.txt; awk 'BEGIN{print 1+1, "a" "b"}'; awk -v x=5 'BEGIN{print x*2}'
+---
+awk '{c[$1]++} END{for(k in c) print k, c[k]}' fruit.txt | sort; awk -F, '$3=="Oslo"{print $1}' data.csv; awk '{print length($0), toupper($0)}' nums.txt; awk '{printf "%-10s|%3d\n", $1, NR}' fruit.txt; awk 'NR==2,NR==4' fruit.txt; awk 'END{print NF, $0}' tabs.txt
+---
+awk 'BEGIN{s="a,b,c"; n=split(s,p,","); print n, p[2]; print substr("hello",2,3), index("hello","l"); gsub(/a/,"z",s); print s; print match("foobar",/o+/), RSTART, RLENGTH}'; awk 'BEGIN{printf "%.2f %s\n", 3.14159, 1e6; print 1/3, 100000000, 0.1+0.2, 2^10, 7%3}'
+---
+awk -F'\t' -v OFS=, '{$1=$1; print}' tabs.txt; awk '!seen[$0]++' fruit.txt; awk '{a[NR]=$0} END{for(i=NR;i>0;i--) print a[i]}' nums.txt; awk 'BEGIN{while((getline l < "nums.txt")>0) s+=l; print s}'; echo "a b c" | awk '{print $NF; $2=""; print; print NF}'; awk 'BEGIN{"echo hi" | getline x; print x; exit 3}'; echo $?
+---
+awk '{ if ($1 > 5) print "big", $1; else print "small", $1 }' nums.txt; awk 'function f(x){return x*x} BEGIN{print f(4); do {i++} while(i<3); print i; print length("hee"), sprintf("%05d",42), tolower("ABC"), int(3.9)}'; awk 'BEGIN{x["a"]=1; if("a" in x) print "in"; delete x["a"]; print length(x)}'; awk 'NR%2' fruit.txt
+---
+sort fruit.txt; sort -n nums.txt; sort -rn nums.txt; sort -u fruit.txt; sort -t, -k2 -n data.csv; sort -t, -k3,3 -k2,2nr data.csv; sort -f fruit.txt; sort -c nums.txt; echo $?; printf 'v1.10\nv1.9\nv1.2\n' | sort -V; printf '2K\n1M\n3\n' | sort -h; sort -o out nums.txt; cat out
+---
+sort fruit.txt | uniq; sort fruit.txt | uniq -c; sort fruit.txt | uniq -d; sort fruit.txt | uniq -u; uniq -c fruit.txt; printf 'a 1\nb 1\n' | uniq -f1; printf 'A\na\n' | uniq -i
+---
+cut -d, -f1 data.csv; cut -d, -f1,3 data.csv; cut -c1-3 fruit.txt; cut -f2- tabs.txt; cut -d: -f2 fruit.txt; cut -d, -f2 -s fruit.txt; cut -b2 nums.txt; cut -c-2 fruit.txt; cut -d, --complement -f2 data.csv; echo a:b:c | cut -d: -f2 --output-delimiter=-
+---
+tr a-z A-Z < fruit.txt; echo aabbcc | tr -s a-c; echo a1b2 | tr -d 0-9; echo 'a b' | tr ' ' '\n'; echo hello | tr -cd 'l\n'; echo abc | tr abc x; tr '[:lower:]' '[:upper:]' <<< é1a; echo a.b | tr . _; printf 'a\r\n' | tr -d '\r'
+---
+wc fruit.txt; wc -l fruit.txt nums.txt; wc -w < uni.txt; wc -c uni.txt; wc -m uni.txt; wc missing; echo $?; wc -l < fruit.txt; cat fruit.txt | wc; wc -lc *.csv; wc -L fruit.txt; wc empty
+---
+head -2 fruit.txt; tail -2 fruit.txt; head -n -4 fruit.txt; tail -n +5 fruit.txt; head -c 3 fruit.txt; tail -c 4 fruit.txt; head -1 fruit.txt nums.txt; tail -qn1 fruit.txt nums.txt; head nope; echo $?; tail -1 noeol; head -n1 noeol; tail -3 empty
+---
+ls; ls -1 src; ls -a; ls -A src; ls -d */; ls -d src; ls src fruit.txt; ls nope; echo $?; ls nope src; echo $?; ls -R src; ls empty; ls -p; ls -F
+---
+#: errors
+ls -l fruit.txt | awk '{print $1,$5,$NF}'; ls -la src | awk 'NR>1{print $1,$NF}'; ls -lh fruit.txt | awk '{print $5}'; ls -t *.txt | head -9 | sort; ls -S *.txt; ls -r src; ls -ld src | cut -c1-10; ls -l | head -1 | cut -c1-5; ln -s fruit.txt lnk; ls -l lnk | sed 's/.* lnk/lnk/'
+---
+ls -l --time-style=+%Y fruit.txt; ls -l fruit.txt nums.txt run.sh; ls -i fruit.txt | awk '{print NF}'; ls -s empty; ls -lS *.txt; ls -ltr fruit.txt nums.txt; ls -n fruit.txt
+---
+find . -name '*.txt' | sort; find src -type d | sort; find . -maxdepth 1 -type f | sort; find . -name '*.js' -o -name '*.ts' | sort; find . -not -name '*.txt' -type f | sort; find . -path ./src -prune -o -type f -print | sort; find . -size +20c -type f | sort; find . -empty | sort
+---
+#: errors ‘’ around names, where the library writes ''
+find src -name '*.js' -exec grep -H TODO {} +; find . -name 'nums*' -exec echo A {} B \;; find . -iname 'FRUIT*'; find . -name 'nums.txt' -delete; ls nums.txt; find nope; echo $?; find . -mindepth 2 | sort; find . -name '*.csv' -printf '%f %s\n'; find src -type f -print0 | tr '\0' ',' | wc -c
+---
+find . -regex '.*\.ts'; find . -type f \( -name '*.js' -o -name '*.json' \) ! -path './src/x*' | sort; find . -mtime +100 -name '*.txt' | wc -l; find src/app.js; find -name x.js; find . -name '*.mjs' -exec sh -c 'echo "got $1"' _ {} \;
+---
+cat -n nums.txt; cat -A tabs.txt; cat -b uni.txt; cat fruit.txt missing nums.txt; echo $?; cat -s <<< $'a\n\n\nb'; cat -E nums.txt | head -1; cat src; echo $?; cat noeol noeol; tac nums.txt; rev nums.txt; nl nums.txt; cat -e -t tabs.txt
+---
+#: errors ‘’ around names, where the library writes ''
+mkdir d; mkdir d; echo $?; mkdir -p d/e/f; mkdir x/y; echo $?; touch d/n; rm d; echo $?; rm -r d; ls d; rm nope; echo $?; rm -f nope; echo $?; rmdir src; echo $?; mkdir -v q; rmdir q; mkdir a1 b1; touch -d '2020-01-01' t; stat -c %Y t
+---
+cp fruit.txt f2; cp fruit.txt src; ls src; cp -r src s2; find s2 | sort; cp src s3; echo $?; cp nope x; echo $?; cp fruit.txt nums.txt src/; cp -a src s4; cp -v fruit.txt f3; cp fruit.txt nope/x; echo $?; cp run.sh r2; stat -c %a r2; cp -r src/. s5; ls s5
+---
+#: errors mv -n says nothing
+mv fruit.txt f; ls f fruit.txt; mv f src; ls src; mv src s2; ls -d s2; mv nope x; echo $?; mv nums.txt data.csv s2; ls s2; mv -v empty e2; mv -n e2 uni.txt; ls e2; mv s2/x.js s2/app.js; cat s2/app.js
+---
+ln -s fruit.txt l; readlink l; cat l; ln -s nope broken; ls -l broken | awk '{print $NF}'; [ -e broken ]; echo $?; readlink -f l | sed 's/.*\///'; ln fruit.txt hard; ln -s fruit.txt l; echo $?; ln -sf nums.txt l; readlink l; chmod +x fruit.txt; ls -l fruit.txt | cut -c1-10; chmod 640 fruit.txt; stat -c '%a %s %n %F' fruit.txt; chmod u+w,go-r fruit.txt; stat -c %A fruit.txt
+---
+basename /a/b.txt; basename /a/b.txt .txt; basename a/; dirname a; dirname /a/b/; dirname /; basename -a x/y z/w; basename -s .c x.c; dirname a/b c/d
+---
+diff fruit.txt fruit.txt; echo $?; sed 's/cherry/CHERRY/;$d' fruit.txt > g; diff fruit.txt g; echo $?; diff -u fruit.txt g | tail -n +3; diff -q fruit.txt g; diff fruit.txt nope; echo $?
+---
+date -u -d @86400 '+%Y-%m-%d %H:%M:%S'; date -u -d '2024-02-29 12:00:00' +%s; date -d '2024-01-31' +%A; date -u -d @0; date -u +%Y | grep -c 20; date -u -d @0 -R
+---
+seq 3; seq 2 4; seq 0 5 15; seq 3 -1 1; seq -s, 5; seq -w 8 10; seq 0.5 0.5 2; seq 5 1; expr 1 + 2; expr 6 / 4; expr abc : 'a\(.\)'; expr 0; echo $?; expr length hello; expr 3 \> 2; expr 2 \* 3
+---
+echo hello | md5sum; sha256sum fruit.txt; sha1sum nums.txt fruit.txt; echo hi | base64; echo aGkK | base64 -d; base64 -w 10 fruit.txt; md5sum nope; echo $?; echo test | sha256sum | cut -d' ' -f1; sha256sum fruit.txt > sums; sha256sum -c sums
+---
+jq .name package.json; jq -r '.scripts|keys[]' package.json; jq -c . package.json; jq '.dependencies' package.json; echo '[1,2,3]' | jq 'map(.*2)|add'; echo '{"a":[{"b":1},{"b":2}]}' | jq -r '.a[].b'; echo '{"a":null}' | jq '.a // "d"'; echo '{"x":1}' | jq --arg v 5 '.y=$v'; echo bad | jq . 2>/dev/null; echo $?; jq -e .nope package.json; echo $?; echo '"q"' | jq -r .
+---
+jq -r '.scripts | to_entries[] | "\(.key)=\(.value)"' package.json; echo '[{"n":"b","v":2},{"n":"a","v":1}]' | jq -c 'sort_by(.n)|map(select(.v>1))'; echo '{"a":1}{"a":2}' | jq .a; echo '[1,[2]]' | jq -c 'flatten,length'; jq -n '{a:1,b:[1,2]}'; jq -S -c .dependencies package.json; echo '1' | jq -s .; echo '"a,b"' | jq -c 'split(",")'
+---
+paste fruit.txt nums.txt; paste -sd, nums.txt; paste -d: nums.txt nums.txt; comm <(sort fruit.txt) <(echo apple); comm -12 <(echo a) <(echo a); join <(printf '1 a\n2 b\n') <(printf '1 x\n2 y\n'); fold -w 3 <<< abcdefgh; expand -t4 tabs.txt; split -l 2 nums.txt part_; ls part_*
+---
+tar cf t.tar src; tar tf t.tar | sort; mkdir o; tar xf t.tar -C o; ls -R o; tar czf t.tgz src nums.txt; tar tzf t.tgz | sort; tar xzf t.tgz -C o nums.txt; cat o/nums.txt; tar xf nope.tar 2>/dev/null; echo $?; rm -rf *.tar *.tgz
+---
+gzip -k fruit.txt; ls fruit*; gunzip -c fruit.txt.gz; zcat fruit.txt.gz | head -1; rm fruit.txt; gunzip fruit.txt.gz; ls fruit*; echo hi | gzip | gunzip; gzip -c nums.txt | zcat; gzip nope; echo $?
+---
+stat -c '%n %s %a' fruit.txt src/app.js; stat nope; echo $?; which nosuch; echo $?; whoami | wc -l; hostname | wc -l; mktemp -d | grep -c tmp; mktemp -u | grep -c tmp; od -c nums.txt | head -2; strings noeol; od -An -tx1 nums.txt; test -x "$(command -v node)" && echo ok
+---
+env -i A=1 env | grep -v '^_' ; env | grep -c '^HOME='; printenv HOME | wc -l; X=1 env | grep '^X='; env -u HOME bash -c 'echo "[$HOME]"'; printenv nosuch; echo $?; env nosuch; echo $?; nohup echo nh 2>/dev/null; nice echo n; stdbuf -oL echo s
+---
+#: errors
+grep --nope x fruit.txt; echo $?; sed --nope fruit.txt; echo $?; ls --nope; echo $?; sort --nope; echo $?; cat --nope; echo $?; cp; echo $?; mkdir; echo $?; grep; echo $?; head -n x fruit.txt; echo $?; cut fruit.txt; echo $?
+---
+ls -la | awk '{print $1}' | sort -u; find . -type f | xargs ls -la | awk '{print $5}' | sort -n | tail -1; cat package.json | grep '"name"' | head -1 | awk -F: '{print $2}' | sed 's/[", ]//g'; grep -rn "TODO" src | cut -d: -f1 | sort | uniq -c | sort -rn
+---
+for f in $(find src -name '*.js' | sort); do echo "== $f"; head -1 "$f"; done; find src -type f | while read -r f; do echo "$(wc -l < "$f") $f"; done | sort; sed -n '1,3p' src/app.js | cat -n; tail -n +2 data.csv | cut -d, -f3 | sort | uniq -c
+---
+#: differs left to the program in OUT/bin, which the library's version makes way for
+diff -r src src && echo same; find . -perm -u+x -type f | sort; find . -type l; date -d nonsense; date -u -d @0 -Iseconds; realpath l
+---
+cut -c2-3,5 fruit.txt; cut -d, -f2-3 --output-delimiter=' ' data.csv; cut -f1,2 -d ' ' 'a dir/with space.txt'; cut -d, data.csv; echo $?; cut -f0 tabs.txt; echo $?
+---
+expr 5 - 7; expr 1 = 1; expr a '<' b; expr match hello 'h.*l'; expr substr hello 2 3; expr index hello l; expr '(' 1 + 2 ')' '*' 3; expr 1 / 0; echo $?; expr a + 1; echo $?; expr "" '|' x; expr foo.txt : '.*\.\(.*\)'
+---
+sed -n '/apple/,+1p' fruit.txt; sed '/an/!d' fruit.txt; sed 's/\(a\)\(p\)/\2\1/' fruit.txt; sed -E 's/(^|[^a-z])([a-z])/\1\U\2/g' data.csv; sed 's/[^,]*,//2' data.csv; sed '$!N;s/\n/ /' nums.txt; sed -n '$p' fruit.txt nums.txt; sed 's/e*/x/g' <<< abe; sed -s -n 1p fruit.txt nums.txt
+---
+sed -i '3i\  inserted line' fruit.txt; sed -i '/banana/a after' fruit.txt; cat fruit.txt; sed -e '/Date/{s/D/d/;s/$/!/}' -e 's/^/  /' fruit.txt; sed '/cherry/r nums.txt' fruit.txt; sed -n '/^a/=' fruit.txt; sed 's/a/\
+/' <<< bab; sed 's,/,\,,g' <<< a/b; sed 's/\./\\./g' <<< a.b; sed "s/'//g" <<< "it's"
+---
+sed --version | wc -l | grep -c '^0$'; sed 'k' fruit.txt; echo $?; sed '/x' fruit.txt; echo $?; sed 'b nope' fruit.txt; echo $?; sed -n '2{p' fruit.txt; echo $?; sed 's/\(/x/' fruit.txt; echo $?
+---
+grep -E 'a|an' -o fruit.txt; grep -c '' uni.txt; grep -w 'a' data.csv; echo $?; grep -nv a fruit.txt nums.txt; grep -E '^[^,]+,[0-9]{2},' data.csv; grep -i 'APPLE\|date' fruit.txt; grep -- -x fruit.txt; echo $?; grep '[a' fruit.txt; echo $?; grep -E '(' fruit.txt; echo $?; grep '\bone\b' 'a dir/with space.txt'; grep -on a fruit.txt | head -3
+---
+grep -A1 -B1 -n banana fruit.txt; grep -A1 apple fruit.txt; grep -A1 apple fruit.txt data.csv; printf 'a\0b\n' > bin; grep a bin; grep -a -c b bin; grep -r apple . | sort; grep -r --include='*.txt' -l a | sort; grep -rL apple src | sort; grep -c a nope fruit.txt; echo $?; grep -lr TODO src/ | sort; grep -e; echo $?
+---
+ls -lh; ls -la src; ls -l nope fruit.txt; ls -1 *.txt; ls -a src/deep; ls -lt --time-style=long-iso *.txt; ls -lR src; ls --color=always src; ls src/ -l; ls -d .*; ls -v; ls -X; ls --full-time fruit.txt
+---
+sort -k2 data.csv; sort -t, -k1,1r data.csv; sort -s -k1,1.1 fruit.txt; sort -n -k1 -r nums.txt fruit.txt; sort -u -n nums.txt nums.txt; printf 'b 2\na 10\na 9\n' | sort -k1,1 -k2,2n; printf 'x3\nx10\n' | sort -k1.2n; sort nope; echo $?; printf 'a\nB\nA\nb\n' | sort -f; sort -z empty; printf 'é\nz\na\n' | sort; sort -t: -k2,2 -u <<< $'a:1\nb:1\nc:0'
+---
+#: errors a warning about -n
+cp -r src/* s6 2>/dev/null; echo $?; mkdir s6; cp -r src/* s6; ls s6; cp fruit.txt fruit.txt; echo $?; cp src x; echo $?; ln -s fruit.txt l; cp l l2; cp -P l l3; readlink l2 l3; cp -n nums.txt fruit.txt; head -1 fruit.txt; cp -t s6 nums.txt data.csv; ls s6; cp nums.txt s6/new; cp -rv src/deep s7; cp nums.txt nope/; echo $?

@@ -1,0 +1,87 @@
+{
+  "number": 176,
+  "kind": "build",
+  "part": "programs",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T07:41:20.453Z",
+  "ended": "2026-12-28T07:45:53.590Z",
+  "state": "done",
+  "why": null,
+  "cost": 0.767091,
+  "dollars": 5.05,
+  "minutes": 90,
+  "from": 120,
+  "changed": [
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "Without a relay everything goes straight there, as far as the service answers web pages. The strip says beforehand if this service doesn't. When [the sites](../settings/sites.md) are set to **None**, nothing goes there, and the strip says that this is why, and leads to the setting."
+    },
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "No program is changed for it. [The runtime](../runtime.md) leads these requests there, whichever way a program makes them. The program gets the same answer as on a computer, errors included."
+    },
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "If the relay can't be reached, or refuses, the program gets an error that says so in words, and not one about certificates or a closed connection."
+    }
+  ],
+  "made_from": {
+    "harbour-os/programs.md": "87cb9e2e3338ec3ad5fce1672c721db06dc03e73f0ca9562c90bf71ff9d96232",
+    "harbour-os/programs/signing-in.md": "c877370630fbffd800726b69e229e1bfcbb50b725b7954635bf14340fdb636a5",
+    "harbour-os/programs/opens-another.md": "26ac7c1d4af0262890cfa530dd6a90bdb8be215d4ec03f1f42766160e5634a94",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "45c02ea858c6ee7132348e776f85188e6347ed2a38a668c8ddbb89de3933a335",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/files": "a1d18c67f479ea33cbfb2df32cada02f0f96c8fa73a237226d27703e6229fdf3",
+    "parts/controls": "222c91fd777dd2b6bd665113aed3a6d71f57e00b83227570477c8cd091176d2d",
+    "parts/desktop": "4f78a6ace3ea2f197a7ff8dd6ae19097f35499d858aa4379e5cf22128d610ba9",
+    "parts/commands": "c15af1daa215552a81f71f515fc1e125a80c2263a301c1051c5331a163ce0853",
+    "parts/starting": "1360fb26a6878b351e1291c333bb77bf3435a1c6fbc77bc7ee2dc3812011388e",
+    "parts/settings": "5f0f7a465ca0271906eb9854b01decbb49031202b21ec75190254e8c36b16447",
+    "parts/runtime": "8cde2bd49da66258d2b1702fa7cd88006e6fe4e14c90573eec12af29ff526df1"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "27e9dc37-b343-4464-9152-f06ae3e67628",
+    "dispatch_id": "270b0dce-27cf-4251-abbd-6e31a4f0d75d",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "54e1150a644784efe00e1e22441f26e7c4a10ce282da924c112d30b27e67c219",
+  "hashes": {
+    "made": [
+      "dd3d098cee331548cc2cf7ede586a1a1f4a731aecb8c2931951db26f6e7949a1",
+      "54e1150a644784efe00e1e22441f26e7c4a10ce282da924c112d30b27e67c219"
+    ],
+    "from": [
+      "0d647611ef36a1be4df4b5c18a60053e16bec91e7c40bf37ff82b9b854492503",
+      "590fac3d6513afd3c5622d922807324dbcfb8ad5f87ea528f7cac2159bf8c9f6"
+    ]
+  },
+  "extra": true,
+  "was_in_use": "2026-12-28T20:18:45.675Z",
+  "used": [
+    [
+      "2026-12-28T07:45:53.590Z",
+      "2026-12-28T20:18:45.675Z"
+    ]
+  ]
+}

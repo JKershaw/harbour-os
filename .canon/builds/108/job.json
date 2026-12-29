@@ -1,0 +1,65 @@
+{
+  "number": 108,
+  "kind": "build",
+  "part": "files",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T01:32:38.457Z",
+  "ended": "2026-12-28T02:04:20.491Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.60834,
+  "dollars": 12.33,
+  "minutes": 90,
+  "from": 93,
+  "changed": [],
+  "made_from": {
+    "harbour-os/files.md": "cd7dc18cb732930f184a2c78e5db8151d10859988fcda26ae8300f505dc1e9cd",
+    "harbour-os/files/room.md": "369db830af8035d059fff051fcfa1e3d0a702d5a990d84966e68982a5d08b6a7",
+    "harbour-os/files/copies.md": "96627f829c10c70714f9972c5f2877df515aa8f702b6609355ae8d6edb30fce1",
+    "harbour-os/files/screen.md": "b06e3febdd1ad858f6573db67c59ddaebf49ffe7caf5cb9657ac2f3da2b9516c",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "167e89412cfbe889746408a963822696df7e1a5a619d441478200be396f5e9ae",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/settings": "f6b32a3e792bc3b5a53db8bcd3b3a260a8cb001f51bd3d1366be2fa64a419875",
+    "parts/runtime": "6a0516b61ba60d52ab84dc93770b04772a66ad5fe637ef564d90ab420523a2f5",
+    "parts/commands": "c15af1daa215552a81f71f515fc1e125a80c2263a301c1051c5331a163ce0853",
+    "parts/apps": "23cb67aa39828f1cb2f0522f1b5c95dd9d623479100c19e68939fb17a1f52695"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "29d94654-0d53-447f-bd1f-49653d40b963",
+    "dispatch_id": "39af98c4-46f3-404c-9d35-149d2af97d2f",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "341d5d8fc4d4dc9cdf75b575b137707e1ed8eeceaecc6dbfecb802f3030dbf84",
+  "hashes": {
+    "made": [
+      "a4042249acdbc618584d5603b4d45c999578aa6606b968f8b6b8314cd404cc29",
+      "341d5d8fc4d4dc9cdf75b575b137707e1ed8eeceaecc6dbfecb802f3030dbf84"
+    ],
+    "from": [
+      "656212c375ea983bbf520be92d39d50dac5da3a2f354c390868586567ad8cb0f",
+      "419e71b15ee9ae9bea28b38a714a5ca746eee70c2de7048a90f835fa691e54a6"
+    ]
+  },
+  "was_in_use": "2026-12-28T03:00:18.358Z"
+}

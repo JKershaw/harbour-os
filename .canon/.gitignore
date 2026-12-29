@@ -1,0 +1,16 @@
+# Written by Canon, so that git gets what others need to see how the project stands, and nothing that is private.
+/*
+!/.gitignore
+!/answers.json
+!/matters.json
+!/stocks.json
+!/stocks/
+!/again/
+!/decide.json
+!/decided.json
+!/rounds.json
+!/light/
+!/builds/
+/builds/*/*
+!/builds/*/job.json
+!/builds/*/notes.md

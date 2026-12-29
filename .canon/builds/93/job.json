@@ -1,0 +1,274 @@
+{
+  "number": 93,
+  "kind": "build",
+  "part": "files",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-27T23:44:59.894Z",
+  "ended": "2026-12-28T00:24:23.384Z",
+  "state": "done",
+  "why": null,
+  "cost": 3.473424,
+  "dollars": 20,
+  "minutes": 90,
+  "from": 71,
+  "changed": [
+    {
+      "page": "harbour-os/files.md",
+      "line": "Everything means everything: hidden files, packages in `node_modules`, folders called `build`. Only when [there isn't room for everything](files/room.md#when-there-isnt-room-for-everything) do packages wait, and that is said."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "Nothing is left out quietly, except `/home/me/.harbour-os`, which holds the system's own commands and is made afresh at every start. `/home/me/.harbour` belongs to an app, which keeps its data there."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "Saving happens by itself. What was changed in a few small files is safe a second later, also while somebody goes on writing, so a reload loses the last second at most, or as much as the next line says."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "After a save that took long, the next one waits ten times as long as it took, up to 15 seconds, so that a program that never stops writing doesn't slow everything down."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "The tab being hidden is a reason to save at once. A change that arrives during a save causes another one."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "Large projects are ordinary. A workspace with 500 MB of packages is saved and comes back, and in it a change to one small file is saved as quickly as in an empty one."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "What any version since 26 December 2026 has saved is brought back, with everything in it."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "A small mark at the end of the dock, or in a phone's bar, says how it stands: the first of these that fits is \"not saved\", \"1 file to save\", \"saving\", \"saved without packages\" and \"saved\". Pressing it says where: \"Saved in this browser, on this computer. To go on somewhere else, take a copy with you\", with a button that leads to [the copies](files/copies.md)."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "\"1 file to save\", or how many, means that something was typed into a file and nobody has saved it. Pressing it goes to that file."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "If a save fails, the mark says [what isn't saved and why](files/room.md#when-something-isnt-saved)."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "A save is swapped in whole, all its pieces at the same moment. If the tab closes halfway through one, the save before it is still there."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "The files, the apps, the windows with their places and sizes, and the position and zoom of the desktop all come back. While they do, no window pushes another one aside."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "Programs are started again. They don't carry on from where they were, and what their terminals said is gone."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "**A line that was given to `run`** is run again only if that line itself was still running and was serving a page, because it may be something that mustn't happen twice. Otherwise its window comes back with **Start again**."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "If the line has ended, it is never run again, also when something that it left in the background was serving a page. That isn't started either. Whoever needs it starts it."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "A line that was typed is never run again: a terminal comes back as a fresh shell."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "The window of an extra page opens again, in the place and size it had, when its program serves that page."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "The browser can delete all of this if the person clears its data, or by itself when the disk is nearly full. The Welcome screen says that it lives only here."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "So ask the browser once, after the first real work, to keep it, with `navigator.storage.persist()`, and say in Settings whether it agreed."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "The runtime would happily run twice, but the second save would wipe out the first."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "So a second tab with the same workspace says that it is open in another tab of this browser, and offers three things: **Take over here**, **Open another workspace**, which gives [the list](settings/workspaces.md), and **New workspace**."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "After **Take over here** the first tab answers at once, stops its programs, saves, lets go and says so."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "If it gives no answer within 5 seconds, the second offers **Take over anyway**. From then on nothing the first one does can be saved, even if it wakes up. Then it says so, and which changes are lost, and not that it saved them."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "Two tabs can have two different workspaces open."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "[Room](files/room.md): what happens when there isn't any left, or when a save fails."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "[Copies](files/copies.md): taking a workspace with you, and bringing it back."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "[The Files screen](files/screen.md): looking at files and changing them."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "What happens when this browser has no room left, or something can't be saved for another reason. One's own work comes first, always."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "Both come from one save of the runtime, which gives those folders [apart](../runtime.md#saving). So nothing is written twice, and a save of everything takes no more room than what is in it."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "**After coming back,** an app whose packages weren't saved is there with its name, its settings and its data. When it is opened, or was open, its window says \"Fetching its packages again\", with how far it is, and then it starts."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "They are the versions that were there before, as the `package-lock.json` beside them says. If they can't be fetched, the window says why, with **Try again**, and nothing of the app's data is touched."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "The screen then says what isn't saved, by name if it is up to five files and otherwise by folder and number."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "It also says when the last good save was, that this one is still whole, and what would be lost if the tab were closed now."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "It stays in sight as long as it is so, as a notice and in the mark in the dock, which says \"not saved\"."
+    },
+    {
+      "page": "harbour-os/files/copies.md",
+      "line": "A workspace, or what somebody made in it, as one file on the real computer. It is there to have it back after the browser has lost everything, and to go on somewhere else."
+    },
+    {
+      "page": "harbour-os/files/copies.md",
+      "line": "They are made and brought back in [Settings](../settings.md), under **This workspace**."
+    },
+    {
+      "page": "harbour-os/files/copies.md",
+      "line": "**Everything** is this computer as it is now: all files with their packages, the records of the apps, of the programs that have a window, and of the windows, and the chat with the Assistant."
+    },
+    {
+      "page": "harbour-os/files/copies.md",
+      "line": "**Only your own work** leaves out [what can be fetched again](room.md#when-there-isnt-room-for-everything). Of the apps it has a list with their versions, their settings and their data. Their code is in it only where nobody could fetch it again: an app that was dropped in from a file or a folder, or made here."
+    },
+    {
+      "page": "harbour-os/files/copies.md",
+      "line": "Before the download each says, with numbers, what is in it, what is left out, and what has to be connected again afterwards: \"Your files, 4 MB. The list of 6 apps with their data. Not in it: their packages, 119 MB, which are fetched again. To connect again: GitHub, and the key of the Assistant.\""
+    },
+    {
+      "page": "harbour-os/files/copies.md",
+      "line": "**Accounts and keys** are never in either, and the screen says so. It also says that files are taken as they are, and names the files in which it recognises a key that some program wrote there, without showing the key."
+    },
+    {
+      "page": "harbour-os/files/copies.md",
+      "line": "Each is one `.zip` file that a real computer can open too. The records are in `harbour-workspace.json` in it."
+    },
+    {
+      "page": "harbour-os/files/copies.md",
+      "line": "It works with ten thousand files as well as with ten, and says how far it is."
+    },
+    {
+      "page": "harbour-os/files/copies.md",
+      "line": "**Bring back** reads either kind, into a new workspace or in place of this one. The second says what will be lost, and asks first."
+    },
+    {
+      "page": "harbour-os/files/copies.md",
+      "line": "First it says what is in the file: which kind, the day on which it was made, the apps, and what has to be connected again."
+    },
+    {
+      "page": "harbour-os/files/copies.md",
+      "line": "With the small one the apps are fetched again by themselves, in the versions that they had, and their data is there. For one from GitHub the commit is written down, and for one from an address a fingerprint of the file. If that very one is gone, the newest is offered, and the window says so. One that can't be fetched is there with its data, and its window says why, with **Try again**."
+    },
+    {
+      "page": "harbour-os/files/copies.md",
+      "line": "The old workspace is kept until the new one is completely in. If the tab is closed halfway, what was half brought back is cleared away at the next start."
+    },
+    {
+      "page": "harbour-os/files/copies.md",
+      "line": "What apps were allowed to do isn't taken from the file, so they ask again. None of its programs starts by itself the first time, because the file may be somebody else's."
+    },
+    {
+      "page": "harbour-os/files/copies.md",
+      "line": "When it is done, one notice lists what still has to be connected, each with a button that leads there."
+    },
+    {
+      "page": "harbour-os/files/screen.md",
+      "line": "A program can have a file or a folder shown here, with [`open`](../commands.md#open). The screen comes to the front, or opens if there is none, and the tree is open as far as that place."
+    },
+    {
+      "page": "harbour-os/files/screen.md",
+      "line": "At a file or a folder also **Copy here**, **Open in an app…** and, where it can be one, **Install as an app**. [What each does](../apps/handing-out.md#in) is told apart."
+    },
+    {
+      "page": "harbour-os/files/screen.md",
+      "line": "While something from the real computer is held over a window, the window says what letting go will do: \"Copy here, into `notes`\" over Files, \"Install as an app\" over the Store. Over anything else nothing happens, and it says that."
+    },
+    {
+      "page": "harbour-os/files/screen.md",
+      "line": "After a download a notice says \"Handed `NAME` to this device\", because a phone shows nothing by itself. Text whose name has no ending gets `.txt` on its way out, so that something can open it."
+    }
+  ],
+  "made_from": {
+    "harbour-os/files.md": "cd7dc18cb732930f184a2c78e5db8151d10859988fcda26ae8300f505dc1e9cd",
+    "harbour-os/files/room.md": "369db830af8035d059fff051fcfa1e3d0a702d5a990d84966e68982a5d08b6a7",
+    "harbour-os/files/copies.md": "96627f829c10c70714f9972c5f2877df515aa8f702b6609355ae8d6edb30fce1",
+    "harbour-os/files/screen.md": "b06e3febdd1ad858f6573db67c59ddaebf49ffe7caf5cb9657ac2f3da2b9516c",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "cebdc5e64d79f413672a2824e91f474a5c2cea3b835db95bd12a3b62ce8191db",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/settings": "b10de67e504fdcecb51141341f36d93f4e1da6be954ca4f5cd4f85cbd96b5470",
+    "parts/runtime": "d4548508d725e1ea6b95084d7dbefc749bab11a35fe5d64ffa5634d491a0ae40",
+    "parts/commands": "9ba6adab0437f11390ba97cbaf0de03f9b8900a8d1120c32e697a4eb42366708",
+    "parts/apps": "427df0e2912ff5c24814a7bfaead0a31fe8529ab428c297b41fb7eede87885fc"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "dcc48211-b898-4af8-acdd-02b90f59bb6f",
+    "dispatch_id": "622ef0da-7ece-42e9-ba4d-27ebc3739332",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "419e71b15ee9ae9bea28b38a714a5ca746eee70c2de7048a90f835fa691e54a6",
+  "hashes": {
+    "made": [
+      "656212c375ea983bbf520be92d39d50dac5da3a2f354c390868586567ad8cb0f",
+      "419e71b15ee9ae9bea28b38a714a5ca746eee70c2de7048a90f835fa691e54a6"
+    ],
+    "from": [
+      "84296b81d659276adb583d94599ee5ca8916040c7fb5fdd87f480a3ba7fda9a4",
+      "823b706b7bd6f500fa4a07fe5664354e4f67ad5e6947299b7f84a591872cfec7"
+    ]
+  },
+  "was_in_use": "2026-12-28T02:04:20.837Z"
+}

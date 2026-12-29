@@ -1,0 +1,78 @@
+{
+  "number": 55,
+  "kind": "build",
+  "part": "starting",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T11:28:29.948Z",
+  "ended": "2026-12-27T11:42:47.117Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.874385,
+  "dollars": 10.71,
+  "minutes": 60,
+  "from": 46,
+  "changed": [
+    {
+      "page": "harbour-os/starting.md",
+      "line": "The page has a web manifest with the name \"Harbour OS\", the colours, `display: standalone`, and icons of 192 and 512 pixels, one of them fit for being cut to a circle. The icon is Harbour's own anchor, a teal line (`#0d9488`) on white, with round ends. It is the one on harbour.cat's home page: in a field of 24 by 24, with a line 2 wide, a circle of radius 3 around 12,5, a line from 12,22 to 12,8, and the path `M5 12H2a10 10 0 0 0 20 0h-3`. The same drawing is used wherever Harbour OS shows its sign, and on the landing page, and there is no second one."
+    },
+    {
+      "page": "harbour-os/starting.md",
+      "line": "It is switched on by naming the hosts in `RELAY`, separated by commas: `RELAY=platform.claude.com,api.anthropic.com`. For anybody who opens the page it connects to these and to nothing else, always on port 443. Without `RELAY`, or with an empty one, nothing is connected and no word is given."
+    },
+    {
+      "page": "harbour-os/starting.md",
+      "line": "For the owner of the server it goes to other hosts too, so that a new site needs no change here. `OWNER` names their GitHub account. Our page can send the token of the account that is [connected](settings.md#github) along with its request for a word, as `{ token }`. The server asks GitHub whose it is, keeps nothing of it, and gives the owner a word that is good for every host. Anybody else gets one for the hosts in `RELAY`, and so does the owner without a token. Without `OWNER` nobody gets more. A stranger could otherwise use our server for whatever they like, in our name."
+    },
+    {
+      "page": "harbour-os/starting.md",
+      "line": "Whatever the word, it never connects to a computer in the server's own network. It looks up the host's name itself, refuses if any address it finds is private, local or reserved, in IPv4 or IPv6, and connects to the very address it has looked at. An address in numbers isn't a name and is refused too."
+    },
+    {
+      "page": "harbour-os/starting.md",
+      "line": "It writes down how many connections there were to each host in `RELAY`, and how many to all others together, once an hour if there were any, and nothing else: no addresses, no words, no bytes."
+    }
+  ],
+  "made_from": {
+    "harbour-os/starting.md": "35da07c866a8e9814cc944c9090388c214d30f8d82295b668736c4c6090e3131",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "d7d5aa7e6fd4bf4c98436cba6e7b5d3834e2d350e66e708fea4f602d2c9b8d7d",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/settings": "d28c3981cae2817dc5e99ad1aacd845abad95c211deda0214cf3980dcdd4dabd",
+    "parts/runtime": "6dd66d47981cd4425f4551fa765f9016b2724b62606b763770b08db88aee49fe",
+    "packs/github-sign-in.md": "5959ef9759f1437ab0e5bfe88849ebec595c050122634328a920930cd020da1d"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "github-sign-in",
+      "chosen": true
+    }
+  ],
+  "hashes": {
+    "made": [
+      "93b37592be8b1853b44bb4b471d46f8d888806d1dccce9d86ee1dc3ae2073461",
+      "8e3a1a1fc9519d4d567fbb67c53b98c20295588911f2dc58d58ba0ef5edd9355"
+    ],
+    "from": [
+      "346cd9e7d93faefab4dc4f19141a75bf480ed2ca40cb7da554152137396ba2be",
+      "92a8fbd741e262d158a2770e68299b90468afa42ae4b72cc4eac6736d37e17ce"
+    ]
+  },
+  "was_in_use": "2026-12-27T12:10:54.552Z"
+}

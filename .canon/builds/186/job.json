@@ -1,0 +1,78 @@
+{
+  "number": 186,
+  "kind": "build",
+  "part": "programs",
+  "pages": [
+    "harbour-os/programs.md",
+    "harbour-os/programs/signing-in.md",
+    "harbour-os/programs/opens-another.md"
+  ],
+  "lines": 2,
+  "again": 2,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-28T18:51:30.436Z",
+  "ended": "2026-12-28T19:00:29.521Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.41,
+  "dollars": 12,
+  "minutes": 90,
+  "in_use": true,
+  "from": 176,
+  "changed": [
+    {
+      "page": "harbour-os/programs.md",
+      "line": "**One page leads to another.** If a page goes to an address of the same program at another port, or opens one after somebody pressed something in it, that is one thing going on: the new page takes the place of the one that led there, in its window."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "A program in a terminal is finished starting when it runs. An empty window never stands there without a word."
+    }
+  ],
+  "made_from": {
+    "harbour-os/programs.md": "87cb9e2e3338ec3ad5fce1672c721db06dc03e73f0ca9562c90bf71ff9d96232",
+    "harbour-os/programs/signing-in.md": "c877370630fbffd800726b69e229e1bfcbb50b725b7954635bf14340fdb636a5",
+    "harbour-os/programs/opens-another.md": "26ac7c1d4af0262890cfa530dd6a90bdb8be215d4ec03f1f42766160e5634a94",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "45c02ea858c6ee7132348e776f85188e6347ed2a38a668c8ddbb89de3933a335",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/controls": "532492926b2a6b0652aa8f71001999e1b62fc094bbed6f8264c16afabae9bd79",
+    "parts/desktop": "9476d1f96ba8d1d340b97403c0dd80f8042709784a2e0eeffbeb75f1279697d3",
+    "parts/runtime": "1d85b998ea2459c68f20eb8274449b36358e3c437e10bc577acad9793fc88aec",
+    "parts/files": "29f29b8b186d934fbc95c057471220b7c2c54d12e0e6f524c443f452c35972e3",
+    "parts/settings": "622e6b5340501b7ca73e5d08f93cb7096fd7638b76484496cd0d5569aaae69fe",
+    "parts/starting": "598b600ce472f572e01e95d43212a5dc8d620ee933f77320e13794c7e65d6ceb",
+    "parts/commands": "f94212dc5d178eaea39b600510b4089c987e17a77f13f0f0d2211c785ed24706"
+  },
+  "harbour": {
+    "job": "b3d739da-70cf-4ab5-8cc9-306008a0bab4",
+    "dispatch_id": "01a14889-497c-4d48-891f-1a863845c872",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "ccb728ef7299d26fe66a3a44e365f55ac0ae80542aec20f02d1dcb565385349d",
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "used": [
+    [
+      "2026-12-28T20:18:45.675Z",
+      null
+    ]
+  ]
+}

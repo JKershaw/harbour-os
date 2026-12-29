@@ -1,0 +1,324 @@
+{
+  "number": 98,
+  "kind": "build",
+  "part": "settings",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-27T23:58:17.320Z",
+  "ended": "2026-12-28T00:11:55.818Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 20,
+  "minutes": 90,
+  "from": 75,
+  "changed": [
+    {
+      "page": "harbour-os/settings.md",
+      "line": "A screen for the few things that belong to no single app: some to this workspace, and [some to the browser](things.md#what-belongs-to-the-browser) or this device. What belongs to one app is on that app's page in the [Store](apps.md)."
+    },
+    {
+      "page": "harbour-os/settings.md",
+      "line": "**Accounts and keys**: what the person has given Harbour OS to keep. Each has a name, says what it is for, is shown as [Permissions](permissions.md) says, lists the apps that may use it, and has a button to remove it. Removing it takes it away from those apps as well."
+    },
+    {
+      "page": "harbour-os/settings.md",
+      "line": "**[GitHub](settings/github.md)**: the one account there is, and what `git` may do with it."
+    },
+    {
+      "page": "harbour-os/settings.md",
+      "line": "**[Sites](settings/sites.md)**: which ones programs may reach through our server."
+    },
+    {
+      "page": "harbour-os/settings.md",
+      "line": "**[Which AI](settings/ais.md)**: every AI there could be here, whether it can be used right now, the Assistant's own, the small one's room with **Remove**, and how to [let one in](controls/outside.md) from this computer."
+    },
+    {
+      "page": "harbour-os/settings.md",
+      "line": "**[Workspaces](settings/workspaces.md)**: the list of them, and which one is open."
+    },
+    {
+      "page": "harbour-os/settings.md",
+      "line": "**This workspace**: how large it is now, how large it was when it was last saved and when that was, and whether [everything in it is saved](files/room.md#when-something-isnt-saved). It also says whether the browser has agreed to [keep it](files.md#coming-back)."
+    },
+    {
+      "page": "harbour-os/settings.md",
+      "line": "**Download** and **Bring back** make [a copy](files/copies.md) and read one."
+    },
+    {
+      "page": "harbour-os/settings.md",
+      "line": "**Erase everything** means every workspace, all accounts and keys, the small AI, and everything chosen for this browser and this device. It names the workspaces, asks, has other tabs let go of theirs, takes the workspace out of the address, and then starts again as on the first visit."
+    },
+    {
+      "page": "harbour-os/settings.md",
+      "line": "**About**: the version, a line that says this is an experiment, the button that [installs it](starting.md#as-an-app-on-your-computer) when the browser can, and **Restart the runtime**, which stops all programs and starts them again."
+    },
+    {
+      "page": "harbour-os/settings.md",
+      "line": "They never appear in Activity, in a notice, in an error message or in the answer of an action."
+    },
+    {
+      "page": "harbour-os/settings.md",
+      "line": "A program that has one can still print it, and an AI that runs commands in Terminal can read it there. Harbour OS covers up a secret that it recognises, which helps against accidents and not against intent."
+    },
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "**Connect GitHub** is one button, here and wherever GitHub is needed. It opens GitHub's own page, where the person signs in, and, if they haven't done that before, chooses which projects may be used, all or some."
+    },
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "Then the window closes, and whatever they were doing goes on by itself: the clone that had asked for it gets its answer. There is nothing to copy."
+    },
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "It works the same on a second device, and after **Disconnect**, although GitHub knows the app already then."
+    },
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "Before that, one sentence says where it goes: GitHub refuses web pages, so `git` reaches it through our server's [relay](../starting/relay.md), encrypted from the tab to GitHub, so that our server can't read it."
+    },
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "Where the relay doesn't name `github.com`, projects can still be fetched, straight from GitHub's own service for programs, and `git push` says that nothing can be sent."
+    },
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "Then it shows whose account it is, **Your projects**, which leads to [their list](../apps.md#your-projects) in the Store, and **Choose others**, which goes back to GitHub's page. When the person is back in this tab, whoever closed the other window, the list shows what is chosen now."
+    },
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "Somebody who would rather make a token can paste one in, behind **Use a token instead**. It says which kind is enough: one that can only read and write the projects they choose. It is tried at once, and one that doesn't work isn't kept."
+    },
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "Pasting a token is all there is when the server has no app of ours at GitHub."
+    },
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "The server does this at `/auth/github/`, and finds what it needs in `GITHUB_APP_CLIENT_ID` and `GITHUB_APP_CLIENT_SECRET`. The app at GitHub is called `harbour-os`, and is sent back to `/auth/github/callback`."
+    },
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "How it works is in the pack [Signing in with GitHub](../../packs/github-sign-in.md)."
+    },
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "The Store uses it to list the person's projects and to install private ones."
+    },
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "The first time `git` needs the account for a project, a question names that project and what for: \"Let `git` read `OWNER/PROJECT` with your GitHub account?\", with a box \"It may also send to it\". A `git push` asks without a box: \"Let `git` send to `OWNER/PROJECT` with your GitHub account?\" A yes to that is one for reading as well."
+    },
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "A yes counts for this one project, and for reading or also for sending. Another project is another question."
+    },
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "**No question comes twice.** Connecting from a question of `git`'s counts as the yes for what it had asked, and pressing **Get** at a project in the Store as the yes for reading that one."
+    },
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "It is the same for every `git` on this computer, whether somebody typed it in Terminal, or a program such as Claude Code or Canon has started it."
+    },
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "**Only `git` gets the key.** No other program finds one, not as `GITHUB_TOKEN` and not in a file. One that means harm could ask as `git` does, and then the question names the project. That helps against accidents and not against intent."
+    },
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "The key that `git` gets is made by GitHub out of the wider one, good for this project alone and for what was allowed, and ends by itself. Our server asks GitHub for it. A token that somebody pasted can't be made narrower, and then the question says so."
+    },
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "What has been allowed stands here as a list, each project with \"read\" or \"read and send\", and a button that takes it back. It counts from the next `git` on."
+    },
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "When nobody has connected an account, `git` waits, and the question has **Connect GitHub** in place of **Allow**. Pressing it is the click that opens GitHub's page. \"Not now\" is a no for this `git`."
+    },
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "If nobody has connected an account and the server has no app at GitHub, `git` gets a no at once, and a notice says that a token can be pasted here."
+    },
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "An app can have an account's key too, if its `harbour` part has a setting called `GITHUB_TOKEN`. That question says that it is for every project that was chosen at GitHub."
+    },
+    {
+      "page": "harbour-os/settings/sites.md",
+      "line": "Most sites a program talks to answer web pages, and it reaches those by itself, as far as a web page can. Nothing here is about them, and the screen says so in one sentence. Some refuse web pages, and those can only be reached through our server's [relay](../starting/relay.md). For them there is one choice:"
+    },
+    {
+      "page": "harbour-os/settings/sites.md",
+      "line": "**Only these**: The sites on the list. For any other, a [question](../permissions.md) comes, and **Allow** puts it on the list. This is what it starts with"
+    },
+    {
+      "page": "harbour-os/settings/sites.md",
+      "line": "There are two lists, one for each of the choices in the middle, and changing the choice changes neither."
+    },
+    {
+      "page": "harbour-os/settings/sites.md",
+      "line": "The first starts with the sites that the apps on our own list need, and with those that the server names for everybody in `RELAY`, because whoever runs it has chosen them. So nobody is asked before a `git clone` whether GitHub may be reached."
+    },
+    {
+      "page": "harbour-os/settings/sites.md",
+      "line": "It says for each what it is for: which app, or `git` for `github.com`."
+    },
+    {
+      "page": "harbour-os/settings/sites.md",
+      "line": "A site can be added by typing its name, and taken off again. Only what the person added and what they took off is kept, so a new app of ours brings its sites along, and one that was taken off stays off. `example.com` means that name and not what stands before it."
+    },
+    {
+      "page": "harbour-os/settings/sites.md",
+      "line": "**More than the server's own list** is only for its owner. For anybody else, and as long as GitHub isn't connected, the choices are there but say in one sentence what is missing: \"This server lets only its owner reach other sites. Connect GitHub if that is you.\""
+    },
+    {
+      "page": "harbour-os/settings/sites.md",
+      "line": "**Nobody is asked for what they couldn't have.** To them a site that the server doesn't name is one that refused, and its line in [Activity](../desktop/activity.md) says so, without a button."
+    },
+    {
+      "page": "harbour-os/settings/sites.md",
+      "line": "If the server's relay is off, that is all the screen says about it."
+    },
+    {
+      "page": "harbour-os/settings/ais.md",
+      "line": "One place that shows every AI there could be on this computer, and whether it can be used right now. It is a heading in Settings, and the Assistant and the Store lead to it."
+    },
+    {
+      "page": "harbour-os/settings/ais.md",
+      "line": "The [Assistant](../controls/assistant.md) with a service and a key: using the desktop"
+    },
+    {
+      "page": "harbour-os/settings/ais.md",
+      "line": "The [small one](../controls/assistant.md#the-small-one-in-this-browser) in this browser: using the desktop, one or two steps at a time"
+    },
+    {
+      "page": "harbour-os/settings/ais.md",
+      "line": "Claude Code, Pi and Kimi Code, from [our list](../apps/list.md): changing files, taking on jobs, checking somebody else's work"
+    },
+    {
+      "page": "harbour-os/settings/ais.md",
+      "line": "[An AI on your own computer](../controls/outside.md): using the desktop"
+    },
+    {
+      "page": "harbour-os/settings/ais.md",
+      "line": "Each has one line that says how it stands, the first of these that fits: \"Can't run here\", \"Not installed\", \"Not signed in\", \"In use\", or \"Ready\"."
+    },
+    {
+      "page": "harbour-os/settings/ais.md",
+      "line": "\"In use\" means that it is doing something right now: the Assistant is at work, an AI from outside is connected, or a program of that app is running."
+    },
+    {
+      "page": "harbour-os/settings/ais.md",
+      "line": "With all but \"Ready\" and \"In use\" stands why, in one sentence, and the next step as a button: **Install**, **Sign in**, **Fill in a key** or **Connect**. If nothing can be done about it here, the sentence says that."
+    },
+    {
+      "page": "harbour-os/settings/ais.md",
+      "line": "The reason is the one that was found. For the small one it says which is missing: this browser has no WebGPU, or it has it and finds no graphics card."
+    },
+    {
+      "page": "harbour-os/settings/ais.md",
+      "line": "**Looking costs nothing.** What is installed comes from the apps. Whether somebody is signed in comes from a setting that has a key, or a file that the program keeps, which our list names for each. Whether it works here comes from [what has been tried](../apps/works-here.md#what-has-been-tried)."
+    },
+    {
+      "page": "harbour-os/settings/ais.md",
+      "line": "**Try it** asks one that is ready to say one word, says beforehand that this costs a little, and shows what came of it, with the time."
+    },
+    {
+      "page": "harbour-os/settings/ais.md",
+      "line": "**The Assistant's AI:** which service, which model and which key, in the same form as in the [Assistant](../controls/assistant.md)'s own window, and how many actions one request may take. A key is tried before it is kept, and can be removed."
+    },
+    {
+      "page": "harbour-os/settings/ais.md",
+      "line": "**Let an AI on this computer in:** how to do it, and who is in now. See [An AI on your own computer](../controls/outside.md)."
+    },
+    {
+      "page": "harbour-os/settings/ais.md",
+      "line": "`/home/me/.harbour-os/ais.json` holds the same for every program here: `[{ name, command, state, good_for }]`, with `command` as `null` for the first two and the last, and `state` as `cannot`, `missing`, `signed_out`, `ready` or `in_use`, and `good_for` as a list of `desktop`, `files`, `jobs` and `checking`. It holds no key. All of this is firm."
+    },
+    {
+      "page": "harbour-os/settings/ais.md",
+      "line": "It is written after each start and whenever something in it changes."
+    },
+    {
+      "page": "harbour-os/settings/ais.md",
+      "line": "So Canon and Harbour know which AIs are there, and offer them. Using one is a question between them and the person, who says yes to it there."
+    },
+    {
+      "page": "harbour-os/settings/ais.md",
+      "line": "`list` with `ais` gives it to an AI that uses the desktop."
+    },
+    {
+      "page": "harbour-os/settings/workspaces.md",
+      "line": "The list shows each one's name, how much room it takes, when it was last open and when it was last saved, whether everything in it is saved, what was running then, and whether it is open here, in another tab, or nowhere. The one that is open is marked."
+    },
+    {
+      "page": "harbour-os/settings/workspaces.md",
+      "line": "**Duplicate** makes another one with the same files, apps, windows and settings, called \"`NAME` copy\", and doesn't open it. Its apps have been allowed nothing yet, and ask again. Keys that belong to an app aren't copied. If there isn't room for it, it says so and makes none."
+    },
+    {
+      "page": "harbour-os/settings/workspaces.md",
+      "line": "**An address of one that isn't in this browser** says so, and opens nothing by itself: \"The workspace in this address isn't in this browser. Each one lives in the browser that it was made in.\" Below are the ones that are here, **New**, and **Bring back a copy**."
+    }
+  ],
+  "made_from": {
+    "harbour-os/settings.md": "d3f63d4db5a890622e9eafd16b2df0aea306a5b4d61727d3d70830d1c3bde482",
+    "harbour-os/settings/github.md": "60e03610c5c650abafe9976a67b047862c8972af5804d2c1783b9edbb686f4e4",
+    "harbour-os/settings/sites.md": "7ea40a539e55fbe8f20709ab31ebfb00374c471ae505613462ef062d50716e9a",
+    "harbour-os/settings/ais.md": "acfd069c3b518ef8f54c8e6179148eeb1ed3971a264ca603dbd8bf4e0dd8ab52",
+    "harbour-os/settings/workspaces.md": "a61b0a7aae8b9292e5f9e32f90842446a4d9ec4e2639f4aa5140c8bdff0ea8b0",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "cebdc5e64d79f413672a2824e91f474a5c2cea3b835db95bd12a3b62ce8191db",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/github-sign-in.md": "5959ef9759f1437ab0e5bfe88849ebec595c050122634328a920930cd020da1d",
+    "parts/records": "30eba771048d096a7d2c93c6cc95a510c7d589c8edb023d608db095be315a1ba",
+    "parts/apps": "427df0e2912ff5c24814a7bfaead0a31fe8529ab428c297b41fb7eede87885fc",
+    "parts/desktop": "ec682f2b61dede6cbf327c3fef88821f541930ea323335835615d933eb4d24a5",
+    "parts/permissions": "d5348423bcbe0e506abb339084e7ed8d7e0df6e49ba52b82d97c172f0dc550ad",
+    "parts/outside": "c47833cb986b52001b2c8ff20cfb7ede125495e047aa00385a81ebc1c856d6bd",
+    "parts/files": "84296b81d659276adb583d94599ee5ca8916040c7fb5fdd87f480a3ba7fda9a4",
+    "parts/starting": "b0fd1b52ec1c7f2249de0da6ed8c47f45c964bd497974de8f077ce05694095d4",
+    "parts/assistant": "e89a9effe723325d02860d3d96cefde6495687538e240ff4b0b48cb8e1d10ae9"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "github-sign-in",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "eb48b643-3f7e-4847-922a-d631e0a2a9d1",
+    "dispatch_id": "32a3a59b-029c-4cf6-9fac-7be8a38b0450",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "b3dade3439135b7f0b59d55a951492cbc023d3a4cf1187a93dbdbada25298b0d",
+  "hashes": {
+    "made": [
+      "f6b32a3e792bc3b5a53db8bcd3b3a260a8cb001f51bd3d1366be2fa64a419875",
+      "b3dade3439135b7f0b59d55a951492cbc023d3a4cf1187a93dbdbada25298b0d"
+    ],
+    "from": [
+      "b10de67e504fdcecb51141341f36d93f4e1da6be954ca4f5cd4f85cbd96b5470",
+      "830820482cb5394140df55dde78cfe6ac71a613deec41fb3c127e9ecf4c4f4b5"
+    ]
+  },
+  "was_in_use": "2026-12-28T03:04:45.918Z"
+}

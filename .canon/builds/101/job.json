@@ -1,0 +1,217 @@
+{
+  "number": 101,
+  "kind": "build",
+  "part": "starting",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T00:11:57.807Z",
+  "ended": "2026-12-28T00:28:55.364Z",
+  "state": "done",
+  "why": null,
+  "cost": 3.420979,
+  "dollars": 20,
+  "minutes": 90,
+  "from": 85,
+  "changed": [
+    {
+      "page": "harbour-os/starting.md",
+      "line": "What happens in which order is in [Parts](../parts.md#starting-and-restarting). Saving begins last."
+    },
+    {
+      "page": "harbour-os/starting.md",
+      "line": "On the first visit there is one window, Welcome. It says what kind of computer this is: \"This is a computer that lives in this browser, on this device. What you make stays here until this browser's data is cleared, which the browser may also do by itself when the disk is nearly full.\" And that it is an experiment."
+    },
+    {
+      "page": "harbour-os/starting.md",
+      "line": "It has buttons that do something: play a game, write a note, try an example that serves a page, open the store, open a terminal. On a phone they stand in this order, and with a keyboard the terminal comes first."
+    },
+    {
+      "page": "harbour-os/starting.md",
+      "line": "It says what a person can do here, and not with which technology. It closes by itself when another window opens, and can be opened again from the app list."
+    },
+    {
+      "page": "harbour-os/starting.md",
+      "line": "The page has a web manifest with the name \"Harbour OS\", the colours, `display: standalone`, and icons of 192 and 512 pixels, one of them fit for being cut to a circle."
+    },
+    {
+      "page": "harbour-os/starting.md",
+      "line": "The icon is Harbour's own anchor, a teal line (`#0d9488`) on white, with round ends. It is the one on harbour.cat's home page: in a field of 24 by 24, with a line 2 wide, a circle of radius 3 around 12,5, a line from 12,22 to 12,8, and the path `M5 12H2a10 10 0 0 0 20 0h-3`."
+    },
+    {
+      "page": "harbour-os/starting.md",
+      "line": "The same drawing is used wherever Harbour OS shows its sign, and on the landing page, and there is no second one."
+    },
+    {
+      "page": "harbour-os/starting.md",
+      "line": "[Hosting](starting/hosting.md): serving it from a server of one's own."
+    },
+    {
+      "page": "harbour-os/starting.md",
+      "line": "[The relay](starting/relay.md): how programs reach services that refuse web pages."
+    },
+    {
+      "page": "harbour-os/starting/hosting.md",
+      "line": "It needs no other server of ours and no database. The only secret is the one for [signing in with GitHub](../settings/github.md), and everything else works without it."
+    },
+    {
+      "page": "harbour-os/starting/hosting.md",
+      "line": "It passes nothing on for anybody, except through [the relay](relay.md), if whoever runs it has switched that on."
+    },
+    {
+      "page": "harbour-os/starting/hosting.md",
+      "line": "Each port of a program has an address of its own, `PORT--NAME.` in front of a domain, so that no page of a program can reach the desktop or another program's pages."
+    },
+    {
+      "page": "harbour-os/starting/hosting.md",
+      "line": "`PAGES`, such as `*.os.example.net`, names the domain, which has to lead to this same server, over HTTPS. On `localhost` it isn't needed. `GET /node-in-a-tab/pages.json` gives `{ pages }`, that name or `null`."
+    },
+    {
+      "page": "harbour-os/starting/hosting.md",
+      "line": "At these addresses the server gives only a small page and a service worker, both the runtime's, which fetch everything from the program."
+    },
+    {
+      "page": "harbour-os/starting/hosting.md",
+      "line": "Without `PAGES` everything works but the pages of programs, and their windows say so."
+    },
+    {
+      "page": "harbour-os/starting/hosting.md",
+      "line": "Its own address has no service worker. If the page finds itself under one, it removes it and the caches it made, and reloads, before doing anything else."
+    },
+    {
+      "page": "harbour-os/starting/hosting.md",
+      "line": "Everything of ours that is kept in the browser has a name that starts with `harbour-os-3`. The runtime and the small AI's library keep things of their own."
+    },
+    {
+      "page": "harbour-os/starting/relay.md",
+      "line": "A small part of the server that copies bytes between a program in the tab and a service that doesn't answer web pages, as the pack [Through a relay](../../packs/through-a-relay.md) says. It is off until whoever runs the server switches it on. All of this is firm."
+    },
+    {
+      "page": "harbour-os/starting/relay.md",
+      "line": "It is switched on by naming the hosts in `RELAY`, separated by commas: `RELAY=platform.claude.com,api.anthropic.com`. Without `RELAY`, or with an empty one, nothing is connected and no word is given."
+    },
+    {
+      "page": "harbour-os/starting/relay.md",
+      "line": "When it's on, it also goes to every host that the apps on [our own list](../apps/list.md) name as one that refuses web pages, so that a new app brings its sites along and nobody has to change the server. Only services where everybody needs an account or a key of their own belong there."
+    },
+    {
+      "page": "harbour-os/starting/relay.md",
+      "line": "For anybody who opens the page it connects to these two kinds and to nothing else, always on port 443."
+    },
+    {
+      "page": "harbour-os/starting/relay.md",
+      "line": "**For the owner of the server** it goes to other hosts too, so that a new site needs no change here. `OWNER` names their GitHub account. Without `OWNER` nobody gets more. A stranger could otherwise use our server for whatever they like, in our name."
+    },
+    {
+      "page": "harbour-os/starting/relay.md",
+      "line": "Our page can send the token of the account that is [connected](../settings/github.md) along with its request for a word, as `{ token }`. The server asks GitHub whose it is, keeps nothing of it, and gives the owner a word that is good for every host."
+    },
+    {
+      "page": "harbour-os/starting/relay.md",
+      "line": "Anybody else gets one for the server's own hosts, which are those in `RELAY` and those of the apps, and so does the owner without a token."
+    },
+    {
+      "page": "harbour-os/starting/relay.md",
+      "line": "**Whatever the word,** it never connects to a computer in the server's own network. It looks up the host's name itself, refuses if any address it finds is private, local or reserved, in IPv4 or IPv6, and connects to the very address it has looked at."
+    },
+    {
+      "page": "harbour-os/starting/relay.md",
+      "line": "An address in numbers isn't a name and is refused too."
+    },
+    {
+      "page": "harbour-os/starting/relay.md",
+      "line": "`POST /relay/word` gives `{ word, ends, owner }` to our own page, `owner` being `true` if that word is good for every host, and 403 to any other. Only with such a word does the relay open a connection."
+    },
+    {
+      "page": "harbour-os/starting/relay.md",
+      "line": "A word is good for a day, and after a restart of the server the old ones aren't good any more, and the page gets a new one by itself."
+    },
+    {
+      "page": "harbour-os/starting/relay.md",
+      "line": "No program needs the word, so none can find it. Only which hosts there are stands in `/home/me/.harbour-os/relay.json`, as `{ hosts }`, so that an error can say what is missing."
+    },
+    {
+      "page": "harbour-os/starting/relay.md",
+      "line": "One address may have 20 connections at once, and all together 200. Behind Railway the visitor's address is in `X-Real-IP`."
+    },
+    {
+      "page": "harbour-os/starting/relay.md",
+      "line": "A connection on which nothing has moved for 5 minutes is ended, and so is one that is older than an hour, because an AI may think for minutes before it says anything, and its answer may take many more."
+    },
+    {
+      "page": "harbour-os/starting/relay.md",
+      "line": "When one side is slow, the relay waits for it and doesn't pile up what the other sends."
+    },
+    {
+      "page": "harbour-os/starting/relay.md",
+      "line": "`GET /relay/connect.js` gives the page's side, the module that [the runtime](../runtime.md) takes: `connect(host)` opens such a connection and gives `{ readable, writable }`, with what is inside the encryption."
+    },
+    {
+      "page": "harbour-os/starting/relay.md",
+      "line": "It gets the word from our page, which asks for a new one when the relay answers that the old one isn't good."
+    },
+    {
+      "page": "harbour-os/starting/relay.md",
+      "line": "Programs run at another origin than our page, so this file and those beside it may be fetched from any origin. They hold nothing private."
+    },
+    {
+      "page": "harbour-os/starting/relay.md",
+      "line": "The encryption of the page's side is rustls, compiled to WebAssembly from a few lines of ours that lie next to it with their `Cargo.lock`. What was compiled is kept with the code, so that nobody needs Rust to build Harbour OS."
+    },
+    {
+      "page": "harbour-os/starting/relay.md",
+      "line": "A certificate that isn't right ends the connection. Certificates of one's own count if they are in `NODE_EXTRA_CA_CERTS`, as in Node."
+    }
+  ],
+  "made_from": {
+    "harbour-os/starting.md": "f0140dddd0579dd05336b8472af26f9b416d1fb19b337212ec8ab3066f390c6e",
+    "harbour-os/starting/hosting.md": "7ba3b377a4d5d6b22e07063a3a344fa78488fd99f399aa25294b8b2d600fceb2",
+    "harbour-os/starting/relay.md": "243e41b2183e26ecf98508787c6d568d65c79b8fcb379398d92a88b6473f8747",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "cebdc5e64d79f413672a2824e91f474a5c2cea3b835db95bd12a3b62ce8191db",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/settings": "f6b32a3e792bc3b5a53db8bcd3b3a260a8cb001f51bd3d1366be2fa64a419875",
+    "parts/apps": "23cb67aa39828f1cb2f0522f1b5c95dd9d623479100c19e68939fb17a1f52695",
+    "parts/runtime": "d4548508d725e1ea6b95084d7dbefc749bab11a35fe5d64ffa5634d491a0ae40",
+    "packs/github-sign-in.md": "5959ef9759f1437ab0e5bfe88849ebec595c050122634328a920930cd020da1d"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "github-sign-in",
+      "chosen": true
+    }
+  ],
+  "harbour": {
+    "job": "22fe0f13-9505-40d2-a5f0-532bc49887ca",
+    "dispatch_id": "b8b7b625-3c09-4ca1-8d8a-d9f40dc0f7cb",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "964185c31c753eaeb9ef0d0da38699d2deafe41d1cf730fb5a63f2971fb7d448",
+  "hashes": {
+    "made": [
+      "190e54c50fbba308652cbf2538e57c784ba10aa6d2b683d2e4c1943ff3723f38",
+      "964185c31c753eaeb9ef0d0da38699d2deafe41d1cf730fb5a63f2971fb7d448"
+    ],
+    "from": [
+      "b0fd1b52ec1c7f2249de0da6ed8c47f45c964bd497974de8f077ce05694095d4",
+      "6d147eb8653ac209c38ea98fa48f1dcb1af5eed83f36162c40b85de777151d69"
+    ]
+  },
+  "was_in_use": "2026-12-28T01:34:32.507Z"
+}

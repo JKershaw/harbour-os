@@ -1,0 +1,106 @@
+{
+  "number": 185,
+  "kind": "build",
+  "part": "controls",
+  "pages": [
+    "harbour-os/controls.md",
+    "harbour-os/controls/actions.md",
+    "harbour-os/controls/arriving.md"
+  ],
+  "lines": 9,
+  "again": 4,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-28T18:42:19.160Z",
+  "ended": "2026-12-28T18:51:30.158Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.24,
+  "dollars": 12,
+  "minutes": 90,
+  "in_use": true,
+  "from": 175,
+  "changed": [
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "Some browsers have an AI of their own that can't run scripts in a page, but can use the tools that a page offers it. That is called [WebMCP](https://developer.chrome.com/docs/ai/webmcp/imperative-api)."
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "Where the browser has `document.modelContext`, each action is registered there as a tool with `registerTool`, with the same name, the same description, the same input and the same answers as in `harbour.actions`. There is one list, and the tools are made from it."
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "A tool does what `harbour.do` does for a script, with the same rules: what is for the person stays with the person, questions are asked as always, the label names it, and **Stop it** ends it."
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "They are there as soon as the desktop is, and an action that comes or goes later comes or goes there too. What only reads is marked as such."
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "Where the browser doesn't have it, or refuses, nothing changes and nothing is said."
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`press`: `window`, `key`, such as `Enter`, `ArrowDown` or `Ctrl+C`. In an app's page the page is only told about the key, so it types nothing there: `{}`"
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`answer`: `question`, `allow`, and `ticked`, true if the box beside the question is to be ticked: `{}`. Only for an AI that the person has said may answer for them. Everybody else, a script in the page included, gets `not_allowed`"
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "No action reads or sets a secret. In whatever an answer holds, a secret is covered up, also where a narrow terminal cuts it in two, except in a file that the person reads. `wait` for a text that is a secret, or a piece of one, says no, whether it was printed or not. A program that has a secret and prints it changed or in pieces can't be kept from that."
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "[The label](../desktop/telling.md) that says who is using the desktop has **Stop it**, for every AI and script. An AI from outside is disconnected by it, and has to ask again. The Assistant ends its answer, as with its own **Stop**, and does nothing more until the person writes to it. The actions of a script answer `not_allowed` until the page is loaded again."
+    }
+  ],
+  "made_from": {
+    "harbour-os/controls.md": "1ced4b763cee927e481c1e0cc11751eeefd6ea87fcaf3ea83797e921a8c0c389",
+    "harbour-os/controls/actions.md": "b28db2608395c854b3295d7dd7adf74f4239ab213fa778eca053e4dc4dc39e71",
+    "harbour-os/controls/arriving.md": "340b388c24804df20d4a7c5fe1e5972e90fcead54e2c4c01c01e40acd0f65817",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "45c02ea858c6ee7132348e776f85188e6347ed2a38a668c8ddbb89de3933a335",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/records": "732d803eb15a35ec5207a49e6c410a56f9369b01b5016b02c8693da8415283cb",
+    "parts/permissions": "16e76e635ad16dfe0b174fd4f98e81d0b063d33ad34d777a7102008f76b7a20a",
+    "parts/desktop": "9476d1f96ba8d1d340b97403c0dd80f8042709784a2e0eeffbeb75f1279697d3",
+    "parts/apps": "cea3d72af0e6052d633834afbc9d8bfa51ba94e2751de4350682a941f3ead3b6",
+    "parts/settings": "622e6b5340501b7ca73e5d08f93cb7096fd7638b76484496cd0d5569aaae69fe",
+    "parts/assistant": "1807b33a7b118844b3a7d292e4b5865b8f99fa32b920df41e2b051a848ba555e",
+    "parts/outside": "20bac91d1f9a87fa406185b92fa4c9c448e552d7dac9c23a434def6778e488f2"
+  },
+  "harbour": {
+    "job": "9c9c0419-e154-4ea0-945a-33ccddc8560e",
+    "dispatch_id": "0f9e4c9f-3b51-4535-9840-5bf75cbbc3f4",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "532492926b2a6b0652aa8f71001999e1b62fc094bbed6f8264c16afabae9bd79",
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "used": [
+    [
+      "2026-12-28T20:18:45.675Z",
+      null
+    ]
+  ]
+}

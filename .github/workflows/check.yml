@@ -1,0 +1,21 @@
+# Whether what lies here can be built, and its quick tests.
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  quick:
+    runs-on: ubuntu-24.04 # the commands are compared with the ones of this version
+    timeout-minutes: 15
+    defaults: { run: { working-directory: harbour-os } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: sudo apt-get install -y -q ripgrep mawk && sudo update-alternatives --set awk /usr/bin/mawk
+      - run: npm ci
+      - run: npm test
+      - run: npm run build

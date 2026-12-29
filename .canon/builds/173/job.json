@@ -1,0 +1,93 @@
+{
+  "number": 173,
+  "kind": "build",
+  "part": "files",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T07:41:18.545Z",
+  "ended": "2026-12-28T07:56:04.404Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.511483,
+  "dollars": 8.43,
+  "minutes": 90,
+  "from": 115,
+  "changed": [
+    {
+      "page": "harbour-os/files.md",
+      "line": "If it gives no answer within 5 seconds, the second offers **Take over anyway**. From then on nothing the first one does can be saved, even if it wakes up. Then it says so, and which changes are lost, and not that it saved them."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "The mark in the dock says \"saved without packages\", and pressing it says which apps and folders that means, how large they are, and that they are fetched again when they are needed. A notice says it once."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "The screen then says what isn't saved, by name if it is up to five files and otherwise by folder and number."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "It has two buttons. **Try again** saves at once. **Download what isn't saved** gives a `.zip` with only the files that are new or different since the last good save."
+    },
+    {
+      "page": "harbour-os/files/screen.md",
+      "line": "While something from the real computer is held over a window, the window says what letting go will do: \"Copy here, into `notes`\" over Files, \"Install as an app\" over the Store. Over anything else nothing happens, and it says that."
+    }
+  ],
+  "made_from": {
+    "harbour-os/files.md": "4c7d99e58624e5ea367abcc7d5bb6835c449a3caf5cac64275a80f14ace9b67f",
+    "harbour-os/files/room.md": "3e6219abe4e57e309008865c23a03e41636b3bed9d215d463709f8698cf6a0dc",
+    "harbour-os/files/copies.md": "b44a9823ca5f32525cb49fe5490eb55df904234c4127b502dcffcc5da37e7f66",
+    "harbour-os/files/screen.md": "7ddaf852186763e5372869f31eabd993a9a2167413e868049aeed60456ec3ec1",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "45c02ea858c6ee7132348e776f85188e6347ed2a38a668c8ddbb89de3933a335",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/settings": "5f0f7a465ca0271906eb9854b01decbb49031202b21ec75190254e8c36b16447",
+    "parts/runtime": "8cde2bd49da66258d2b1702fa7cd88006e6fe4e14c90573eec12af29ff526df1",
+    "parts/commands": "c15af1daa215552a81f71f515fc1e125a80c2263a301c1051c5331a163ce0853",
+    "parts/apps": "d8d9e916f16d34af90742eed124bfa00e26406996e8391d3b6d51952282ed6da"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "ee3981f5-faf9-4ee4-9d48-1f21bd188b61",
+    "dispatch_id": "112ecd8c-52cd-466e-8895-7bb701af1227",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "c1cfb25d33c05889f8b84007273cf755ea9798e95640f84069e9f2d0962050a0",
+  "hashes": {
+    "made": [
+      "abc89aa67301a4f2802f56758a3421a26c64638898fa29d9027c7296e7ec54cf",
+      "c1cfb25d33c05889f8b84007273cf755ea9798e95640f84069e9f2d0962050a0"
+    ],
+    "from": [
+      "a1d18c67f479ea33cbfb2df32cada02f0f96c8fa73a237226d27703e6229fdf3",
+      "e5e78d6fdfcd6ffe134aa6d66e0c41eca3959f12650d9d1946c5e9354f8a32cc"
+    ]
+  },
+  "extra": true,
+  "was_in_use": "2026-12-28T20:18:45.675Z",
+  "used": [
+    [
+      "2026-12-28T07:56:04.404Z",
+      "2026-12-28T20:18:45.675Z"
+    ]
+  ]
+}

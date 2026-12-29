@@ -1,0 +1,79 @@
+{
+  "number": 190,
+  "kind": "build",
+  "part": "commands",
+  "pages": [
+    "harbour-os/commands.md",
+    "harbour-os/commands/git.md",
+    "harbour-os/commands/curl.md",
+    "harbour-os/commands/tmux.md",
+    "harbour-os/commands/desktop.md"
+  ],
+  "lines": 1,
+  "again": 1,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-28T19:30:49.969Z",
+  "ended": "2026-12-28T20:18:45.379Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.3,
+  "dollars": 12,
+  "minutes": 90,
+  "in_use": true,
+  "from": 182,
+  "changed": [
+    {
+      "page": "harbour-os/commands.md",
+      "line": "programs: `bash` (also as `sh`), `lsof`, `nohup`, `pgrep` (also as `pkill`), `setsid`, `sleep`, `test` (also as `[`), `time`, `timeout`, `tmux`, `xargs`"
+    }
+  ],
+  "made_from": {
+    "harbour-os/commands.md": "0fe780351ba5dfe6c8d228db1fb04a0d0539fd342bdcdcf073d9fe13c2d8a9ba",
+    "harbour-os/commands/git.md": "3507d7e064c7cc7d09cb1831a5cf009719c316adce9b256d918edc8d82208796",
+    "harbour-os/commands/curl.md": "c9fc0ba6e7b4e78a81cb58ab01d392fb8bbdbd4b28c5ab210ee63fdabbb78bdd",
+    "harbour-os/commands/tmux.md": "0de9b80322a5b6c777a8b90300a6aaae917c9a26c8fe4ff576d5e17bded267c5",
+    "harbour-os/commands/desktop.md": "8d3b9ed22ae9afc6da49ba1f44f85baafdee0e6dfdaeffbd109a1ea19a18e7b1",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "45c02ea858c6ee7132348e776f85188e6347ed2a38a668c8ddbb89de3933a335",
+    "packs/shell-commands.md": "ce2bf27909071215e0c291d9fa413a35cceaa53589099ac719837a7ed104f18e",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/programs": "ccb728ef7299d26fe66a3a44e365f55ac0ae80542aec20f02d1dcb565385349d",
+    "parts/apps": "cea3d72af0e6052d633834afbc9d8bfa51ba94e2751de4350682a941f3ead3b6",
+    "parts/settings": "c945599b08aea7afda26808ce4a09d8d41a1b093cda02ef30a305a4c2756c6ef"
+  },
+  "harbour": {
+    "job": "ff61c302-8a81-41d3-8b74-77908a5fe9eb",
+    "dispatch_id": "cdeffcb1-0d02-4f82-8731-518655c1987a",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "49f963d0e96005345be90332150da071565c2b9fa06bd209db7ca5917f17f47b",
+  "packs": [
+    {
+      "name": "shell-commands",
+      "chosen": false
+    },
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "used": [
+    [
+      "2026-12-28T20:18:45.675Z",
+      null
+    ]
+  ]
+}

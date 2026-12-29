@@ -1,0 +1,73 @@
+{
+  "number": 73,
+  "kind": "build",
+  "part": "programs",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-27T22:58:45.837Z",
+  "ended": "2026-12-27T23:02:50.185Z",
+  "state": "done",
+  "why": null,
+  "cost": 0.738637,
+  "dollars": 6.95,
+  "minutes": 60,
+  "from": 68,
+  "changed": [
+    {
+      "page": "harbour-os/programs.md",
+      "line": "If an app's packages [weren't saved](files.md#when-there-isnt-room-for-everything), they are fetched before it starts, and until then its window says \"Fetching its packages again\", with how far it is. If that fails, it says why, with **Try again**."
+    }
+  ],
+  "made_from": {
+    "harbour-os/programs.md": "05dac5ef64c7f00c919c60afa8b515c5a9bd8dbd3fcde9da466776e878fd0b2f",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "eb472293c8390fd29f1d0f3c3774dcede1f18417af2d7b1e660950b13d7cd768",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/files": "db540291f1697569991808ae07059ab235cb386ea8eafd9d3db6e029c6b5831d",
+    "parts/controls": "29125aabe2c9cefb3b9f0be849cf333c422f6d9634daf05f97356cf2151b9576",
+    "parts/commands": "9ba6adab0437f11390ba97cbaf0de03f9b8900a8d1120c32e697a4eb42366708",
+    "parts/starting": "b0fd1b52ec1c7f2249de0da6ed8c47f45c964bd497974de8f077ce05694095d4",
+    "parts/runtime": "55130c12e74f2a8d99820a24bdf5a131e533be1c89e0ab18982fdbebe875b086",
+    "parts/desktop": "af14d958ca7482d4a60836f034df33ca48010ce66e4bdf3fbfa7deb52813dc55",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "node",
+      "chosen": true
+    }
+  ],
+  "harbour": {
+    "job": "f87aebc4-a709-471b-bed8-d09d10392284",
+    "dispatch_id": "505701cd-3c7c-4ee9-884d-328110f84852",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "hashes": {
+    "made": [
+      "c2f62c0ea7aed04a3a29831a3f2d795b83dcf057ae71787989a7fe63c3beccfb",
+      "db7658d206069d8ebf78995d6f317f0dba978d2d145384c90061c4bd22de2794"
+    ],
+    "from": [
+      "1d4de582e4c70649792a768418783502b0e5e930bd13d891da56727dc96a3df4",
+      "2981da97d442fce49fd4b71c6c43957cca402dbf83587e1bd1028c9fa47b90e5"
+    ]
+  },
+  "was_in_use": "2026-12-27T23:50:58.370Z"
+}

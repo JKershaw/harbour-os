@@ -1,0 +1,72 @@
+{
+  "number": 106,
+  "kind": "build",
+  "part": "controls",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T01:29:04.734Z",
+  "ended": "2026-12-28T01:34:09.345Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 9.73,
+  "minutes": 90,
+  "from": 88,
+  "changed": [
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "[The label](../desktop/telling.md) that says who is using the desktop has **Stop it**, for every AI and script. An AI from outside is disconnected by it, and has to ask again. The Assistant ends its answer, as with its own **Stop**, and does nothing more until the person writes to it. The actions of a script answer `not_allowed` until the page is loaded again."
+    }
+  ],
+  "made_from": {
+    "harbour-os/controls.md": "d0942fd69071eaac455890e873b9c216068d70fc4a92a8b0fa1f360e10b4f896",
+    "harbour-os/controls/actions.md": "da75ac0c4c5e7e1831b1d3bbc114afcc4ed404dd305845816298013bb53b8690",
+    "harbour-os/controls/arriving.md": "fec564117ed0e10269e5e87a8c363757bdeb3551d562c67c46023ac365007448",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "167e89412cfbe889746408a963822696df7e1a5a619d441478200be396f5e9ae",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/records": "30eba771048d096a7d2c93c6cc95a510c7d589c8edb023d608db095be315a1ba",
+    "parts/settings": "f6b32a3e792bc3b5a53db8bcd3b3a260a8cb001f51bd3d1366be2fa64a419875",
+    "parts/desktop": "ec682f2b61dede6cbf327c3fef88821f541930ea323335835615d933eb4d24a5",
+    "parts/permissions": "d5348423bcbe0e506abb339084e7ed8d7e0df6e49ba52b82d97c172f0dc550ad",
+    "parts/apps": "23cb67aa39828f1cb2f0522f1b5c95dd9d623479100c19e68939fb17a1f52695",
+    "parts/assistant": "42bee238a5b3f2564111bce9e868b876f6c9d049c9e23078dc49c1f3214b73a3",
+    "parts/outside": "6585b0b478d429bff9da13f1c2a05c99fb61fe93c8f532c3bd3db8756c7d0976"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "e6ed96cd-ac12-4898-851b-c3deb7084fd9",
+    "dispatch_id": "9d25070a-ad6f-4677-a566-9e84128f493d",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "63c30d0f35698032798b5a5d0e15370d7f1d970fdab289573127290835c377e7",
+  "hashes": {
+    "made": [
+      "222c91fd777dd2b6bd665113aed3a6d71f57e00b83227570477c8cd091176d2d",
+      "63c30d0f35698032798b5a5d0e15370d7f1d970fdab289573127290835c377e7"
+    ],
+    "from": [
+      "34f6eedc5626ce4654f112556d0bd2d5181a5fe158203ce393f2a5a3647df1b5",
+      "e84f74f36051758e95c85291472130d558128c176ee193659c33e72adeca843a"
+    ]
+  },
+  "was_in_use": "2026-12-28T07:53:30.637Z"
+}

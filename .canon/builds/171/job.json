@@ -1,0 +1,21 @@
+{
+  "number": 171,
+  "kind": "sort",
+  "part": null,
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T07:16:42.769Z",
+  "ended": "2026-12-28T07:26:43.771Z",
+  "state": "cut_off",
+  "why": "The 10 minutes for it were up.",
+  "cost": null,
+  "dollars": 0.65,
+  "minutes": 10,
+  "harbour": {
+    "job": "8053a8f7-4a3c-4a44-be0a-83cc28d44fb9",
+    "dispatch_id": null,
+    "spool": null,
+    "refused": [],
+    "stop": null
+  }
+}

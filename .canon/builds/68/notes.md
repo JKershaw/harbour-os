@@ -1,0 +1,86 @@
+Start: node --test test/*.test.js
+Packs: node
+
+# Programs: notes
+
+`index.js` is the way in. `runs.js` takes a program from start to end; `tmux.js` reads what `tmux` asks in `/tmp/.harbour-tmux/ask`; `pages.js`, `typing.js`, `gone.js`, `kept.js`, `output.js` and `words.js` each hold one decision.
+
+Tests, from this folder: `node --test test/*.test.js` (4 seconds, a pretend runtime) and `node --test test/programs.browser.js` (half a minute, real programs in the runtime, after `npm run build`; it needs `runtime/test/with-runtime.js`, which isn't beside this folder here).
+
+The start line above runs the tests. Programs is one part of Harbour OS and has no server of its own.
+
+## Sessions that `tmux` opens
+
+- A session is a program of Terminal whose line is in no record. `run.session` and `session: true` in the value `programs` mark it. Its name goes into its output as a terminal title, so Desktop needs nothing new for the title.
+- `screen` is answered through `controls.do('read_terminal', …)` as the person, because only Desktop has a terminal that knows what it shows. As a script it would be marked as in use.
+- The window is put behind by changing `layer` in the windows' records. `desktop.open` has no way to ask for that; if it gets one, `putBehind` goes. With `front: true`, which is `open`, it stays where `desktop.open` put it, in front. The keyboard stays either way.
+- `{ do: "show", path }` brings up the Files screen. One that is open is brought to the front and told with `files.show(path)`; its `about` isn't changed, which would draw it afresh.
+- **Saying nothing about an ended session.** `tmux kill-session` lets the holder end with 0 first and asks `close` afterwards. So a session that ends with 0 or 129 without anybody here having asked gets its line in Activity 2 seconds later (`CLOSE_WAIT`), and none if `close` came.
+- `{ do: "type" }` goes into the typing queue through `type`, not through Controls, so nobody is shown as using the desktop and Activity has no line. It is answered once the queue has handed all of the text to the program.
+- **`open` with a web page** asks with `front: true`. The record then says `opened: 'page'`, and Desktop puts the page in that program's own window.
+- **A request that got no answer** (`runtime.onNoAnswer`) becomes a line of type `site` in Activity. Desktop finds what can be done by the words "refuses web pages", so they stay. A runtime without `onNoAnswer`, such as the one in `parts/` now, is left alone.
+
+## Decided, because the pages leave it open
+
+- **A session that ends while text still waits** for it: the request is answered `ok: false`.
+- **`programs`, a value of the workspace**, holds the words, the folder, `alive` and `serving` for each program with a window. Its form is at the top of `kept.js`.
+- **Coming back gives a new program** in the old window. After a reload the old record goes. After a restart without a reload it stays, as things.md says.
+- **Typing.** What is typed goes to the program at once, because the terminal keeps what nobody has read yet. A line that came after an Enter in the same piece goes when the program has printed nothing for 150 ms, or after 1.5 seconds. Ctrl+C jumps the queue, and lines that wait are kept. A text and its Enter go 30 ms apart, because full-screen programs take both together for a paste.
+- **Ctrl+C** counts as asking if the program ends within 5 seconds of it, or with 130.
+- **"Not now"** to a question before the start gives `stopped` with a reason, not `crashed`.
+- **A shell that fails before anybody typed** is a crash. Leaving one never is.
+- **`serves`** isn't kept for Terminal, and goes back to false only if the program ran 10 seconds or ended by itself.
+- **When everything dies**, the programs become `stopped` with a reason. By the table they would be `crashed`, but then every one would show a crash.
+- **Stopping** ends when the program has ended and its ports are closed. `force()` also comes 5 seconds after the asking for a program that ended in time, for children that hold no port: one program at a time, and not during a save.
+- **Forced and still alive** after 5 more seconds means "did not stop". From then on its record is `stopped`, with a `why` that says that it may still take memory, and whatever it does later isn't heard. `stop` fails all the same, once, as parts.md says. **Start again** then starts the new one beside it, instead of failing.
+- **`npm install -g`** goes into `/home/me/.npm-global`, which is last in `PATH` but for the app's own `node_modules/.bin`.
+- `NPM_CONFIG_GLOBALCONFIG` is set here too, in case Runtime doesn't.
+- `run` in a folder that isn't there fails before a window opens. A line that never started answers `failed`.
+
+- **Signing in** (`sign-in.js`). The port that it comes back to is never in `pages`, so no window, no `serves` and no `wait` for a page know of it. Desktop hears of it from `onSignIn(fn)`, with `{ program, signIn: { port, site, address } | null }`, and hands over what was pasted with `finishSignIn(program, text)`. `isSignIn(address)` says whether an address is one, so that Desktop doesn't open it. parts.md has none of these. A link waits 30 seconds for its port.
+- A sign-in takes `serves` back from its app, as long as this run has shown no page.
+- **Content** means an answer below 400, also one that leads elsewhere, which is what Claude Code gives. What it says after an error is shown without the values that were in the pasted address.
+- `localhost:PORT/…` without `http://` is taken too, because some browsers show it like that.
+
+## Wrong or missing in the pages
+
+- **Half a second isn't enough** for a page to find out that it is none: the runtime tells of a link about two seconds after a program asked. Runtime tells it itself now, see there. Where a link still comes late, the page goes again and the terminal comes back.
+
+- **The simple question isn't always enough.** Short of memory, one WebContainer still listed files but started nothing. So after an error without a code, such as `unreachable`, or when everything crashed together, a tiny `node` program has to run as well.
+- **The memory limit in packs/webcontainers.md** (`ulimit -d 2100000`) didn't make Node-RED's install fail here. With 1.9 to 2.0 million, it sometimes failed with `EIO` and the runtime lived on; repeated `export`s then killed it.
+- **`ps -ef` goes on listing a command that never existed.** The pack's way of matching programs with numbers by their order is then off by one. It is also wrong when a program ends while `ps` runs. Both matter to Runtime.
+- **Starting the shell in a folder that isn't there** gives no error, only an exit code of 1, so the folder is looked at first.
+- `ask()` doesn't say when its promise is done. Both readings work here: when the program was asked, and when all of it has ended.
+- **The strip doesn’t know about Settings → Sites.** `lastStep.relay` says whether the server’s relay reaches the host. If the person has switched that site off, the strip still says that it goes through our server. parts.md doesn’t have Programs ask `permissions.sites`.
+- `log` has a `from`, but `start` isn't told who asked. The lines here leave it out; Controls' own line has it.
+- "Its window says how long it has been" and waiting 30 seconds for an address are left to Desktop, which has `since`, `serves` and `onLink`.
+
+## What doesn't work
+
+- **Several lines at once, while a program runs that reads what is typed**: the second goes to that program, as in every terminal, and not to the shell.
+- **A program that prints all the time and also reads whole lines** has the same trouble.
+- A line that goes ahead to a program that reads and ignores it is gone, as in any terminal.
+- `text(id)` doesn't know the terminal's width, so a full-screen program reads untidily.
+- A silent death is noticed after about 15 seconds if something failed oddly, and otherwise about 35 seconds after something began to wait.
+
+- What can't be ended goes on taking memory until the runtime is restarted. Seen with Claude Code 2.1.112, three of them beside each other. `ps` goes on listing them.
+
+## Not tried
+
+- Run on this computer in Chromium, with the Desktop, Controls and Commands (`open`, `tmux`) of `parts/` as they are now, real processes on real terminals, and stand-ins for runtime, records, Files, Permissions, Apps and Starting. Not tried: the real runtime’s `files.watch` on `/tmp`, on which `tmux` and `open` rest, and how soon it tells.
+- Ports and requests without an answer were announced by that stand-in, not by a runtime.
+- Apart from that, the other real parts. Everything else here ran against stand-ins.
+- The restart behind the message. The button was checked to call `starting.restart`, but no real runtime was restarted.
+- `pnpm` and `yarn` beyond printing their versions, and those without this part's settings.
+- There was nothing to look at: this part draws nothing. Its two messages are Desktop's notices.
+
+## Signing in with a code
+
+- What `onSignIn` tells gets two more fields as soon as they are known: `withCode`, the address whose page shows a code, and `lastStep`, `{ host, by, relay }`, only for services that are known to refuse web pages. `relay` is null until our server has answered. So `fn` is called several times for one sign-in.
+- The second address is looked for in what the terminal shows, and counts only if everything it has in common with the first is there whole. If it has less in it than the first one, it has to be followed by something else.
+- A code goes in as a paste, with the marks for it if the program wants them. Enter follows when the program has drawn it. On a busy computer Claude Code took the Enter for a part of the paste, and nothing happened. So it is pressed again if nothing is drawn within 1.5 seconds, three times at most.
+- A code with `#` in it has to end in the `state` of this sign-in. Otherwise a sentence says that it isn't whole or belongs to another one.
+- **No answer to an AI holds them**: the program itself prints the address, so `state` and the code are covered in every answer for a quarter of an hour (`permissions.hideForNow`, also when a terminal breaks them over lines).
+- Claude Code printed its address 2.8 to 4.4 seconds after the strip came, on a busy computer, so the 8 seconds of the page are enough.
+- With a certificate that isn't right, Claude Code replaces our sentence by its own about SSL and `NODE_EXTRA_CA_CERTS`, as on any computer.
+- `onType(id, fn)` calls `fn` before anything typed goes into the queue, whoever typed it. Desktop needs it for phones' keyboards. parts.md doesn't have it.

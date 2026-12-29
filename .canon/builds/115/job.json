@@ -1,0 +1,94 @@
+{
+  "number": 115,
+  "kind": "build",
+  "part": "files",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T02:51:20.835Z",
+  "ended": "2026-12-28T03:00:18.114Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 11.65,
+  "minutes": 90,
+  "from": 108,
+  "changed": [
+    {
+      "page": "harbour-os/files.md",
+      "line": "**A line that was given to `run`** is run again only if that line itself was still running and was serving a page, because it may be something that mustn't happen twice. One that has ended isn't, also if a program that it left behind serves a page. Otherwise its window comes back with **Start again**."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "In a folder of somebody's own, nothing is fetched by itself. The Files screen says at that folder that its packages weren't saved, with a button **Fetch them**."
+    },
+    {
+      "page": "harbour-os/files/copies.md",
+      "line": "**Everything** is this computer as it is now: all files with their packages, the records of the apps, of the programs that have a window, and of the windows, and the chat with the Assistant. What isn't there at that moment, such as packages that weren't saved, is named as left out."
+    },
+    {
+      "page": "harbour-os/files/copies.md",
+      "line": "**Only your own work** leaves out [what can be fetched again](room.md#when-there-isnt-room-for-everything). Of the apps it has a list with their versions, their settings and their data. Their code is in it only where nobody could fetch it again: an app that was dropped in from a file or a folder, or made here. The chat with the Assistant is in it too."
+    },
+    {
+      "page": "harbour-os/files/copies.md",
+      "line": "Before the download each says, with numbers, what is in it, what is left out, which is packages and not apps, and what has to be connected again afterwards: \"Your files, 4 MB. The list of 6 apps with their data. Not in it: their packages, 119 MB, which are fetched again. To connect again: GitHub, and the key of the Assistant.\""
+    },
+    {
+      "page": "harbour-os/files/copies.md",
+      "line": "**Accounts and keys** are never in either, and the screen says so. It also says that files are taken as they are, and names the files in which it recognises a key that some program wrote there, without showing the key. It recognises the keys that are kept here, and by how they begin those of the services on our list and of GitHub, such as `sk-ant-` or `ghp_`."
+    },
+    {
+      "page": "harbour-os/files/screen.md",
+      "line": "After a download a notice says \"Handed `NAME` to this device\", because a phone shows nothing by itself. For what an app gives out, the notice is [that app's](../apps/handing-out.md). Text whose name has no ending gets `.txt` on its way out, so that something can open it."
+    }
+  ],
+  "made_from": {
+    "harbour-os/files.md": "4c7d99e58624e5ea367abcc7d5bb6835c449a3caf5cac64275a80f14ace9b67f",
+    "harbour-os/files/room.md": "3e6219abe4e57e309008865c23a03e41636b3bed9d215d463709f8698cf6a0dc",
+    "harbour-os/files/copies.md": "b44a9823ca5f32525cb49fe5490eb55df904234c4127b502dcffcc5da37e7f66",
+    "harbour-os/files/screen.md": "7ddaf852186763e5372869f31eabd993a9a2167413e868049aeed60456ec3ec1",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "a454a2694f24ce9d6ffcfc6b9afeed9f86ddc06d99e776ae963edea0f5599e98",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/settings": "f6b32a3e792bc3b5a53db8bcd3b3a260a8cb001f51bd3d1366be2fa64a419875",
+    "parts/runtime": "6a0516b61ba60d52ab84dc93770b04772a66ad5fe637ef564d90ab420523a2f5",
+    "parts/commands": "c15af1daa215552a81f71f515fc1e125a80c2263a301c1051c5331a163ce0853",
+    "parts/apps": "23cb67aa39828f1cb2f0522f1b5c95dd9d623479100c19e68939fb17a1f52695"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "a1a99981-73ed-403d-acf0-038601b41130",
+    "dispatch_id": "4b449412-0163-4a22-bb28-9c83548a361c",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "e5e78d6fdfcd6ffe134aa6d66e0c41eca3959f12650d9d1946c5e9354f8a32cc",
+  "hashes": {
+    "made": [
+      "a1d18c67f479ea33cbfb2df32cada02f0f96c8fa73a237226d27703e6229fdf3",
+      "e5e78d6fdfcd6ffe134aa6d66e0c41eca3959f12650d9d1946c5e9354f8a32cc"
+    ],
+    "from": [
+      "a4042249acdbc618584d5603b4d45c999578aa6606b968f8b6b8314cd404cc29",
+      "341d5d8fc4d4dc9cdf75b575b137707e1ed8eeceaecc6dbfecb802f3030dbf84"
+    ]
+  },
+  "was_in_use": "2026-12-28T07:56:04.850Z"
+}

@@ -1,0 +1,77 @@
+{
+  "number": 124,
+  "kind": "build",
+  "part": "apps",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T04:14:14.071Z",
+  "ended": "2026-12-28T04:24:18.921Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.7749,
+  "dollars": 12.93,
+  "minutes": 90,
+  "from": 118,
+  "changed": [
+    {
+      "page": "harbour-os/apps/store.md",
+      "line": "If installing fails, show the reason and **Try again**, and leave nothing behind. If updating fails, the old version still works."
+    }
+  ],
+  "made_from": {
+    "harbour-os/apps.md": "0c7764705db65289b49dbce4da564a860a08e78ea53f1e89da7c05c86fb99534",
+    "harbour-os/apps/store.md": "9f6d40681b8c8984a11213306f49b4950447f8d3584ab32dae31060c1c289f3e",
+    "harbour-os/apps/list.md": "1cbb4bebd621d8a2fdd123a30ffd1a4f76d02edb498675c949981c50478710a8",
+    "harbour-os/apps/works-here.md": "d21f9df7b773ab4e4391a91d0785127b05a02ca07f9724b123d22b15e4f0136c",
+    "harbour-os/apps/handing-out.md": "ecfc430f339396ac7cd2446df42c929b7982d95ef9018cb89f1072700cad07e3",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "e3d3b1ef3186d2c98a53d0017f424a64a2e5917bfef1ee8c40b252e2fe04f21a",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/settings": "df9361417171a6238fbd976f5125123c656bfe3923886b5ddaa251bd0f895c7a",
+    "parts/assistant": "aa494028b1d2ec541de66afcb0fb769115c05ce0eba2925716c263bd68c49054",
+    "parts/sheep": "f8365f1bd2df17cd46d09e62aa701e2e797d426cf728cb8d6c5681fceb1a0c1d",
+    "parts/notes": "7c77be4bd0cc4008d366468bf354391182e7d8aeb0665329e7aae05050c792a1",
+    "parts/doom": "0f62db84d4da1e9ce30baafae9f49f14df8e3048ef0d3c6c35f59f8134f161d0",
+    "parts/programs": "0d647611ef36a1be4df4b5c18a60053e16bec91e7c40bf37ff82b9b854492503",
+    "parts/starting": "1360fb26a6878b351e1291c333bb77bf3435a1c6fbc77bc7ee2dc3812011388e",
+    "parts/commands": "c15af1daa215552a81f71f515fc1e125a80c2263a301c1051c5331a163ce0853",
+    "parts/files": "a1d18c67f479ea33cbfb2df32cada02f0f96c8fa73a237226d27703e6229fdf3",
+    "parts/runtime": "8cde2bd49da66258d2b1702fa7cd88006e6fe4e14c90573eec12af29ff526df1"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "822db5a6-8eb1-4bbb-a7c6-aacdd266c388",
+    "dispatch_id": "20b83296-1740-47db-b58e-ad1cdcf313c7",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "76586b2354cf9eeefb424a5d86b630f28c681f6d892e491d854dd853a3228a37",
+  "hashes": {
+    "made": [
+      "d8d9e916f16d34af90742eed124bfa00e26406996e8391d3b6d51952282ed6da",
+      "76586b2354cf9eeefb424a5d86b630f28c681f6d892e491d854dd853a3228a37"
+    ],
+    "from": [
+      "1f4793eac4e4058034a3ba711ed222165c9fda66ac9c247aa54c9bc862e5fab0",
+      "bfa4c9e98f9489a7d9ad5c8fca8551862dfd94602227a049899d7da0236cdd77"
+    ]
+  },
+  "was_in_use": "2026-12-28T07:57:15.545Z"
+}

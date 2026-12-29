@@ -1,0 +1,59 @@
+{
+  "number": 63,
+  "kind": "build",
+  "part": "permissions",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T12:02:00.827Z",
+  "ended": "2026-12-27T12:06:07.164Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.13288,
+  "dollars": 12,
+  "minutes": 60,
+  "from": 54,
+  "changed": [],
+  "made_from": {
+    "harbour-os/permissions.md": "a4d2616e90024e93787707be6dd93d862ae246cca5e908028eed529edc891891",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "d17ab1f16ac60b37bd3307c8e1b48c7d77077140da9cb27382aa2d831623d051",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/settings": "2b89c57ff21fbb516d7c6dfe31bee7919881b42dd78d34a46e61f04112858b08",
+    "parts/desktop": "b38e429ee87231982887a9c97de67b1b1450ad28b9f0f3e874fa5352ef59a34f",
+    "parts/controls": "11248300c78311868a028eaaf43fdc878ea4483fdfe5d6d1b6665f825a58710c",
+    "parts/programs": "d847a230ccdf516dd999d83d29ae09e9ec830e6ffd9cfbcf1075be5c2485c1e0",
+    "packs/github-sign-in.md": "5959ef9759f1437ab0e5bfe88849ebec595c050122634328a920930cd020da1d"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "github-sign-in",
+      "chosen": true
+    }
+  ],
+  "hashes": {
+    "made": [
+      "4628e70160b34a5fa79a15d132a40e9f5defc83ac1713c776f28d256c084922f",
+      "f16eaaa69d7935fd3877fc67b9680870bcbdc5b3fb6cf46c2563f00f3e0f3297"
+    ],
+    "from": [
+      "f4bbe34ec54dcbebbc55fe0ccee3db788d649280d63711058a0a7e89e2069448",
+      "7a77613df88a8ec772d5adafb3a4f42d08b4793b3b95dee24a847969ff6a5108"
+    ]
+  },
+  "was_in_use": "2026-12-27T23:37:01.701Z"
+}

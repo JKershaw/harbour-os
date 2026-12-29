@@ -1,0 +1,114 @@
+{
+  "number": 60,
+  "kind": "build",
+  "part": "settings",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T11:53:34.884Z",
+  "ended": "2026-12-27T12:01:08.814Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.499126,
+  "dollars": 12,
+  "minutes": 60,
+  "from": 43,
+  "changed": [
+    {
+      "page": "harbour-os/settings.md",
+      "line": "**View**: Automatic, Phone, Tablet or Desktop, as [the views](desktop/views.md) say. It is kept for this device."
+    },
+    {
+      "page": "harbour-os/settings.md",
+      "line": "**Sites**: which ones programs may reach through our server, described below."
+    },
+    {
+      "page": "harbour-os/settings.md",
+      "line": "**Connect GitHub** is one button, here and wherever GitHub is needed. It opens GitHub's own page, where the person signs in, and, if they haven't done that before, chooses which projects may be used, all or some. Then the window closes, and whatever they were doing goes on by itself: the clone that had asked for it gets its answer. There is nothing to copy. It works the same on a second device, and after **Disconnect**, although GitHub knows the app already then."
+    },
+    {
+      "page": "harbour-os/settings.md",
+      "line": "Then it shows whose account it is, **Your projects**, which leads to [their list](apps.md#your-projects) in the Store, and **Choose others**, which goes back to GitHub's page. When its window is closed again, whether GitHub closed it or the person did, the list shows what is chosen now."
+    },
+    {
+      "page": "harbour-os/settings.md",
+      "line": "Most sites a program talks to answer web pages, and it reaches those by itself, as far as a web page can. Nothing here is about them, and the screen says so in one sentence. Some refuse web pages, and those can only be reached through our server's [relay](starting.md#the-relay). For them there is one choice:"
+    },
+    {
+      "page": "harbour-os/settings.md",
+      "line": "**None**: Nothing. What needs it, such as signing in to Claude Code or sending to GitHub, says that it's switched off here"
+    },
+    {
+      "page": "harbour-os/settings.md",
+      "line": "**Only these**: The sites on the list. For any other, a [question](permissions.md) comes, and **Allow** puts it on the list. This is what it starts with"
+    },
+    {
+      "page": "harbour-os/settings.md",
+      "line": "**All except these**: Every site but those on the list, without a question"
+    },
+    {
+      "page": "harbour-os/settings.md",
+      "line": "**All**: Every site, without a question"
+    },
+    {
+      "page": "harbour-os/settings.md",
+      "line": "There are two lists, one for each of the choices in the middle, and changing the choice changes neither. The first starts with the sites that the apps on our own list need, and says for each which app that is. A site can be added by typing its name, and taken off again. `example.com` means that name and not what stands before it."
+    },
+    {
+      "page": "harbour-os/settings.md",
+      "line": "It is kept for the whole browser and not for one workspace, and counts at once, for requests that begin after the change."
+    },
+    {
+      "page": "harbour-os/settings.md",
+      "line": "**More than the server's own list** is only for its owner. For anybody else, and as long as GitHub isn't connected, the choices are there but say in one sentence what is missing: \"This server lets only its owner reach other sites. Connect GitHub if that is you.\" If the server's relay is off, that is all the screen says about it."
+    },
+    {
+      "page": "harbour-os/settings.md",
+      "line": "An AI can read this and can't change it, and neither can a program."
+    }
+  ],
+  "made_from": {
+    "harbour-os/settings.md": "a66efd06204e1335f2aed7a776e6d43b884ec9be6888fb3f59b8d16913860113",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "d17ab1f16ac60b37bd3307c8e1b48c7d77077140da9cb27382aa2d831623d051",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/github-sign-in.md": "5959ef9759f1437ab0e5bfe88849ebec595c050122634328a920930cd020da1d",
+    "parts/apps": "bc58d9fa20844b8123d45f46f186865dcadc6b13db36ae7b77fbd6a7b3a0b76a",
+    "parts/desktop": "b38e429ee87231982887a9c97de67b1b1450ad28b9f0f3e874fa5352ef59a34f",
+    "parts/starting": "0b3352b290df2b7843f094681793a0d9aa7d776c84c8c6aa9fda617be3277327",
+    "parts/permissions": "f4bbe34ec54dcbebbc55fe0ccee3db788d649280d63711058a0a7e89e2069448",
+    "parts/assistant": "e89a9effe723325d02860d3d96cefde6495687538e240ff4b0b48cb8e1d10ae9",
+    "parts/outside": "c47833cb986b52001b2c8ff20cfb7ede125495e047aa00385a81ebc1c856d6bd"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "github-sign-in",
+      "chosen": false
+    }
+  ],
+  "hashes": {
+    "made": [
+      "2b89c57ff21fbb516d7c6dfe31bee7919881b42dd78d34a46e61f04112858b08",
+      "3754b9ffe12f450ed660eb021e8a4e7276dad1ecac54690d845a167246ecefa5"
+    ],
+    "from": [
+      "d28c3981cae2817dc5e99ad1aacd845abad95c211deda0214cf3980dcdd4dabd",
+      "351af170b583105cb3f6dbf5d9e448f2a7bf6997b6035793e895e5733a7dab47"
+    ]
+  },
+  "was_in_use": "2026-12-27T22:58:35.136Z"
+}

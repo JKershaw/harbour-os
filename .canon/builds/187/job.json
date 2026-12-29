@@ -1,0 +1,92 @@
+{
+  "number": 187,
+  "kind": "build",
+  "part": "desktop",
+  "pages": [
+    "harbour-os/desktop.md",
+    "harbour-os/desktop/views.md",
+    "harbour-os/desktop/around.md",
+    "harbour-os/desktop/look.md",
+    "harbour-os/desktop/windows.md",
+    "harbour-os/desktop/dock.md",
+    "harbour-os/desktop/terminal.md",
+    "harbour-os/desktop/touch.md",
+    "harbour-os/desktop/telling.md",
+    "harbour-os/desktop/activity.md"
+  ],
+  "lines": 2,
+  "again": 1,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-28T19:00:29.814Z",
+  "ended": "2026-12-28T19:11:16.912Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.31,
+  "dollars": 12,
+  "minutes": 90,
+  "in_use": false,
+  "from": 177,
+  "changed": [
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "When Automatic changes the view by itself, a notice says so once, and where everything is now: \"This is the phone view now. Home has all your apps and the Store.\" It has a button that goes back and stays with that view."
+    },
+    {
+      "page": "harbour-os/desktop.md",
+      "line": "Hold Ctrl and turn the wheel, or pinch, to zoom between 25% and 300%. Everything zooms around the pointer. The figure in the [dock](desktop/around.md) shows the zoom, and pressing it goes back to 100%."
+    }
+  ],
+  "made_from": {
+    "harbour-os/desktop.md": "322290ce20d59f6592f2982217714bd1f2948b7c55d4de751e8f4d54e20ff5b2",
+    "harbour-os/desktop/views.md": "5b8eb2e48080aa4137fbc1e633f129664d3c95c04e7cf8ba490b83ad95a01cff",
+    "harbour-os/desktop/around.md": "61ceb6e328d126b77b04a8845480779e78be15c67f4e27cbf2e073066ffb3885",
+    "harbour-os/desktop/look.md": "5c4e01ca1f6e9f70fe4c74969ce895968dd690835ecd07e69f4f434a8ffccac7",
+    "harbour-os/desktop/windows.md": "78b042e382fc9b329aac1e435a251194ef13e4dc593acfe6738a29efd083226f",
+    "harbour-os/desktop/dock.md": "acc9cfe02d95aab9bc5821040d305bb5a8132c2089485ce721e41be03c6ea70e",
+    "harbour-os/desktop/terminal.md": "83d688cf4fe54e9eee622db1d28534acd9d7758978be6fb99b4fdd6383c7788d",
+    "harbour-os/desktop/touch.md": "25e17b4810007990b79a49c5e007ff70d223ee026a072ce692b5c1836144af13",
+    "harbour-os/desktop/telling.md": "cb8dbde38ea5dd36addc702e85e7bfb146fcad4112c413ab5af33b19283f0d9f",
+    "harbour-os/desktop/activity.md": "7b2973c31e879df4e7371830ab92311d8f117e3202cc60f64562927410d3ff14",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "45c02ea858c6ee7132348e776f85188e6347ed2a38a668c8ddbb89de3933a335",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/records": "732d803eb15a35ec5207a49e6c410a56f9369b01b5016b02c8693da8415283cb",
+    "parts/controls": "532492926b2a6b0652aa8f71001999e1b62fc094bbed6f8264c16afabae9bd79",
+    "parts/programs": "ccb728ef7299d26fe66a3a44e365f55ac0ae80542aec20f02d1dcb565385349d",
+    "parts/apps": "cea3d72af0e6052d633834afbc9d8bfa51ba94e2751de4350682a941f3ead3b6",
+    "parts/settings": "622e6b5340501b7ca73e5d08f93cb7096fd7638b76484496cd0d5569aaae69fe",
+    "parts/assistant": "1807b33a7b118844b3a7d292e4b5865b8f99fa32b920df41e2b051a848ba555e"
+  },
+  "harbour": {
+    "job": "fef03f47-3a7d-4603-9d07-44fd63a0b9b0",
+    "dispatch_id": "4b039692-a4c2-411f-8305-2bd9c6245e16",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "b87a2e566754edc6be7ab9893fc1200ad6a9680c6d2e6f42276a40f7cebe5501",
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "used": [
+    [
+      "2026-12-28T20:18:45.675Z",
+      "2026-12-28T21:10:22.161Z"
+    ]
+  ],
+  "was_in_use": "2026-12-28T21:10:22.161Z"
+}

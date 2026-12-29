@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sheep</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="bar">
+  <button id="menu-button" class="tool" aria-label="Menu" title="Menu (Esc)">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <div class="now">
+    <h1 id="field-name"></h1>
+    <p><span id="home-count"></span><span id="clock"></span></p>
+    <div id="sun" class="sun" aria-hidden="true"><i></i></div>
+  </div>
+  <button id="dog-button" class="tool"><canvas id="dog-picture" aria-hidden="true"></canvas></button>
+  <button id="sound-button" class="tool" aria-label="Sound">
+    <svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="crossed" d="m16 9.5 5 5m0-5-5 5"/></svg>
+  </button>
+</header>
+<main class="stage"><canvas id="field" role="img" aria-label="The field" aria-describedby="in-words"></canvas></main>
+<p id="in-words" class="only-read"></p>
+<p id="hint" class="hint" role="status" hidden></p>
+<footer id="whistles" class="whistles" aria-label="Whistles" role="group">
+  <button data-whistle="come-bye"><svg viewBox="0 0 24 24"><path d="M5.6 14.5a7 7 0 1 1 11.4 2.6"/><path d="M21 16.2l-4.4 1.3-.9-4.5"/></svg><span>Come-bye</span><kbd>Q</kbd></button>
+  <button data-whistle="away-to-me"><svg viewBox="0 0 24 24"><path d="M18.4 14.5A7 7 0 1 0 7 17.1"/><path d="M3 16.2l4.4 1.3.9-4.5"/></svg><span>Away to me</span><kbd>W</kbd></button>
+  <button data-whistle="walk-up"><svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m6.5 10.5 5.5-5.5 5.5 5.5"/></svg><span>Walk up</span><kbd>E</kbd></button>
+</footer>
+<div id="notice" class="notice" role="alert" popover="manual"><span></span><button class="plain">Dismiss</button></div>
+<dialog id="menu" aria-label="Menu"></dialog>
+<dialog id="end" aria-labelledby="end-title"></dialog>
+</body>
+</html>

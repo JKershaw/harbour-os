@@ -1,0 +1,76 @@
+{
+  "number": 180,
+  "kind": "build",
+  "part": "permissions",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T07:56:05.687Z",
+  "ended": "2026-12-28T08:05:55.026Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 5.16,
+  "minutes": 90,
+  "from": 119,
+  "changed": [
+    {
+      "page": "harbour-os/permissions.md",
+      "line": "Somebody not answering is not a no. The program waits, and everything that shows it says \"waiting for you\". See [Telling you things](desktop/telling.md)."
+    },
+    {
+      "page": "harbour-os/permissions.md",
+      "line": "An account is connected on the other site's own page, as [GitHub](settings/github.md) says. Only the person can press that, and we never see their password."
+    }
+  ],
+  "made_from": {
+    "harbour-os/permissions.md": "c08e427e0a0e1e0e335062de5a806f0f873df1aced30d119b6716e021836d3ed",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "45c02ea858c6ee7132348e776f85188e6347ed2a38a668c8ddbb89de3933a335",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/settings": "5f0f7a465ca0271906eb9854b01decbb49031202b21ec75190254e8c36b16447",
+    "parts/outside": "8c963e64d6c7d593ef3c217f9714fd34560f1e1998065eea1ebd7587fedfb901",
+    "parts/desktop": "4f78a6ace3ea2f197a7ff8dd6ae19097f35499d858aa4379e5cf22128d610ba9",
+    "parts/programs": "dd3d098cee331548cc2cf7ede586a1a1f4a731aecb8c2931951db26f6e7949a1",
+    "parts/controls": "bec0cec81f317623fe9e545558d857a79b6b3fceaaffec8149b3398feca0d31d",
+    "packs/github-sign-in.md": "5959ef9759f1437ab0e5bfe88849ebec595c050122634328a920930cd020da1d"
+  },
+  "in_use": true,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "github-sign-in",
+      "chosen": true
+    }
+  ],
+  "harbour": {
+    "job": "6dc6f8dd-8404-4478-bc71-49ef3d24f19c",
+    "dispatch_id": "f2b89144-ae58-4039-b8db-a88aedef1da4",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "16e76e635ad16dfe0b174fd4f98e81d0b063d33ad34d777a7102008f76b7a20a",
+  "hashes": {
+    "made": [
+      "06edd6008cec55320ec35408b01f523ac0c07fee3d620ea2c810c4af17d4ab72",
+      "16e76e635ad16dfe0b174fd4f98e81d0b063d33ad34d777a7102008f76b7a20a"
+    ],
+    "from": [
+      "5c8c80d0ba0fd450c28b28922826d2067d022ffdf266861b70d6ee9eb962f264",
+      "aea2ad3c620e1fa9a7acadb4d650c8abee6a8d7f1ec16490e828202e149ee42f"
+    ]
+  }
+}

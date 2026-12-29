@@ -1,0 +1,73 @@
+{
+  "number": 114,
+  "kind": "build",
+  "part": "desktop",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T02:41:24.674Z",
+  "ended": "2026-12-28T02:52:01.020Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 6.33,
+  "minutes": 90,
+  "from": 107,
+  "changed": [],
+  "made_from": {
+    "harbour-os/desktop.md": "322290ce20d59f6592f2982217714bd1f2948b7c55d4de751e8f4d54e20ff5b2",
+    "harbour-os/desktop/views.md": "1ea09edcb525d06ec0bee4e13be8f0fbe242261e038c9d235b8f0e726d8463c0",
+    "harbour-os/desktop/around.md": "61ceb6e328d126b77b04a8845480779e78be15c67f4e27cbf2e073066ffb3885",
+    "harbour-os/desktop/look.md": "b6322cabb481b38d58a0c30e8c21fd4365c032d2cf6c344e5c2205eef6317c31",
+    "harbour-os/desktop/windows.md": "eb20d613a6e8b45c208903bf9951ba9593ef8d4c269646b1acad84a4e1fb4839",
+    "harbour-os/desktop/dock.md": "20d8986bd1d4170ac3dd5930ceb5e79922812686d417536fccd3d8199e5096e4",
+    "harbour-os/desktop/terminal.md": "7c0598f2cd2b285876d1696894d1db5fe83b1c00d1c9601eee3d33d3a5cf42a8",
+    "harbour-os/desktop/touch.md": "25e17b4810007990b79a49c5e007ff70d223ee026a072ce692b5c1836144af13",
+    "harbour-os/desktop/telling.md": "095679f440c84d161737874a77392ffee56a1eb7264800865749e82d8af13166",
+    "harbour-os/desktop/activity.md": "538c8c92e1671176eaf2adc66f13de2a1afd57d5f9bb72e1aabe11b63b4e76ff",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "a454a2694f24ce9d6ffcfc6b9afeed9f86ddc06d99e776ae963edea0f5599e98",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/controls": "222c91fd777dd2b6bd665113aed3a6d71f57e00b83227570477c8cd091176d2d",
+    "parts/settings": "f6b32a3e792bc3b5a53db8bcd3b3a260a8cb001f51bd3d1366be2fa64a419875",
+    "parts/apps": "23cb67aa39828f1cb2f0522f1b5c95dd9d623479100c19e68939fb17a1f52695",
+    "parts/programs": "7ae712bee2ddb1e7f69a10f7c83305b8f9bf8401a968c8bd788ad9288ce8e02e",
+    "parts/assistant": "050ee119b0fe26441787678a775802383bea1f9b2c38a58a799854c2a097034b",
+    "parts/records": "30eba771048d096a7d2c93c6cc95a510c7d589c8edb023d608db095be315a1ba"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "f9444156-70fc-4aed-9ae4-59809b4eb3e1",
+    "dispatch_id": "5e526560-095d-4610-89a1-39f15b32925f",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "49cbc191a068e313f9364db032acd217d2f5fb5568798808cdc642be9ba33029",
+  "hashes": {
+    "made": [
+      "aa7de7ca252417e67237a5d06568f9467b67bf3d273e5a893d66d65eebcaf65a",
+      "49cbc191a068e313f9364db032acd217d2f5fb5568798808cdc642be9ba33029"
+    ],
+    "from": [
+      "617895e91e0e11c2f1942bbddd573ea5ef892a78ce93857b039fb5436d78506f",
+      "3be295bcdce4da00a5c44de46241396f2b41e379f6334f09cc7049b4e6c0b274"
+    ]
+  },
+  "was_in_use": "2026-12-28T04:20:03.705Z"
+}

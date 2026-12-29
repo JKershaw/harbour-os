@@ -1,0 +1,92 @@
+/* The names are those of Harbour OS's list of looks (desktop/look.css). */
+:root {
+  --desktop: #f0f1f3; --window: #ffffff; --bar: rgba(255,255,255,.85); --raised: #f0f1f3; --text: #1a1d27; --muted: #6b7280;
+  --border: #d1d5db; --accent: #0d9488; --good: #16a34a; --warning: #d97706; --bad: #dc2626;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --shadow-window: 0 4px 24px rgba(0,0,0,.10); --shadow-panel: 0 16px 64px rgba(0,0,0,.15);
+  --corner-panel: 12px; --corner: 8px; --corner-tile: 10px; --corner-small: 4px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --desktop: #0f1117; --window: #1a1d27; --bar: rgba(15,17,23,.85); --raised: #2a2d3a; --text: #e4e4e7; --muted: #9ca3af;
+    --border: #2a2d3a; --accent: #2dd4bf; --good: #4ade80; --warning: #f5bf4f; --bad: #ff5f57;
+    --shadow-window: 0 4px 24px rgba(0,0,0,.40); --shadow-panel: 0 16px 64px rgba(0,0,0,.60);
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--window); color: var(--text); font: 17px/1.5 var(--font); }
+body { height: var(--seen, 100dvh); overflow: hidden; }
+button, input { font: inherit; color: inherit; }
+button {
+  min-height: 44px; min-width: 44px; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--corner);
+  background: var(--raised); cursor: pointer; white-space: nowrap;
+}
+button:hover { border-color: var(--muted); }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--window); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.muted { color: var(--muted); }
+[hidden] { display: none !important; }
+
+.notes-app { display: flex; height: 100%; min-width: 0; }
+.notes-side { width: 280px; flex: none; display: flex; flex-direction: column; border-right: 1px solid var(--border); background: var(--desktop); min-height: 0; }
+.notes-top { display: flex; flex-direction: column; gap: 8px; padding: 12px; }
+.notes-top input { min-height: 44px; padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--corner); background: var(--window); }
+.notes-list { list-style: none; margin: 0; padding: 0 8px 12px; overflow: auto; flex: 1; }
+.notes-list button {
+  display: block; width: 100%; text-align: left; white-space: normal; border: 1px solid transparent; background: transparent;
+  padding: 8px 10px; margin-bottom: 2px; border-radius: var(--corner);
+}
+.notes-list button[aria-current="true"] { background: var(--window); border-color: var(--border); box-shadow: var(--shadow-window); }
+.notes-list strong { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.notes-list span { display: block; font-size: 14px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.notes-empty { padding: 0 16px; }
+
+.notes-main { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.notes-tools { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.notes-spacer { flex: 1; }
+.notes-saved, .notes-count { font-size: 14px; }
+.notes-saved.bad { color: var(--bad); }
+.notes-count.good { color: var(--good); }
+.notes-back { display: none; }
+.notes-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex: none; max-height: 40%; overflow-y: auto; margin: 8px 12px 0; padding: 6px 6px 6px 12px; border-radius: var(--corner); background: var(--raised); }
+.notes-bar span { flex: 1; min-width: 140px; }
+.notes-bar-more { flex-basis: 100%; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.notes-editor { flex: 1; overflow: auto; padding: 16px 20px 40vh; font-size: 19px; line-height: 1.55; outline: none; overflow-wrap: anywhere; white-space: pre-wrap; }
+.notes-editor > div { min-height: 1.55em; }
+.notes-editor > div:first-child { font-weight: 650; font-size: 1.2em; }
+.notes-editor[data-empty] > div:first-child:not(.task)::before, .notes-editor[data-empty]:empty::before { content: "Write here. The first line is the title."; color: var(--muted); font-weight: 400; pointer-events: none; }
+/* A box is as large as a finger (44 px), and its line is as high, so that boxes don't overlap. */
+.notes-editor .task { position: relative; padding-left: max(1.9em, 44px); min-height: 44px; padding-top: 7px; padding-bottom: 7px; }
+.notes-editor .task::before {
+  content: ""; position: absolute; left: calc(22px - .525em); top: calc(7px + .3em); width: 1.05em; height: 1.05em; border: 2px solid var(--muted);
+  border-radius: var(--corner-small); cursor: pointer; background: var(--window);
+}
+.notes-editor .task > .box { position: absolute; left: 0; top: 0; width: max(1.9em, 44px); height: 44px; cursor: pointer; user-select: none; -webkit-user-select: none; border-radius: var(--corner-small); }
+.notes-editor .task > .box:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+.notes-editor .task.done { color: var(--muted); text-decoration: line-through; }
+.notes-editor .task.done::before { background: var(--accent); border-color: var(--accent); }
+.notes-editor .task.done::after {
+  content: ""; position: absolute; left: calc(22px - .155em); top: calc(7px + .42em); width: .32em; height: .62em; border: solid var(--window);
+  border-width: 0 3px 3px 0; transform: rotate(45deg); pointer-events: none;
+}
+
+@media (max-width: 599px) {
+  .notes-side { width: 100%; border-right: 0; }
+  .notes-app[data-view="note"] .notes-side, .notes-app[data-view="list"] .notes-main { display: none; }
+  .notes-back { display: inline-block; }
+  .notes-editor { padding: 12px 14px 40vh; }
+  .notes-tools { padding: 6px 8px; gap: 4px; }
+  .notes-tools button { padding: 4px 9px; min-height: 44px; font-size: 15px; }
+  .notes-saved, .notes-count { font-size: 13px; }
+  .notes-side > .notes-bar { margin: 0 12px 8px; background: var(--window); border: 1px solid var(--border); box-shadow: var(--shadow-window); }
+}
+@media (max-height: 420px) {
+  .notes-top { flex-direction: row; padding: 8px; }
+  .notes-top input { flex: 1; min-width: 0; }
+  .notes-bar { margin-top: 4px; }
+}
+
+/* The field that keeps Undo and Redo offered in the browser's menu (app.js): there, and never seen. */
+.notes-ledger { position: fixed; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }

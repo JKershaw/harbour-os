@@ -1,0 +1,169 @@
+Start: node try/start.js
+Packs: github-sign-in, plain-javascript, through-a-relay
+
+# Starting
+
+Made: this folder, which is `harbour-os/starting/`. `server.js` and `build.js` here are the server and the build.
+
+`node try/start.js` puts a `harbour-os` together in a temporary folder (the three files at the top, this folder, the parts next to it,
+stand-ins for the rest), then runs `npm install`, `npm run build` and `node server.js` there, on `PORT` or 3000. With the
+stand-in engine of Node in a tab nothing really runs in its terminal.
+
+**At the top of `harbour-os/`** lie `server.js` and `build.js`, one line each that imports the file here, and `package.json`.
+They aren't Starting's to make. `top/` has them for `try/`, which takes those of `harbour-os`, one folder up, if there are any.
+
+Tried on 28 December on Node 25, with the new Runtime part (its engine a stand-in), the real Apps and Settings, and stand-ins
+for the rest: `npm test` (25 pass), `relay-page.browser.js` (13 pass), `npm run dev`, and `starting.browser.js` (8 checks).
+Its first check runs real commands, so it fails here, and passes without that one step. For the browser tests Playwright
+has to be found from that folder.
+
+`npm run build` has Runtime's `bring.js` fetch Node in a tab from GitHub. Without the internet, `npm run build` and
+`npm run dev` need `NODE_IN_A_TAB`. `try/start.js` takes the stand-in engine by itself then, and says so.
+
+## Node in a tab
+
+`runtime/bring.js` expects `dist/node-in-a-tab.js` from its build. At the address of a port `server.js` gives its
+`pages/node-in-a-tab.sw.js` for `/node-in-a-tab.sw.js` and its `pages/node-in-a-tab.html` for the rest. The stand-in
+engine uses the same names. A program's page was seen in a frame at `4001--me.localhost`, and under a `PAGES` domain.
+The engine puts no port in such an address unless `PAGES` has one, so for trying, `PAGES=*.os.localhost:PORT`.
+`NODE_IN_A_TAB=FOLDER` uses one that is built already: the project, or a folder with the built files themselves.
+
+## What the other parts have to know, or I assumed
+
+- **Runtime** must look at every `run` whether the commands are there, not once at `start`. Starting puts them in after
+  `start` and `loadFiles`, and writes `lib/for-node.cjs` after all the other files.
+- **Desktop**: `open({ screen: 'welcome' })` works once `begin` has registered the screen. `desktop/look.css` must exist.
+- **Files**: while `lock()` waits for another tab, Files shows the offer to take over. My line only says "Opening your
+  workspace".
+- **Settings**: `starting.installer()` gives the browser's own event. Call `.prompt()` on it. `starting.on` tells when it
+  comes and goes.
+- **Runtime** asks `sites.word({ host, old })` before each connection. The page's side calls `ask({ host, old })`, one thing,
+  because that is what Node in a tab hands on to the runtime's `answer`. An error with the code `ERR_HARBOUR_SITE` reaches
+  the program as it is.
+- **Permissions**: `sites.state().owner` is the `owner` that `POST /relay/word` gives along with the word.
+- **Apps** has `apps/relay.json`, a plain list of hosts. Without it the relay goes to `RELAY` only and says so at the start.
+- **Apps**: `/sheep-app/files.json` is a list of relative paths, only of what the server gives out (`handedOut` in
+  `build-rules.js`). One file that answers 404 keeps Apps from putting the whole app in. Hello has to be inside Apps' own code: nothing else is served.
+- **Controls**: if it doesn't set `window.harbour`, Starting does.
+
+## What the build does that a part could trip over
+
+- All 15 folders must be there, Commands included.
+- Folders called `test`, `tests`, `try`, `fixtures`, `stand-in(s)` or `dist` are not built. A part must not keep code it
+  needs in one.
+- One bundle: a dynamic `import()` doesn't make a file of its own, so that a new version on the server can't break an
+  open page. The small AI's library is the exception, and `@mlc-ai/web-llm` is led to `/small-ai/web-llm.js`.
+- `.svg`, `.html`, `.md` and `.txt` are imported as text, pictures and fonts as addresses.
+- Styles: packages' first, then `desktop/look.css`, Desktop's, and the others'.
+- "A name that isn't in the list": `var(--x)` stops the build if `--x` is neither in `look.css` nor set anywhere by a part.
+  Names a part sets for its own layout are let through.
+- If a `needs.json` asks for something that isn't installed, the build writes it into `package.json` and runs
+  `npm install`. Of two versions the newer wins.
+- `npm test` doesn't run Commands' own tests.
+
+## Decided where the pages were silent
+
+- The line about what is happening is at the top, so that it doesn't lie over whatever Files shows.
+- The browser asks before the tab closes when something isn't saved, when a terminal is running something (its last
+  line doesn't end with `❯`), when a `run` line that serves no page is alive, or an app with only a terminal. Not for a
+  shell at its prompt, nor for an app that serves a page.
+- A restart that fails because saving does brings the programs back, if the runtime still answers.
+- A newer version is looked for when the tab comes back into sight and every half hour. Its button saves, then reloads.
+- With an old service worker, every cache goes except `webllm…` and `harbour-os-3…`.
+
+- **`/auth/github/`** is in `github.js`, which `server.js` takes in. The word called `state` is signed with the app's secret and
+  holds its own end, so it outlives a restart of the server. That each is good once is remembered only by the running one;
+  the cookie goes too. `ends` is in milliseconds, as `Date.now()` counts, or `null` for a token without an end.
+- `POST /auth/github/narrow` asks `POST https://api.github.com/applications/CLIENT_ID/token/scoped` (at `TEST_GITHUB`, the
+  same path there), for our own page only. `error` is GitHub's `message` when it refuses (400), `incorrect_client_credentials`
+  or `unreachable` (502), or `bad_input`. A token that somebody pasted is refused by GitHub.
+- `error` is GitHub's own word, or `bad_state`, `no_code`, `not_ready`, `unreachable`, `wrong_origin` or `bad_input`. `/renew` answers
+  400 when GitHub refuses and 502 when it may work later. A wrong client secret counts as 502: it is our mistake, and
+  nobody has to connect again for it.
+- The page at `/callback` goes by a note that Permissions leaves in `sessionStorage['harbour-os-github']` before it goes to
+  GitHub itself. Without one it closes itself, and if it can't, goes to `/` as parts.md says.
+- `TEST_GITHUB` puts another address in the place of `https://github.com`, for trying. See `permissions/stand-ins/github.js`.
+
+## Setting it up at GitHub
+
+A GitHub App called `harbour-os`, with the callback address `https://OUR-ADDRESS/auth/github/callback`, “Expire user authorization
+tokens” on, “Request user authorization (OAuth) during installation” on, “Redirect on update” on, no webhook, and only
+“Contents: Read and write”. Its two words go into `GITHUB_APP_CLIENT_ID` and `GITHUB_APP_CLIENT_SECRET`.
+
+- Welcome leaves out the game when Sheep was uninstalled, the note when Notes was, and the example when Hello was. With a keyboard only the terminal moves to the front, and the others keep their order.
+- `/sheep-app/` and `/notes-app/` are made in the same way (`HANDED` in `build.js`). parts.md names the first address only.
+- Its buttons stand in the order of a phone in a small tab, and wherever a finger is the main pointer, such as on a tablet. The first one is the coloured one. "Try an example with a page" says it without "serves".
+
+- A server that was given the App ID answers `{ ready: false, why }` at `/auth/github/`. `why` is for whoever runs it, and is printed at the start too. The desktop only looks at `ready`.
+
+## Where I departed from the pages
+
+- "Nothing is saved until everything is back": if bringing the programs back takes more than 2 minutes, saving begins
+  all the same, so that a hang can't keep a whole session from being saved.
+
+## Missing in the pages
+
+- Nothing says how Runtime learns that the commands are in place (see above).
+
+## Arriving, for AIs
+
+`page/index.html` begins with the section "For AIs", and `page/llms.txt` is what `/llms.txt` says. **The top files have to
+do the rest**: the build has to take `llms.txt` along, and `server.js` has to serve it, put `Link: </llms.txt>; rel="help"`
+on the answer to `GET /`, and give Apps' page at `/works-here`, which `llms.txt` leads to.
+
+## The build and the server
+
+- The build leaves `*.test.js` and `*.browser.js` out of the check of `var()` names, also outside `test` folders.
+- `/works-here` is Apps' `works-here.js`, drawn at build time with text for elements. A change there to more than
+  `h()` from `dom.js` would break it.
+- `relay/connect.js` changes two lines of `tls/tlspipe.js`, which `wasm-bindgen` wrote for Node, and the build stops if
+  they aren't as they were.
+- `doom` may be missing. Every other part has to be there.
+
+`harbour-os-github` in `sessionStorage` is the name parts.md gives, though hosting.md wants everything kept in the browser
+to start with `harbour-os-3`. Left as it is.
+
+`page/harbour-sw.js` stays, although no page asks for `/harbour-sw.js` any more.
+
+## Not tried
+
+- The new Runtime with its real engine. `bring.js` fetches it from GitHub, which this job didn't do. So also: whether the
+  build's check of `var()` names and its styles take in anything from a fetched `runtime/node-in-a-tab/`.
+- The real Sheep, Notes and Doom, and the real `harbour-bridge.mjs`.
+- `/auth/github/` with the real GitHub. The pretend one answers as the pack says, and `/narrow` as I remember GitHub's
+  own description of it, which wasn't looked up.
+
+- Together with the real other parts.
+- The real install prompt of a browser, Safari, Firefox, a real phone. Chromium found nothing against installing.
+- A real HTTPS deployment. The redirect from HTTP was tried with the header a proxy would send.
+- The first Harbour OS's own service worker: two made-up ones stood in for it.
+
+## The relay
+
+- `relay.js` is loaded only if `RELAY` names something. `ws` is the only package the server needs, and only for this.
+- It reads `../apps/relay.json` once, when it is loaded. Those hosts count only when `RELAY` names something, and the
+  hourly line names each of them, as it does those in `RELAY`: together they are the server's own hosts. The tests give a
+  copy of `relay.js` a list of their own, so they don't depend on what Apps has.
+- `OWNER` is the login at GitHub. Capitals and a leading `@` don't matter. GitHub is asked at `api.github.com/user`, or at
+  `TEST_GITHUB/user` for trying. With `NODE_ENV=production` and `TEST_GITHUB` the server doesn't start, because the
+  owner's token and the app's secret would go there. The check is at the top of `github.js`, which `server.js` always
+  takes in.
+- Anybody who fakes the `Origin` can have the server ask GitHub about made-up tokens. Nothing limits that yet, and GitHub
+  may turn away a server's address for a while after many wrong ones.
+- `isInside` in `relay.js` says which addresses are never connected to. It includes the server's own addresses and what is
+  next to them, and of IPv6 everything outside `2000::/3`, so a server that only reaches IPv4 through NAT64 can't use it.
+  `TEST_RELAY` goes round this.
+- A word isn't kept on the server. It is signed with something that is made at each start. When the relay is off, `POST /relay/word` answers 404.
+- `tls/lib.rs` is all of our Rust, and `tlspipe.js` and `tlspipe_bg.wasm` came out of it. To make them again, in `starting/tls`, with Rust, the target `wasm32-unknown-unknown`, clang, and `wasm-bindgen` in the version of `Cargo.lock`: `cargo build --locked --release --target wasm32-unknown-unknown`, then `wasm-bindgen --target nodejs --no-typescript --out-dir . target/wasm32-unknown-unknown/release/tlspipe.wasm`. Leave `target` out of the project.
+- A connection that wasn't to be is opened and closed at once with a number and a sentence, because a browser doesn't tell why one was refused: 4001 the word, 4003 the host, 4004 the host can't be reached, 4008 too long or too quiet, 4029 too many.
+- The visitor's address is `X-Real-IP` if there is one. On a server that isn't behind Railway or something like it, anybody can write that header, and only the limit of 200 holds then.
+- `relay()` asks the server each time, and writes `relay.json` when the list has changed. Words are Permissions' business.
+  Nothing calls `relay()` by itself before a word ends, though parts.md speaks of that; what it means wasn't clear.
+- Tried with answers of 3 MB and 12 connections at once. The limits were tried with shorter times.
+- A connection may ask with `count=1` that both sides say how much they have dealt with. It is what keeps a slow reader from filling the browser's memory. See `commands/NOTES.md`.
+
+## The anchor
+
+`anchor.svg` is the drawing. `icons/icon.svg` and the three PNGs are the same on white, and a test compares the two SVG
+files. The PNGs are screenshots of such an SVG: 192 and 512 with round corners and the field of 24 at 80%, the maskable
+one square and at 70%.

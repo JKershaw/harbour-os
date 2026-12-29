@@ -1,0 +1,159 @@
+// Built from canon/harbour-os/starting.md: Starting and Commands in a real browser, with the real runtime and
+// stand-ins for the other parts. `node starting/test/starting.browser.js [FOLDER-FOR-SCREENSHOTS]`
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { chromium } from 'playwright';
+import { assemble } from '../try/assemble.js';
+
+const shots = process.argv[2];
+const folder = assemble();
+const { handle } = await import(path.join(folder, 'starting', 'server.js'));
+
+/** What stands where the server is: ours, or first what the old Harbour OS left behind. */
+let old = null;
+const server = http.createServer((req, res) => (old?.(req, res) ? undefined : handle(req, res)));
+await new Promise((done) => server.listen(0, done));
+const url = `http://localhost:${server.address().port}/`;
+const browser = await chromium.launch();
+
+async function visit({ before, ...options } = {}) {
+  const context = await browser.newContext({ ignoreHTTPSErrors: true, ...options });
+  const page = await context.newPage();
+  await before?.(page, context);
+  return { context, page };
+}
+const shot = (page, name) => shots && page.screenshot({ path: path.join(shots, `${name}.png`) });
+const ready = (page) => page.waitForFunction(() => window.tried?.starting.state().ready, null, { timeout: 45_000 });
+const card = async (page) => {
+  await page.waitForSelector('.starting-card', { timeout: 45_000 });
+  return page.locator('.starting-card').innerText();
+};
+
+const checks = {
+  async 'first visit, welcome, commands, reload'() {
+    const { context, page } = await visit({ viewport: { width: 1280, height: 800 } });
+    await page.goto(url);
+    await page.waitForSelector('.starting-welcome', { timeout: 45_000 });
+    await shot(page, 'welcome');
+    assert.deepEqual(await page.locator('.starting-buttons button').allTextContents(), ['Open a terminal', 'Play a game', 'Write a note', 'Try an example with a page', 'Open the store']);
+    // Running a line needs the real engine and the real commands. With a stand-in for either, that step is left out.
+    const build = (...names) => fs.readFileSync(path.join(folder, ...names, 'build.js'), 'utf8');
+    const real = fs.existsSync(path.join(folder, 'runtime', 'node-in-a-tab')) && build('commands') !== build('starting', 'try', 'parts', 'commands');
+    if (!real) console.log('     (no real engine and commands, so no line is run)');
+    const ran = real && await page.evaluate(async () => {
+      const run = await window.tried.runtime.run({ command: 'node', args: ['/home/me/.harbour-os/lib/run-line.cjs'], folder: '/home/me', env: { HARBOUR_LINE: encodeURIComponent("printf 'a\\nb\\n' | grep -c .; which sed") }, size: { cols: 80, rows: 24 } });
+      let text = '';
+      run.onOutput((more) => (text += more));
+      return { code: (await run.ended).code, text };
+    });
+    if (real) assert.deepEqual([ran.code, ran.text.split(/\r?\n/).filter(Boolean)], [0, ['2', '/home/me/.harbour-os/bin/sed']]);
+    await page.getByRole('button', { name: 'Open a terminal' }).click();
+    await page.waitForFunction(() => !document.querySelector('.starting-welcome') && document.querySelector('.desktop-window pre')?.textContent.includes('❯'));
+    await page.waitForFunction(() => / opened$/.test(document.querySelector('.starting-heard').textContent));
+    await page.evaluate(() => window.tried.files.save());
+    await page.reload();
+    await page.waitForFunction(() => window.tried?.records.all('programs').some((p) => p.state === 'running'), null, { timeout: 45_000 });
+    assert.equal(await page.locator('.desktop-window').count(), 1);
+    assert.equal(await page.locator('.starting-welcome').count(), 0);
+    assert.equal(await page.locator('.starting-line').isHidden(), true);
+    await context.close();
+  },
+
+  async 'phone, dark: every button of Welcome is in sight'() {
+    const { context, page } = await visit({ viewport: { width: 375, height: 700 }, colorScheme: 'dark', deviceScaleFactor: 2, hasTouch: true, isMobile: true });
+    await page.goto(url);
+    await page.waitForSelector('.starting-welcome', { timeout: 45_000 });
+    await shot(page, 'welcome-phone-dark');
+    assert.deepEqual(await page.locator('.starting-buttons button').allTextContents(), ['Play a game', 'Write a note', 'Try an example with a page', 'Open the store', 'Open a terminal']);
+    assert.equal(await page.locator('html').getAttribute('data-look'), 'dark');
+    for (const button of await page.locator('.starting-buttons button').all()) assert.ok(await button.evaluate((b) => b.getBoundingClientRect().bottom <= b.closest('.starting-welcome').getBoundingClientRect().bottom), 'a button is cut off');
+    await context.close();
+  },
+
+  async 'a newer version is offered, and the page can be installed'() {
+    const { context, page } = await visit({ before: (page) => page.route('**/api/version', (route) => route.fulfill({ json: { version: 'newer' } })) });
+    await page.goto(url);
+    await page.waitForSelector('.desktop-notice', { timeout: 45_000 });
+    assert.match(await page.locator('.desktop-notice').innerText(), /new version/);
+    const session = await context.newCDPSession(page);
+    const { errors } = await session.send('Page.getAppManifest');
+    assert.deepEqual(errors, []);
+    const { installabilityErrors } = await session.send('Page.getInstallabilityErrors');
+    // A browser context of a test is like a private window, which can't install anything.
+    assert.deepEqual(installabilityErrors.map((e) => e.errorId).filter((id) => id !== 'in-incognito'), []);
+    await context.close();
+  },
+
+  async 'a page without its headers'() {
+    const { context, page } = await visit();
+    await page.route(url, async (route) => {
+      const response = await route.fetch();
+      const headers = response.headers();
+      delete headers['cross-origin-embedder-policy'];
+      await route.fulfill({ response, headers });
+    });
+    await page.goto(url);
+    assert.match(await card(page), /without the headers/);
+    await shot(page, 'card-headers');
+    await context.close();
+  },
+
+  async 'a browser that can not'() {
+    const { context, page } = await visit({ viewport: { width: 375, height: 667 }, colorScheme: 'dark', before: (page) => page.addInitScript(() => Object.defineProperty(window, 'crossOriginIsolated', { get: () => false })) });
+    await page.goto(url);
+    assert.match(await card(page), /can’t run Harbour OS[\s\S]*Chrome and Edge/);
+    await shot(page, 'card-browser-phone-dark');
+    await context.close();
+  },
+
+  async 'a runtime that can not be reached'() {
+    const { context, page } = await visit({ before: (page, context) => context.route(/node-in-a-tab\.js/, (route) => route.abort()) });
+    await page.goto(url);
+    assert.match(await card(page), /couldn’t be reached[\s\S]*Check your network/);
+    assert.equal(await page.locator('.starting-card button').count(), 1);
+    await shot(page, 'card-unreachable');
+    await context.close();
+  },
+};
+
+/** The old Harbour OS's worker, which keeps the old page and serves it for ever. */
+async function oldWorker(keepsPage) {
+  const worker = `self.addEventListener('install', (e) => e.waitUntil(caches.open('old').then((c) => c.add('/')).then(() => self.skipWaiting())));
+self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch', (e) => { ${keepsPage ? "if (e.request.mode === 'navigate') e.respondWith(caches.match('/'));" : ''} });`;
+  old = (req, res) => {
+    const body = req.url === '/harbour-sw.js' ? [worker, 'text/javascript'] : req.url === '/' ? ['<title>Old</title><script>navigator.serviceWorker.register("/harbour-sw.js")</script>', 'text/html'] : null;
+    if (body) res.writeHead(200, { 'Content-Type': body[1], 'Cache-Control': 'no-cache' }).end(body[0]);
+    return Boolean(body);
+  };
+  const { context, page } = await visit();
+  await page.goto(url);
+  await page.waitForFunction(() => navigator.serviceWorker.controller);
+  old = null;
+  await page.reload().catch(() => {});
+  await page.waitForFunction(() => window.tried?.starting.state().ready && !navigator.serviceWorker.controller, null, { timeout: 45_000 });
+  assert.deepEqual(await page.evaluate(async () => [(await navigator.serviceWorker.getRegistrations()).length, await caches.has('old')]), [0, false]);
+  await context.close();
+}
+
+let failed = 0;
+const run = async (name, check) => {
+  try {
+    await check();
+    console.log(`ok   ${name}`);
+  } catch (error) {
+    failed++;
+    console.log(`FAIL ${name}\n${error.stack}`);
+  }
+};
+await Promise.all(Object.entries(checks).map(([name, check]) => run(name, check)));
+// These change what the server answers, so one at a time.
+await run('an old worker that lets the page through', () => oldWorker(false));
+await run('an old worker that keeps the old page', () => oldWorker(true));
+
+await browser.close();
+server.close();
+fs.rmSync(folder, { recursive: true, force: true });
+process.exit(failed ? 1 : 0);

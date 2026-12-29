@@ -1,0 +1,70 @@
+{
+  "number": 103,
+  "kind": "build",
+  "part": "runtime",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T01:29:04.131Z",
+  "ended": "2026-12-28T01:32:37.501Z",
+  "state": "done",
+  "why": null,
+  "cost": 0.818226,
+  "dollars": 3.15,
+  "minutes": 90,
+  "from": 91,
+  "changed": [
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "`pid`: The number of its own process, as `figures()` has it"
+    },
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "`restore` takes what `save` gave, in any form that a browser can keep, and any of `apart` can be missing. It leaves alone what is there already under other names. What earlier versions of Harbour OS saved is a list of pieces without `apart`, and comes back too. Node in a tab itself takes one thing, `{ pieces, apart, without }`, and nothing else, so such a list becomes its `pieces`."
+    }
+  ],
+  "made_from": {
+    "harbour-os/runtime.md": "f4d36d205b82c714fb0f48ecdd643be022276c0ee845bf9e2e811e631b0b969d",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "167e89412cfbe889746408a963822696df7e1a5a619d441478200be396f5e9ae",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/programs": "b25b1096d270368311f75617bebaa113b28f8d4b0b89ce3abbb2a6722a340721",
+    "parts/commands": "c15af1daa215552a81f71f515fc1e125a80c2263a301c1051c5331a163ce0853",
+    "parts/settings": "f6b32a3e792bc3b5a53db8bcd3b3a260a8cb001f51bd3d1366be2fa64a419875",
+    "parts/starting": "190e54c50fbba308652cbf2538e57c784ba10aa6d2b683d2e4c1943ff3723f38"
+  },
+  "in_use": true,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "9755596b-0b47-4b5e-aa3c-d762e3760ad6",
+    "dispatch_id": "b0469eba-c9e2-40cd-8151-0d066d38ded3",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "1d85b998ea2459c68f20eb8274449b36358e3c437e10bc577acad9793fc88aec",
+  "hashes": {
+    "made": [
+      "6a0516b61ba60d52ab84dc93770b04772a66ad5fe637ef564d90ab420523a2f5",
+      "1d85b998ea2459c68f20eb8274449b36358e3c437e10bc577acad9793fc88aec"
+    ],
+    "from": [
+      "82556734e7a89b3b2c5a5e33acd9e0b5c1596090a9a02967438b0707e26ad0cf",
+      "b31c0ce40e1bf93bf6711ab07e2b8cb382608484bfc0a06faafda427fa707d0b"
+    ]
+  }
+}

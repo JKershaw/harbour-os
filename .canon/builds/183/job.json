@@ -1,0 +1,109 @@
+{
+  "number": 183,
+  "kind": "build",
+  "part": "files",
+  "pages": [
+    "harbour-os/files.md",
+    "harbour-os/files/room.md",
+    "harbour-os/files/copies.md",
+    "harbour-os/files/screen.md"
+  ],
+  "lines": 10,
+  "again": 3,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-28T18:18:16.697Z",
+  "ended": "2026-12-28T18:34:07.974Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.12,
+  "dollars": 7.85,
+  "minutes": 90,
+  "in_use": true,
+  "from": 173,
+  "changed": [
+    {
+      "page": "harbour-os/files.md",
+      "line": "**One's own work never waits for packages.** When folders that [can be fetched again](files/room.md#when-there-isnt-room-for-everything) have changed as well, as after installing or updating something, everything else is saved first and whole, and they come in a save after it."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "A save that takes longer than three seconds says how far it is: \"saving, 40 of 75 MB\". What was changed meanwhile isn't called saved."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "A small mark at the end of the dock, or in a phone's bar, says how it stands: the first of these that fits is \"not saved\", \"1 file to save\", \"saving\", \"saved without packages\" and \"saved\". Pressing it says that in a sentence, with when the last save was. If all is saved, it says where: \"Saved in this browser, on this computer. To go on somewhere else, take a copy with you\", with a button that leads to [the copies](files/copies.md)."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "There is one account of this and not several. The mark, what it says when it is pressed, Settings with its list of workspaces, the copies, `status` and `about` all take it from the same place, and never say different things at the same moment."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "The browser can be so full that Harbour OS finds no room even to begin. All of this is firm, except for the wording."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "It gives up packages before it gives up starting: those in the last save go first, one's own files never."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "If that isn't enough, it opens all the same, without saving. Everything that was saved is there to be read and copied, and a notice that stays says that there is no room, that nothing new is saved, and what can be done: **Take a copy**, or make room and **Try again**."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "If it can't even open, the card says that this browser has no room left, and has **Take a copy** beside the button that loads the page again. That gives the last save as a `.zip`, without starting anything."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "Closing or reloading the tab while something isn't saved makes the browser ask first."
+    },
+    {
+      "page": "harbour-os/files/screen.md",
+      "line": "New file, new folder, rename, delete, upload, download, and drag files in from the real computer."
+    }
+  ],
+  "made_from": {
+    "harbour-os/files.md": "ae41052822ab1e1e309e7182f90de9765fcc044cfca344c264c3a438abeda8d9",
+    "harbour-os/files/room.md": "28cb4e9c906a61cb5dbc3052556167caaa00a3d4123e140ff21a38f60029925b",
+    "harbour-os/files/copies.md": "b44a9823ca5f32525cb49fe5490eb55df904234c4127b502dcffcc5da37e7f66",
+    "harbour-os/files/screen.md": "7ddaf852186763e5372869f31eabd993a9a2167413e868049aeed60456ec3ec1",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "45c02ea858c6ee7132348e776f85188e6347ed2a38a668c8ddbb89de3933a335",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/runtime": "1d85b998ea2459c68f20eb8274449b36358e3c437e10bc577acad9793fc88aec",
+    "parts/apps": "cea3d72af0e6052d633834afbc9d8bfa51ba94e2751de4350682a941f3ead3b6",
+    "parts/settings": "622e6b5340501b7ca73e5d08f93cb7096fd7638b76484496cd0d5569aaae69fe",
+    "parts/commands": "f94212dc5d178eaea39b600510b4089c987e17a77f13f0f0d2211c785ed24706"
+  },
+  "harbour": {
+    "job": "31c442f4-0752-4af3-91f4-c8ae191da53e",
+    "dispatch_id": "6506645d-0910-44cb-afb8-a2044be4d73d",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "29f29b8b186d934fbc95c057471220b7c2c54d12e0e6f524c443f452c35972e3",
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "used": [
+    [
+      "2026-12-28T20:18:45.675Z",
+      null
+    ]
+  ]
+}

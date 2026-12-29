@@ -1,0 +1,68 @@
+{
+  "number": 111,
+  "kind": "build",
+  "part": "permissions",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T02:41:23.432Z",
+  "ended": "2026-12-28T02:51:36.422Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 7.3,
+  "minutes": 90,
+  "from": 89,
+  "changed": [],
+  "made_from": {
+    "harbour-os/permissions.md": "c08e427e0a0e1e0e335062de5a806f0f873df1aced30d119b6716e021836d3ed",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "a454a2694f24ce9d6ffcfc6b9afeed9f86ddc06d99e776ae963edea0f5599e98",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/settings": "f6b32a3e792bc3b5a53db8bcd3b3a260a8cb001f51bd3d1366be2fa64a419875",
+    "parts/outside": "59aba84fb8638ba6f0619e29eb32927c7f8cd18729d4821d771f02c246efb08c",
+    "parts/desktop": "617895e91e0e11c2f1942bbddd573ea5ef892a78ce93857b039fb5436d78506f",
+    "parts/programs": "7ae712bee2ddb1e7f69a10f7c83305b8f9bf8401a968c8bd788ad9288ce8e02e",
+    "parts/controls": "222c91fd777dd2b6bd665113aed3a6d71f57e00b83227570477c8cd091176d2d",
+    "packs/github-sign-in.md": "5959ef9759f1437ab0e5bfe88849ebec595c050122634328a920930cd020da1d"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "github-sign-in",
+      "chosen": true
+    }
+  ],
+  "harbour": {
+    "job": "71da7b88-24e4-4104-8e6a-03629dcb54fb",
+    "dispatch_id": "39d50b27-252d-4736-a7d5-5b6c9cf3473b",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "44287c4f4c2297ae377147be6b5ad485baaa2fd70f07746a65a632e890ad35d2",
+  "hashes": {
+    "made": [
+      "36798f152c251fc15648112ecfab08fdc27322416ab259d9b0f6434470b81437",
+      "44287c4f4c2297ae377147be6b5ad485baaa2fd70f07746a65a632e890ad35d2"
+    ],
+    "from": [
+      "d5348423bcbe0e506abb339084e7ed8d7e0df6e49ba52b82d97c172f0dc550ad",
+      "052f79787266f19143bee0b1464514cbbcacf5a432163ee4d8a24fd899fd3193"
+    ]
+  },
+  "was_in_use": "2026-12-28T04:17:33.652Z"
+}

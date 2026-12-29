@@ -1,0 +1,27 @@
+{
+  "name": "harbour-os",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node build.js --watch",
+    "start": "node server.js",
+    "test": "node starting/run-tests.js",
+    "test:browser": "node starting/run-tests.js --browser"
+  },
+  "dependencies": {
+    "@mlc-ai/web-llm": "0.2.89",
+    "@xterm/addon-fit": "0.10.0",
+    "@xterm/addon-unicode11": "0.8.0",
+    "@xterm/addon-web-links": "0.11.0",
+    "@xterm/xterm": "5.5.0",
+    "esbuild": "0.28.2",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

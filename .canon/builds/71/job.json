@@ -1,0 +1,138 @@
+{
+  "number": 71,
+  "kind": "build",
+  "part": "files",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-27T22:58:45.234Z",
+  "ended": "2026-12-27T23:24:42.294Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.741536,
+  "dollars": 12,
+  "minutes": 60,
+  "from": 69,
+  "changed": [
+    {
+      "page": "harbour-os/files.md",
+      "line": "Everything means everything: hidden files, packages in `node_modules`, folders called `build`. Only when [there isn't room for everything](#when-there-isnt-room-for-everything) do packages wait, and that is said. Nothing is left out quietly, except `/home/me/.harbour-os`, which holds the system's own commands and is made afresh at every start. `/home/me/.harbour` belongs to an app, which keeps its data there."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "A small mark at the end of the dock shows \"saved\", \"saving\" or \"not saved\". While something was typed into a file and nobody has saved it, the mark says \"1 file to save\", or how many, and never \"saved\". Pressing it goes to that file. If a save fails, it says [what isn't saved and why](#when-something-isnt-saved). Pressing it says where: \"Saved in this browser, on this computer. To go on somewhere else, take a copy with you\", with a button that leads to that in Settings."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "What somebody made comes before what can be fetched again. All of this is firm, except for the wording."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "**What can be fetched again** is each folder `node_modules` that has a `package.json` beside it, and npm's own store of packages, `/home/me/.npm/_cacache`. Everything else is somebody's own: files, notes, settings, what apps have written, the history in `.git`, and the windows."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "When the browser has no room for a save of everything, Harbour OS saves at once without what can be fetched again. So a workspace of 100 MB of packages and one new note is saved in a browser that has room for 20 MB more."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "From then on saves are made that way, and work as quickly as others. One of everything is tried again at the next start, when a folder of packages was deleted, and when somebody presses **Try again**."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "The mark in the dock says \"saved without packages\", and pressing it says which apps and folders that means, how large they are, and that they are fetched again when they are needed. A notice says it once."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "What was saved before stays whole until the smaller save is complete. If even that has no room as long as the earlier one is there, the packages in the earlier one are given up first, and never anything of somebody's own."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "**After coming back,** an app whose packages weren't saved is there with its name, its settings and its data. When it is opened, or was open, its window says \"Fetching its packages again\", and then it starts. They are the versions that were there before, as the `package-lock.json` beside them says. If they can't be fetched, the window says why, with **Try again**, and nothing of the app's data is touched."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "In a folder of somebody's own, nothing is fetched by itself. The Files screen says at that folder that its packages weren't saved, with a button **Fetch them**, and a terminal that is opened there says it in one line."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "It can happen that even somebody's own files find no room, or that the browser's storage doesn't work. All of this is firm, except for the wording."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "The screen then says what isn't saved, by name if it is up to five files and otherwise by folder and number, when the last good save was, that this one is still whole, and what would be lost if the tab were closed now. It stays in sight as long as it is so, as a notice and in the mark in the dock, which says \"not saved\"."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "It has two buttons. **Try again** saves at once. **Download what isn't saved** gives a `.zip` with only the files that are new or different since the last good save."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "As soon as a save succeeds, the notice goes and the mark says so."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "**The reason is the one that happened.** Only when the browser says that there is no more room, as `QuotaExceededError`, does it speak of room. Any other failure is told in its own words."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "**The numbers are those that are known:** how large the workspace is now, and how large it was when it was last saved. What the browser says it allows isn't shown anywhere, because Chrome names up to 10 GB more than there is."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "Closing or reloading the tab while something isn't saved makes the browser ask first."
+    }
+  ],
+  "made_from": {
+    "harbour-os/files.md": "d032efa1f2ca0f872b25e68aaf62f99d4cccc6e3ca96d11747ba81c1b2af58b6",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "eb472293c8390fd29f1d0f3c3774dcede1f18417af2d7b1e660950b13d7cd768",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/settings": "b8da3fc88b5dbfdfb38a955fc0ee5228261b2fc1d02e716296bd4473912d6cd6",
+    "parts/commands": "9ba6adab0437f11390ba97cbaf0de03f9b8900a8d1120c32e697a4eb42366708",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "node",
+      "chosen": true
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    }
+  ],
+  "harbour": {
+    "job": "3a242c34-2c9a-4169-96bc-1a209d5fdd62",
+    "dispatch_id": "7a8b5bbb-6f04-44b4-9819-c5de0fd1d389",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "hashes": {
+    "made": [
+      "84296b81d659276adb583d94599ee5ca8916040c7fb5fdd87f480a3ba7fda9a4",
+      "823b706b7bd6f500fa4a07fe5664354e4f67ad5e6947299b7f84a591872cfec7"
+    ],
+    "from": [
+      "db540291f1697569991808ae07059ab235cb386ea8eafd9d3db6e029c6b5831d",
+      "67901fc2f09b0db8e41bf267771aa149959d9b719fa27fff69ced34b3828410c"
+    ]
+  },
+  "was_in_use": "2026-12-28T00:24:25.891Z"
+}

@@ -1,0 +1,46 @@
+{
+  "number": 45,
+  "kind": "build",
+  "part": "outside",
+  "worker": null,
+  "model": null,
+  "started": "2026-12-26T21:30:44.601Z",
+  "ended": "2026-12-26T21:30:44.601Z",
+  "state": "done",
+  "why": "It was there already, and somebody said that it was built from these pages.",
+  "cost": null,
+  "dollars": null,
+  "minutes": null,
+  "in_use": false,
+  "opened": "2026-12-26T21:30:44.601Z",
+  "made_from": {
+    "harbour-os/controls/outside.md": "c33519ab0d2ddc7dd16200c7b4eb2236233526806eb97324fbd75d678286727b",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "928b7091ea85d740947783f5a6881f016e7f89e0fa42b6d6adfba63f875eae33",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/permissions": "e2ef5d936b605b7dbd193a8eb5c068200da739d078e5d550cd7db45dfe74e74a"
+  },
+  "hashes": {
+    "made": [
+      "c47833cb986b52001b2c8ff20cfb7ede125495e047aa00385a81ebc1c856d6bd",
+      "f83fada698a3616276c356e3e366ca457715ab64e044f6de12091d3351a28bf7"
+    ]
+  },
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "was_in_use": "2026-12-27T23:37:02.040Z"
+}

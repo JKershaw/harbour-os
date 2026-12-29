@@ -1,0 +1,71 @@
+{
+  "number": 122,
+  "kind": "build",
+  "part": "assistant",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T04:06:25.111Z",
+  "ended": "2026-12-28T04:14:13.282Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 2.64,
+  "minutes": 90,
+  "from": 109,
+  "changed": [],
+  "made_from": {
+    "harbour-os/controls/assistant.md": "5cb2fb65d31fab8b9930513cc9a43308395ab6f1a5abd99df3ad63540b0a56a2",
+    "harbour-os/controls/assistant/talk.md": "ec68724b951b6df558d42cd1ab49c3748ec7de94aea3077bf670e7695c456ae8",
+    "harbour-os/controls/assistant/small.md": "2f822b7aa0bf7634a28ad48946c746eb2dd9788588799f725d2dcfdbacd0dfeb",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "e3d3b1ef3186d2c98a53d0017f424a64a2e5917bfef1ee8c40b252e2fe04f21a",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/browser-ai.md": "f588edba5bfaf2442871cc973e0dfc3a0b7f3c59b06c0ddef49b1d687f97b4c7",
+    "packs/ai-services.md": "56e724cf98758e5b6a75dde7d1879f40a6e7bcc241467a17e5c6d5a4f160bfdc",
+    "parts/controls": "222c91fd777dd2b6bd665113aed3a6d71f57e00b83227570477c8cd091176d2d"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "browser-ai",
+      "chosen": false
+    },
+    {
+      "name": "ai-services",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "6d9df6c5-7ff8-4310-9d68-745b22333bdf",
+    "dispatch_id": "e4d68036-43f1-4113-948c-bab7cfc7fd15",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "b890ffcd2ba6237c9506b02574b552f8d420bb0ea2af06a1dba61ea377d361c3",
+  "hashes": {
+    "made": [
+      "aa494028b1d2ec541de66afcb0fb769115c05ce0eba2925716c263bd68c49054",
+      "b890ffcd2ba6237c9506b02574b552f8d420bb0ea2af06a1dba61ea377d361c3"
+    ],
+    "from": [
+      "050ee119b0fe26441787678a775802383bea1f9b2c38a58a799854c2a097034b",
+      "e27ca1129219b180e7067ff723b3af60405022b6dc44310c8c5c28714178e62c"
+    ]
+  },
+  "was_in_use": "2026-12-28T08:04:22.806Z"
+}

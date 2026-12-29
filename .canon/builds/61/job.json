@@ -1,0 +1,77 @@
+{
+  "number": 61,
+  "kind": "build",
+  "part": "apps",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T11:58:27.415Z",
+  "ended": "2026-12-27T12:35:56.379Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.95029,
+  "dollars": 12,
+  "minutes": 60,
+  "from": 40,
+  "changed": [
+    {
+      "page": "harbour-os/apps.md",
+      "line": "Kimi Code: `npm:@moonshot-ai/kimi-code@2.11.0`, its command `kimi`, started in `/home/me`: Moonshot's coding agent in a terminal, with a Kimi account or a key from its platform"
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "Kimi has two services, one for mainland China and one for everywhere else, each with addresses of its own: `auth.kimi.com` and `api.kimi.com`, and `auth.kimi.ai` and `api.kimi.ai`. An account belongs to one of them, and `kimi login --region global` signs in to the second. Its page has two buttons that open the terminal with the one or the other already started, the one for everywhere else first, and says how to use a key instead."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "In both, the address for signing in answers web pages, and the one for the AI doesn't. So `api.kimi.ai` and `api.kimi.com` are among its sites, and belong to those that our own apps need in [the sites](settings.md#sites). The page says before installing that this goes through our server, encrypted, and that it's meant for one's own account and not for sharing one."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "Kimi's rules, as they were read on 27 December 2026, allow the official program with one's own account from behind a network that passes it on, and forbid sharing an account with others, changing what the program says it is, and running it by scripts with a membership. Our relay passes on what the program wrote as it is. For anything but personal use they point to a key from the platform."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "`sites`: The sites it uses, so that the person can see them before installing: beside the button, in our own list and in what a search finds. One that refuses web pages is `{ \"host\": \"api.example.com\", \"relay\": true }`. For an app on our own list it may then be reached [through our server](settings.md#sites) from the start, and for any other the question comes"
+    }
+  ],
+  "made_from": {
+    "harbour-os/apps.md": "347479ef15ff1b9d826dc6ccde5e94e7e27e31c8259ba833cadb4cf54f404bb5",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "d17ab1f16ac60b37bd3307c8e1b48c7d77077140da9cb27382aa2d831623d051",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/settings": "d28c3981cae2817dc5e99ad1aacd845abad95c211deda0214cf3980dcdd4dabd",
+    "parts/programs": "d847a230ccdf516dd999d83d29ae09e9ec830e6ffd9cfbcf1075be5c2485c1e0",
+    "parts/starting": "0b3352b290df2b7843f094681793a0d9aa7d776c84c8c6aa9fda617be3277327",
+    "parts/assistant": "e89a9effe723325d02860d3d96cefde6495687538e240ff4b0b48cb8e1d10ae9",
+    "parts/sheep": "cd6fc9b9951c8093372889c884234bf0eba52f4b7977ee02aa491b4c0e055ca8",
+    "parts/notes": "6251b5ab67f4c9fe7658a7f374824ed778c322504183fda604cac8923cb96582"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "hashes": {
+    "made": [
+      "1d87e9d6ee40dafb1e13d38d99f9f0586ef4c7ed3a0956264650f13569d18690",
+      "c1102a8ca45bea13b0313e089d0460edefdc775852f3657d3c5d18d85cd888ee"
+    ],
+    "from": [
+      "bc58d9fa20844b8123d45f46f186865dcadc6b13db36ae7b77fbd6a7b3a0b76a",
+      "809c54daee35167457377d5cc625324e7356d6adfb1699b018e22913d6553558"
+    ]
+  },
+  "was_in_use": "2026-12-27T14:07:44.453Z"
+}

@@ -1,0 +1,66 @@
+{
+  "number": 72,
+  "kind": "build",
+  "part": "runtime",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-27T22:58:45.406Z",
+  "ended": "2026-12-27T23:01:16.995Z",
+  "state": "done",
+  "why": null,
+  "cost": 0.648294,
+  "dollars": 7,
+  "minutes": 60,
+  "from": 67,
+  "changed": [
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "`save({ without })` and `restore(pieces)`: The whole home folder as a list of `Blob`s, and back again. `without` is a list of folders that are left out, and can be missing. A piece doesn't change because another folder is left out, as far as that can be done. Each piece in which nothing changed is the very same object as last time, so that whoever keeps them only has to write the others. `restore` takes them in any form that a browser can keep, and leaves alone what is there already under other names. It answers `{ older: true }` if it was saved while WebContainers were the runtime. Links and the \"may be run\" marks survive. `.harbour-os` isn't in it"
+    }
+  ],
+  "made_from": {
+    "harbour-os/runtime.md": "69c4a7c5f9cc17f8071a0f9e058878aca0182715c0e19a532b364ff20edf90c6",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "eb472293c8390fd29f1d0f3c3774dcede1f18417af2d7b1e660950b13d7cd768",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/programs": "1d4de582e4c70649792a768418783502b0e5e930bd13d891da56727dc96a3df4",
+    "parts/commands": "9ba6adab0437f11390ba97cbaf0de03f9b8900a8d1120c32e697a4eb42366708",
+    "parts/settings": "b8da3fc88b5dbfdfb38a955fc0ee5228261b2fc1d02e716296bd4473912d6cd6",
+    "parts/starting": "b0fd1b52ec1c7f2249de0da6ed8c47f45c964bd497974de8f077ce05694095d4"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "8ceb501f-a37b-43d4-9424-483ca0dd29f3",
+    "dispatch_id": "24e3cd79-ca35-4340-bf79-48de8da99bf0",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "hashes": {
+    "made": [
+      "1b223c191cd0e91da87185f897f79ba88afc1e2b3874a9e5e217e51a08918d9f",
+      "6ee56b11c778a9c050798ce102001d597af0b65015be511c8ad72ed1a9389766"
+    ],
+    "from": [
+      "55130c12e74f2a8d99820a24bdf5a131e533be1c89e0ab18982fdbebe875b086",
+      "b5aa022385419401ee47e657f892a3ab97be6d7117df5d1df1b3b6a3dc66dc70"
+    ]
+  },
+  "was_in_use": "2026-12-27T23:44:57.822Z"
+}

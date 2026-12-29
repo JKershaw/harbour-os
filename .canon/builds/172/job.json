@@ -1,0 +1,88 @@
+{
+  "number": 172,
+  "kind": "build",
+  "part": "notes",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T07:41:18.134Z",
+  "ended": "2026-12-28T08:08:25.077Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.317109,
+  "dollars": 4.67,
+  "minutes": 90,
+  "from": 97,
+  "changed": [
+    {
+      "page": "harbour-os/apps/notes.md",
+      "line": "What you write saves itself, and a small word says so. The first letter after a pause is saved at once, and what follows at the latest a second after the last letter. The word says \"Saving\" from the first letter on, so nobody is told that something is safe when it isn't yet. If it can't be saved, the word says \"Not saved\" and why, and it is tried again every second. There is no button for it. Going away, closing the window or reloading never loses a letter that was there a second before, as long as it could be saved."
+    },
+    {
+      "page": "harbour-os/apps/notes.md",
+      "line": "**Take away the ticked ones** appears as soon as there is one, and for twenty seconds a line offers to put them back."
+    },
+    {
+      "page": "harbour-os/apps/notes.md",
+      "line": "Any `.md` or `.txt` file that is put into the folder is a note."
+    },
+    {
+      "page": "harbour-os/apps/notes.md",
+      "line": "If something else deletes the open note, or takes out of it what stood there, a line offers for ten seconds to put it back. That brings back only what is missing, and what the other wrote in the note stays. A note that is being written at that moment isn't deleted."
+    },
+    {
+      "page": "harbour-os/apps/notes.md",
+      "line": "After I tick a box, Undo puts the note exactly as it was, including the count."
+    }
+  ],
+  "made_from": {
+    "harbour-os/apps/notes.md": "ef3fb4e608cdbad083f3cad0ef66e95149daf24f880b3a71a61a83af2d7a3be1",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "45c02ea858c6ee7132348e776f85188e6347ed2a38a668c8ddbb89de3933a335",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/desktop": "4f78a6ace3ea2f197a7ff8dd6ae19097f35499d858aa4379e5cf22128d610ba9",
+    "parts/apps": "d8d9e916f16d34af90742eed124bfa00e26406996e8391d3b6d51952282ed6da"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "eb7d5c5b-fc65-4813-8438-fcca0f14bf9f",
+    "dispatch_id": "3adfe061-126a-4d35-8cdc-4d109c997b1d",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "8c21d986a3a890feb2c01bc287d0e27c6849cc7d5333de5a930d1f3262410ed4",
+  "hashes": {
+    "made": [
+      "dff52ef06d43787482b7408328f9e49c5afa37092bbd760ebe8b53a914b7d5c1",
+      "8c21d986a3a890feb2c01bc287d0e27c6849cc7d5333de5a930d1f3262410ed4"
+    ],
+    "from": [
+      "7c77be4bd0cc4008d366468bf354391182e7d8aeb0665329e7aae05050c792a1",
+      "314f7c87a693d6cf7ffd1a2211d5e740e5aea2b2368184fab30fd814fd34c2e0"
+    ]
+  },
+  "extra": true,
+  "was_in_use": "2026-12-28T20:18:45.675Z",
+  "used": [
+    [
+      "2026-12-28T08:08:25.077Z",
+      "2026-12-28T20:18:45.675Z"
+    ]
+  ]
+}

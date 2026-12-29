@@ -1,0 +1,47 @@
+{
+  "number": 9,
+  "kind": "build",
+  "part": "sheep",
+  "worker": null,
+  "model": null,
+  "started": "2026-12-26T20:56:17.341Z",
+  "ended": "2026-12-26T20:56:17.341Z",
+  "state": "done",
+  "why": "It was there already, and somebody said that it was built from these pages.",
+  "cost": null,
+  "dollars": null,
+  "minutes": null,
+  "in_use": false,
+  "opened": "2026-12-26T20:56:17.341Z",
+  "made_from": {
+    "harbour-os/apps/sheep.md": "f94664f67e53f409b620008c3ca5c9171353bf24e1d783f21672d3779212ff86",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "bd6e388c645530b1b329ed3198dbef569a44991a033fdb2091e5235af4ff0d60",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/desktop": "df1f85636ff41f8060eafa6f0a309fd55fb17da1f8b010ee7334d877ab18d177",
+    "parts/apps": "59a12bb5e2475507fdf641bc2a5bf42613786794287240f837b5c8506ada7803"
+  },
+  "hashes": {
+    "made": [
+      "cd6fc9b9951c8093372889c884234bf0eba52f4b7977ee02aa491b4c0e055ca8",
+      "8fa86db4b6086b0ccaa3ecdde5406732c7140ef99f9ad577572d98335462561d"
+    ]
+  },
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "was_in_use": "2026-12-26T21:22:43.262Z"
+}

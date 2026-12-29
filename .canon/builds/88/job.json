@@ -1,0 +1,368 @@
+{
+  "number": 88,
+  "kind": "build",
+  "part": "controls",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-27T23:39:00.149Z",
+  "ended": "2026-12-27T23:58:14.333Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.924212,
+  "dollars": 20,
+  "minutes": 90,
+  "from": 77,
+  "changed": [
+    {
+      "page": "harbour-os/controls.md",
+      "line": "In the page, `harbour.do(NAME, INPUT)` gives a promise of an answer. `harbour.actions` lists every action with its name, what it is for, its input and whether it changes anything."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "Other ways in, such as an AI on the person's own computer, pass requests to the same place and read the same list."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "What changes something is in [Actions](controls/actions.md), with the rules for all of them. What only looks is below."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "`about`: [The short account](controls/arriving.md#the-short-account) of this computer"
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "`status`: How everything stands, [as below](#status)"
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "`list`: `what`: `apps`, `programs`, `windows`, `screens`, `questions`, `activity` or `ais`: `{ items }`: the [records](things/records.md) as they are, except that a secret is only `{ secret: true }`. A screen is `{ name, title }`, and an AI is as in [Which AI](settings/ais.md#for-other-programs)"
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "`look`: `window`, or none for the whole desktop; `part`, for one part of a long one: What there is to read and to use, [as below](#look)"
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "`find`: `words`, with `window` to look [in that window](#look): `{ items }`: without a window what npm's search found, each `{ source, name, version, about, downloads, starts }`, ready for `install`. `starts` is false for a library"
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "`wait`: `program`, `for`: `page`, `ended` or `text`, with `text`; `seconds`, 30 if not given: `{ happened, program, window }`, `program` being its record as it is then, and `window` the one that shows the page or the program"
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "`{ version, workspace, stage, ready, saved, layout, front, windows, programs, questions, space }`:"
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "`workspace` is the name of the one that is open, and `stage` a sentence about starting up."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "`saved` is `saved`, `without packages`, `saving` or `not saved`."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "`layout` is `phone`, `tablet` or `desktop`, as [the views](desktop/views.md) say, and `front` the front window's `id`."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "`windows` counts the open windows and `programs` the programs that haven't ended. `questions` holds the records."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "`space` is the part of the desktop that can be seen and that nothing covers: `{ x, y, width, height, zoom }`, in the same measure as `arrange`. `zoom` is 1 for 100%."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "`{ text, things, errors, parts, handed_out }`:"
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "Headings in `text` start with `#`. A page that is only a drawing says so, because nothing in it can be read."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "`things` lists what can be used: `{ handle, kind, name, value }`, with `for: \"person\"` when it is for the [person alone](permissions.md). Buttons that show only while the pointer is near them count too."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "`errors` holds what went wrong inside its page since it was loaded, the newest 20, each `{ message, where, times }`."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "**A long one gives its headings first.** If there are more than 200 things or 8,000 characters, `parts` lists its headings as `{ part, title, things }`, and `text` and `things` hold only what is before the first of them. `look` with one of these as `part` gives that part. A part that is too long itself is cut into numbered ones."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "`find` with `window` and `words` gives `{ things, lines }`, those that have all of these words, in all of its parts, with `lines` as a list of texts."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "All of this works inside an app's page too. In a window that has only just opened it waits until there is something to see, for 5 seconds at most."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "`handed_out` is there if the app has [handed out files](apps/handing-out.md) since the same asker last looked at that window: `[{ name, bytes, path }]`."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "An AI works in the workspace that it was let into. [Permissions](permissions.md#for-the-person-alone) lists what only the person can do. These are the exceptions to the rule that the actions can do everything a click can."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "To look inside an app's page, which the browser keeps apart from the desktop, a small script is put into every page that a program serves."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "It gets into HTML only. For anything else, such as plain text, `look` says so."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "It answers four messages from the desktop, and nobody else's: what is here, press this, fill in that, and this key was pressed."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "It tells the desktop what would otherwise never leave the page: that it has loaded and what its title is, that it was clicked, so that the window comes to the front, that somebody is using it, at most once a second, that Ctrl+K or Ctrl+wheel was used, that it wants to go to a port on `localhost`, and that somebody [downloads a file](apps/handing-out.md)."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "It lets a link that leads away from the program open in a new browser tab, because most sites can't be shown [in a window](desktop/windows.md)."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "[Actions](controls/actions.md): everything that can be done, and the rules for all of it."
+    },
+    {
+      "page": "harbour-os/controls.md",
+      "line": "[An AI that arrives](controls/arriving.md): how an AI that opens this page finds its way."
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "Everything that can be done on this computer, for a program. Each does the same as the button or the menu that a person has for it. All of this is firm."
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`open`: `app`, with `args` to add and `new`: true for another one; or `screen`, with `about`; or `port`, for a page that is being served: `{ window, program, was_open }`. An app that lacks a [setting it needs](../apps.md#what-an-app-can-say-about-itself) opens on its settings in the Store, and then `program` is `null`"
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`run`: `command`, text for `bash`, one line or several; `folder`; `seconds`, how long to wait for it to end, 0 if not given: `{ window, program }`, and with `seconds` also `ended`, true or false; `exit`; and `text`, the last 200 lines it has printed so far"
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`close`: `window`; or `finished`: true, for every window whose program has ended: `{ stopped }`: the program that this stopped, or `null` if nothing was running in it. With `finished`, `{ closed }`: how many"
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`arrange`: `window`, and any of `x`, `y`, `width`, `height`, `size`, `side`, `front`: true, `half`: `left` or `right`; or `tidy`: true, without a window, to put them all in order: The window's record. Places and sizes are in pixels of the desktop at 100%; with `tidy`, `{ windows }`, all of them"
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`view`: any of `x`, `y`, the point at the top left of what one sees, and `zoom`, 1 for 100%; or `window`, to bring it into view; or `all`: true, to show every window: `{ x, y, zoom }`"
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`delete_file`: `path`: `{}`. It goes to the bin, as in the Files screen. The folder of an app is refused, and the message names `uninstall`"
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`install`: `source`: `npm:NAME`, `github:OWNER/PROJECT`, `file:PATH`, or the `https` address of a `.tgz`; `seconds`, 120 if not given: `{ app }`, when every file is there. If not, [as below](#rules)"
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`answer`: `question`, `allow`, and `ticked`, true if the box beside the question is to be ticked: `{}`. Only for an AI that the person has said may answer for them. Everybody else, a script in the page included, gets `not_allowed`"
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "**`run`** opens a terminal that runs this and then ends, so its exit code is the command's. A line that ended well in the time it was given has said everything, so its window makes room: the next `run` by the same AI or script opens in its place."
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "**`install`** waits for the person if they have to be asked first. When the time runs out it answers `waiting`, with the question, or `timed_out`, and the installing goes on. Asking for the same source again carries on waiting. After a \"Not now\" it answers `not_allowed`."
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "An `id` is text. `window`, `program`, `app` and `question` in an input or an answer are such an `id`, and so are `stopped` and what is in `restart`, except where it says \"record\"."
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "Every answer has `ok: true`. When something goes wrong it is `{ ok: false, code, message }`, and never a thrown error. `code` is one of [eight](#what-went-wrong)."
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "**The person goes first.** What `type`, `press` and `use` do in a window that the person is using waits until they have been still there for 2 seconds. That holds up nothing in other windows. After 30 seconds it answers `timed_out`, and nothing was done."
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`open` for an app that is already open brings it to the front, except Terminal, which always opens another. With `args` it is always another one, and that is how an app opens a file or a folder: Canon gets the path of its project as its only word. If its program has ended, it starts again in that window. The menu does the same. A [tile in the dock](../desktop/dock.md) starts nothing."
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "What happens by itself is said in the description of the action that leads to it: that a served page opens its own window and closes with its program. It is said once, in `run`, and the others point to it."
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "It says there too that a program gets a free port in `PORT`, and that `PORT` is why a server may not use its usual one."
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "Every request says who it comes from: the person, the Assistant, or the outside AI by its name. That decides what is [allowed](../permissions.md), and Activity shows it."
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`bad_input`: A field is missing, has the wrong form, or names something that this action can't be used for, such as a library in `install`"
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`not_found`: There is no such app, program, window, question, file or handle, or no longer"
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`not_ready`: The desktop is still starting, or its runtime has gone"
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`not_allowed`: It is for the person, the person said \"Not now\", or pressed **Stop it**"
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`waiting`: A person has to answer first. `question` says which one"
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`ended`: The program or the question ended before this could be done"
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`timed_out`: The time ran out. What was begun goes on, unless the message says that nothing was done"
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`failed`: Anything else, in the words of whatever failed. Moving a window on a phone is one of these"
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "Somebody opens this computer who can't see it, or sees it for the first time: an AI in a browser, a script, a program that reads the page. It finds the entrance that was made for it, and gets no more rights by that than it had."
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "All of this is firm, except for the wording."
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "The page's own text begins, before anything has loaded, with a section called \"For AIs\" that takes no room on the screen. It has three sentences: \"This is a computer in a browser tab, for people and for AIs. In this page, `harbour.actions` lists what can be done and `await harbour.do('about')` gives a short account. More is at /llms.txt.\""
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "It is in what a browser gives to a screen reader, because many AIs read a page that way. Whoever listens can skip it as one section."
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "`GET /llms.txt` says in at most 60 lines what this is, how to use the actions with three examples, what is for the person alone, how to let in an AI from the person's own computer, and where to read [what works here](../apps/works-here.md)."
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "The answer to `GET /` has the header `Link: </llms.txt>; rel=\"help\"`."
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "`about` answers `{ text, workspace, saved_at, apps, windows, running, waiting, for_you, for_the_person }`, and `text` says the same in at most ten lines."
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "`workspace` is its name, and `saved_at` when it was last saved, in milliseconds. `apps`, `windows` and `running` are lists of `{ id, name }`, and `waiting` is a list of the questions' sentences."
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "It says which workspace this is and that it lives in this browser alone, which apps are there, what is open and what is running, when it was last saved, and what waits for the person."
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "`for_you` lists the actions that whoever asks may use without a question, and `for_the_person` has one sentence for each thing that only the person can do."
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "It ends with the two actions that an AI most often needs next: `look`, and `run` for a command."
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "No two buttons that do different things have the same name for a screen reader. A window's buttons name their window: \"Close Store\", \"Minimise Notes\". Two buttons for the same app name what they belong to: \"Open Canon\", and \"Open the project Bakery in Canon\". A question's name what it is about: \"Allow installing Marp\"."
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "Windows with the same title are counted, in the order in which they were opened: \"Close Terminal 2\"."
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "Everything that can be pressed is a real button, link or field with a name, also what is only shown while the pointer is near."
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "What changed after a press is said in a line that screen readers hear."
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "Everything that it does can be seen on the desktop while it happens, and stands in [Activity](../desktop/activity.md)."
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "What the person does [goes first](actions.md#rules)."
+    },
+    {
+      "page": "harbour-os/controls/arriving.md",
+      "line": "[The label](../desktop/telling.md) that says who is using the desktop has **Stop it**, for every AI and script. An AI from outside is disconnected by it, and has to ask again. The actions of a script answer `not_allowed` until the page is loaded again."
+    }
+  ],
+  "made_from": {
+    "harbour-os/controls.md": "d0942fd69071eaac455890e873b9c216068d70fc4a92a8b0fa1f360e10b4f896",
+    "harbour-os/controls/actions.md": "da75ac0c4c5e7e1831b1d3bbc114afcc4ed404dd305845816298013bb53b8690",
+    "harbour-os/controls/arriving.md": "57f1812342d548135f717b4267b08818e9007e875156526e9394ad2486e2b235",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "cebdc5e64d79f413672a2824e91f474a5c2cea3b835db95bd12a3b62ce8191db",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/records": "c0bc687269d02c3623972023d208e86e17daf6aa124e51e8ff6cc5cb1937f160",
+    "parts/settings": "b10de67e504fdcecb51141341f36d93f4e1da6be954ca4f5cd4f85cbd96b5470",
+    "parts/desktop": "6bcc6440de9082e219b1cd2d472260017a1db14672a1375e5d3e30b1582aee9c",
+    "parts/permissions": "0af938a546edddad902ffc72160006be1f48e1629f49e3b970594de8db5079d2",
+    "parts/apps": "427df0e2912ff5c24814a7bfaead0a31fe8529ab428c297b41fb7eede87885fc",
+    "parts/assistant": "e89a9effe723325d02860d3d96cefde6495687538e240ff4b0b48cb8e1d10ae9",
+    "parts/outside": "c47833cb986b52001b2c8ff20cfb7ede125495e047aa00385a81ebc1c856d6bd"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "123b535a-6826-45dd-8c8b-2e140bd7fde0",
+    "dispatch_id": "06acd2e9-2651-4678-acb9-16260fe837e5",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "e84f74f36051758e95c85291472130d558128c176ee193659c33e72adeca843a",
+  "hashes": {
+    "made": [
+      "34f6eedc5626ce4654f112556d0bd2d5181a5fe158203ce393f2a5a3647df1b5",
+      "e84f74f36051758e95c85291472130d558128c176ee193659c33e72adeca843a"
+    ],
+    "from": [
+      "29125aabe2c9cefb3b9f0be849cf333c422f6d9634daf05f97356cf2151b9576",
+      "e91964e4912721c25d1eb55a047cd431711227363eaa056172ad93157f9b4842"
+    ]
+  },
+  "was_in_use": "2026-12-28T01:34:09.616Z"
+}

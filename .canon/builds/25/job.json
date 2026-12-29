@@ -1,0 +1,51 @@
+{
+  "number": 25,
+  "kind": "build",
+  "part": "apps",
+  "worker": null,
+  "model": null,
+  "started": "2026-12-26T21:22:43.151Z",
+  "ended": "2026-12-26T21:22:43.151Z",
+  "state": "done",
+  "why": "It was there already, and somebody said that it was built from these pages.",
+  "cost": null,
+  "dollars": null,
+  "minutes": null,
+  "in_use": false,
+  "opened": "2026-12-26T21:22:43.151Z",
+  "made_from": {
+    "harbour-os/apps.md": "ec7362b676e2466fa7a4a658267a2a64c0c0df7d069b2f9529019a4bc79a0dbc",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "bd6e388c645530b1b329ed3198dbef569a44991a033fdb2091e5235af4ff0d60",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/settings": "c55de95824b882081d7e08b786d74f8a8bc86d379b342874c364a153b58b5f44",
+    "parts/programs": "637aba6c02ef64fa4201423f4cba146cacbf14bbe6aa65af42b364df7ce14aa3",
+    "parts/starting": "5e0e336a390599af903a23ebc2a18e22355713b7bce01304bdefaeaa70003b84",
+    "parts/assistant": "3813fba8633d22d8cb53b9c07d0564da1b8caa54ab4f7da1784aabe6b63917b4",
+    "parts/sheep": "cd6fc9b9951c8093372889c884234bf0eba52f4b7977ee02aa491b4c0e055ca8",
+    "parts/notes": "bd41f32477bcc16d05c6d52f7a09b162198480884e78dcd8d2182777ff9497ca"
+  },
+  "hashes": {
+    "made": [
+      "59a12bb5e2475507fdf641bc2a5bf42613786794287240f837b5c8506ada7803",
+      "aecb93254670b390ce9d80c5b874f0952b267763394c0113eb3265454b3a5c1b"
+    ]
+  },
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "was_in_use": "2026-12-26T21:30:44.372Z"
+}

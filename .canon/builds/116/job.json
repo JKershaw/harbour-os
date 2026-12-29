@@ -1,0 +1,92 @@
+{
+  "number": 116,
+  "kind": "build",
+  "part": "settings",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T02:51:37.296Z",
+  "ended": "2026-12-28T03:04:45.694Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.163983,
+  "dollars": 20,
+  "minutes": 90,
+  "from": 98,
+  "changed": [
+    {
+      "page": "harbour-os/settings.md",
+      "line": "It draws anew only what has changed, so a button that somebody has just found can still be pressed."
+    },
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "**Only `git` gets the key**, and an app that was given the account's key as a whole, as the last line here says. No other program finds one, not as `GITHUB_TOKEN` and not in a file. One that means harm could ask as `git` does, and then the question names the project. That helps against accidents and not against intent."
+    },
+    {
+      "page": "harbour-os/settings/github.md",
+      "line": "An app can have an account's key too, if its `harbour` part has a setting called `GITHUB_TOKEN`. That question says that it is for every project that was chosen at GitHub. `git` inside that app uses it too, and then isn't asked about single projects."
+    },
+    {
+      "page": "harbour-os/settings/ais.md",
+      "line": "Each has one line that says how it stands, the first of these that fits: \"Can't run here\", \"Not installed\", \"Not signed in\", \"In use\", or \"Ready\"."
+    }
+  ],
+  "made_from": {
+    "harbour-os/settings.md": "91b32aeea1e56c922a630dbaea700ae4e8e3f445e7d0a5909cb89334c2710191",
+    "harbour-os/settings/github.md": "72b3228575351b75a537c67d91a0cc3a0374a984871b13743cde40d74d546784",
+    "harbour-os/settings/sites.md": "7ea40a539e55fbe8f20709ab31ebfb00374c471ae505613462ef062d50716e9a",
+    "harbour-os/settings/ais.md": "acfd069c3b518ef8f54c8e6179148eeb1ed3971a264ca603dbd8bf4e0dd8ab52",
+    "harbour-os/settings/workspaces.md": "a61b0a7aae8b9292e5f9e32f90842446a4d9ec4e2639f4aa5140c8bdff0ea8b0",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "a454a2694f24ce9d6ffcfc6b9afeed9f86ddc06d99e776ae963edea0f5599e98",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/github-sign-in.md": "5959ef9759f1437ab0e5bfe88849ebec595c050122634328a920930cd020da1d",
+    "parts/records": "30eba771048d096a7d2c93c6cc95a510c7d589c8edb023d608db095be315a1ba",
+    "parts/apps": "23cb67aa39828f1cb2f0522f1b5c95dd9d623479100c19e68939fb17a1f52695",
+    "parts/desktop": "617895e91e0e11c2f1942bbddd573ea5ef892a78ce93857b039fb5436d78506f",
+    "parts/permissions": "36798f152c251fc15648112ecfab08fdc27322416ab259d9b0f6434470b81437",
+    "parts/outside": "59aba84fb8638ba6f0619e29eb32927c7f8cd18729d4821d771f02c246efb08c",
+    "parts/files": "a4042249acdbc618584d5603b4d45c999578aa6606b968f8b6b8314cd404cc29",
+    "parts/starting": "10c3ffea43b3798477f4464f2e8cbe88d254f9634c1478657e34c65d4aef2a62",
+    "parts/assistant": "050ee119b0fe26441787678a775802383bea1f9b2c38a58a799854c2a097034b"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "github-sign-in",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "fd481848-adeb-49a3-b7ef-1493921ffdfa",
+    "dispatch_id": "4898315b-43f9-4c9f-80ef-aed76ab7dfab",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "4629364cc2a8090d1a000d884b78080ff8c5a344a04769b70e0891ed39af7563",
+  "hashes": {
+    "made": [
+      "df9361417171a6238fbd976f5125123c656bfe3923886b5ddaa251bd0f895c7a",
+      "4629364cc2a8090d1a000d884b78080ff8c5a344a04769b70e0891ed39af7563"
+    ],
+    "from": [
+      "f6b32a3e792bc3b5a53db8bcd3b3a260a8cb001f51bd3d1366be2fa64a419875",
+      "b3dade3439135b7f0b59d55a951492cbc023d3a4cf1187a93dbdbada25298b0d"
+    ]
+  },
+  "was_in_use": "2026-12-28T04:21:15.042Z"
+}

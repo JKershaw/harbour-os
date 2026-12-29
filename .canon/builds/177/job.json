@@ -1,0 +1,169 @@
+{
+  "number": 177,
+  "kind": "build",
+  "part": "desktop",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T07:45:54.508Z",
+  "ended": "2026-12-28T08:03:09.441Z",
+  "state": "done",
+  "why": null,
+  "cost": 3.082433,
+  "dollars": 20,
+  "minutes": 90,
+  "from": 121,
+  "changed": [
+    {
+      "page": "harbour-os/desktop.md",
+      "line": "Hold Ctrl and turn the wheel, or pinch, to zoom between 25% and 300%. Everything zooms around the pointer. The figure in the [dock](desktop/around.md) shows the zoom, and pressing it goes back to 100%."
+    },
+    {
+      "page": "harbour-os/desktop.md",
+      "line": "Nothing runs when nothing is happening."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "Pressing a card goes to it. Its cross closes it, and so does pushing the card up. After the last one the home screen is there."
+    },
+    {
+      "page": "harbour-os/desktop/around.md",
+      "line": "**Show all** is for looking. It moves and zooms the desktop until every window that isn't minimised is in view, with 40px to spare, and never larger than 100%. If any of them covers another, they move apart for as long as this lasts, so that each can be seen whole."
+    },
+    {
+      "page": "harbour-os/desktop/around.md",
+      "line": "Dragging it away again gives it its old size back. The first time that somebody moves a window, a notice says once that it can be dragged to an edge."
+    },
+    {
+      "page": "harbour-os/desktop/look.md",
+      "line": "Every colour, corner and shadow below has one name in one list. Using a name that isn't in the list stops the build."
+    },
+    {
+      "page": "harbour-os/desktop/look.md",
+      "line": "Text is the system's own sans-serif. Paths, commands and addresses are in the system's monospace, except in titles and notices. Only the Welcome screen has a serif headline."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "If a new window of any kind would cover 60% or more of another one, that one slides 30px away, upward and to a side that isn't always the same, or another way if there's no room. So an edge stays visible, like papers on a table, as long as there is room for that."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "**Larger** then brings it closer without laying it out again, and one finger moves it. Two fingers on a page go on doing what [the table](touch.md) says."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "A page swallows every movement of the pointer. While something is being dragged, all pages ignore the pointer."
+    },
+    {
+      "page": "harbour-os/desktop/dock.md",
+      "line": "A tile shows the app's icon. An app without an icon gets one made from its name, and no two apps look alike. Pointing at a tile, or holding a finger on it, shows the title of its window, which is there for screen readers too. That is how several terminals are told apart."
+    },
+    {
+      "page": "harbour-os/desktop/dock.md",
+      "line": "If that one is in front already, choosing the tile goes on to its next window, and a program with only one is turned over, from its page to its terminal and back."
+    },
+    {
+      "page": "harbour-os/desktop/dock.md",
+      "line": "Choosing an app that is already open goes to its window. If its program has ended there, it starts again in that window. Terminal always opens another one."
+    },
+    {
+      "page": "harbour-os/desktop/dock.md",
+      "line": "It finds open windows, pages being served, and files, by their names."
+    },
+    {
+      "page": "harbour-os/desktop/terminal.md",
+      "line": "Ctrl+wheel or a pinch over a terminal changes the text size of all terminals, from 8 to 24px, and it is kept. It starts at 14, on a tablet at 12, and on a phone at 10, which gives about 60 columns on one held upright. So do **Smaller** and **Larger**, as for [any window](windows.md#larger-and-smaller)."
+    },
+    {
+      "page": "harbour-os/desktop/terminal.md",
+      "line": "The keyboard keeps its suggestions and corrections, because sentences are written to an AI in there."
+    },
+    {
+      "page": "harbour-os/desktop/touch.md",
+      "line": "Anything meant for a finger answers to a touch anywhere in a 44px square, even if it is drawn smaller. Window edges are the exception."
+    },
+    {
+      "page": "harbour-os/desktop/telling.md",
+      "line": "**Notices** appear at the top right, 360px wide, one under the other. A notice that only informs goes away after 8 seconds. One about a failure, or with a button, stays until it is dismissed, or until all that it is about has been closed. At most six are there at once: the oldest goes for a seventh, and stands in [Activity](activity.md) like all of them."
+    },
+    {
+      "page": "harbour-os/desktop/telling.md",
+      "line": "**A crash** shows in the window's title bar, in the line under its terminal, in the dock, and in a notice with the last five lines the program printed and a **Start again** button. When several crash at nearly the same time, one notice names them all and leads to [Activity](activity.md), where each has its lines and its button. All four agree, because all four read the program's record."
+    },
+    {
+      "page": "harbour-os/desktop/activity.md",
+      "line": "When the memory has nearly reached what a tab can have, the figure is amber and says so, and which program came last."
+    },
+    {
+      "page": "harbour-os/desktop/activity.md",
+      "line": "It is brought up to date once every 2 seconds, and only while its window is there and not minimised."
+    },
+    {
+      "page": "harbour-os/desktop/activity.md",
+      "line": "A program that was started with `run` is called by its line, `node server.js`, and not \"Terminal\"."
+    }
+  ],
+  "made_from": {
+    "harbour-os/desktop.md": "322290ce20d59f6592f2982217714bd1f2948b7c55d4de751e8f4d54e20ff5b2",
+    "harbour-os/desktop/views.md": "1ea09edcb525d06ec0bee4e13be8f0fbe242261e038c9d235b8f0e726d8463c0",
+    "harbour-os/desktop/around.md": "61ceb6e328d126b77b04a8845480779e78be15c67f4e27cbf2e073066ffb3885",
+    "harbour-os/desktop/look.md": "5c4e01ca1f6e9f70fe4c74969ce895968dd690835ecd07e69f4f434a8ffccac7",
+    "harbour-os/desktop/windows.md": "78b042e382fc9b329aac1e435a251194ef13e4dc593acfe6738a29efd083226f",
+    "harbour-os/desktop/dock.md": "acc9cfe02d95aab9bc5821040d305bb5a8132c2089485ce721e41be03c6ea70e",
+    "harbour-os/desktop/terminal.md": "83d688cf4fe54e9eee622db1d28534acd9d7758978be6fb99b4fdd6383c7788d",
+    "harbour-os/desktop/touch.md": "25e17b4810007990b79a49c5e007ff70d223ee026a072ce692b5c1836144af13",
+    "harbour-os/desktop/telling.md": "cb8dbde38ea5dd36addc702e85e7bfb146fcad4112c413ab5af33b19283f0d9f",
+    "harbour-os/desktop/activity.md": "7b2973c31e879df4e7371830ab92311d8f117e3202cc60f64562927410d3ff14",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "45c02ea858c6ee7132348e776f85188e6347ed2a38a668c8ddbb89de3933a335",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/controls": "222c91fd777dd2b6bd665113aed3a6d71f57e00b83227570477c8cd091176d2d",
+    "parts/settings": "5f0f7a465ca0271906eb9854b01decbb49031202b21ec75190254e8c36b16447",
+    "parts/apps": "d8d9e916f16d34af90742eed124bfa00e26406996e8391d3b6d51952282ed6da",
+    "parts/programs": "dd3d098cee331548cc2cf7ede586a1a1f4a731aecb8c2931951db26f6e7949a1",
+    "parts/assistant": "aa494028b1d2ec541de66afcb0fb769115c05ce0eba2925716c263bd68c49054",
+    "parts/records": "30eba771048d096a7d2c93c6cc95a510c7d589c8edb023d608db095be315a1ba"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "f435eb22-f151-4ab1-9202-9b6987b9753b",
+    "dispatch_id": "9ecfd3b5-ccec-4f34-bd50-3d257ce80b78",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "9476d1f96ba8d1d340b97403c0dd80f8042709784a2e0eeffbeb75f1279697d3",
+  "hashes": {
+    "made": [
+      "05e2f307864b5698970c2cb95d1d65ff09f8195f174387fc2890211901fde7c1",
+      "9476d1f96ba8d1d340b97403c0dd80f8042709784a2e0eeffbeb75f1279697d3"
+    ],
+    "from": [
+      "4f78a6ace3ea2f197a7ff8dd6ae19097f35499d858aa4379e5cf22128d610ba9",
+      "ac1dc1061278c5c51bf331ab321449e1282e2c96f203733806c66c9e4e2113cf"
+    ]
+  },
+  "extra": true,
+  "was_in_use": "2026-12-28T20:18:45.675Z",
+  "used": [
+    [
+      "2026-12-28T08:03:09.441Z",
+      "2026-12-28T20:18:45.675Z"
+    ]
+  ]
+}

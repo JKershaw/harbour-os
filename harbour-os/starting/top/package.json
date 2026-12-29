@@ -1,0 +1,19 @@
+{
+  "name": "harbour-os",
+  "private": true,
+  "description": "A computer in a browser tab. An experiment.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node build.js --dev",
+    "start": "node server.js",
+    "test": "node starting/run-tests.js",
+    "test:browser": "node starting/run-tests.js --browser"
+  },
+  "dependencies": {
+    "@mlc-ai/web-llm": "0.2.89",
+    "esbuild": "0.28.2",
+    "ws": "8.18.3"
+  }
+}

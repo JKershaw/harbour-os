@@ -1,0 +1,33 @@
+find src -printf '%y %s %f %P\n' | sort; find fruit.txt -printf '%m %p\n'
+---
+#: slow
+yes | xargs -n2 | head -3
+---
+#: slow
+yes | base64 | head -2
+---
+seq -f '%03g' 3; seq -w -2 2; ls -m; ls -x
+---
+ls -s ; ln -sfn src 'a dir'; ls 'a dir'
+---
+#: errors the words differ
+grep x src; echo $?; grep a fruit.txt src; echo $?
+---
+grep --include='*.js' -r . | sort; grep -r TODO src | sort; grep -r TODO . | sort
+---
+echo 'a=1 b=2' | grep -oP '\w=\K\d+'; echo abc | grep -n b /dev/stdin; echo abc | sed s/b/x/ /dev/stdin
+---
+sed p noeol; echo; sed '$a end' noeol; sed 'r noeol' noeol; echo; sed p noeol fruit.txt | head -4
+---
+sed --in-place=.orig '2q' fruit.txt; cat fruit.txt fruit.txt.orig
+---
+echo abc | sed 's/b/\2/' 2>/dev/null; echo $?
+---
+printf 'ab\0\377 cd\n' > b; wc b; wc -w b
+---
+#: errors the words differ
+mv fruit.txt fruit.txt; echo $?; sed -n 1p src; echo $?; echo abc | tr z-a x; echo $?
+---
+awk 'BEGIN{x="10"; y="9"; print (x<y), x y, x+y}'; awk 'BEGIN{printf "%d|%x|%o\n", 3.7, 255, 8}'; chmod +X src tool; stat -c %a src tool
+---
+rm -rv src/deep; readlink -f no/where; echo $?; touch -t 202001020304.05 fruit.txt && stat -c %Y fruit.txt

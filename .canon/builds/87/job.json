@@ -1,0 +1,192 @@
+{
+  "number": 87,
+  "kind": "build",
+  "part": "records",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-27T23:38:59.761Z",
+  "ended": "2026-12-27T23:41:38.587Z",
+  "state": "done",
+  "why": null,
+  "cost": 0.654334,
+  "dollars": 4.47,
+  "minutes": 90,
+  "from": 76,
+  "changed": [
+    {
+      "page": "harbour-os/things.md",
+      "line": "A window's title: from the app or the screen."
+    },
+    {
+      "page": "harbour-os/things.md",
+      "line": "A terminal that was opened to run one command has the command as its title. In any other terminal it is the title the shell or program sets, or \"Terminal\"."
+    },
+    {
+      "page": "harbour-os/things.md",
+      "line": "An extra page has the title of its page, or its port number until that is known."
+    },
+    {
+      "page": "harbour-os/things.md",
+      "line": "These are the same in every workspace:"
+    },
+    {
+      "page": "harbour-os/things.md",
+      "line": "Which [sites](settings/sites.md) programs may reach through our server."
+    },
+    {
+      "page": "harbour-os/things.md",
+      "line": "What belongs to this device: [the view](desktop/views.md), and [how large](desktop/windows.md#larger-and-smaller) each app is shown."
+    },
+    {
+      "page": "harbour-os/things.md",
+      "line": "[Records](things/records.md): the fields of an app, a program, a window and a question. For programs only."
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "The fields that a program finds in each thing, for whoever builds a part or writes a script. All of this is firm."
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`start`: `command`, `args` (a list), `folder`, and `env`, names and values that its programs always get: the maker, or our list"
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`width`, `height`, `sites` and `wants`, its list of settings: what it [says about itself](../apps.md#what-an-app-can-say-about-itself): the maker"
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`allowed`: what the person has said yes to, each `{ id, text }`, such as `github` with \"Your GitHub account\": the person"
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`again`: whether it is [started again](../programs.md#by-itself-again) when it crashes: the person"
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`hands_out`: where [its files](../apps/handing-out.md) go: `device`, `ask` or the path of a folder. `device` if it isn't there: the person"
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`first`: the [commands](../apps.md#its-commands-work-in-terminal) that start this app although another one brings them too: the person"
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "**An uninstalled app** has no record. If its data was kept, its `settings`, `extraArgs` and version are kept in a value called `app:ID`, its secrets stay where secrets are, and all of it is there when it is installed again."
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`title`: What its terminal is called, once the shell or the program has set one"
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`opened`: Only when [another program opened it](../programs/opens-another.md): `page` if it is there to show a web page, as with `open`, and otherwise `terminal`"
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`waiting`: It hasn't started, because the person has to answer a question first. One that comes while a program runs changes nothing here: the amber dot comes from the question's `for`"
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`stopped`: Ended because somebody asked, whatever its exit code, or ended by itself with 0"
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "A program that another one opened belongs to the app of the one that asked."
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "Ctrl+C typed into a program counts as asking it to end, and so does leaving a shell."
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "A line that ended while `run` was waiting for it is `stopped` too, whatever its code, because whoever asked has been told. A `grep` that finds nothing is no crash."
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "An ended program's record stays in the list until the page is reloaded."
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "If it has a window then, it stays longer and comes back as it ended, a crash still being a crash with its code, so that the window can offer to start it again."
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "Every program has one main window, which holds its terminal, and its first page, except where [Programs](../programs.md#whose-page-is-it) says otherwise. Closing that window stops the program. Minimising it doesn't."
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`id`: Never used again"
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`app`: Who is asking: an app's `id`, the source of one that isn't installed yet, or an AI's name"
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`text`: One sentence"
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`for`: The program that is waiting, if there is one"
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`box`: The words beside a box to tick, if there is one"
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`ticked`: Whether that box is ticked"
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`connect`: True if GitHub has to be connected first. Then its first button is **Connect GitHub** in place of **Allow**"
+    }
+  ],
+  "made_from": {
+    "harbour-os/things.md": "e23d56676b43e67379ed82be3ab69c80ea05e26eaf9b74f35842c8ab7e4cf017",
+    "harbour-os/things/records.md": "8526763d0f282b1170571f4f8dead86ca47b90be146d8b24be6c7801d02d02a2",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "cebdc5e64d79f413672a2824e91f474a5c2cea3b835db95bd12a3b62ce8191db",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/settings": "b10de67e504fdcecb51141341f36d93f4e1da6be954ca4f5cd4f85cbd96b5470",
+    "parts/desktop": "6bcc6440de9082e219b1cd2d472260017a1db14672a1375e5d3e30b1582aee9c",
+    "parts/apps": "427df0e2912ff5c24814a7bfaead0a31fe8529ab428c297b41fb7eede87885fc",
+    "parts/programs": "c2f62c0ea7aed04a3a29831a3f2d795b83dcf057ae71787989a7fe63c3beccfb"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "c69dc9bd-6626-42b3-b16f-03391ee3c2b4",
+    "dispatch_id": "d7fb6138-ddd7-4eca-a775-9a3dcbb4fb4c",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "dfcb9778b3905494eb6b034db94a7042acf32210e6269f2faadda35370d20646",
+  "hashes": {
+    "made": [
+      "30eba771048d096a7d2c93c6cc95a510c7d589c8edb023d608db095be315a1ba",
+      "dfcb9778b3905494eb6b034db94a7042acf32210e6269f2faadda35370d20646"
+    ],
+    "from": [
+      "c0bc687269d02c3623972023d208e86e17daf6aa124e51e8ff6cc5cb1937f160",
+      "a6b794ad269655bc93155b9742ad137780741631d399fe181d6765f7541a639b"
+    ]
+  },
+  "was_in_use": "2026-12-28T07:58:01.890Z"
+}

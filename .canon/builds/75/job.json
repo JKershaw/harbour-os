@@ -1,0 +1,84 @@
+{
+  "number": 75,
+  "kind": "build",
+  "part": "settings",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-27T23:02:50.845Z",
+  "ended": "2026-12-27T23:06:18.158Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 12,
+  "minutes": 60,
+  "from": 70,
+  "changed": [
+    {
+      "page": "harbour-os/settings.md",
+      "line": "**This workspace**: how large it is now, how large it was when it was last saved and when that was, and whether [everything in it is saved](files.md#when-something-isnt-saved). What the browser says it allows isn't shown. Then come three buttons."
+    }
+  ],
+  "made_from": {
+    "harbour-os/settings.md": "a25ea6abf6c0041c9f599d2458210fff102064d1fa39fe95d3d3b3a2ea31f5c7",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "eb472293c8390fd29f1d0f3c3774dcede1f18417af2d7b1e660950b13d7cd768",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/github-sign-in.md": "5959ef9759f1437ab0e5bfe88849ebec595c050122634328a920930cd020da1d",
+    "parts/apps": "427df0e2912ff5c24814a7bfaead0a31fe8529ab428c297b41fb7eede87885fc",
+    "parts/desktop": "af14d958ca7482d4a60836f034df33ca48010ce66e4bdf3fbfa7deb52813dc55",
+    "parts/files": "db540291f1697569991808ae07059ab235cb386ea8eafd9d3db6e029c6b5831d",
+    "parts/starting": "b0fd1b52ec1c7f2249de0da6ed8c47f45c964bd497974de8f077ce05694095d4",
+    "parts/permissions": "0af938a546edddad902ffc72160006be1f48e1629f49e3b970594de8db5079d2",
+    "parts/assistant": "e89a9effe723325d02860d3d96cefde6495687538e240ff4b0b48cb8e1d10ae9",
+    "parts/outside": "c47833cb986b52001b2c8ff20cfb7ede125495e047aa00385a81ebc1c856d6bd",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "github-sign-in",
+      "chosen": false
+    },
+    {
+      "name": "node",
+      "chosen": true
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    }
+  ],
+  "harbour": {
+    "job": "566be137-20a3-4db1-9c0f-9c5723fad828",
+    "dispatch_id": "c72374dd-b86d-44ce-a8f0-0e7764389541",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "hashes": {
+    "made": [
+      "b10de67e504fdcecb51141341f36d93f4e1da6be954ca4f5cd4f85cbd96b5470",
+      "830820482cb5394140df55dde78cfe6ac71a613deec41fb3c127e9ecf4c4f4b5"
+    ],
+    "from": [
+      "b8da3fc88b5dbfdfb38a955fc0ee5228261b2fc1d02e716296bd4473912d6cd6",
+      "5cf5f768e8ab8b28ba1a7c1642c5116a42fa43d3681c85edc5cdec08d8f3bb9e"
+    ]
+  },
+  "was_in_use": "2026-12-28T00:11:56.244Z"
+}

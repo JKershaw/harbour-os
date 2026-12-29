@@ -1,0 +1,501 @@
+{
+  "number": 94,
+  "kind": "build",
+  "part": "apps",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-27T23:49:44.480Z",
+  "ended": "2026-12-27T23:59:44.013Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.329967,
+  "dollars": 16.71,
+  "minutes": 90,
+  "from": 79,
+  "changed": [
+    {
+      "page": "harbour-os/apps.md",
+      "line": "How it starts is looked up in this order, whatever its source: its `bin` command, its `start` script, its `main` file. For a package from npm the `main` file doesn't count, because nearly every library has one."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "The program is started directly and not through `npx` or an installer, so that it has a real terminal. A `start` script that is one simple command is taken apart into a command and its words. A more complicated one is started with `npm run start`."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "Each app has one folder, `/home/me/apps/ID`, for its code and its data. Data belongs in files, because the browser's own storage is lost when the app's address changes."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "An app from npm or from an address is a package inside that folder: a `package.json` of ours, and the app with everything it needs in `node_modules`. One from GitHub or from the real computer lies in the folder itself, with its packages in its `node_modules`."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "What is there when installing has finished is the app's code, and everything that comes later is data. An update replaces the code and leaves the data."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "An app that keeps its data somewhere else in the home folder, as Harbour does, keeps it through an update as well. When it is uninstalled, that is [data like any other](#what-can-be-done-with-an-app)."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "As soon as an app is installed, the commands in its `bin` work in every Terminal, also in one that was open already. When it is uninstalled, so are they."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "They come after ours and the runtime's in `PATH`, so installing an app can never change what `grep` does."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "They start in the folder that somebody is in, with the app's settings except the secret ones. A key never goes into a Terminal by itself, so there the program says itself what it lacks. What it has signed in to by itself, it finds."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "If two apps bring the same command, it is the one that was installed first. The other one's page in the Store says \"`serve` starts HTTP Server\", with a button that makes it start this one."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "Its page in the Store names its commands. `which NAME` says where one lies, and `type NAME` in our `bash` says which app it belongs to."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "It has **Open another**, **Open with words…**, which takes words to add after the command, **Settings**, **Update** if there is something newer, and **Uninstall…**. An app that came with Harbour OS has no Update."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "**Uninstall…** asks one question right there, \"Uninstall `NAME`? It is running and will be stopped.\", with a box for also deleting its data and settings, how much room each takes, and **Uninstall** and **Keep it**. A notice says when it is gone."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "The question waits half a second for the count, and what comes later finds its place below the buttons, so that nothing moves under a finger."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "**What an app has left outside its folder** counts as its data too, here and wherever their room is counted: what has the app's name, or that of its package or its command, in `.local/share`, `.local/state`, `.config` and `.cache`, or directly in the home folder with a dot in front. Such are `.local/share/canon-app`, and `.claude` and `.claude.json`."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "The question names these places. What two apps share the name of stays. Nobody is told that something was deleted before it is."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "Sheep, Notes and Hello can be uninstalled as well. They stay away, also after a reload, and the Store has them on our list again, each in its group, for whoever wants them back."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "Terminal and the screens can't be uninstalled, and their menu says that they belong to Harbour OS."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "Once [GitHub is connected](settings/github.md), the Store lists the projects that were chosen there, by name, the last changed first, with what each says about itself. With more than ten there is a field to find one. Until then there is the button **Connect GitHub** in its place, with one sentence."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "**Get** fetches a project with our `git` into `/home/me/NAME`, without a window, and the Store says how far it is. Then it opens the folder in Files."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "If the project has a folder `canon`, the Store stays in front instead, with **Open in Canon** as the button that stands out."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "If something with that name is there already, it says so and changes nothing, and the button is **Open**."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "`sites`: A list of the sites it uses, so that the person can see them [before installing](apps/store.md#before-installing). Each is `{ \"host\": \"api.example.com\" }`, with `\"relay\": true` if it refuses web pages"
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "A site with `relay` may be reached [through our server](settings/sites.md) from the start for an app on our own list. For any other the question comes."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "An app that needs a setting it hasn't got opens on its settings first, and says what is missing. One that is `optional` is offered there and never stands in the way."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "`GITHUB_TOKEN` never stands in the way either, because the question about the account comes when the app starts. After a \"Not now\" the app starts without it."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "One that isn't there from the start: [Doom](apps/doom.md), with the id `doom`. **Install** in the Store writes its folder, as it does for one that is brought back, and then fetches the one package that it needs from npm."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "Doom's page there says what that package is, how large, and whose. If fetching fails, nothing is left behind, as with any other. When Harbour OS carries a newer one, its code is replaced and its data stays."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "[The Store](apps/store.md): finding an app and putting it on this computer."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "[Our own list](apps/list.md): the apps that we have tried, and what each needs."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "[What works here](apps/works-here.md): what is as on any computer, what isn't, and which real programs we have tried."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "[What an app hands out](apps/handing-out.md): files that go from an app to a person, and back."
+    },
+    {
+      "page": "harbour-os/apps/store.md",
+      "line": "A screen for finding apps, putting them on this computer, and looking after them."
+    },
+    {
+      "page": "harbour-os/apps/store.md",
+      "line": "It takes the name of an npm package, the address of a GitHub project, the address of a package file that ends in `.tgz`, or a folder or single file dropped in from the real computer."
+    },
+    {
+      "page": "harbour-os/apps/store.md",
+      "line": "Any other words first show what is installed and what is on our list and has one of these words in its name or in what it is, under \"On our list, tried here\", each with **Open** or **Install**."
+    },
+    {
+      "page": "harbour-os/apps/store.md",
+      "line": "Below that is what [npm has](#searching-npm), under \"From npm, made by others\". So whoever types \"claude code\" sees ours first, and not a package by somebody else with nearly the same name."
+    },
+    {
+      "page": "harbour-os/apps/store.md",
+      "line": "The runtime's npm can't fetch a package file by itself, because it sends headers that ordinary web hosts refuse from a web page (\"socket hang up\"). A plain request for it works wherever the host allows web pages, as GitHub Pages does. So fetch it first, and install it from the file."
+    },
+    {
+      "page": "harbour-os/apps/store.md",
+      "line": "What is installed comes first. Below that is a list we have tried ourselves, [in groups](list.md), and then the person's own projects, or the button that connects GitHub."
+    },
+    {
+      "page": "harbour-os/apps/store.md",
+      "line": "An app that has only a native program inside can't run here. Say so before installing it, with what [works in its place](works-here.md) if something does. In a terminal the runtime says it when the program is started."
+    },
+    {
+      "page": "harbour-os/apps/store.md",
+      "line": "Each app's page shows its version and source, its settings, its commands, how much room it takes, what it is allowed to do, and the sites that its maker says it uses, with a word that nobody checks this. It also has the switch **[Start again after a crash](../programs.md#by-itself-again)** and **[What it hands out](handing-out.md)**. **Open**, **Update** if there is something newer, and **Uninstall** stand together at the top."
+    },
+    {
+      "page": "harbour-os/apps/store.md",
+      "line": "Beside the button, in our own list and in what a search finds:"
+    },
+    {
+      "page": "harbour-os/apps/store.md",
+      "line": "how much there is to download and how much room it takes, as far as npm or our list knows"
+    },
+    {
+      "page": "harbour-os/apps/store.md",
+      "line": "the sites that its maker says it uses"
+    },
+    {
+      "page": "harbour-os/apps/store.md",
+      "line": "for one that [we have tried](works-here.md#what-has-been-tried): which version, on which day, and how far. \"Tried on 27 December, version 2.1.112: it starts, does its job, signs in, and comes back after a reload.\""
+    },
+    {
+      "page": "harbour-os/apps/store.md",
+      "line": "for any other: \"Nobody has tried this here yet.\""
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "Each of these was installed and opened in Harbour OS, and [what has been tried](works-here.md#what-has-been-tried) says when and how far. Their entries can hold words to add after the command, which the person can change later."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "What came with Harbour OS is shown in its group only when it has been uninstalled, as [Apps](../apps.md#what-can-be-done-with-an-app) says. A group with nothing in it isn't shown."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "An entry may also name the folder its program starts in, and its settings, in [the same form as any app's](../apps.md#what-an-app-can-say-about-itself)."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "An entry with a version in its source stays at that version. Its page in the Store says why, and offers no update."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "An entry of an AI says what it is `good_for`, and in `signed_in` by which settings or files one sees that somebody is signed in. Files are found by signing in and looking, and never by reading what is in them."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "Claude Code: `files`, `jobs`, `checking`: `ANTHROPIC_API_KEY`"
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "Pi: `files`, `jobs`, `checking`: any of its five"
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "Kimi Code: `files`, `jobs`, `checking`: its key, if one is filled in"
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "Its own `/login` works: [a strip](../programs/signing-in.md) opens Anthropic's page and takes the code, and the last step goes [through the relay](../starting/relay.md), encrypted from the tab to Anthropic. The owner signed in that way with a real subscription on 24 December 2026."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "With an account at the Console, signing in makes an ordinary key, and Claude Code uses that."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "What it asks Anthropic afterwards goes through the relay as well. For some accounts Anthropic answers a web page with 401, \"CORS requests are not allowed for this Organization because of its settings\", whether somebody signed in or has a key. The owner's was one of them, on 24 December 2026. [Anthropic's page](https://platform.claude.com/docs/en/manage-claude/authentication) says that this concerns only requests with an `Origin`, as a browser sends them, and that they should come from a server instead."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "Through the relay, Claude Code's requests are its own again, and it has never sent an `Origin`."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "Its page in the Store says first how to sign in with a subscription: start it, type `/login`, open the page, and paste the code. Then it says how to get a key, and that only one of the two is needed."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "With a relay the page also says that what Claude Code asks Anthropic goes through our server, encrypted, so that our server can't read it. Without one it says that signing in can't be finished here."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "At its first start it checks two addresses that refuse web pages, and gives up. So if `/home/me/.claude.json` isn't there, installing writes it with `{ \"hasCompletedOnboarding\": true }`. Its programs always get `DISABLE_AUTOUPDATER=1`."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "It asks two questions of its own, whether to trust the folder and whether to use the key. Those are for the person, and we don't answer them. The second one suggests \"No\", so its page in the Store says to choose \"Yes\"."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "Its settings are `OPENROUTER_API_KEY`, `DEEPSEEK_API_KEY`, `MOONSHOT_API_KEY`, `GEMINI_API_KEY` and `OPENAI_API_KEY`, all secret and all optional. Its page in the Store says that one is enough, that OpenRouter's reaches the most models, some of them free, and where to get it. These five services answered a web page's first question on 24 December 2026, and so did Qwen, Groq, Mistral, Cerebras and xAI. Z.ai didn't."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "Its programs always get `PI_SKIP_VERSION_CHECK=1`, because it stays at the version we have tried."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "Its page in the Store doesn't offer it for a Claude subscription, because Anthropic doesn't allow that in other programs than its own."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "Kimi has two services, one for mainland China and one for everywhere else, each with addresses of its own: `auth.kimi.com` and `api.kimi.com`, and `auth.kimi.ai` and `api.kimi.ai`. An account belongs to one of them, and `kimi login --region global` signs in to the second."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "Its page in the Store has two buttons that open the terminal with the one or the other already started, the one for everywhere else first, and says how to use a key instead."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "In both, the address for signing in answers web pages, and the one for the AI doesn't. So `api.kimi.ai` and `api.kimi.com` are among its sites, and belong to those that our own apps need in [the sites](../settings/sites.md). The page says before installing that this goes through our server, encrypted, and that it's meant for one's own account and not for sharing one."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "Kimi's rules, as they were read on 27 December 2026, allow the official program with one's own account from behind a network that passes it on. Our relay passes on what the program wrote as it is."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "They forbid sharing an account with others, changing what the program says it is, and running it by scripts with a membership. For anything but personal use they point to a key from the platform."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "**Canon** opens on the list of projects when there is none in the folder it was started in."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "A project that was fetched with `git clone` opens as a folder, a private one too. By its address on GitHub none opens in here yet, and the app says so."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "Having an AI build something needs [an AI that takes on jobs](../settings/ais.md), such as Claude Code, signed in or with a key."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "**Harbour** has one setting, `OPENROUTER_API_KEY`, which is secret and optional. It keeps its data in `/home/me/.harbour`. Its page forbids being shown inside another page, and [Programs](../programs.md) says what we do about that."
+    },
+    {
+      "page": "harbour-os/apps/works-here.md",
+      "line": "What is as on any computer, what isn't, and which real programs we have tried. For people, for AIs, and for whoever builds software that is to run here. The Store has it as a page. The server gives it as plain HTML at `/works-here`, where `/llms.txt` leads, so it can be read before anything is installed."
+    },
+    {
+      "page": "harbour-os/apps/works-here.md",
+      "line": "The aim isn't to be complete. It is to know, and to say it early."
+    },
+    {
+      "page": "harbour-os/apps/works-here.md",
+      "line": "Programs written for Node run, with real processes, pipes, signals and exit codes. Node says that this is `linux` on `x64`, because many packages need to hear that."
+    },
+    {
+      "page": "harbour-os/apps/works-here.md",
+      "line": "npm installs from the registry. `git`, `bash`, `grep`, `curl` and [the others](../commands.md) are there."
+    },
+    {
+      "page": "harbour-os/apps/works-here.md",
+      "line": "A server on a port has its page in a window, and other programs here reach it at `http://localhost:PORT`."
+    },
+    {
+      "page": "harbour-os/apps/works-here.md",
+      "line": "A program can start others, have them each [in a window](../programs/opens-another.md), and go on for as long as the tab is open."
+    },
+    {
+      "page": "harbour-os/apps/works-here.md",
+      "line": "**Machine code** doesn't run: programs for one kind of computer, and `.node` files. Where a tool has a version for the browser as well, that one is used without anybody asking for it."
+    },
+    {
+      "page": "harbour-os/apps/works-here.md",
+      "line": "**`localhost`** in the browser's address field is the person's own device and not this one. A link to `localhost` in a terminal opens the window here."
+    },
+    {
+      "page": "harbour-os/apps/works-here.md",
+      "line": "**Coming back from a sign-in** goes [another way](../programs/signing-in.md), with a code or an address to paste."
+    },
+    {
+      "page": "harbour-os/apps/works-here.md",
+      "line": "**Sites that refuse web pages** are reached [through our server](../settings/sites.md), or not at all."
+    },
+    {
+      "page": "harbour-os/apps/works-here.md",
+      "line": "**A window that a page wants to open** is a new browser tab if it leads away, and stays here if it is a port of this computer, [in the same window](../programs.md#whose-page-is-it) if it is the same program's."
+    },
+    {
+      "page": "harbour-os/apps/works-here.md",
+      "line": "**Downloads** go [the way that is said here](handing-out.md)."
+    },
+    {
+      "page": "harbour-os/apps/works-here.md",
+      "line": "**When the tab closes** every program ends, and nothing runs meanwhile. With the next visit apps and servers [come back](../files.md#coming-back). What was typed in Terminal doesn't, and neither do jobs that a program opened."
+    },
+    {
+      "page": "harbour-os/apps/works-here.md",
+      "line": "There are no other users, no Docker, no raw connections to the internet, and no port that somebody outside could reach."
+    },
+    {
+      "page": "harbour-os/apps/works-here.md",
+      "line": "`apps/tried.json` holds it: `[{ name, source, version, when, runtime, starts, does, signs_in, returns, why, instead, by_hand }]`. `starts`, `does`, `signs_in` and `returns` are `true`, `false` or `null` for not tried: it starts, it does its job, one can sign in, and it comes back after a reload. `why` is one sentence, and `instead` what to use here in its place. This is firm."
+    },
+    {
+      "page": "harbour-os/apps/works-here.md",
+      "line": "`node apps/try.js` writes it, by installing each in a fresh Harbour OS in a browser and using it. So nothing in it is assumed. What needs an account is tried by hand, and `by_hand` says on which day."
+    },
+    {
+      "page": "harbour-os/apps/works-here.md",
+      "line": "It is run again whenever the [runtime](../runtime.md) is another one, and says in one sentence which entries turned."
+    },
+    {
+      "page": "harbour-os/apps/works-here.md",
+      "line": "It holds every app on [our own list](list.md), and these besides: the newest Claude Code, Codex, Gemini CLI, Playwright, Vite with React, Next.js, Astro, TypeScript, `tsx`, esbuild, webpack, Vitest, Jest, ESLint, Prettier, Express, Fastify, SQLite, PGlite, Prisma, Python and Docker."
+    },
+    {
+      "page": "harbour-os/apps/works-here.md",
+      "line": "The page shows it as a table, with a tick, a cross or \"not tried\", and never a tick for something that was only read about."
+    },
+    {
+      "page": "harbour-os/apps/works-here.md",
+      "line": "The page says what would do instead: an older version, a tool of another kind, or a computer that can."
+    },
+    {
+      "page": "harbour-os/apps/works-here.md",
+      "line": "If the person has a computer connected to [Harbour](list.md), a job for it can be given there from here. The page says how, in three sentences, and that nothing is sent without them."
+    },
+    {
+      "page": "harbour-os/apps/handing-out.md",
+      "line": "A file that goes from an app's page to a person, and a file that goes the other way. Nobody presses a button and then wonders where it went."
+    },
+    {
+      "page": "harbour-os/apps/handing-out.md",
+      "line": "When something is pressed in an app's page that downloads a file, the script in the page takes the file and gives it to the desktop, which hands it to the browser. That goes for a link with `download`, for a file that the page made itself, and for a link to an address whose answer says that it is an attachment."
+    },
+    {
+      "page": "harbour-os/apps/handing-out.md",
+      "line": "A notice says what it is and where it was given: \"Canon handed `bakery.zip`, 2 MB, to this device.\" A web page isn't told what the browser did with it, so the notice doesn't claim that it was saved."
+    },
+    {
+      "page": "harbour-os/apps/handing-out.md",
+      "line": "A download that comes another way, such as from a form, is the browser's alone, and there is no notice."
+    },
+    {
+      "page": "harbour-os/apps/handing-out.md",
+      "line": "The notice has **Keep it in this computer**, which asks for a folder. `/home/me/Downloads` is filled in, and made if it isn't there. Then the notice leads to the file in Files."
+    },
+    {
+      "page": "harbour-os/apps/handing-out.md",
+      "line": "An app's page in the Store has the choice for good, under **What it hands out**: to this device, into a folder here, or ask each time."
+    },
+    {
+      "page": "harbour-os/apps/handing-out.md",
+      "line": "If a file with that name is in the folder already, the new one gets a number, and nothing is replaced."
+    },
+    {
+      "page": "harbour-os/apps/handing-out.md",
+      "line": "If the file can't be read, the notice says that, with **Try again**. If it is larger than 200 MB, it is left to the browser alone, and the notice says so."
+    },
+    {
+      "page": "harbour-os/apps/handing-out.md",
+      "line": "An AI hears of it too: `look` at that window has the file in `handed_out`, as `{ name, bytes, path }`, with `path` as `null` if it went to the device."
+    },
+    {
+      "page": "harbour-os/apps/handing-out.md",
+      "line": "An app's own button for choosing a file opens this device's files, as in any browser."
+    },
+    {
+      "page": "harbour-os/apps/handing-out.md",
+      "line": "In Files, **Open in an app…** at a file gives its path to an app, as a word after its command."
+    },
+    {
+      "page": "harbour-os/apps/handing-out.md",
+      "line": "**Three things are kept apart**, by what a button says and by where something is dropped: looking at a file, which is **Open**; copying it into a folder, which is **Copy here**; and installing it as an app, which is **Install as an app** and exists for a folder with a `package.json`, a `.tgz`, a page and a React file."
+    },
+    {
+      "page": "harbour-os/apps/handing-out.md",
+      "line": "None of the three leads to another by itself. A folder that is copied into Files isn't installed."
+    }
+  ],
+  "made_from": {
+    "harbour-os/apps.md": "0ebd7c31710b4b6ff06c524e3ef91e081be6f447059aa78b456829dbe8a48716",
+    "harbour-os/apps/store.md": "9f6d40681b8c8984a11213306f49b4950447f8d3584ab32dae31060c1c289f3e",
+    "harbour-os/apps/list.md": "09b8694ec2a699cd6f2b7ccee182313e66c6e11ccbfac5dd651a4628f1040688",
+    "harbour-os/apps/works-here.md": "d21f9df7b773ab4e4391a91d0785127b05a02ca07f9724b123d22b15e4f0136c",
+    "harbour-os/apps/handing-out.md": "ecfc430f339396ac7cd2446df42c929b7982d95ef9018cb89f1072700cad07e3",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "cebdc5e64d79f413672a2824e91f474a5c2cea3b835db95bd12a3b62ce8191db",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/settings": "b10de67e504fdcecb51141341f36d93f4e1da6be954ca4f5cd4f85cbd96b5470",
+    "parts/assistant": "e89a9effe723325d02860d3d96cefde6495687538e240ff4b0b48cb8e1d10ae9",
+    "parts/sheep": "cd6fc9b9951c8093372889c884234bf0eba52f4b7977ee02aa491b4c0e055ca8",
+    "parts/notes": "6251b5ab67f4c9fe7658a7f374824ed778c322504183fda604cac8923cb96582",
+    "parts/doom": "55c46a477c2d745248885bede52a50dbdf91d9351541bad9a6baecd9ca32ff6f",
+    "parts/programs": "c2f62c0ea7aed04a3a29831a3f2d795b83dcf057ae71787989a7fe63c3beccfb",
+    "parts/starting": "b0fd1b52ec1c7f2249de0da6ed8c47f45c964bd497974de8f077ce05694095d4",
+    "parts/commands": "9ba6adab0437f11390ba97cbaf0de03f9b8900a8d1120c32e697a4eb42366708",
+    "parts/files": "84296b81d659276adb583d94599ee5ca8916040c7fb5fdd87f480a3ba7fda9a4",
+    "parts/runtime": "d4548508d725e1ea6b95084d7dbefc749bab11a35fe5d64ffa5634d491a0ae40"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "e2ce6ee5-5c23-42b4-812a-6548f12aa660",
+    "dispatch_id": "1c2bfbce-4163-481c-8ca1-2c322556da4c",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "f983707c0b5c0e7d4e9fc925dbf746db8221754cb56939b28fac1231532854bb",
+  "hashes": {
+    "made": [
+      "23cb67aa39828f1cb2f0522f1b5c95dd9d623479100c19e68939fb17a1f52695",
+      "f983707c0b5c0e7d4e9fc925dbf746db8221754cb56939b28fac1231532854bb"
+    ],
+    "from": [
+      "427df0e2912ff5c24814a7bfaead0a31fe8529ab428c297b41fb7eede87885fc",
+      "2d26388b8dac252d2a4110c544d3c1b0e0e7c2edea933d66e4b1210cb7c078ac"
+    ]
+  },
+  "was_in_use": "2026-12-28T03:05:17.086Z"
+}

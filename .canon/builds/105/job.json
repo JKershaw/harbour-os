@@ -1,0 +1,67 @@
+{
+  "number": 105,
+  "kind": "build",
+  "part": "programs",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T01:29:04.539Z",
+  "ended": "2026-12-28T01:48:13.920Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 14.8,
+  "minutes": 90,
+  "from": 92,
+  "changed": [],
+  "made_from": {
+    "harbour-os/programs.md": "147a16e2803b2b81451d1df2b76f2a833ce12b3bd9818d409164065fa47c31c3",
+    "harbour-os/programs/signing-in.md": "c8f38c5905c829aa141a5e0ed803d872b5aefdf07999d07021e0279b5f17f8c6",
+    "harbour-os/programs/opens-another.md": "26ac7c1d4af0262890cfa530dd6a90bdb8be215d4ec03f1f42766160e5634a94",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "167e89412cfbe889746408a963822696df7e1a5a619d441478200be396f5e9ae",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/files": "656212c375ea983bbf520be92d39d50dac5da3a2f354c390868586567ad8cb0f",
+    "parts/controls": "34f6eedc5626ce4654f112556d0bd2d5181a5fe158203ce393f2a5a3647df1b5",
+    "parts/desktop": "ec682f2b61dede6cbf327c3fef88821f541930ea323335835615d933eb4d24a5",
+    "parts/commands": "c15af1daa215552a81f71f515fc1e125a80c2263a301c1051c5331a163ce0853",
+    "parts/starting": "190e54c50fbba308652cbf2538e57c784ba10aa6d2b683d2e4c1943ff3723f38",
+    "parts/settings": "f6b32a3e792bc3b5a53db8bcd3b3a260a8cb001f51bd3d1366be2fa64a419875",
+    "parts/runtime": "82556734e7a89b3b2c5a5e33acd9e0b5c1596090a9a02967438b0707e26ad0cf"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "8138e719-d485-402e-8e8b-c9340c51fc6a",
+    "dispatch_id": "5936211d-181a-4a0a-b191-f7d42e2f6c5d",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "8f68b624afd74de404822c295587e9971020967ca3b60c6aa818ce3e80d4f9fc",
+  "hashes": {
+    "made": [
+      "7ae712bee2ddb1e7f69a10f7c83305b8f9bf8401a968c8bd788ad9288ce8e02e",
+      "8f68b624afd74de404822c295587e9971020967ca3b60c6aa818ce3e80d4f9fc"
+    ],
+    "from": [
+      "b25b1096d270368311f75617bebaa113b28f8d4b0b89ce3abbb2a6722a340721",
+      "245ee1b6f722a5ed98995a49462cf75598add4bb02c00bbdd8cb7ced8656d6f9"
+    ]
+  },
+  "was_in_use": "2026-12-28T02:58:37.380Z"
+}

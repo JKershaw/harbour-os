@@ -1,0 +1,16 @@
+{
+  "name": "doom",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-2.0-only",
+  "scripts": { "start": "node server.js", "test": "node --test test/*.test.js", "test:browser": "node test/play.browser.js" },
+  "dependencies": { "@nicejsisverycool/tizendoom": "0.1.6" },
+  "harbour": {
+    "name": "Doom",
+    "about": "The first episode of the game from 1993. Levels: id Software’s shareware, passed on unchanged and for nothing. Engine: Chocolate Doom, GPL 2, compiled for the browser in the npm package @nicejsisverycool/tizendoom 0.1.6 by nicejs-is-cool, which calls itself ISC. The page around it: Harbour OS, GPL 2.",
+    "icon": "icon.svg",
+    "width": 640,
+    "height": 480
+  }
+}

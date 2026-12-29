@@ -1,0 +1,267 @@
+{
+  "number": 102,
+  "kind": "build",
+  "part": "commands",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T00:16:07.089Z",
+  "ended": "2026-12-28T00:35:14.499Z",
+  "state": "done",
+  "why": null,
+  "cost": 3.107296,
+  "dollars": 20,
+  "minutes": 90,
+  "from": 86,
+  "changed": [
+    {
+      "page": "harbour-os/commands.md",
+      "line": "The ones we need:"
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "files: `basename`, `cat`, `cmp`, `df`, `diff`, `dirname`, `du`, `file`, `find`, `ls`, `mktemp`, `patch`, `readlink`, `realpath`, `stat`, `tree`, `truncate`"
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "text: `awk`, `base64`, `cut`, `fmt`, `grep` (also as `rg`), `head`, `less`, `printf`, `sed`, `seq`, `sha256sum`, `shuf`, `sort`, `tac`, `tail`, `tee`, `tr`, `uniq`, `wc`, `xxd`, `yes`"
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "packed files: `gzip`, `tar`, `unzip`, `zip`"
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "programs: `bash` (also as `sh`), `lsof`, `nohup`, `pgrep` (also as `pkill`), `setsid`, `sleep`, `test` (also as `[`), `time`, `timeout`, `tmux`, `xargs`"
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "this computer: `date`, `free`, `id`, `nproc`, `open` (also as `xdg-open`), `tty`, `uname`, `uuidgen`, `whoami`"
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "the internet: `curl`, `git`, `wget`"
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "Whoever asks for a shell gets our `bash`, as `bash` or `sh`, by name or as `/bin/sh` or `/bin/bash`: `npm run`, Node's `exec`, a coding agent, and the action `run`."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "The shell people type into in Terminal stays the runtime's own, which is quicker and has a history. Anything typed there that it can't read works after `bash -c`."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "`npm`, `npx` and `node` are the runtime's own, with [what it does about machine code](apps/works-here.md#not-as-on-other-computers). Leave them alone."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "In a pipe, standard output carries only the result. When the reader goes away, end quietly. One command without an end mustn't take the whole tab down with it."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "`yes | base64 | head -1`, `grep -m1 y <(yes)` and `seq 1 100000000 | head -1` end at once and need little memory, on this computer and in the runtime."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "The same goes for files without an end: `tr -dc a-z < /dev/urandom | head -c 8` makes a random word at once, and `/dev/zero` gives zeros, also where the runtime has no such file."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "They live in `/home/me/.harbour-os/bin`, put there at every start, which comes before the runtime's own commands in `PATH`. The person's own programs in `/home/me` are never touched by this. [An app's commands](apps.md#its-commands-work-in-terminal) come after ours."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "This is a pack that carries its code. It is tested, and what is there stays as it is, except for what `type` says about [an app's command](apps.md#its-commands-work-in-terminal) and how [`git` asks for a key](commands/git.md). What it can't do is in its `NOTES.md`: there is no way for `lsof` to name the program that holds a port, or for `df` to say how much room there is."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "A link opens in a window if it leads to a port of this computer, and otherwise in a new browser tab. Browsers only allow that right after somebody has pressed something, so if this one doesn't, a notice says \"`NAME` wants to open `example.com`\", with **Open the page**. The exception is one that [signs somebody in](programs/signing-in.md)."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "[git](commands/git.md), [curl](commands/curl.md) and [tmux](commands/tmux.md): what each of these can do."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "[What the desktop does for the commands](commands/desktop.md): for programs only."
+    },
+    {
+      "page": "harbour-os/commands/git.md",
+      "line": "For a private project, and to send anything, it needs a key. If somebody has set `GITHUB_TOKEN` in the environment themselves, it uses that."
+    },
+    {
+      "page": "harbour-os/commands/git.md",
+      "line": "Otherwise it asks the desktop [for a key to this one project](../settings/github.md#what-git-may-do), as [described there](desktop.md#git-asking-for-github), and waits. Where there is no word in `HARBOUR_ASK` it goes on without one."
+    },
+    {
+      "page": "harbour-os/commands/git.md",
+      "line": "It never prints a key, never writes one into a file, and never gives one to a program that it starts."
+    },
+    {
+      "page": "harbour-os/commands/tmux.md",
+      "line": "`tmux` starts a program in [a window of its own](../programs/opens-another.md), for programs that hand out jobs. It does what those ask of it, and all of this is firm."
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "The commands count on these, and nothing else. For whoever builds Programs, Permissions or the runtime's side. All of this is firm."
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "At every start Starting empties `/home/me/.harbour-os`, puts in what `build.js` made, and runs a small program there that makes the files in its `bin` runnable. `relay.json` and `ais.json` are written into it afterwards."
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "**Every program** gets these in its environment:"
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "`DISPLAY` with `:0`, because there is a screen here and many programs go by that"
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "`/home/me/.harbour-os/bin` first in its `PATH`, and `/home/me/.harbour-os/apps`, with [the apps' commands](../apps.md#its-commands-work-in-terminal), last"
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "the `bash` in there as its `SHELL`"
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "a `NODE_OPTIONS` that begins with `--require /home/me/.harbour-os/lib/for-node.cjs`"
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "That file is loaded into every Node program. It leads whoever asks for `/bin/sh` or `/bin/bash` to our `bash`, makes the output of a child reach a file that was opened for it, and leads a coding agent that brings its own `rg` to ours."
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "In `/home/me/.harbour-os/apps` there is one small Node file for each command, with its name. Its second line is `// app ID`, and that is what `type` reads. Apps writes them after each start, and whenever an app comes or goes."
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "It also says in words why [the last step of a sign-in](../programs/signing-in.md#the-last-step) failed, where there is no relay."
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "It is run exactly as it was written, by starting `node` with `/home/me/.harbour-os/lib/run-line.cjs`, and the line in the environment variable `HARBOUR_LINE`, written with `encodeURIComponent`. Given as an argument it would lose its backslashes on the way."
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "A Node program that prints without a pause hears no signal. So whoever stops a program also writes the signal's name, such as `SIGTERM`, into `/tmp/.harbour-stop-PID` for each process."
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "One that has heard a `SIGTERM` leaves a file `/tmp/.harbour-got-PID`, and isn't asked a second time."
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "Each program that the desktop starts gets a new random word in `HARBOUR_ASK`, and what it starts itself has the same one."
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "A `git` that needs a key writes a request to `/home/me/.harbour-os/ask/NAME.req` and waits for `NAME.ans`. The request says for which project, as `OWNER/PROJECT`, and whether it wants to read or to send."
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "`commands/for-desktop.js` runs in the page and has all that is needed for the other side. `isFrom(request, word)` gives a promise of `{ project, send }` if that program is asking, and otherwise of `null`."
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "`answer(request, token)` gives a promise of the text to write into `NAME.ans`, which only that `git` can read. With `null` as the token it is a no."
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "They write `/tmp/.harbour-tmux/ask/NAME.json` under another name first and then rename it, and wait for `NAME.answer.json` beside it, which comes the same way, within a fifth of a second. Whoever reads a file there deletes it."
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "`{ do: \"open\", line, folder, title, front }`: `{ ok: true, program }` once [the window](../programs/opens-another.md) is there and the line has been asked to start. With `front: true`, which only `open` sends, the window comes to the front, and the program's `opened` is `page`. Otherwise it is `terminal`"
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "`{ do: \"screen\", program }`: `{ ok: true, text }`, what its terminal shows now"
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "`{ do: \"stand\" }`: `{ ok: true, programs }`, which has `{ front, printed }` for each program opened this way whose window is there, by its `id`. `printed` is a time in milliseconds"
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "`{ do: \"type\", program, text }`: `{ ok: true }` once its terminal has the text, as if somebody had typed it there"
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "`{ do: \"close\", program }`: `{ ok: true }` once it has ended and its window is closed"
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "`{ do: \"show\", path }`: `{ ok: true }` once the Files screen is there, at that file or folder"
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "What can't be done is `{ ok: false, why }`, `why` being a sentence."
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "The line is one of ours, so the folder, the environment and the command that somebody gave to `tmux` go past the desktop and never into its records."
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "For a link, `open` uses the runtime's own `xdg-open`, and so it arrives at the runtime's `onLink`."
+    }
+  ],
+  "made_from": {
+    "harbour-os/commands.md": "0fe780351ba5dfe6c8d228db1fb04a0d0539fd342bdcdcf073d9fe13c2d8a9ba",
+    "harbour-os/commands/git.md": "3507d7e064c7cc7d09cb1831a5cf009719c316adce9b256d918edc8d82208796",
+    "harbour-os/commands/curl.md": "c9fc0ba6e7b4e78a81cb58ab01d392fb8bbdbd4b28c5ab210ee63fdabbb78bdd",
+    "harbour-os/commands/tmux.md": "0de9b80322a5b6c777a8b90300a6aaae917c9a26c8fe4ff576d5e17bded267c5",
+    "harbour-os/commands/desktop.md": "6c20e353086d32ba35d588fecd45cddaa26dea0da5601c526d8660d8f8a88269",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "cebdc5e64d79f413672a2824e91f474a5c2cea3b835db95bd12a3b62ce8191db",
+    "packs/shell-commands.md": "ce2bf27909071215e0c291d9fa413a35cceaa53589099ac719837a7ed104f18e",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/apps": "23cb67aa39828f1cb2f0522f1b5c95dd9d623479100c19e68939fb17a1f52695",
+    "parts/programs": "b25b1096d270368311f75617bebaa113b28f8d4b0b89ce3abbb2a6722a340721",
+    "parts/settings": "f6b32a3e792bc3b5a53db8bcd3b3a260a8cb001f51bd3d1366be2fa64a419875"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "shell-commands",
+      "chosen": false
+    },
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "ce08dd50-00a8-4c12-983e-87e6cfbc8927",
+    "dispatch_id": "ab7fd560-182a-4110-9dfd-8b29e9bfefb3",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "82eb70a4f771a954b4d9f80435b82bcc8a50c78c2f2877a2151e57c3f89a9267",
+  "hashes": {
+    "made": [
+      "c15af1daa215552a81f71f515fc1e125a80c2263a301c1051c5331a163ce0853",
+      "82eb70a4f771a954b4d9f80435b82bcc8a50c78c2f2877a2151e57c3f89a9267"
+    ],
+    "from": [
+      "9ba6adab0437f11390ba97cbaf0de03f9b8900a8d1120c32e697a4eb42366708",
+      "b38ab49d4287b8db0c754b4214449f269bc1e1ce0e2a16bc2375c8f259814f08"
+    ]
+  },
+  "was_in_use": "2026-12-28T08:38:20.460Z"
+}

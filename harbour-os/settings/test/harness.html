@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/settings.css">
+<style>
+/* A stand-in for the desktop: the names of desktop/look.css and its plain headings, buttons and fields. */
+:root { --desktop:#f0f1f3; --window:#fff; --bar:rgba(255,255,255,.85); --raised:#f0f1f3; --text:#1a1d27; --muted:#6b7280; --border:#d1d5db; --accent:#0d9488; --good:#16a34a; --warning:#d97706; --bad:#dc2626; --font:system-ui,sans-serif; --mono:ui-monospace,monospace; --corner-panel:12px; --corner:8px; --corner-small:4px; }
+:root[data-look="dark"] { --desktop:#0f1117; --window:#1a1d27; --raised:#2a2d3a; --text:#e4e4e7; --muted:#9ca3af; --border:#2a2d3a; --accent:#2dd4bf; --good:#4ade80; --warning:#f5bf4f; --bad:#ff5f57; color-scheme: dark; }
+body { margin:0; background:var(--desktop); color:var(--text); font-family:var(--font); }
+#window { margin:20px auto; width:calc(100% - 40px); max-width:640px; height:calc(100vh - 40px); border-radius:8px; overflow:hidden; box-shadow:0 4px 24px rgba(0,0,0,.1); }
+button, input { font:inherit; border:1px solid var(--border); border-radius:var(--corner); background:var(--window); color:var(--text); padding:6px 12px; min-height:32px; }
+button { cursor:pointer; } button:disabled { opacity:.5; }
+button.primary { background:var(--accent); border-color:var(--accent); color:var(--window); }
+.muted { color:var(--muted); }
+.question { position:fixed; top:20px; left:50%; transform:translateX(-50%); width:min(360px,90vw); padding:16px; background:var(--window); border:1px solid var(--border); border-radius:12px; box-shadow:0 16px 64px rgba(0,0,0,.3); }
+.question button { margin:8px 8px 0 0; }
+</style>
+<div id="window"></div>
+<script type="module">
+  import { create } from '/index.js';
+  import { standIn } from '/test/stand-in.js';
+  const os = standIn(document);
+  const part = create(os);
+  part.begin();
+  os.desktop.look(new URLSearchParams(location.search).get('look') ?? 'system');
+  window.os = os;
+  window.end = os.screens.settings.draw(document.getElementById('window'), new URLSearchParams(location.search).get('about'));
+</script>

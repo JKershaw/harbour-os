@@ -1,0 +1,35 @@
+# Harbour OS
+
+> A computer in a browser tab, for people and for AIs, with files, a terminal and real Node programs. An experiment.
+
+Everything runs in the browser that has the page open. Each workspace lives in that browser, on that device.
+
+## Using the actions
+
+In the page, `harbour.actions` lists every action with what it is for and its input.
+`await harbour.do(NAME, INPUT)` does one. The answer has `ok: true`, or `ok: false` with a `code` and a `message`.
+
+Three examples:
+
+    await harbour.do('about')
+    await harbour.do('run', { command: 'node --version', seconds: 30 })
+    await harbour.do('look', { window: 'ID' })
+
+`about` says what is there and what waits for the person. `run` opens a terminal, runs the line and, with
+`seconds`, answers with what it printed. `look` reads a window, and `use` presses or fills in what it lists.
+
+## For the person alone
+
+Some things only the person can do, such as answering a question that is asked of them, or typing a secret.
+`about` lists them in `for_the_person`. Ask the person, and don't try to get round it.
+
+## An AI on the person's own computer
+
+An AI program that speaks MCP, such as Claude, can use the desktop that is open in the person's browser.
+The person opens Settings, "Let an AI on this computer in", which shows two commands: one downloads
+`harbour-bridge.mjs` (it needs only Node) and one adds it to Claude Code. Then they press Connect and say yes
+to the question. It goes straight from the AI program to the browser, and they can stop it at any time.
+
+## What works here
+
+What is as on any computer, what isn't, and which real programs have been tried: [/works-here](/works-here)

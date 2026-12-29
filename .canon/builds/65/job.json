@@ -1,0 +1,77 @@
+{
+  "number": 65,
+  "kind": "build",
+  "part": "apps",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T13:32:55.166Z",
+  "ended": "2026-12-27T14:07:44.394Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.766917,
+  "dollars": 10,
+  "minutes": 60,
+  "from": 61,
+  "changed": [
+    {
+      "page": "harbour-os/apps.md",
+      "line": "Sheep, Notes and Hello can be uninstalled as well. They stay away, also after a reload, and the Store has them on our list again, each in its group, for whoever wants them back. Terminal and the screens can't, and their menu says that they belong to Harbour OS."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "It stands in five groups, each under its name, in this order:"
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "For a break: Doom, and Sheep"
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "Doom: Our own, with `npm:@nicejsisverycool/tizendoom@0.1.6`: The first episode of the game from 1993, with keys or two thumbs"
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "One that isn't there from the start: [Doom](apps/doom.md), with the id `doom`. **Install** in the Store writes its folder, as it does for one that is brought back, and then fetches the one package that it needs from npm. Its page there says what that package is, how large, and whose. If fetching fails, nothing is left behind, as with any other. When Harbour OS carries a newer one, its code is replaced and its data stays."
+    }
+  ],
+  "made_from": {
+    "harbour-os/apps.md": "17a2262a888637f2e07183463f2397bf3f9cb166dd394a0b01991f825ce3d61e",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "5afcdd372d0dcb6f391e626311e0f98d758da10da72de5626642c23800f081bc",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/settings": "b8da3fc88b5dbfdfb38a955fc0ee5228261b2fc1d02e716296bd4473912d6cd6",
+    "parts/programs": "1d4de582e4c70649792a768418783502b0e5e930bd13d891da56727dc96a3df4",
+    "parts/starting": "b0fd1b52ec1c7f2249de0da6ed8c47f45c964bd497974de8f077ce05694095d4",
+    "parts/assistant": "e89a9effe723325d02860d3d96cefde6495687538e240ff4b0b48cb8e1d10ae9",
+    "parts/sheep": "cd6fc9b9951c8093372889c884234bf0eba52f4b7977ee02aa491b4c0e055ca8",
+    "parts/notes": "6251b5ab67f4c9fe7658a7f374824ed778c322504183fda604cac8923cb96582"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "hashes": {
+    "made": [
+      "b7520486066505862bdc96805d8c24282687cf5bb86f3c2181360a42caa84a87",
+      "2db46f5101c913dab3690156b86890c054d80726ff434c5a33040bcac92d1f44"
+    ],
+    "from": [
+      "1d87e9d6ee40dafb1e13d38d99f9f0586ef4c7ed3a0956264650f13569d18690",
+      "c1102a8ca45bea13b0313e089d0460edefdc775852f3657d3c5d18d85cd888ee"
+    ]
+  },
+  "was_in_use": "2026-12-27T23:37:01.790Z"
+}

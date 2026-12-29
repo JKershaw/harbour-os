@@ -1,0 +1,265 @@
+{
+  "number": 56,
+  "kind": "build",
+  "part": "desktop",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T11:28:30.017Z",
+  "ended": "2026-12-27T11:45:45.129Z",
+  "state": "done",
+  "why": null,
+  "cost": 3.381923,
+  "dollars": 12,
+  "minutes": 60,
+  "from": 36,
+  "changed": [
+    {
+      "page": "harbour-os/desktop.md",
+      "line": "Windows on a large, quiet surface, with a dock along the bottom. On a phone or a tablet it is [laid out for that](desktop/views.md), and what the other pages here say about moving, sizing and zooming is about the view called Desktop."
+    },
+    {
+      "page": "harbour-os/desktop.md",
+      "line": "The surface has no edges. Its point 0,0 is the top left corner of the first view. Drag the empty background to move around it, or turn the wheel there, or drag anywhere outside a page with the middle mouse button. Hold Ctrl and turn the wheel, or pinch, to zoom between 25% and 300%. Everything zooms around the pointer. The figure in the [dock](desktop/around.md) shows the zoom, and pressing it goes back to 100%."
+    },
+    {
+      "page": "harbour-os/desktop.md",
+      "line": "[Phone, tablet and desktop](desktop/views.md): the home screen, one app at a time, two beside each other, and which view a device gets."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "The same computer, laid out for what somebody holds. On a phone it feels like a phone and on a tablet like a tablet, and on both the desktop is one choice away. Only the layout differs: the files, the apps, the programs and the records are the same, and changing the view stops nothing and loads no page again."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "**View** in [Settings](../settings.md) offers Automatic, Phone, Tablet and Desktop. It is kept for this device, and not in the workspace, because the same workspace is opened on several."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "**Automatic** goes by two things: whether the main way of pointing is a finger (`pointer: coarse`), and the shorter side of the tab."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "Under 600px wide or under 450px high it is Phone, with a finger or without, because nothing else fits."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "With a finger and more room than that, it is Tablet."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "Everything else is Desktop. So a small window on a laptop never turns into a tablet."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "When the tab is turned or changes size, the view follows. While the phone's keyboard is up, only the width counts, so that typing never changes the view."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "What was in front stays in front. Coming back to Desktop, each window has the place and the size that it had there. One that was opened in another view gets them as if it were opened then."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "Phone and Tablet begin with it. It is what the desktop's surface is in the other view: what is behind every app, and never a window."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "The apps stand in a grid, with their name under them, in the order of the [app list](dock.md#the-app-list): first the apps, and then the screens. There are four in a row on a phone held upright, six on one held sideways or on a tablet held upright, and eight on a tablet held sideways. The icons are 60px, and what a finger can press is the whole field with the name. If they don't all fit, the grid moves up and down."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "Above the grid is one field, **Find an app, a file or a command**, which is the [command list](dock.md#the-command-list). The keyboard stays away until somebody touches it."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "An app that is running has a green dot beside its name, a crashed one a red dot, and one that waits for an answer an amber one. If several programs of one app are running, a small number says how many."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "Pressing an app opens it, or goes back to it if it is open. If several of its programs are open, it shows them to choose from, with their titles and **New**. That is how several terminals are told apart, and Terminal shows them as soon as there is one."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "Holding a finger on an app offers what can be done with [an app](../apps.md#what-can-be-done-with-an-app). A window that belongs to no app in the grid, such as one that [a program opened](../programs.md#a-program-that-opens-another), stands after the apps under **Also open**, with its title."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "After a reload it comes up with what was in front before. On the first visit Welcome is in front."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "On a phone an app fills everything above the bar at the bottom. Its own title bar is 44px, with the title and one button with three dots. That has in words what the desktop has as icons: load the page again, show the terminal or the page, start again, close. Beside them is [how large](windows.md#larger-and-smaller) it is shown."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "An app comes up from the place of its icon in 0.25 seconds, and going home sends it back there. With less movement asked for, it is there at once."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "The bar at the bottom takes the place of the dock. It is 48px high, and has three buttons in words and icons: **Home**, **Open**, with the number of windows that are open, and the state of saving, which leads where it always does. It gives way while the phone's keyboard is up."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "**Open** shows all the open windows as cards, the one used last first and in sight, wherever the row was left before, each with its title and a picture or, if there is none, its icon. Pressing one goes to it. Its cross closes it, and so does pushing the card up. After the last one the home screen is there. It takes the place of Show all."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "**Back.** The browser's own way back, which on many phones is a push from the edge of the screen, goes one step back here and never leaves the page by mistake: from a menu to what it stood over, from Open or an app to the home screen. On the home screen with nothing open over it, it does what it does on every site. Every step forward is one entry in the browser's history, and no page in a window sees any of it."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "Pushing sideways and up on an app belongs to the app and to the phone. We take none of it."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "On a tablet that is at least 900px wide, two apps can share the screen."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "The three dots of a window have **Put another beside it**. That leads to the home screen, and the next app that is pressed takes the right half. If one is there already, it is exchanged."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "Between them is a line that a finger can drag, to a third, a half or two thirds."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "What was used last has the keyboard, and **Home** sends both away together. Going back to either brings both."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "Closing one gives the other the whole room."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "When the tablet is turned so that there is no room for two, the one used last fills it, and the other is in Open. Turned back, both are there again."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "Notices, crashes and questions behave as [Telling you things](telling.md) says, and stand above the bar. A question about a program that isn't in front names it, and leads there."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "The notice that a script is using the desktop stands in the bar, before the saved state, so that it never covers anything. On a phone it only names who it is, and the saved state is only its dot meanwhile, which a screen reader still hears in words. Pressing the notice says it in full, with **Disconnect** where there is something to disconnect. While the keyboard is up there is no bar, and the teal outline tells it."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "The keys under the terminal, and how a phone's keyboard behaves, are as [Terminal](terminal.md) says."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "To an AI and to scripts, everything is the same as on the desktop, except what can't be done here, such as moving a window. `status` says which view it is."
+    },
+    {
+      "page": "harbour-os/desktop/around.md",
+      "line": "Somebody with six windows on a surface without edges loses sight of them. One press shows them all, and another puts them in order. This is about the view called Desktop. What phones and tablets have instead is in [the views](views.md)."
+    },
+    {
+      "page": "harbour-os/desktop/around.md",
+      "line": "At the right end of the dock, beside the state of saving, are five small buttons: **−**, the zoom as a figure, **+**, **Show all**, an icon of four corners, and **Tidy up**, an icon of four windows. Each says its name when somebody points at it."
+    },
+    {
+      "page": "harbour-os/desktop/around.md",
+      "line": "**Halves.** Dragging a window by its title bar until the pointer is at the left or right edge of the tab makes it fill that half of the space above the dock, and at the top edge it maximises it. A pale outline shows where it will go before it is let go. The first time that somebody moves a window, a notice says once that it can be dragged to an edge. Dragging it away again gives it its old size back."
+    },
+    {
+      "page": "harbour-os/desktop/around.md",
+      "line": "A right click on the empty background, or holding a finger on it, gives a small menu: Show all, Tidy up, Terminal, Store and Settings."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "The title bar is 32px high (44px on a phone or a tablet, where [the views](views.md) say what is in it). The title is on the left. On the right, as thin line icons, are: load the page again, show the terminal, minimise, maximise, close. The first two are there only when the window has a page."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "**On a phone and a tablet** there is one in front at a time, or two on a wide tablet, and [the views](views.md) say how they are laid out. None can be moved, sized or made smaller there, so a title bar has no button for that. For all of them:"
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "What is in a window can be made larger or smaller, apart from the zoom of the whole desktop."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "**Smaller**, the size as a figure, and **Larger** stand behind the three dots of the title bar on a phone and a tablet. In the view called Desktop they are in the menu that a press with the right button on the title bar opens. In every view they are in the [command list](dock.md#the-command-list), for the window in front. Pressing the figure goes back to where it started."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "For a page the steps are 50, 67, 80, 90, 100, 110, 125, 150 and 200%. The page is laid out again in the room that it then has, as when one zooms in a browser, and isn't just a stretched picture. For a terminal it's the size of the text."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "**As on a computer**, in the same place, is for pages on a phone or a tablet. The page is laid out as if its window were 1280 wide, and shown small enough to fit. Two fingers bring a part of it closer, and one finger then moves it. Pressing it again goes back."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "All of this is remembered for each app and for this device, also after a reload, and each window of the app opens that way. The browser's own zoom isn't touched."
+    },
+    {
+      "page": "harbour-os/desktop/dock.md",
+      "line": "A bar along the bottom that shows what is open, with a button for opening something else. Phones and tablets have [a home screen and a bar of their own](views.md) in its place."
+    },
+    {
+      "page": "harbour-os/desktop/dock.md",
+      "line": "It is 56px high with 40px tiles in the middle."
+    },
+    {
+      "page": "harbour-os/desktop/terminal.md",
+      "line": "Ctrl+wheel or a pinch over a terminal changes that terminal's text size, from 8 to 24px. It starts at 14, on a tablet at 12, and on a phone at 10, which gives about 60 columns on one held upright. So do **Smaller** and **Larger**, as for [any window](windows.md#larger-and-smaller)."
+    },
+    {
+      "page": "harbour-os/desktop/telling.md",
+      "line": "**Activity** is a screen that lists what happened, newest first. It is kept with the workspace, the newest 500 lines, and can be filtered: programs that started and ended, errors inside pages, installs, questions and answers, requests that a site refused, and actions by an AI. An error that comes again and again is one line with a number. A program that was started with `run` is called by its line, `node server.js`, and not \"Terminal\"."
+    },
+    {
+      "page": "harbour-os/desktop/telling.md",
+      "line": "**A request that didn't get through** is a line that names the program, the site and what happened, in words that somebody understands who has never heard of it: \"Kimi Code couldn't reach `api.example.com`. That site refuses web pages.\" If the site isn't there at all, it says that instead. If there is something one can do, it stands in the same line as a button: **Allow it through our server**, or **Look at the sites**, which leads to [Settings](../settings.md#sites). What the site itself answered, such as a wrong password, isn't one of these. Nothing of what was sent is shown, and of the address only the name of the site."
+    }
+  ],
+  "made_from": {
+    "harbour-os/desktop.md": "2d99c55b401e34b5d346b4762470422fb7442d30df4f3cfe59cb7211323cb92f",
+    "harbour-os/desktop/views.md": "c5c9a7cea0247af999436f99a98e2d0dda4b383950271fc2604eb01bf905fcb4",
+    "harbour-os/desktop/around.md": "6201e4daf096b6bf762fb2043d7053354bfa60f8a5e13073a2a60755c29ef280",
+    "harbour-os/desktop/look.md": "728e03d779aad3b92c298bb503ad85d0ba47943bca69cbc6d406b2112a89594c",
+    "harbour-os/desktop/windows.md": "8b3b46d188df1ec5b28a2b1a3b1e95f17b2d5f866d07bcc1eb85f0d3bc58c0ab",
+    "harbour-os/desktop/dock.md": "38c42e59d9b5948e11daf17e66ba0d0116eecb0c06d2669162c6862f1b2ae7c7",
+    "harbour-os/desktop/terminal.md": "b50568232dd675fc688502554912a369786678f1ebefc0c1d79ffe621fcf8727",
+    "harbour-os/desktop/touch.md": "3525689c181af40f557a85896ca9d973d223c274ab0e87aeeac62fb490914f13",
+    "harbour-os/desktop/telling.md": "60dae0c65b616da825c6d0bf53d7185cd4fb531b623508a105f1bd1347c7fa67",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "d7d5aa7e6fd4bf4c98436cba6e7b5d3834e2d350e66e708fea4f602d2c9b8d7d",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/controls": "11248300c78311868a028eaaf43fdc878ea4483fdfe5d6d1b6665f825a58710c",
+    "parts/settings": "d28c3981cae2817dc5e99ad1aacd845abad95c211deda0214cf3980dcdd4dabd",
+    "parts/apps": "bc58d9fa20844b8123d45f46f186865dcadc6b13db36ae7b77fbd6a7b3a0b76a",
+    "parts/programs": "d847a230ccdf516dd999d83d29ae09e9ec830e6ffd9cfbcf1075be5c2485c1e0",
+    "parts/assistant": "e89a9effe723325d02860d3d96cefde6495687538e240ff4b0b48cb8e1d10ae9",
+    "parts/records": "f8dae327668c8faaa672a99191f7552c12a8ab38cbd3c2cd864be3abcb5927bd"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "hashes": {
+    "made": [
+      "b38e429ee87231982887a9c97de67b1b1450ad28b9f0f3e874fa5352ef59a34f",
+      "8c64e7af0546040c2fbc34d241b7849e7ccdf13dd5f9784741282c8619d8f77d"
+    ],
+    "from": [
+      "0dfcca962ec090d15cb1525b98d01a4ad96031aeabebfcc6d9764917a5bea197",
+      "9d44f42069d326120aaa803c774264fe04096dcd1121e71d911b0a5c2057f8ac"
+    ]
+  },
+  "was_in_use": "2026-12-27T22:58:34.702Z"
+}

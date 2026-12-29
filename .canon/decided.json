@@ -1,0 +1,611 @@
+{
+  "programs": [
+    {
+      "page": "harbour-os/programs/signing-in.md",
+      "line": "Without a relay everything goes straight there, as far as the service answers web pages. The strip says beforehand if this service doesn't. When [the sites](../settings/sites.md) are set to **None**, nothing goes there, and the strip says that this is why, and leads to the setting.",
+      "asked": "Does the strip promise the relay when the sites are All except these and the service's host is one of those left out?",
+      "decided": "No. As with None, lastStep.relay is false, because nothing goes through our server to that host."
+    }
+  ],
+  "commands": [
+    {
+      "page": "harbour-os/commands.md",
+      "line": "In a pipe, standard output carries only the result. When the reader goes away, end quietly. One command without an end mustn't take the whole tab down with it.",
+      "asked": "How much may one command hold before it stops?",
+      "decided": "256 MB of input or of one line; `sort`, `shuf` and `mapfile` also count 100 bytes a line, against 512 MB. Then `too much to hold in memory`."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "**Never give a wrong answer quietly.** An option that would change the result and isn't supported gives an error on standard error and a failing exit code. An option that only changes the looks may be ignored with a note there.",
+      "asked": "What does `pgrep` call our own commands, and what is a `sleep` in the background?",
+      "decided": "They go by their own names, not `node`. In a job `cat`, `sleep`, `tail` and `yes` run as programs of their own."
+    },
+    {
+      "page": "harbour-os/commands/curl.md",
+      "line": "`-L`, `--max-redirs`, `-f`, `--fail-with-body`, `-m`, `--connect-timeout`, `--retry`, `--retry-delay`, `--compressed`, `-q` and `-V` do what they do in the original, and short options may stand together, as in `-fsSL`.",
+      "asked": "What do `--connect-timeout` (and `wget -T`) mean in a tab, where the connecting can't be seen?",
+      "decided": "For a site that isn't this computer the time counts until the answer begins."
+    },
+    {
+      "page": "harbour-os/commands/git.md",
+      "line": "Anything else ends with 1 and says that Harbour's git can't do it.",
+      "asked": "What does git say for what it can't do, unknown options too?",
+      "decided": "`error: Harbour's git can't do ...`, and 1."
+    },
+    {
+      "page": "harbour-os/commands/git.md",
+      "line": "Anything else ends with 1 and says that Harbour's git can't do it.",
+      "asked": "npm asks for `ls-remote`, `clone --mirror` and more, which the page doesn't name. Add them?",
+      "decided": "Added, with `config --show-scope` and `rev-parse --revs-only`. `clone --recurse-submodules` works only for a project without submodules and says so otherwise."
+    },
+    {
+      "page": "harbour-os/commands/tmux.md",
+      "line": "Its errors are the original's, word for word and with 1: `no server running on PATH` when that server has no session, `can't find session: NAME` and `duplicate session: NAME`.",
+      "asked": "Which of tmux's messages lose `tmux: `?",
+      "decided": "All errors, ours about what it can't do too. Notes on ignored options keep it."
+    },
+    {
+      "number": 646,
+      "page": "harbour-os/commands.md",
+      "line": "What a command prints appears as it comes, also inside `bash` and in a pipe, and stopping `bash` stops everything it started.",
+      "asked": "Ctrl+C on a script that waits in `sleep` while a job of it runs behind: does the job go on, as with the original?",
+      "decided": "No. The script dies of the signal and its job is stopped with it, as stopping bash does.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 190
+    }
+  ],
+  "starting": [
+    {
+      "page": "harbour-os/starting/hosting.md",
+      "line": "Everything of ours that is kept in the browser has a name that starts with `harbour-os-3`. The runtime and the small AI's library keep things of their own.",
+      "asked": "parts.md, \"The server\", calls the channel and the place in sessionStorage `harbour-os-github`, which doesn't start with `harbour-os-3`. Which holds?",
+      "decided": "`harbour-os-3-github`, as hosting.md and the owner say. Permissions has to change at the same time, or signing in with GitHub never arrives."
+    },
+    {
+      "page": "harbour-os/starting.md",
+      "line": "If closing or reloading the tab would lose something, the browser asks first.",
+      "asked": "Nothing can tell whether what was typed into a program's page is saved. When should the browser ask?",
+      "decided": "For 2 seconds after somebody types in any program's page, also where the program has saved it already."
+    },
+    {
+      "page": "harbour-os/starting.md",
+      "line": "When starting fails, a card says what happened and what to try, with one button, which reloads the page. Known cases:",
+      "asked": "What does the card show when an error's text is what a program printed, or a mistake in the code?",
+      "decided": "Not that text, but Harbour OS's own words and what to try. The text is in the browser's console."
+    },
+    {
+      "number": 635,
+      "page": "harbour-os/starting.md",
+      "line": "The browser has [no room left](files/room.md#when-there-is-no-room-to-start).",
+      "asked": "What the card says when the browser is full, and whether it has Take a copy, which no other part offers yet without starting.",
+      "decided": "It says that there is no room, that none of your own files were removed, to make room and reload, and not to clear the site's data. It has only the button that reloads, until Files can hand out the last save.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 184
+    }
+  ],
+  "permissions": [
+    {
+      "page": "harbour-os/permissions.md",
+      "line": "An account is connected on the other site's own page, as [GitHub](settings/github.md) says. Only the person can press that, and we never see their password.",
+      "asked": "A token is still being tried when something newer is pressed. What does the older press do?",
+      "decided": "It fails with `ended` and a sentence that something newer was done, also if the newer press then fails. A token from GitHub’s page is dropped without a word."
+    },
+    {
+      "page": "harbour-os/permissions.md",
+      "line": "An account is connected on the other site's own page, as [GitHub](settings/github.md) says. Only the person can press that, and we never see their password.",
+      "asked": "Connect GitHub is waiting and a token is tried that doesn’t work. Does GitHub’s window still count?",
+      "decided": "No. Only the newest press counts, so what that window brings is dropped, and Connect GitHub has to be pressed again."
+    },
+    {
+      "page": "harbour-os/permissions.md",
+      "line": "An account is connected on the other site's own page, as [GitHub](settings/github.md) says. Only the person can press that, and we never see their password.",
+      "asked": "Do presses in another tab, and erasing everything, count as newer?",
+      "decided": "Yes, both."
+    },
+    {
+      "page": "harbour-os/permissions.md",
+      "line": "Somebody not answering is not a no. The program waits, and everything that shows it says \"waiting for you\". See [Telling you things](desktop/telling.md).",
+      "asked": "A site’s question was asked for no program, and then a program wants the same site.",
+      "decided": "The question is taken down and asked again for that program, so that it stands in its window, names its app and marks it as waiting. Activity gets a second “Asked” line."
+    }
+  ],
+  "desktop": [
+    {
+      "page": "harbour-os/desktop.md",
+      "line": "Hold Ctrl and turn the wheel, or pinch, to zoom between 25% and 300%. Everything zooms around the pointer. The figure in the [dock](desktop/around.md) shows the zoom, and pressing it goes back to 100%.",
+      "asked": "What does a second finger on a title bar or edge do while the window is being moved?",
+      "decided": "It gives the move up: the window goes back to where it stood, and nothing zooms."
+    },
+    {
+      "page": "harbour-os/desktop/around.md",
+      "line": "**Show all** is for looking. It moves and zooms the desktop until every window that isn't minimised is in view, with 40px to spare, and never larger than 100%. If any of them covers another, they move apart for as long as this lasts, so that each can be seen whole.",
+      "asked": "What if not every window fits into view at 25%, even side by side?",
+      "decided": "Show all stays at 25%, and the rest is reached by moving the desktop."
+    },
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "Pressing a card goes to it. Its cross closes it, and so does pushing the card up. After the last one the home screen is there.",
+      "asked": "How long is what has just moved under the finger not pressable, and where?",
+      "decided": "For 500 ms, within 44px of the last press, if what was pressed there has made way. It applies to every button, also to a mouse."
+    },
+    {
+      "page": "harbour-os/desktop/telling.md",
+      "line": "**A crash** shows in the window's title bar, in the line under its terminal, in the dock, and in a notice with the last five lines the program printed and a **Start again** button. When several crash at nearly the same time, one notice names them all and leads to [Activity](activity.md), where each has its lines and its button. All four agree, because all four read the program's record.",
+      "asked": "How does Activity show each crashed program's lines and button, and what counts as nearly the same time?",
+      "decided": "A list headed Crashed, under what is running, for each crashed program whose window is there. The notice has See Activity. A crash within 2 seconds of the one before belongs to the same notice."
+    },
+    {
+      "page": "harbour-os/desktop/terminal.md",
+      "line": "The keyboard keeps its suggestions and corrections, because sentences are written to an AI in there.",
+      "asked": "Is the keyboard also to capitalise the first letter?",
+      "decided": "No. It corrects and suggests, but a command isn't begun with a capital."
+    },
+    {
+      "page": "harbour-os/desktop/touch.md",
+      "line": "Anything meant for a finger answers to a touch anywhere in a 44px square, even if it is drawn smaller. Window edges are the exception.",
+      "asked": "Do the 44px also count on a computer with a mouse and a touch screen?",
+      "decided": "Yes. Its buttons get the same sizes as under a finger."
+    },
+    {
+      "page": "harbour-os/desktop/dock.md",
+      "line": "It finds open windows, pages being served, and files, by their names.",
+      "asked": "Which names with a dot, and which packages, are found?",
+      "decided": "All but Harbour's own .harbour-os. Files in node_modules, .git and .npm are listed after the others."
+    },
+    {
+      "page": "harbour-os/desktop/terminal.md",
+      "line": "Ctrl+wheel or a pinch over a terminal changes the text size of all terminals, from 8 to 24px, and it is kept. It starts at 14, on a tablet at 12, and on a phone at 10, which gives about 60 columns on one held upright. So do **Smaller** and **Larger**, as for [any window](windows.md#larger-and-smaller).",
+      "asked": "Windows says sizes are remembered for each app, Terminal says one for all terminals. Which holds, and what of sizes kept before?",
+      "decided": "One for all terminals; pages stay per app. Text sizes kept per app before are dropped."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "A page swallows every movement of the pointer. While something is being dragged, all pages ignore the pointer.",
+      "asked": "Do pages also ignore text that is dragged by the browser?",
+      "decided": "Yes, so selected text can't be dropped into an app's page."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "If a new window of any kind would cover 60% or more of another one, that one slides 30px away, upward and to a side that isn't always the same, or another way if there's no room. So an edge stays visible, like papers on a table, as long as there is room for that.",
+      "asked": "May an older window move further than 30px so that an edge stays in sight?",
+      "decided": "Yes, to wherever there is room for an edge."
+    },
+    {
+      "number": 640,
+      "page": "harbour-os/desktop/views.md",
+      "line": "When Automatic changes the view by itself, a notice says so once, and where everything is now: \"This is the phone view now. Home has all your apps and the Store.\" It has a button that goes back and stays with that view.",
+      "asked": "Once per what?",
+      "decided": "Once for each view on each device: the first time Automatic changes to phone, to tablet and to desktop.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 187
+    },
+    {
+      "number": 641,
+      "page": "harbour-os/desktop/views.md",
+      "line": null,
+      "asked": "What do the notice and its button say for the other views?",
+      "decided": "\"This is the tablet view now. Home has all your apps and the Store.\" and \"This is the desktop view now. The + in the dock has all your apps and the Store.\" The button is \"Back to desktop view\", with the view that was there before.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 187
+    },
+    {
+      "number": 642,
+      "page": "harbour-os/desktop/views.md",
+      "line": null,
+      "asked": "How long does the notice stay?",
+      "decided": "Until it is pressed or dismissed, the view changes again, or somebody chooses a view. One that went because the view changed again isn't shown a second time.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 187
+    },
+    {
+      "number": 647,
+      "page": "harbour-os/desktop/views.md",
+      "line": "On the home screen a notice never lies over the apps or the field that finds them. They move down for as long as it is there.",
+      "asked": "Where notices stand on the home screen, so that the apps can move down.",
+      "decided": "At the top of the home screen, and above the bar everywhere else. Many of them take at most 45% of the height and scroll. A question stays above the bar.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 191
+    },
+    {
+      "number": 648,
+      "page": "harbour-os/desktop/views.md",
+      "line": "When Automatic changes the view by itself, a notice says so once, and where everything is now: \"This is the phone view now. Home has all your apps and the Store.\" It has a button that goes back and stays with that view. It goes away by itself after 8 seconds, although it has a button, and at once when something is opened.",
+      "asked": "What counts as something being opened.",
+      "decided": "An app, a screen or a window, also one that a program brings up by itself, Open, and any menu or panel. A pointer resting on the notice starts the 8 seconds again.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 191
+    },
+    {
+      "number": 649,
+      "page": "harbour-os/desktop/windows.md",
+      "line": "The address that a page was opened with is kept whole, with its path and what stands behind the `#`, for as long as its program runs. When the page has to be made again, because its port closed and opened or was announced twice, it gets that same address. So a program that hands its page a secret word in the address isn't asked for it a second time.",
+      "asked": "Which address is kept when a program gives several for one port.",
+      "decided": "The latest one with a path, a ? or a #. A bare address doesn't replace it, so a bare link to a page that has to be made again gets the kept one.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 191
+    },
+    {
+      "number": 650,
+      "page": "harbour-os/desktop/windows.md",
+      "line": "**A page that is on its way goes first.** When a program opens another port soon after somebody pressed something in its page, that page often goes there by itself, with a secret word in the address that nobody else knows. So the desktop waits up to 2 seconds for it. If the page goes, its window counts as showing the new port, and the desktop loads nothing. Only if it stays where it was does the desktop open the new port in that window.",
+      "asked": "What if the old port closes while the page is waited for?",
+      "decided": "The page stays in its window for the rest of the 2 seconds, and then goes to the new port or has the new port opened in its place. The terminal doesn't come back in between.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 192
+    },
+    {
+      "number": 651,
+      "page": "harbour-os/desktop/windows.md",
+      "line": null,
+      "asked": "How long may soon after a press be?",
+      "decided": "10 seconds, as it was before.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 192
+    }
+  ],
+  "records": [
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`asked`: Whether somebody asked for it to end",
+      "asked": "A program was alive when Harbour OS was closed or reloaded. Did somebody ask for it to end?",
+      "decided": "Yes. It comes back as stopped and asked, so a window that isn't started again says Stopped and not Finished."
+    },
+    {
+      "page": "harbour-os/things/records.md",
+      "line": "`since`: When it entered that state",
+      "asked": "When did such a program stop, as nothing is written while the tab closes?",
+      "decided": "At the time the workspace is loaded again."
+    }
+  ],
+  "runtime": [],
+  "settings": [
+    {
+      "page": "harbour-os/settings/ais.md",
+      "line": "**Try it** asks one that is ready, the Assistant and the small one too, to say one word, says beforehand that this costs a little, and shows what came of it, with the time.",
+      "asked": "What if the Assistant has no ask(which)?",
+      "decided": "No Try it is shown for the Assistant and the small one; the programs of our list keep theirs."
+    },
+    {
+      "page": "harbour-os/settings/ais.md",
+      "line": "**Try it** asks one that is ready, the Assistant and the small one too, to say one word, says beforehand that this costs a little, and shows what came of it, with the time.",
+      "asked": "What does the screen say of the answer from ask(which)?",
+      "decided": "The time, then “It answered: …” with its text, or “It didn’t work: …” with its why."
+    },
+    {
+      "page": "harbour-os/settings/workspaces.md",
+      "line": "The list shows each one's name, how much room it takes, when it was last open and when it was last saved, whether everything in it is saved, what was running then, and whether it is open here, in another tab, or nowhere. The one that is open is marked.",
+      "asked": "What is said of a workspace that was never open (Files gives 0)?",
+      "decided": "Nothing about when it was last open."
+    }
+  ],
+  "apps": [
+    {
+      "page": "harbour-os/apps/store.md",
+      "line": "how much there is to download and how much room it takes, as far as npm or our list knows",
+      "asked": "What counts as the download, when our list doesn’t say?",
+      "decided": "The size of the package’s own file, as the registry gives it for that file. Where the package needs others, the line says that they are not in the figures. Our list’s own words go first."
+    },
+    {
+      "page": "harbour-os/apps/store.md",
+      "line": "When npm finds nothing or can't be reached, say which of the two it is.",
+      "asked": "What is said when npm answers, but with a refusal or an error?",
+      "decided": "A search it won’t take (400, 413, 414, 422) is “npm finds nothing, because it can’t search for that”. Another error says that npm was reached and answered with it."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "AI that codes: Claude Code, Pi, Kimi Code",
+      "asked": "Where does the Store lead to Which AI?",
+      "decided": "A link under the heading “AI that codes”, one at each of the three in the groups and among what a search finds on our list, and one on each one’s page. Not in the lines under Installed."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "A project that was fetched with `git clone` opens as a folder, a private one too. By its address on GitHub none opens in here yet, and the app says so.",
+      "asked": "Where is it said, when Canon’s own message blames something else?",
+      "decided": "On Canon’s page in the Store, with Your projects and `git clone` as the ways to fetch it first."
+    }
+  ],
+  "doom": [
+    {
+      "page": "harbour-os/apps/doom.md",
+      "line": "The same controls get through the game's menus: the stick chooses, **Fire** takes it, and the menu button goes back.",
+      "asked": "At the game's own yes-or-no questions (End Game, Nightmare), what do thumbs answer with, when the game asks for Y or N?",
+      "decided": "Fire says yes, as before. The menu button, which goes back, now says no; the question and the menu close, as the game does on a no."
+    }
+  ],
+  "files": [
+    {
+      "page": "harbour-os/files.md",
+      "line": "If it gives no answer within 5 seconds, the second offers **Take over anyway**. From then on nothing the first one does can be saved, even if it wakes up. Then it says so, and which changes are lost, and not that it saved them.",
+      "asked": "What a tab that was taken over shows, now that its changes can be downloaded.",
+      "decided": "The card names the changes and has 'Download what isn't saved' beside 'Open it here again'. Reloading asks first while there are such changes. What is typed there afterwards isn't stored."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "The screen then says what isn't saved, by name if it is up to five files and otherwise by folder and number.",
+      "asked": "Which files to name when it can't be found out which are new, because the program that looks fails or gives no answer within 10 seconds.",
+      "decided": "Every file of one's own, without packages: too many rather than none."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "It has two buttons. **Try again** saves at once. **Download what isn't saved** gives a `.zip` with only the files that are new or different since the last good save.",
+      "asked": "What the download holds then, and what is said.",
+      "decided": "All of one's own files, with a notice that it couldn't be found out which are new. A press is answered at once with 'Looking for what isn't saved', and a failure with its reason."
+    },
+    {
+      "number": 630,
+      "page": "harbour-os/files.md",
+      "line": null,
+      "asked": "What is put back if the tab closes after one's own work is saved and before the new packages are?",
+      "decided": "The packages saved before, if package-lock.json is as it was then. Otherwise they are fetched again.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 183
+    },
+    {
+      "number": 631,
+      "page": "harbour-os/files.md",
+      "line": null,
+      "asked": "What are the MB of?",
+      "decided": "What this save has to read or write, not the size of the workspace.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 183
+    },
+    {
+      "number": 632,
+      "page": "harbour-os/files.md",
+      "line": null,
+      "asked": "Is a workspace with typed, unsaved text 'everything saved' in the list?",
+      "decided": "No, also in the lists of other tabs and after its tab is closed.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 183
+    },
+    {
+      "number": 633,
+      "page": "harbour-os/files/room.md",
+      "line": null,
+      "asked": "Does it go on trying to save?",
+      "decided": "Yes, as after any failed save, so it saves by itself once there is room.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 183
+    },
+    {
+      "number": 634,
+      "page": "harbour-os/files/room.md",
+      "line": "Closing or reloading the tab while something isn't saved makes the browser ask first.",
+      "asked": "Does typed text that the browser wouldn't keep count?",
+      "decided": "Yes, it asks.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 183
+    }
+  ],
+  "sheep": [
+    {
+      "page": "harbour-os/apps/sheep.md",
+      "line": "The five fastest times on each field, and for each number of sheep on the open one. Each has three letters that you choose, and the dog.",
+      "asked": "Which dog is kept with a best day, if another is chosen after the last sheep is in and before the day is written down?",
+      "decided": "The dog that was there when the last sheep went in."
+    }
+  ],
+  "controls": [
+    {
+      "page": "harbour-os/controls.md",
+      "line": "It tells the desktop what would otherwise never leave the page: that it has loaded and what its title is, that it was clicked, so that the window comes to the front, that somebody is using it, at most once a second, that Ctrl+K or Ctrl+wheel was used, that it wants to go to a port on `localhost`, and that somebody [downloads a file](apps/handing-out.md).",
+      "asked": "How a title that changes later reaches the desktop, when `onPage` has no kind for it",
+      "decided": "As `loaded` once more, with `retitled: true`, within half a second of the change. A program's main window that has errors isn't told, because it is called after its app anyway."
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "No action reads or sets a secret. In whatever an answer holds, a secret is covered up, also where a narrow terminal cuts it in two, except in a file that the person reads. `wait` for a text that is a secret, or a piece of one, says no, whether it was printed or not. A program that has a secret and prints it changed or in pieces can't be kept from that.",
+      "asked": "What `wait` says for a short text that happens to be part of a secret, and for a text that takes part of one along, such as `KEY=sk`",
+      "decided": "No to both, after the usual time. Any part counts, one letter too, so a wait for a short word can say no although it was printed. Secrets of fewer than 4 letters are refused as a text but not blanked out of what was printed."
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": null,
+      "asked": "The code when a page or a screen won't let a thing be pressed or filled in",
+      "decided": "`not_allowed` for what a browser allows only the person (a new tab, choosing files), `bad_input` for a text that the thing can't take, `failed` for what is switched off or can't be changed now."
+    },
+    {
+      "number": 636,
+      "page": "harbour-os/controls/actions.md",
+      "line": "`answer`: `question`, `allow`, and `ticked`, true if the box beside the question is to be ticked: `{}`. Only for an AI that the person has said may answer for them. Everybody else, a script in the page included, gets `not_allowed`",
+      "asked": "What do `use` and `press` answer when the button they pressed asked for something that was refused or didn't work?",
+      "decided": "They answer with that code and message, for every button, not only Allow. An action that takes more than about 2 seconds to fail isn't waited for.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 185
+    },
+    {
+      "number": 637,
+      "page": "harbour-os/controls/actions.md",
+      "line": "No action reads or sets a secret. In whatever an answer holds, a secret is covered up, also where a narrow terminal cuts it in two, except in a file that the person reads. `wait` for a text that is a secret, or a piece of one, says no, whether it was printed or not. A program that has a secret and prints it changed or in pieces can't be kept from that.",
+      "asked": "How is a long line of Activity shortened, so that no half of a key is left in it?",
+      "decided": "Between two words, never inside one, so a long word without spaces, such as an address, is left out whole and the line ends with “…”. The same for the names of things in Activity and for window titles.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 185
+    },
+    {
+      "number": 638,
+      "page": "harbour-os/controls/arriving.md",
+      "line": "A tool does what `harbour.do` does for a script, with the same rules: what is for the person stays with the person, questions are asked as always, the label names it, and **Stop it** ends it.",
+      "asked": "Who is a tool of WebMCP, on the label and in Activity?",
+      "decided": "A script, like harbour.do. Stop it for it also stops harbour.do until the page is loaded again.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 185
+    },
+    {
+      "number": 639,
+      "page": "harbour-os/controls/arriving.md",
+      "line": "[The label](../desktop/telling.md) that says who is using the desktop has **Stop it**, for every AI and script. An AI from outside is disconnected by it, and has to ask again. The Assistant ends its answer, as with its own **Stop**, and does nothing more until the person writes to it. The actions of a script answer `not_allowed` until the page is loaded again.",
+      "asked": "Do programs that a script started end with Stop it?",
+      "decided": "No. Its actions and waits end; programs go on, as with the Assistant's Stop.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 185
+    }
+  ],
+  "assistant": [
+    {
+      "page": "harbour-os/controls/assistant/talk.md",
+      "line": "`models(service)` gives a promise of `{ ok, models: [{ id, name }], suggested, why }`. `check(service)` gives `{ ok, why }` and costs nothing: it says whether the address answers and the key works, as far as that can be found out.",
+      "asked": "How can `check` find out whether a key works where the list of models may be open to anybody?",
+      "decided": "Everywhere but api.anthropic.com and OpenRouter an empty request also goes to where the talk would go. 401, 402, 403, a refusal that names the key, a web page, no AI there, and 502/503/504 stop the Start button. 429 and 500 do not, and neither does a 404 that names the model: the key wasn’t refused."
+    },
+    {
+      "page": "harbour-os/controls/assistant/talk.md",
+      "line": "An action the AI made up, or an input that isn't JSON or doesn't fit, isn't done. The AI gets `{ ok: false, code: \"bad_input\", message }` and can try again.",
+      "asked": "Which words of JSON Schema make an input not fit?",
+      "decided": "All that say what has to be so, `$ref` only inside the schema. `format` is not checked."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "`createSmall({ engine, act, apps, steps, saved })` gives what `createTalk` gives: `send`, `stop`, `on`, `lines` and `save`, with the same events, the same endings and the same meaning. `steps` is 8 if not given. There is no `waiting` event, it never ends as `declined`, and the cost is 0. What `save()` gives is its own record, and a talk can't go on with it.",
+      "asked": "A message is typed during the 8th action: what does it get?",
+      "decided": "It is answered, with actions of its own, as the talk does. After a new message the same action may also be tried again."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "**The person can always see what really happened.** When the last action of a request failed, a line with the `message` of its answer is added at the end, whatever the AI says about it.",
+      "asked": "Stop is pressed while an action runs, after an earlier one failed: is the earlier failure added?",
+      "decided": "No. The last action is the one that was stopped, and nobody knows how it went."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "**The person can always see what really happened.** When the last action of a request failed, a line with the `message` of its answer is added at the end, whatever the AI says about it.",
+      "asked": "A reload ends a request whose last action had failed: is the person told?",
+      "decided": "Yes: the line with the failure is added when the chat is taken up again."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "What the person sees being written is the text of `say` and never JSON. A `text` event comes as soon as there is something of it to show.",
+      "asked": "What does the person see when the AI answers `{}` or a list?",
+      "decided": "Nothing of it. The AI is told once to answer properly; a second time the chat says \"The small AI had nothing to say. Try other words.\" It counts as no action, so no line about it is added. Words that are only in quotes are shown without them, and `{}` inside a sentence stays."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "What the person sees being written is the text of `say` and never JSON. A `text` event comes as soon as there is something of it to show.",
+      "asked": "The message about an answer that can’t be read, and the one about `close`, can reach the person and had JSON in them.",
+      "decided": "Both are now said in words."
+    }
+  ],
+  "notes": [
+    {
+      "page": "harbour-os/apps/notes.md",
+      "line": "**Take away the ticked ones** appears as soon as there is one, and for twenty seconds a line offers to put them back.",
+      "asked": "When several offers to put lines back stand at once, what does the line show?",
+      "decided": "One row for each, each with its own button and its own time, as for deleted notes. A message without a button never takes one away."
+    },
+    {
+      "page": "harbour-os/apps/notes.md",
+      "line": "**Take away the ticked ones** appears as soon as there is one, and for twenty seconds a line offers to put them back.",
+      "asked": "Another note is open when Put it back is pressed for taken lines. Where do they go?",
+      "decided": "Into the note they came from, which is opened for it. If that note is gone by then, it comes back as it was."
+    },
+    {
+      "page": "harbour-os/apps/notes.md",
+      "line": "Any `.md` or `.txt` file that is put into the folder is a note.",
+      "asked": "Which files can't be opened?",
+      "decided": "One larger than 4 MB, one that isn't text in UTF-8, and one that may not be read. It is in the list, choosing it says why, and the note that was open stays. Notes also refuses to save a note larger than 4 MB."
+    },
+    {
+      "page": "harbour-os/apps/notes.md",
+      "line": "After I tick a box, Undo puts the note exactly as it was, including the count.",
+      "asked": "What becomes of Undo and Redo when something else has written into the open note?",
+      "decided": "Their change is carried into every step, and theirs wins where both changed the same part of a line. A step that can't take it in is dropped with those beyond it."
+    },
+    {
+      "page": "harbour-os/apps/notes.md",
+      "line": "What you write saves itself, and a small word says so. The first letter after a pause is saved at once, and what follows at the latest a second after the last letter. The word says \"Saving\" from the first letter on, so nobody is told that something is safe when it isn't yet. If it can't be saved, the word says \"Not saved\" and why, and it is tried again every second. There is no button for it. Going away, closing the window or reloading never loses a letter that was there a second before, as long as it could be saved.",
+      "asked": "What counts as a pause, after which the first letter is saved at once?",
+      "decided": "A second without a letter."
+    },
+    {
+      "number": 643,
+      "page": "harbour-os/apps/notes.md",
+      "line": "What you write saves itself, and a small word says so. The first letter after a pause is saved at once, and what follows at the latest a second after the last letter. The word says \"Saving\" from the first letter on, so nobody is told that something is safe when it isn't yet. If it can't be saved, the word says \"Not saved\" and why, and it is tried again every second. There is no button for it. Going away, closing the window or reloading never loses a letter that was there a second before, as long as it could be saved.",
+      "asked": "What happens when a page is closed with more unsaved text than can go with it?",
+      "decided": "The browser asks before leaving. This only happens with a very large paste that isn't confirmed yet.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 188
+    },
+    {
+      "number": 644,
+      "page": "harbour-os/apps/notes.md",
+      "line": "What you write saves itself, and a small word says so. The first letter after a pause is saved at once, and what follows at the latest a second after the last letter. The word says \"Saving\" from the first letter on, so nobody is told that something is safe when it isn't yet. If it can't be saved, the word says \"Not saved\" and why, and it is tried again every second. There is no button for it. Going away, closing the window or reloading never loses a letter that was there a second before, as long as it could be saved.",
+      "asked": "What does a note do that is left while it can't be saved?",
+      "decided": "It is sent every second until saved, a line says so, and opening it again shows what was written.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 188
+    },
+    {
+      "number": 645,
+      "page": "harbour-os/apps/notes.md",
+      "line": "Ctrl or Cmd+Z undoes and Ctrl or Cmd+Shift+Z redoes, wherever the focus is in Notes while the note is shown, except in the field that finds words, which keeps its own.",
+      "asked": "What do the browser menu's Undo and Redo do when there is nothing to take back?",
+      "decided": "They stay offered and do nothing. In the find field they act on the field only.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 188
+    }
+  ],
+  "outside": [
+    {
+      "page": "harbour-os/controls/outside.md",
+      "line": "Only one AI can be connected at a time, and to one tab.",
+      "asked": "Does the first tab also keep it while its connection is broken and being made again?",
+      "decided": "Yes, for the minute. The desktop says which tab it is in the address that it connects to (no new message), and another tab is told that one is connected already. This also holds if the first tab is closed during the break, until the minute is over."
+    },
+    {
+      "page": "harbour-os/controls/outside.md",
+      "line": "Only one AI can be connected at a time, and to one tab.",
+      "asked": "The other tab is told to press Disconnect there, but the first one showed Cancel while its question stood.",
+      "decided": "The first tab's button is Disconnect as soon as it has reached the file. Cancel stays only while it is still looking."
+    },
+    {
+      "page": "parts.md",
+      "line": null,
+      "asked": "What do screen readers hear for the buttons of this part of Settings?",
+      "decided": "\"Connect an AI on this computer\", \"Disconnect NAME\" and \"Cancel connecting an AI\", so that they differ from GitHub's buttons. A press on Copy says \"Copied the command: …\"."
+    }
+  ]
+}

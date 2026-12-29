@@ -1,0 +1,69 @@
+{
+  "number": 48,
+  "kind": "build",
+  "part": "commands",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-26T21:31:23.429Z",
+  "ended": "2026-12-26T21:54:49.473Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.568197,
+  "dollars": 4,
+  "minutes": 30,
+  "from": 47,
+  "changed": [
+    {
+      "page": "harbour-os/commands.md",
+      "line": "**`tmux` asking for a window.** It writes `/tmp/.harbour-tmux/ask/NAME.json` under another name first and then renames it, and waits for `NAME.answer.json` beside it, which comes the same way, within a fifth of a second. `{ do: \"open\", line, folder, title }` is answered with `{ ok: true, program }` once [the window](programs.md#a-program-that-opens-another) is there and the line has been asked to start, `{ do: \"screen\", program }` with `{ ok: true, text }`, what its terminal shows now, `{ do: \"stand\" }` with `{ ok: true, programs }`, which has `{ front, printed }` for each program opened this way whose window is there, by its ID, `printed` being a time in milliseconds, `{ do: \"type\", program, text }` with `{ ok: true }` once its terminal has the text, as if somebody had typed it there, and `{ do: \"close\", program }` with `{ ok: true }` once it has ended and its window is closed. What can't be done is `{ ok: false, why }`, `why` being a sentence. Whoever reads a file there deletes it. The line is one of ours, so the folder, the environment and the command that somebody gave to `tmux` go past the desktop and never into its records."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "`send-keys` types into the terminal through the desktop, so it reaches whatever runs there, as a person's keys do. It knows `Enter`, `Escape`, `Tab`, `BTab`, `Space`, `BSpace`, `Up`, `Down`, `Left`, `Right` and `C-` with a letter. Everything else, and with `-l` everything, is typed as it is."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "Canon reads the history of its pages with `git log --raw -z --no-abbrev`, so `git log` knows those, and `--no-abbrev` writes the names of commits and files in full."
+    }
+  ],
+  "made_from": {
+    "harbour-os/commands.md": "4a81644d863dd129bcb7df72d188a7e2109569c049fcf51b958dc44ea8d233ed",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "928b7091ea85d740947783f5a6881f016e7f89e0fa42b6d6adfba63f875eae33",
+    "packs/shell-commands.md": "ce2bf27909071215e0c291d9fa413a35cceaa53589099ac719837a7ed104f18e",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/programs": "637aba6c02ef64fa4201423f4cba146cacbf14bbe6aa65af42b364df7ce14aa3"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "shell-commands",
+      "chosen": false
+    },
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "hashes": {
+    "made": [
+      "efca9cde0a78927d62ecb552b7e65afd4d5b65c75e5f66720be2d23ffc44999f",
+      "af3ce0902d786acd8635da62c13250b468cfbb0bc1d8feada60c77bd6803f522"
+    ],
+    "from": [
+      "3c0a403c1e4c09ae236ee542b176b5434983fb7c2c5145c698959ce6ad0e017e",
+      "7b73134781eca9bbe3ee07d5a6c430b83ce78b4fb1651a045024e3377b4742ca"
+    ]
+  },
+  "was_in_use": "2026-12-26T22:37:05.249Z"
+}

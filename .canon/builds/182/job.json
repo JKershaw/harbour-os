@@ -1,0 +1,134 @@
+{
+  "number": 182,
+  "kind": "build",
+  "part": "commands",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T07:58:02.777Z",
+  "ended": "2026-12-28T08:38:20.062Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 20,
+  "minutes": 90,
+  "from": 102,
+  "changed": [
+    {
+      "page": "harbour-os/commands.md",
+      "line": "What a command prints appears as it comes, also inside `bash` and in a pipe, and stopping `bash` stops everything it started."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "**Never give a wrong answer quietly.** An option that would change the result and isn't supported gives an error on standard error and a failing exit code. An option that only changes the looks may be ignored with a note there."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "In a pipe, standard output carries only the result. When the reader goes away, end quietly. One command without an end mustn't take the whole tab down with it."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "This is a pack that carries its code. It is tested, and what is there stays as it is, except for what `type` says about [an app's command](apps.md#its-commands-work-in-terminal) and how [`git` asks for a key](commands/git.md). What it can't do is in its `NOTES.md`: there is no way for `lsof` to name the program that holds a port, or for `df` to say how much room there is."
+    },
+    {
+      "page": "harbour-os/commands/git.md",
+      "line": "Anything else ends with 1 and says that Harbour's git can't do it."
+    },
+    {
+      "page": "harbour-os/commands/curl.md",
+      "line": "`-L`, `--max-redirs`, `-f`, `--fail-with-body`, `-m`, `--connect-timeout`, `--retry`, `--retry-delay`, `--compressed`, `-q` and `-V` do what they do in the original, and short options may stand together, as in `-fsSL`."
+    },
+    {
+      "page": "harbour-os/commands/curl.md",
+      "line": "Its exit codes and the words after `curl: (N)` are the original's, among them 3 for an address that makes no sense, 6 for a name that isn't known, 7 for nobody listening, 22 with `-f` for 400 and above, and 28 when the time is up. When the browser doesn't let it reach a site, it ends with 7 and says that this is why."
+    },
+    {
+      "page": "harbour-os/commands/tmux.md",
+      "line": "`capture-pane -p` prints the lines that the terminal shows now, without colours."
+    },
+    {
+      "page": "harbour-os/commands/tmux.md",
+      "line": "`kill-session` ends the program and all it started, with `SIGHUP` first, and is done when it has ended and its window is gone."
+    },
+    {
+      "page": "harbour-os/commands/tmux.md",
+      "line": "Its errors are the original's, word for word and with 1: `no server running on PATH` when that server has no session, `can't find session: NAME` and `duplicate session: NAME`."
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "A program is stopped with the signal itself, as anywhere, also when it prints without a pause. Nothing is written into files for it."
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "`git`'s side is `askForToken(project, send, word, folder)` in `commands/git/src/ask.js`: a promise of the token, or of `null`. What the two write to each other is theirs alone, so a test takes both from here or neither."
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "`{ do: \"show\", path }`: `{ ok: true }` once the Files screen is there, at that file or folder"
+    },
+    {
+      "page": "harbour-os/commands/desktop.md",
+      "line": "What can't be done is `{ ok: false, why }`, `why` being a sentence."
+    }
+  ],
+  "made_from": {
+    "harbour-os/commands.md": "0fe780351ba5dfe6c8d228db1fb04a0d0539fd342bdcdcf073d9fe13c2d8a9ba",
+    "harbour-os/commands/git.md": "3507d7e064c7cc7d09cb1831a5cf009719c316adce9b256d918edc8d82208796",
+    "harbour-os/commands/curl.md": "c9fc0ba6e7b4e78a81cb58ab01d392fb8bbdbd4b28c5ab210ee63fdabbb78bdd",
+    "harbour-os/commands/tmux.md": "0de9b80322a5b6c777a8b90300a6aaae917c9a26c8fe4ff576d5e17bded267c5",
+    "harbour-os/commands/desktop.md": "8d3b9ed22ae9afc6da49ba1f44f85baafdee0e6dfdaeffbd109a1ea19a18e7b1",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "45c02ea858c6ee7132348e776f85188e6347ed2a38a668c8ddbb89de3933a335",
+    "packs/shell-commands.md": "ce2bf27909071215e0c291d9fa413a35cceaa53589099ac719837a7ed104f18e",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/apps": "e61df3909d0b4dff0afa634b58750a20b8d5330a1f27bcfb33560c75bbae95b3",
+    "parts/programs": "dd3d098cee331548cc2cf7ede586a1a1f4a731aecb8c2931951db26f6e7949a1",
+    "parts/settings": "5f0f7a465ca0271906eb9854b01decbb49031202b21ec75190254e8c36b16447"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "shell-commands",
+      "chosen": false
+    },
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "03cf3b4f-dd9c-4a10-9cca-8307e389d30a",
+    "dispatch_id": "541f3661-3328-4365-ae9a-ace506134d78",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "f94212dc5d178eaea39b600510b4089c987e17a77f13f0f0d2211c785ed24706",
+  "hashes": {
+    "made": [
+      "c440d88434128e73e0909317abfeda80db656ad74d4c3b86258ad58b2a05902a",
+      "f94212dc5d178eaea39b600510b4089c987e17a77f13f0f0d2211c785ed24706"
+    ],
+    "from": [
+      "c15af1daa215552a81f71f515fc1e125a80c2263a301c1051c5331a163ce0853",
+      "82eb70a4f771a954b4d9f80435b82bcc8a50c78c2f2877a2151e57c3f89a9267"
+    ]
+  },
+  "extra": true,
+  "was_in_use": "2026-12-28T20:18:45.675Z",
+  "used": [
+    [
+      "2026-12-28T08:38:20.062Z",
+      "2026-12-28T20:18:45.675Z"
+    ]
+  ]
+}

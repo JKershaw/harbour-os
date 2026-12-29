@@ -1,0 +1,64 @@
+{
+  "number": 113,
+  "kind": "build",
+  "part": "outside",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T02:41:23.822Z",
+  "ended": "2026-12-28T02:59:28.285Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.37251,
+  "dollars": 7.3,
+  "minutes": 90,
+  "from": 110,
+  "changed": [
+    {
+      "page": "harbour-os/controls/outside.md",
+      "line": "Only one AI can be connected at a time, and to one tab. If there are several workspaces, the question says which: \"Let `NAME` use your desktop, in the workspace `Garden`?\" Opening another one ends the connection. The first tab that presses **Connect** keeps it, also while its question stands. Another one is told that one is connected already, and to press **Disconnect** there first."
+    }
+  ],
+  "made_from": {
+    "harbour-os/controls/outside.md": "9b5b9a698578c6209311687ea3d707e5d7afd4e9778b8b172b5189914fb14e28",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "a454a2694f24ce9d6ffcfc6b9afeed9f86ddc06d99e776ae963edea0f5599e98",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/permissions": "d5348423bcbe0e506abb339084e7ed8d7e0df6e49ba52b82d97c172f0dc550ad",
+    "parts/controls": "222c91fd777dd2b6bd665113aed3a6d71f57e00b83227570477c8cd091176d2d"
+  },
+  "in_use": true,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "b249e4cb-29b4-4ee3-b2e1-390e92b55447",
+    "dispatch_id": "0cc4b7fc-b1c0-4012-b277-3f21abe43cbe",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "20bac91d1f9a87fa406185b92fa4c9c448e552d7dac9c23a434def6778e488f2",
+  "hashes": {
+    "made": [
+      "8c963e64d6c7d593ef3c217f9714fd34560f1e1998065eea1ebd7587fedfb901",
+      "20bac91d1f9a87fa406185b92fa4c9c448e552d7dac9c23a434def6778e488f2"
+    ],
+    "from": [
+      "59aba84fb8638ba6f0619e29eb32927c7f8cd18729d4821d771f02c246efb08c",
+      "228565a6978b4b68ce0464c9f15c41a311164edbbf1d6114a20d923ba5a0b54e"
+    ]
+  }
+}

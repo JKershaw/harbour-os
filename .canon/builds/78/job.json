@@ -1,0 +1,50 @@
+{
+  "number": 78,
+  "kind": "build",
+  "part": "permissions",
+  "worker": null,
+  "model": null,
+  "started": "2026-12-27T23:37:01.701Z",
+  "ended": "2026-12-27T23:37:01.701Z",
+  "state": "done",
+  "why": "It was there already, and somebody said that it was built from these pages.",
+  "cost": null,
+  "dollars": null,
+  "minutes": null,
+  "in_use": false,
+  "opened": "2026-12-27T23:37:01.701Z",
+  "made_from": {
+    "harbour-os/permissions.md": "a4d2616e90024e93787707be6dd93d862ae246cca5e908028eed529edc891891",
+    "harbour-os.md": "7bdbd6355d652a7f0947d7ecf71495f86eb44dc97b41bf4142d4d1131ce83ea2",
+    "parts.md": "d4d643bfadefb9439a95032689bea26a6b9aa6231e10b0a1d43628779af951ca",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/settings": "b10de67e504fdcecb51141341f36d93f4e1da6be954ca4f5cd4f85cbd96b5470",
+    "parts/desktop": "6bcc6440de9082e219b1cd2d472260017a1db14672a1375e5d3e30b1582aee9c",
+    "parts/controls": "29125aabe2c9cefb3b9f0be849cf333c422f6d9634daf05f97356cf2151b9576",
+    "parts/programs": "c2f62c0ea7aed04a3a29831a3f2d795b83dcf057ae71787989a7fe63c3beccfb"
+  },
+  "files": "b74ee1fe2520aa44ceb80e21ed487a71c9ad8e167c4631b9b2c2e3d88cbccf85",
+  "hashes": {
+    "made": [
+      "0af938a546edddad902ffc72160006be1f48e1629f49e3b970594de8db5079d2",
+      "b74ee1fe2520aa44ceb80e21ed487a71c9ad8e167c4631b9b2c2e3d88cbccf85"
+    ]
+  },
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "was_in_use": "2026-12-27T23:49:43.621Z"
+}

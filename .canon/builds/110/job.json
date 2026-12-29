@@ -1,0 +1,60 @@
+{
+  "number": 110,
+  "kind": "build",
+  "part": "outside",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T01:34:33.329Z",
+  "ended": "2026-12-28T01:40:46.462Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 15.58,
+  "minutes": 90,
+  "from": 100,
+  "changed": [],
+  "made_from": {
+    "harbour-os/controls/outside.md": "e3826db8ae7641d9ff721bfd86ad58c863856dd877387dc1256a2f7aaf53e03a",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "167e89412cfbe889746408a963822696df7e1a5a619d441478200be396f5e9ae",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/permissions": "d5348423bcbe0e506abb339084e7ed8d7e0df6e49ba52b82d97c172f0dc550ad",
+    "parts/controls": "222c91fd777dd2b6bd665113aed3a6d71f57e00b83227570477c8cd091176d2d"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "7b8f21af-c0d8-4ce6-976f-fb3f46202f3f",
+    "dispatch_id": "6f46b15f-0126-490c-9d96-befa97cd5fad",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "228565a6978b4b68ce0464c9f15c41a311164edbbf1d6114a20d923ba5a0b54e",
+  "hashes": {
+    "made": [
+      "59aba84fb8638ba6f0619e29eb32927c7f8cd18729d4821d771f02c246efb08c",
+      "228565a6978b4b68ce0464c9f15c41a311164edbbf1d6114a20d923ba5a0b54e"
+    ],
+    "from": [
+      "6585b0b478d429bff9da13f1c2a05c99fb61fe93c8f532c3bd3db8756c7d0976",
+      "dae2bc3d1d18e547def57be9d8e0fdf91ad1acedff07171412d03b075034165d"
+    ]
+  },
+  "was_in_use": "2026-12-28T02:59:28.556Z"
+}

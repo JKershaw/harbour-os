@@ -1,0 +1,96 @@
+{
+  "number": 174,
+  "kind": "build",
+  "part": "starting",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T07:41:18.772Z",
+  "ended": "2026-12-28T07:50:21.305Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.437594,
+  "dollars": 6.29,
+  "minutes": 90,
+  "from": 112,
+  "changed": [
+    {
+      "page": "harbour-os/starting.md",
+      "line": "If closing or reloading the tab would lose something, the browser asks first."
+    },
+    {
+      "page": "harbour-os/starting.md",
+      "line": "When starting fails, a card says what happened and what to try, with one button, which reloads the page. Known cases:"
+    },
+    {
+      "page": "harbour-os/starting/hosting.md",
+      "line": "Everything of ours that is kept in the browser has a name that starts with `harbour-os-3`. The runtime and the small AI's library keep things of their own."
+    },
+    {
+      "page": "harbour-os/starting/hosting.md",
+      "line": "`npm run dev` serves it while it is being worked on."
+    },
+    {
+      "page": "harbour-os/starting/relay.md",
+      "line": "One address may have 20 connections at once, and all together 200. Behind Railway the visitor's address is in `X-Real-IP`. Anywhere else nobody can be believed who writes that, so the address of the connection counts."
+    }
+  ],
+  "made_from": {
+    "harbour-os/starting.md": "f0140dddd0579dd05336b8472af26f9b416d1fb19b337212ec8ab3066f390c6e",
+    "harbour-os/starting/hosting.md": "7ba3b377a4d5d6b22e07063a3a344fa78488fd99f399aa25294b8b2d600fceb2",
+    "harbour-os/starting/relay.md": "4e33e5bcdb76621ba2ba35ca8815a60c2b67fc1e54e0304c3d101fedabfe2f3b",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "45c02ea858c6ee7132348e776f85188e6347ed2a38a668c8ddbb89de3933a335",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/settings": "5f0f7a465ca0271906eb9854b01decbb49031202b21ec75190254e8c36b16447",
+    "parts/apps": "d8d9e916f16d34af90742eed124bfa00e26406996e8391d3b6d51952282ed6da",
+    "parts/runtime": "8cde2bd49da66258d2b1702fa7cd88006e6fe4e14c90573eec12af29ff526df1",
+    "packs/github-sign-in.md": "5959ef9759f1437ab0e5bfe88849ebec595c050122634328a920930cd020da1d"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "github-sign-in",
+      "chosen": true
+    }
+  ],
+  "harbour": {
+    "job": "8889fc0b-5b7e-44a9-a31b-ac08c5a728cb",
+    "dispatch_id": "ebaa3e41-a7bf-49b4-acdd-9e24ac4301cb",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "22fc5a999cccb9323c1df6f42e2fe176548d1ecc5e8faf626a25dd4e5d98ccd4",
+  "hashes": {
+    "made": [
+      "e8eec85fee2244c9dee726354b03ef76a1e6ee51081bed5114f6ee2a5b896760",
+      "22fc5a999cccb9323c1df6f42e2fe176548d1ecc5e8faf626a25dd4e5d98ccd4"
+    ],
+    "from": [
+      "1360fb26a6878b351e1291c333bb77bf3435a1c6fbc77bc7ee2dc3812011388e",
+      "6c7bb35b478e8a5a3a1e805078c150075ec2529959186b2e1b4f5bc94e8699b3"
+    ]
+  },
+  "extra": true,
+  "was_in_use": "2026-12-28T20:18:45.675Z",
+  "used": [
+    [
+      "2026-12-28T07:50:21.305Z",
+      "2026-12-28T20:18:45.675Z"
+    ]
+  ]
+}

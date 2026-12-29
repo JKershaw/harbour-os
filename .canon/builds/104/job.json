@@ -1,0 +1,73 @@
+{
+  "number": 104,
+  "kind": "build",
+  "part": "starting",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T01:29:04.312Z",
+  "ended": "2026-12-28T01:34:32.251Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 11.39,
+  "minutes": 90,
+  "from": 101,
+  "changed": [
+    {
+      "page": "harbour-os/starting.md",
+      "line": "It has buttons that do something: play a game, write a note, try an example that serves a page, open the store, open a terminal. On a phone they stand in this order, and with a keyboard the terminal comes first."
+    }
+  ],
+  "made_from": {
+    "harbour-os/starting.md": "f0140dddd0579dd05336b8472af26f9b416d1fb19b337212ec8ab3066f390c6e",
+    "harbour-os/starting/hosting.md": "7ba3b377a4d5d6b22e07063a3a344fa78488fd99f399aa25294b8b2d600fceb2",
+    "harbour-os/starting/relay.md": "243e41b2183e26ecf98508787c6d568d65c79b8fcb379398d92a88b6473f8747",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "167e89412cfbe889746408a963822696df7e1a5a619d441478200be396f5e9ae",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/settings": "f6b32a3e792bc3b5a53db8bcd3b3a260a8cb001f51bd3d1366be2fa64a419875",
+    "parts/apps": "23cb67aa39828f1cb2f0522f1b5c95dd9d623479100c19e68939fb17a1f52695",
+    "parts/runtime": "82556734e7a89b3b2c5a5e33acd9e0b5c1596090a9a02967438b0707e26ad0cf",
+    "packs/github-sign-in.md": "5959ef9759f1437ab0e5bfe88849ebec595c050122634328a920930cd020da1d"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "github-sign-in",
+      "chosen": true
+    }
+  ],
+  "harbour": {
+    "job": "d4437e0b-e91b-4d6c-931c-5e8ed703d7f0",
+    "dispatch_id": "50d937bf-9383-418a-8e7b-501fb9f7d10f",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "45c0d3c094624abb53238a4e911a3ea19a72d3cd3cefea65423516a471461239",
+  "hashes": {
+    "made": [
+      "6781f6345c88297232e19e72a8f026dd5d09f2b55ad543318ee6e3dae990de86",
+      "45c0d3c094624abb53238a4e911a3ea19a72d3cd3cefea65423516a471461239"
+    ],
+    "from": [
+      "190e54c50fbba308652cbf2538e57c784ba10aa6d2b683d2e4c1943ff3723f38",
+      "964185c31c753eaeb9ef0d0da38699d2deafe41d1cf730fb5a63f2971fb7d448"
+    ]
+  },
+  "was_in_use": "2026-12-28T02:51:19.691Z"
+}

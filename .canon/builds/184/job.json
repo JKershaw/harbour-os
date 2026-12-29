@@ -1,0 +1,80 @@
+{
+  "number": 184,
+  "kind": "build",
+  "part": "starting",
+  "pages": [
+    "harbour-os/starting.md",
+    "harbour-os/starting/hosting.md",
+    "harbour-os/starting/relay.md"
+  ],
+  "lines": 2,
+  "again": 1,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-28T18:34:08.258Z",
+  "ended": "2026-12-28T18:42:18.873Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.21,
+  "dollars": 12,
+  "minutes": 90,
+  "in_use": true,
+  "from": 174,
+  "changed": [
+    {
+      "page": "harbour-os/starting.md",
+      "line": "The browser has [no room left](files/room.md#when-there-is-no-room-to-start)."
+    },
+    {
+      "page": "harbour-os/starting.md",
+      "line": "When starting fails, a card says what happened and what to try, with one button, which reloads the page. Known cases:"
+    }
+  ],
+  "made_from": {
+    "harbour-os/starting.md": "0d58b632ace49b16635a64b6fc86c0b87eae0eb7bc19a6c4cb3cedc9d471d75b",
+    "harbour-os/starting/hosting.md": "7ba3b377a4d5d6b22e07063a3a344fa78488fd99f399aa25294b8b2d600fceb2",
+    "harbour-os/starting/relay.md": "4e33e5bcdb76621ba2ba35ca8815a60c2b67fc1e54e0304c3d101fedabfe2f3b",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "45c02ea858c6ee7132348e776f85188e6347ed2a38a668c8ddbb89de3933a335",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/runtime": "1d85b998ea2459c68f20eb8274449b36358e3c437e10bc577acad9793fc88aec",
+    "parts/files": "29f29b8b186d934fbc95c057471220b7c2c54d12e0e6f524c443f452c35972e3",
+    "parts/apps": "cea3d72af0e6052d633834afbc9d8bfa51ba94e2751de4350682a941f3ead3b6",
+    "parts/settings": "622e6b5340501b7ca73e5d08f93cb7096fd7638b76484496cd0d5569aaae69fe",
+    "packs/github-sign-in.md": "5959ef9759f1437ab0e5bfe88849ebec595c050122634328a920930cd020da1d"
+  },
+  "harbour": {
+    "job": "52601482-1c54-4285-90f9-50a7e06e464d",
+    "dispatch_id": "13f28413-00f5-4667-aa2b-d79b9a501f6b",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "598b600ce472f572e01e95d43212a5dc8d620ee933f77320e13794c7e65d6ceb",
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "github-sign-in",
+      "chosen": true
+    }
+  ],
+  "used": [
+    [
+      "2026-12-28T20:18:45.675Z",
+      null
+    ]
+  ]
+}
