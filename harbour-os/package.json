@@ -13,7 +13,7 @@
     "test:browser": "node starting/run-tests.js --browser"
   },
   "dependencies": {
-    "@mlc-ai/web-llm": "0.2.89",
+    "@mlc-ai/web-llm": "0.2.84",
     "@xterm/addon-fit": "0.10.0",
     "@xterm/addon-unicode11": "0.8.0",
     "@xterm/addon-web-links": "0.11.0",

@@ -2,7 +2,7 @@
 
 A small AI that runs in the tab itself. It needs no key and no money, and nothing leaves the computer. It is a flavour of what the [Assistant](../harbour-os/controls/assistant.md) can use.
 
-The library is `@mlc-ai/web-llm`, version 0.2.89 (Apache 2.0). It needs WebGPU, which most computers with Chrome or Edge have, and few phones. The idea and the choice of models come from [Browser Agent](https://www.jkershaw.com/Browser-agent/).
+The library is `@mlc-ai/web-llm`, version 0.2.84 (Apache 2.0), and exactly that one. It needs WebGPU, which most computers with Chrome or Edge have, and newer Android phones with Chrome 121 or later. The idea and the choice of models come from [Browser Agent](https://www.jkershaw.com/Browser-agent/).
 
 ## How well small ones do
 
@@ -27,6 +27,7 @@ Measured on 23 December 2026 with requests such as "make it dark please", "copy 
 
 - The models have room for about 4,000 tokens, which is less than the full list of controls takes. Give it a short list of its own, and only the last few messages.
 - `CreateMLCEngine(id, { initProgressCallback })` downloads the model, keeps it in the browser's storage and starts it. `engine.chat.completions.create` then speaks OpenAI's format. With these models it doesn't take `tools`, so the actions go into the instructions, and the answer is read as JSON. `extra_body: { enable_thinking: false }` makes it answer at once.
+- **Not version 0.2.89.** With it both sizes answered with nonsense in a dozen languages on an Android phone, on 29 December 2026. On the same phone Browser Agent, with 0.2.84, wrote a proper poem with Qwen3 0.6B. A newer version is only taken after it has answered sensibly on a real phone.
 - The library is 7 MB. Load it only when somebody chooses this AI. It fetches the models from `huggingface.co` and a small program for each from `raw.githubusercontent.com`.
 - `hasModelInCache(id)` says whether it is there already, and `deleteModelAllInfoInCache(id)` gives the space back. The files are in the browser's caches whose names start with `webllm/`. `engine.interruptGenerate()` stops an answer, and `engine.unload()` frees the graphics memory.
 - It loads in a page with Harbour OS's headers. On a computer without a graphics card it starts, with Chromium's `--enable-unsafe-webgpu --use-webgpu-adapter=swiftshader`, but gave no answer in five minutes. Test everything around it with a pretend engine, and the engine on a real computer.
