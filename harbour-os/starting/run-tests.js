@@ -16,6 +16,14 @@ const all = parts.flatMap((part) => [
   ...['test', 'tests'].flatMap((folder) => files(path.join(root, part.name, folder), (name) => name.endsWith(ending))),
 ]);
 
+// The tests run side by side, so a part's own libraries have to be there, whole, before the first of them starts.
+for (const { name } of parts) {
+  const cwd = path.join(root, name);
+  if (!fs.existsSync(path.join(cwd, 'package-lock.json')) || fs.existsSync(path.join(cwd, 'node_modules/.package-lock.json'))) continue;
+  const { status } = spawnSync('npm', ['ci', '--no-audit', '--no-fund'], { cwd, stdio: 'inherit', shell: process.platform === 'win32' });
+  if (status !== 0) throw new Error(`the libraries of ${name} could not be installed: run npm ci in ${cwd}`);
+}
+
 const node = (args) => spawnSync(process.execPath, args, { cwd: root, stdio: 'inherit' }).status === 0;
 let ok = true;
 if (!all.length) console.log(`No ${ending} files`);
