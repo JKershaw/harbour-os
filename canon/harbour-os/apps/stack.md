@@ -20,6 +20,7 @@ The landing page for Harbour, Canon, Harbour OS and Node in a tab: four projects
 - **Look around** is the way to the computer. On a desktop it makes the page a window among the others, in one smooth movement, with the dock below. The page stays where it was scrolled to. The button in the middle of the title bar does the same. If the page is a window already, **Look around** minimises it. On a phone it leads to the home screen, where all the apps are, and the page stays open among them.
 - **Minimise** puts the page into the dock from the whole tab as well, and **Close** closes it. The desktop is what remains.
 - Whoever puts the page away and has nothing else open sees the list of apps open, so that there is something to press and not an empty desktop.
+- The page makes room for an AI as it does for a person. When an AI or a script opens, moves or closes a window while the page fills the tab, the page becomes a window behind what was opened, or goes if it was closed itself. Nothing that an AI does stays hidden behind it.
 - As a window it is one like any other, with the one title bar that all windows have, and can be moved, closed and made large. Made large again it doesn't leave the desktop.
 - If the desktop isn't ready when a button is pressed, the movement happens all the same, and the desktop says how far it is, as always when it [starts](../starting.md).
 - Where Harbour OS can't run, or its workspace is open in another tab, the page stays a page, and all of it can be read. Its buttons then lead to `/`, which says why and what can be done.

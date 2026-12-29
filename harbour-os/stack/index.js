@@ -108,6 +108,11 @@ export function create(os) {
       if (now === turn) dock();
       return;
     }
+    await settle(id, now);
+  }
+
+  /** The page goes to where its window is, and into it. */
+  async function settle(id, now) {
     // A window that has just come is still growing into its place.
     await new Promise((done) => setTimeout(done, 250));
     let box = os.desktop.element(id)?.getBoundingClientRect();
@@ -121,6 +126,42 @@ export function create(os) {
     if (now === turn) dock();
   }
 
+  /** Whether the page still fills the tab, with the desktop out of sight behind it. */
+  const filling = () => sent && ready && page.wanted === 'full' && !element.classList.contains('stack-inwindow');
+  /** What of a window can be seen on the desktop, by its `id`, so that a page that has loaded doesn't count as a change. */
+  const places = new Map();
+  /** Whether a window came, went or moved while the page filled the tab. */
+  let stirred = false;
+
+  /** An AI or a script did something with the windows: what it did is to be seen. */
+  async function makeRoom() {
+    if (!filling()) return;
+    stirred = false;
+    const now = ++turn;
+    const there = mine();
+    page.wanted = !there ? 'closed' : there.size === 'minimised' ? 'min' : 'window';
+    if (page.wanted === 'window') {
+      if (page.phone()) dock();
+      else await settle(there.id, now);
+      return;
+    }
+    await page.away();
+    if (now !== turn) return;
+    if (there) dock();
+    else element.classList.add('stack-gone');
+  }
+
+  function noticed({ kind, id, record }) {
+    if (kind === 'windows') {
+      const place = record && JSON.stringify([record.layer, record.size, record.x, record.y, record.width, record.height]);
+      if (places.get(id) !== place) stirred = true;
+      if (record) places.set(id, place);
+      else places.delete(id);
+    }
+    // Controls writes this line when the action is done (canon/parts.md, "records").
+    if (kind === 'activity' && record?.type === 'action' && record.from.by !== 'person' && stirred && filling()) setTimeout(makeRoom);
+  }
+
   async function becameReady() {
     ready = true;
     const there = mine();
@@ -129,6 +170,7 @@ export function create(os) {
     if (page.wanted !== 'full') return apply(page.wanted);
     // Behind the page: the window is there, in front of what was left last time.
     await open();
+    stirred = false;
     return undefined;
   }
 
@@ -162,6 +204,7 @@ export function create(os) {
 
     // Put away by the window's own buttons, or by anybody else.
     os.records.on(({ kind, id, record }) => {
+      noticed({ kind, id, record });
       if (kind !== 'windows') return;
       if (record?.shows.screen === 'stack') {
         const went = record.size === 'minimised' && last?.size !== 'minimised';
@@ -169,7 +212,6 @@ export function create(os) {
         if (went && ready) setTimeout(offer);
       } else if (!record && last?.id === id) {
         last = null;
-        // Closed while the page still filled the tab, say by a script: the page stays.
         if (ready) setTimeout(offer);
       }
     });
