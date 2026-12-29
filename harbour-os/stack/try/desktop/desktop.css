@@ -1,0 +1,20 @@
+body { background: var(--desktop); color: var(--text); font: 14px var(--font); height: 100vh; overflow: hidden; }
+h1,h2 { line-height: 1.2; }
+button { font: inherit; padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--corner); background: var(--raised); color: var(--text); cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--window); }
+.muted { color: var(--muted); }
+.desktop-surface { position: fixed; inset: 0; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 48px 48px; }
+.desktop-window { position: absolute; left: max(10px, calc(50% - 320px)); top: max(10px, calc(50% - 270px)); width: min(640px, calc(100% - 20px)); height: min(480px, calc(100% - 86px)); display: flex; flex-direction: column; background: var(--window); border: 1px solid var(--border); border-radius: var(--corner); box-shadow: var(--shadow-window); overflow: hidden; }
+.desktop-window > header { padding: 7px 12px; border-bottom: 1px solid var(--border); }
+.desktop-window > div { flex: 1; min-height: 0; overflow: auto; }
+.desktop-window pre { font-size: 12px; margin: 8px; white-space: pre-wrap; }
+.desktop-notices { position: fixed; top: 12px; right: 12px; width: 360px; max-width: calc(100% - 24px); z-index: 10; }
+.desktop-notice { background: var(--window); border: 1px solid var(--border); border-radius: var(--corner-panel); padding: 12px; }
+.desktop-dock { position: fixed; bottom: 0; left: 0; right: 0; height: 56px; background: var(--bar); border-top: 1px solid var(--border); text-align: center; line-height: 56px; }
+/* As canon/harbour-os/desktop/views.md says of a phone: an app fills everything above the bar, with a title bar of 44px. */
+@media (max-width: 599.98px), (max-height: 449.98px) {
+  .desktop-window { left: 0; top: 0; width: 100%; height: calc(100% - 48px); border: 0; border-radius: 0; }
+  .desktop-window > header { box-sizing: border-box; height: 44px; }
+  .desktop-dock { height: 48px; line-height: 48px; }
+}
+.desktop-tile svg, .desktop-list svg, .desktop-home svg { width: 24px; height: 24px; vertical-align: middle; }

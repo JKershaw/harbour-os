@@ -255,8 +255,9 @@ function stackPage(template, [head, element, css, js], style, filled) {
     if (!from.test(html)) throw new Error(`starting/page/index.html has no ${from.source} any more.`);
     return html.replace(from, () => to);
   };
-  let html = swap(template, /<title>.*<\/title>\n/, head);
-  html = swap(html, /<meta name="description"[^>]*>\n/, '');
+  // Its own title and description go first, so that those of `head` stay.
+  let html = swap(template, /<meta name="description"[^>]*>\n/, '');
+  html = swap(html, /<title>.*<\/title>\n/, head);
   html = swap(html, /\{\{STYLE\}\}\n/, '');
   html = swap(html, /<\/head>/, '<style>\n{{STACK_CSS}}</style>\n</head>');
   html = swap(html, /<body>\n/, `<body>\n{{STACK}}<script>\n{{STACK_JS}}</script>\n${style}\n`);

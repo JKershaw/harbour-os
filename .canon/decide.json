@@ -19948,9 +19948,134 @@
     "reason": "What is there now was made that way.",
     "continues": "What was built stays in use as it is.",
     "by_itself": null,
-    "state": "open",
+    "state": "dropped",
     "answer": null,
     "job": 198,
+    "by": "canon"
+  },
+  {
+    "number": 685,
+    "kind": "packs",
+    "sort": "question",
+    "about": [
+      {
+        "page": "harbour-os/files.md",
+        "line": null
+      },
+      {
+        "page": "harbour-os/controls.md",
+        "line": null
+      },
+      {
+        "page": "harbour-os/settings.md",
+        "line": null
+      },
+      {
+        "page": "harbour-os/apps/stack.md",
+        "line": null
+      }
+    ],
+    "text": "It was made with Node, Storage, Static page and Ship's log. Keep it like that?",
+    "seen": null,
+    "picture": null,
+    "packs": [
+      {
+        "part": "files",
+        "packs": [
+          "node",
+          "storage"
+        ]
+      },
+      {
+        "part": "controls",
+        "packs": [
+          "node",
+          "storage"
+        ]
+      },
+      {
+        "part": "settings",
+        "packs": [
+          "node",
+          "storage"
+        ]
+      },
+      {
+        "part": "stack",
+        "packs": [
+          "static-page",
+          "ships-log"
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes. Their names go on the page, and every builder uses them from now on.",
+        "does": "keep",
+        "changes": [
+          {
+            "page": "harbour-os/files.md",
+            "old": null,
+            "new": "Made with [Node](../packs/node.md) and [Storage](../packs/storage.md)."
+          },
+          {
+            "page": "harbour-os/controls.md",
+            "old": null,
+            "new": "Made with [Node](../packs/node.md) and [Storage](../packs/storage.md)."
+          },
+          {
+            "page": "harbour-os/settings.md",
+            "old": null,
+            "new": "Made with [Node](../packs/node.md) and [Storage](../packs/storage.md)."
+          },
+          {
+            "page": "harbour-os/apps/stack.md",
+            "old": null,
+            "new": "Made with [Static page](../../packs/static-page.md) and [Ship's log](../../packs/ships-log.md)."
+          }
+        ]
+      },
+      {
+        "letter": "b",
+        "text": "No. It is to be made without them.",
+        "does": "change",
+        "changes": [
+          {
+            "page": "harbour-os/files.md",
+            "old": null,
+            "new": "Made without Node and Storage."
+          },
+          {
+            "page": "harbour-os/controls.md",
+            "old": null,
+            "new": "Made without Node and Storage."
+          },
+          {
+            "page": "harbour-os/settings.md",
+            "old": null,
+            "new": "Made without Node and Storage."
+          },
+          {
+            "page": "harbour-os/apps/stack.md",
+            "old": null,
+            "new": "Made without Static page and Ship's log."
+          }
+        ]
+      },
+      {
+        "letter": "c",
+        "text": "It makes no difference. Whoever builds it next may choose again.",
+        "does": "any"
+      }
+    ],
+    "recommended": "a",
+    "reason": "What is there now was made that way.",
+    "continues": "What was built stays in use as it is.",
+    "by_itself": null,
+    "state": "open",
+    "answer": null,
+    "job": 200,
     "by": "canon"
   }
 ]

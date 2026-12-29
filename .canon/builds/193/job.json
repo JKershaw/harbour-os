@@ -16,7 +16,7 @@
   "cost": 1.87,
   "dollars": 12,
   "minutes": 90,
-  "in_use": true,
+  "in_use": false,
   "made_from": {
     "harbour-os/apps/stack.md": "3665ddffaf6b220608d5e2c4417ff8355670f8acef3aafa8b04454c3802a2465",
     "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
@@ -57,7 +57,8 @@
   "used": [
     [
       "2026-12-29T12:08:27.504Z",
-      null
+      "2026-12-29T14:32:00.420Z"
     ]
-  ]
+  ],
+  "was_in_use": "2026-12-29T14:32:00.420Z"
 }

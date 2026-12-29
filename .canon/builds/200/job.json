@@ -1,0 +1,72 @@
+{
+  "number": 200,
+  "kind": "build",
+  "part": "stack",
+  "pages": [
+    "harbour-os/apps/stack.md"
+  ],
+  "lines": 19,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-29T14:20:29.544Z",
+  "ended": "2026-12-29T14:31:59.652Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.89,
+  "dollars": 7,
+  "minutes": 60,
+  "in_use": true,
+  "made_from": {
+    "harbour-os/apps/stack.md": "9eb77aa032ac710604143838e7826af14b66e344f2f0ce6f3590580051f137e8",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "6069db0056cfa22d7b943a31d020def54c454038e462e5affe04e6ac61df2cef",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/starting": "4c0d8839f6823d3f0dfee1807c9590274ed837552f91d6be4e9fd09c8405cba0",
+    "packs/static-page.md": "0d33d57a6b02d4a46145df6cf9c12e33a7d6462381316f286a696e945148a215",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e"
+  },
+  "harbour": {
+    "job": "3696e8c4-487f-42eb-9ae2-ce10b950adf2",
+    "dispatch_id": "11e19f9d-9272-45cc-acfe-038c94815ba1",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "09b4a964405c722c40bc5c7368d701fe19fd587fdbca419577c32b9066fc88f1",
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "static-page",
+      "chosen": true
+    },
+    {
+      "name": "phone",
+      "chosen": true
+    },
+    {
+      "name": "ships-log",
+      "chosen": true
+    }
+  ],
+  "used": [
+    [
+      "2026-12-29T14:32:00.420Z",
+      null
+    ]
+  ]
+}

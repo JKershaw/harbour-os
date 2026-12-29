@@ -921,6 +921,8 @@ export function create(os) {
     notice: d.notices.notice,
     using: d.notices.using,
     label: d.notices.label,
+    /** What one can start from: the home screen, or on a computer the list of apps. */
+    home() { if (d.compact) d.views.goHome(); else d.list.open({ find: true }); },
     appMenu: (app, at) => { d.apps.menu(idOf(app), at); },
     askUninstall: (app, at) => { d.apps.askUninstall(idOf(app), at); },
     look: d.look.set,

@@ -1,162 +1,179 @@
-// Built from canon/harbour-os/apps/stack.md and canon/parts.md, "stack": the screen `stack`, and at `/stack` the way
-// from the whole tab into its window. It keeps nothing in the browser.
-import html from './page.html';
+// canon/harbour-os/apps/stack.md and canon/parts.md, "stack": the screen `stack`, and at /stack what happens between the
+// page that fills the tab and the desktop behind it.
 import './page.js';
-import { likeDrawing, iconFrom } from './decide.js';
+import markup from './page.html';
+import { SIGN } from './sign.js';
 
 export function create(os) {
-  const FOLDER = os?.FOLDER;
-  /** The one element that the server sent, at `/stack`. */
-  let sent = null;
-  /** Where the desktop draws Stack at the moment. */
-  let host = null;
-  let drawn = () => {};
-  let opening = null;
+  const page = globalThis.harbourStack;
+  // The page that the server sent, which is only there at /stack.
+  let element = document.getElementById('stack-page');
+  const sent = element !== null;
+  /** The body of Stack's window, while it is open. */
+  let slot = null;
+  let ready = false;
+  /** Counts the presses, so that a movement that a later press overtook stops. */
+  let turn = 0;
 
-  const stack = () => globalThis.harbourStack;
-  const windows = () => os.records.all('windows').filter((one) => one.shows?.screen === 'stack');
-  const outside = () => sent && !sent.classList.contains('stack-windowed');
+  const mine = () => os.records.all('windows').find((window) => window.shows.screen === 'stack');
+  const act = (name, input) => os.controls.do(name, input, { by: 'person' });
 
-  function blocked() {
-    for (const part of [os.starting, os.files]) {
-      try {
-        if (part?.state().blocked) return true;
-      } catch { /* it can't say yet */ }
-    }
-    return false;
+  /** Puts the page into its window, where it was scrolled to. */
+  function dock() {
+    if (!slot || !element || element.parentNode === slot) return;
+    const top = element.querySelector('.stack-scroll').scrollTop;
+    page.full();
+    element.classList.add('stack-inwindow');
+    slot.append(element);
+    element.querySelector('.stack-scroll').scrollTop = top;
   }
 
-  function fresh() {
-    const holder = document.createElement('template');
-    holder.innerHTML = html;
-    return holder.content.firstElementChild;
-  }
-
-  /** Puts the page into the window, scrolled as it was. */
-  function settle(page, into) {
-    const restore = stack().keepPlace(page);
-    stack().away();
-    page.classList.remove('stack-moving');
-    page.classList.add('stack-windowed');
-    page.removeAttribute('style');
-    into.append(page);
-    stack().wire(page);
-    restore();
-    // A page that has just been put somewhere may not have its size until the next frame.
-    requestAnimationFrame(restore);
-  }
+  /** At /stack the page stays where it is until the person has put it away or made it a window. */
+  const held = () => sent && !element.classList.contains('stack-inwindow') && (page.wanted === 'full' || !ready);
 
   function draw(into) {
-    host = into;
-    // While the server's page is still outside, the window waits empty for it to arrive.
-    let page = null;
-    if (!outside()) {
-      // The same element again, with its place in it, unless it is in another window.
-      page = sent && !sent.isConnected ? sent : fresh();
-      const scrolled = page === sent ? (sent.stackScrolled ?? 0) : 0;
-      settle(page, into);
-      page.querySelector('.stack-scroll').scrollTop = scrolled;
+    if (!element) {
+      const made = document.createElement('template');
+      made.innerHTML = markup;
+      element = made.content.firstElementChild;
+      element.classList.add('stack-inwindow');
+      page.wire(element);
     }
-    drawn();
+    slot = into;
+    // While it moves, `apply` docks it when it has arrived.
+    if (!held() && !element.classList.contains('stack-windowed')) dock();
     return () => {
-      if (host === into) host = null;
-      const inside = into.querySelector('#stack-page');
-      if (!inside) return;
-      inside.stackScrolled = inside.querySelector('.stack-scroll').scrollTop;
-      inside.remove();
+      if (slot !== into) return;
+      slot = null;
+      if (element.parentNode === into) element.remove();
     };
   }
 
-  /** A new window is where the drawing has it, and not the small one of other screens. Only where windows can be sized. */
-  async function sizeAsDrawn(id) {
-    if (os.desktop.layout().now !== 'desktop') return;
-    const view = await os.controls.do('view', {}, { by: 'person' });
-    if (!view.ok) return;
-    await os.controls.do('arrange', { window: id, ...likeDrawing(view, { width: innerWidth, height: innerHeight }) }, { by: 'person' });
+  /** Stack's window, opened if it isn't there, at the drawing's place if it is new. */
+  async function open() {
+    const answer = await act('open', { screen: 'stack' });
+    if (!answer.ok) return null;
+    const id = answer.window;
+    if (!answer.was_open && !page.phone()) {
+      const at = await act('view', {});
+      const rect = page.rect();
+      const zoom = at.zoom || 1;
+      await act('arrange', { window: id, x: Math.round((at.x || 0) + rect.left / zoom), y: Math.round((at.y || 0) + rect.top / zoom), width: Math.round(rect.width / zoom), height: Math.round(rect.height / zoom) });
+    }
+    return id;
+  }
+  /** Stack's window as it was last seen, so that one sees it being put away. */
+  let last = null;
+
+  /** Out of the way: into the dock, or on a phone home, where it stays open among the apps. */
+  async function minimise(id) {
+    if (page.phone()) os.desktop.home();
+    else await act('arrange', { window: id, size: 'minimised' });
   }
 
-  async function intoWindow() {
-    if (!outside()) return;
-    if (blocked()) return location.assign('/' + location.search);
-    stack().pressed = false;
-    const before = windows().length;
-    // From here the desktop names the tab and can be reached.
-    stack().away();
-    const answer = await os.controls.do('open', { screen: 'stack' }, { by: 'person' });
-    // Should it be refused all the same, `/` is the desktop that was asked for.
-    if (!answer.ok) return location.assign('/' + location.search);
-    const id = answer.window;
-    // One that was there already is where the person left it.
-    if (!before) await sizeAsDrawn(id);
-    if (!host) await new Promise((done) => { drawn = done; setTimeout(done, 1000); });
-    drawn = () => {};
-    const win = os.desktop.element(id);
-    // Measured without the desktop's own fading in, which would make it look smaller than it is.
-    for (const animation of win?.getAnimations?.() ?? []) {
-      try { animation.finish(); } catch { /* one that never ends */ }
-    }
-    if (win && host) {
-      const box = win.getBoundingClientRect();
-      await stack().move(sent, box, Math.max(0, host.getBoundingClientRect().top - box.top));
-    }
-    // Closed while the page was on its way.
-    if (!host?.isConnected) {
-      stack().away();
-      sent.classList.add('stack-windowed');
-      sent.classList.remove('stack-moving');
-      sent.removeAttribute('style');
-      sent.remove();
+  /** Whoever has nothing else open gets the list of apps, which on a phone is the home screen itself. */
+  function offer() {
+    if (page.phone() || os.records.all('windows').some((window) => window.shows.screen !== 'stack')) return;
+    os.desktop.home();
+  }
+
+  /** What the person wants of the page, done with the desktop. */
+  async function apply(what) {
+    const now = ++turn;
+    if (what === 'closed') {
+      const there = mine();
+      if (there) await act('close', { window: there.id });
+      else offer();
+      await page.away();
+      if (now === turn) element.classList.add('stack-gone');
       return;
     }
-    settle(sent, host);
-    arrived(sent);
-  }
-
-  /** The button that was pressed is gone, so the keyboard goes on in the page, and a screen reader hears what happened. */
-  function arrived(page) {
-    const scroller = page.querySelector('.stack-scroll');
-    if (document.activeElement === document.body) {
-      scroller.tabIndex = -1;
-      scroller.focus({ preventScroll: true });
+    let id = mine()?.id;
+    if (!id || what === 'window') {
+      id = await open();
+      if (!id) return;
     }
-    setTimeout(() => { page.querySelector('.stack-said').textContent = 'This page is now a window on the desktop'; }, 50);
+    if (now !== turn) return;
+    if (what === 'window' && os.records.get('windows', id)?.size === 'minimised') await act('arrange', { window: id, size: 'normal' });
+    // Made large before there was a desktop: it stays large in it.
+    if (what === 'window' && element.getAttribute('data-large') === 'yes') await act('arrange', { window: id, size: 'maximised' });
+    if (what === 'min') {
+      const wasThere = os.records.get('windows', id)?.size === 'minimised';
+      await minimise(id);
+      // A phone that goes home changes no record, so nothing else would say it.
+      if (wasThere) offer();
+      // A window that was only just made has the page already, and is minimised with it.
+      if (element.classList.contains('stack-inwindow')) return;
+      await page.away();
+      if (now === turn) dock();
+      return;
+    }
+    // A window that has just come is still growing into its place.
+    await new Promise((done) => setTimeout(done, 250));
+    let box = os.desktop.element(id)?.getBoundingClientRect();
+    // It may have been left where nobody sees it now. Then the desktop goes there first.
+    if (box?.width && (box.right < 40 || box.bottom < 40 || box.left > innerWidth - 40 || box.top > innerHeight - 40)) {
+      await act('view', { window: id });
+      box = os.desktop.element(id)?.getBoundingClientRect();
+    }
+    if (now !== turn) return;
+    if (box?.width) await page.move({ left: box.left, top: box.top, width: box.width, height: box.height });
+    if (now === turn) dock();
   }
 
-  const open = () => {
-    opening ??= intoWindow()
-      .catch((error) => {
-        console.error(error);
-        os.desktop.notice({ text: `Stack couldn’t be opened as a window. ${error.message}`, bad: true });
-      })
-      .finally(() => { opening = null; });
-    return opening;
-  };
-
-  function watch() {
-    let ready = false;
-    const look = () => {
-      stack().blocked = blocked();
-      // Asked for, and then it turned out that this can't be: `/` says why, and what can be done.
-      if (stack().blocked && stack().pressed) return location.assign('/' + location.search);
-      if (ready || stack().blocked || !os.starting.state().ready) return;
-      ready = true;
-      // A moment later, so that whatever Starting opens first is there, and Stack comes in front of it.
-      setTimeout(() => {
-        stack().open = open;
-        if (stack().pressed) open();
-      }, 0);
-    };
-    os.starting.on(look);
-    os.files.on(look);
-    look();
+  async function becameReady() {
+    ready = true;
+    const there = mine();
+    if (there) last = { id: there.id, size: there.size };
+    if (!sent || element.classList.contains('stack-inwindow')) return;
+    if (page.wanted !== 'full') return apply(page.wanted);
+    // Behind the page: the window is there, in front of what was left last time.
+    await open();
+    return undefined;
   }
 
   function begin() {
-    if (typeof document === 'undefined') return;
-    sent = document.getElementById('stack-page');
-    os.desktop.screen('stack', { title: 'Stack', about: 'What we make, and how it fits together', icon: iconFrom(html), draw });
-    if (sent) watch();
+    os.desktop.screen('stack', { title: 'Stack', about: 'What this computer is', icon: SIGN, draw });
+    page.view = () => (ready ? os.desktop.layout?.().now : null);
+    page.blocked = () => Boolean(os.starting.state().blocked);
+    page.press = (what) => {
+      // In its window already: only Look around is left to press.
+      if (element.classList.contains('stack-inwindow')) {
+        const there = mine();
+        if (there) {
+          page.say('Stack minimised');
+          minimise(there.id);
+        }
+        return;
+      }
+      if (ready) apply(what).catch((error) => console.error(error));
+      else page.show(what);
+    };
+
+    const told = (state) => {
+      // Where it can't run, the page stays a page.
+      if (state.blocked && sent && !element.classList.contains('stack-inwindow')) {
+        page.wanted = 'full';
+        page.full();
+      }
+      if (state.ready && !ready) becameReady().catch((error) => console.error(error));
+    };
+    os.starting.on(told);
+
+    // Put away by the window's own buttons, or by anybody else.
+    os.records.on(({ kind, id, record }) => {
+      if (kind !== 'windows') return;
+      if (record?.shows.screen === 'stack') {
+        const went = record.size === 'minimised' && last?.size !== 'minimised';
+        last = { id, size: record.size };
+        if (went && ready) setTimeout(offer);
+      } else if (!record && last?.id === id) {
+        last = null;
+        // Closed while the page still filled the tab, say by a script: the page stays.
+        if (ready) setTimeout(offer);
+      }
+    });
   }
 
-  return { FOLDER, begin };
+  return { begin };
 }

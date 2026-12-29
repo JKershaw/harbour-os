@@ -808,92 +808,70 @@
   ],
   "stack": [
     {
-      "number": 652,
+      "number": 679,
       "page": "harbour-os/apps/stack.md",
-      "line": "It has no screenshots, no version numbers and no counts, because those are out of date the next day. It doesn't speak as a person, and gives the visitor no tasks.",
-      "asked": "The drawing's words have counts and a version number, which this line rules out.",
-      "decided": "The drawing's words stay as they are.",
+      "line": null,
+      "asked": "The drawing says 640px, views.md 600px: what is a phone?",
+      "decided": "As views.md and the chosen view say; a tablet counts as a phone.",
       "why": null,
       "undone": "easily",
       "by": "builder",
-      "build": 193
+      "build": 200
     },
     {
-      "number": 653,
+      "number": 680,
       "page": "harbour-os/apps/stack.md",
-      "line": "It has a title, a description and a picture of the ship for when somebody shares the link.",
-      "asked": "How the title, description and picture get into the page that the server sends.",
-      "decided": "A head.html and a ship.png that Starting has to put in; the picture's address is on os.harbour.cat.",
+      "line": null,
+      "asked": "Where does Stack's new window stand, and how large is it?",
+      "decided": "Where the drawing has it (8% from the sides, 5% from the top, above the dock). From the app list it opens at the usual size.",
       "why": null,
       "undone": "easily",
       "by": "builder",
-      "build": 193
+      "build": 200
     },
     {
-      "number": 654,
+      "number": 681,
       "page": "harbour-os/apps/stack.md",
-      "line": "**Open Harbour OS**, or the small button at the top right, makes the page a window on that desktop, in one smooth movement, with everything else where it was. The page stays where it was scrolled to. Its window can then be moved, closed and made large like any other.",
-      "asked": "How large the new window is.",
-      "decided": "As the drawing has it (8% in from the sides, 5% from the top, 96px from the bottom), not the usual 640 by 480. Opened again from the app list it has the usual size.",
+      "line": null,
+      "asked": "Is Stack's window there if the page was only read?",
+      "decided": "Yes: it is opened behind the page at /stack, so it is also there on a later visit to /.",
       "why": null,
       "undone": "easily",
       "by": "builder",
-      "build": 193
+      "build": 200
     },
     {
-      "number": 655,
+      "number": 682,
       "page": "harbour-os/apps/stack.md",
-      "line": "**Open Harbour OS**, or the small button at the top right, makes the page a window on that desktop, in one smooth movement, with everything else where it was. The page stays where it was scrolled to. Its window can then be moved, closed and made large like any other.",
-      "asked": "What the buttons are when the page is opened in another tab with Ctrl or without a script.",
-      "decided": "Open Harbour OS is a link to /.",
+      "line": null,
+      "asked": "Does this count for the window's own buttons and at / too?",
+      "decided": "Yes, however the window was put away.",
       "why": null,
       "undone": "easily",
       "by": "builder",
-      "build": 193
+      "build": 200
     },
     {
-      "number": 656,
+      "number": 683,
       "page": "harbour-os/apps/stack.md",
-      "line": "Where Harbour OS can't run, or its workspace is open in another tab, the page stays a page, and all of it can be read. **Open Harbour OS** then leads to `/`, which says why and what can be done.",
-      "asked": "What happens to a press made before it was known that Harbour OS can't run.",
-      "decided": "It goes on to / by itself.",
+      "line": null,
+      "asked": "Where do the letters come from?",
+      "decided": "Inter is served by Harbour OS itself; nothing is fetched from Google.",
       "why": null,
       "undone": "easily",
       "by": "builder",
-      "build": 193
+      "build": 200
     },
     {
-      "number": 657,
+      "number": 684,
       "page": "harbour-os/apps/stack.md",
-      "line": "Somebody who has been here before finds their windows as they left them, with Stack in front.",
-      "asked": "Whether somebody who was here before sees their windows at once at /stack.",
-      "decided": "No: the page fills the tab, and their windows are there once it is opened, with Stack in front.",
+      "line": null,
+      "asked": "What does the middle button do before the desktop is there, once the page is a window?",
+      "decided": "It makes it large down to the dock, and back; a large one stays large on the desktop.",
       "why": null,
       "undone": "easily",
       "by": "builder",
-      "build": 193
-    },
-    {
-      "number": 658,
-      "page": "harbour-os/apps/stack.md",
-      "line": "At `/stack` the page fills the tab, with no dock and no frame. Behind it Harbour OS starts, without a word.",
-      "asked": "What the keyboard reaches while the page fills the tab.",
-      "decided": "Only the page. The desktop behind can't be reached, and Ctrl+K is the browser's.",
-      "why": null,
-      "undone": "easily",
-      "by": "builder",
-      "build": 193
-    },
-    {
-      "number": 659,
-      "page": "harbour-os/apps/stack.md",
-      "line": "Stack is in the app list as well, and opens as a window from there. It can't be uninstalled, and Welcome doesn't open beside it.",
-      "asked": "Which icon Stack has in the app list.",
-      "decided": "The anchor that stands beside \"The Stack\" on the page.",
-      "why": null,
-      "undone": "easily",
-      "by": "builder",
-      "build": 193
+      "build": 200
     }
   ]
 }

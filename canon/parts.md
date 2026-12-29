@@ -92,6 +92,7 @@ Made elsewhere than the page suggests:
 - `close(id)`, `windowOf(program, port)`, `title(id)`, `element(id)`, `frame(id)`, `reload(id)`, `space()`, `screens()`, `notice({ text, bad, button, press, person })`, which gives a function that takes it away, and with `person` has a button that only the person can press, `using(from, window)`, where `from` also has `stop`, which **Stop it** calls, `label(name, stop)`, without a name to remove it
 - [One that can only press what it sees](harbour-os/controls/arriving.md#one-that-can-only-press-what-it-sees) counts for every part, and whoever draws a button gives it that name. Desktop draws those of windows, of tiles and of questions, and has the one line for screen readers that says what a press on them changed, such as "Store closed". A part that draws a screen says there what a press in it changed.
 - `appMenu(app, at)` opens an app's menu, whose words are those of [Apps](harbour-os/apps.md), **Open with words…** among them, and `askUninstall(app, at)` asks whether it is to go. `at` is `{ x, y, below }`. The Store and Files use both, so that there is one of each.
+- `home()` shows what one can start from: the list of apps, and on a phone or a tablet the home screen. What was open stays open.
 - `layout(value)`, or none to ask, which gives `{ chosen, now }`. `localStorage` has it as `harbour-os-3-layout`: `automatic`, `phone`, `tablet` or `desktop`, and `now` is one of the last three. Settings asks and sets it, and Desktop does what [the views](harbour-os/desktop/views.md) say. The root of the desktop has it as `data-layout`.
 - `look(value)`, or none to ask. `localStorage` has it as `harbour-os-3-look`: `light`, `dark` or `system`. From it Starting's page, and later Desktop, sets `data-look` on `<html>` to `light` or `dark`.
 
@@ -145,7 +146,7 @@ Made elsewhere than the page suggests:
 
 **`stack`** has `page.html`, the whole of its page as one element with the `id` `stack-page`, `page.css`, and `head.html` with the title, the description and what a shared link shows, with its picture `ship.png`. There is one copy of the words, and it is this one.
 
-- Starting's build puts that element, and the style, into the page that `/stack` gives, in front of the same page as at `/`. Until the desktop is there it is an ordinary web page. The two buttons work from the first moment, by a few lines of Stack's in `page.js`, which Starting puts in as well.
+- Starting's build puts that element, and the style, into the page that `/stack` gives, in front of the same page as at `/`. Until the desktop is there it is an ordinary web page. All its buttons work from the first moment, by a few lines of Stack's in `page.js`, which Starting puts in as well. The title and the description of `head.html` take the place of those of `/`, so that the page has one of each.
 - In `begin()` Stack registers the screen `stack` with Desktop, whose `draw` takes that very element into the window, or a new copy of it where there is none. At `/stack` Stack opens this screen, and does the movement itself: from the whole tab to where Desktop's `element(id)` is.
 - Starting doesn't open Welcome at `/stack`, and draws the ship there only once the page has become a window.
 
