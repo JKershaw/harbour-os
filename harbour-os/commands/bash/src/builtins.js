@@ -335,13 +335,19 @@ export const builtins = {
       if (!j && !/^-?\d+$/.test(a)) { sh.complain(st, `kill: ${a}: arguments must be process or job IDs`); code = 1; continue; }
       const pid = j ? j.pid : Number(a);
       if (pid === st.pid && st.pid !== process.pid) { if (sig) throw new Jump('exit', 128 + constants.signals[sig]); continue; }
+      // Our own group: the jobs belong to it as far as a script can tell, but have their own
+      if (pid === 0 && sig && sig !== 'SIGINT' && sig !== 'SIGQUIT') for (const c of running.values()) if (c.apart) { try { process.kill(-c.pid, sig); } catch { /* it ended */ } }
       try { if (!running.get(pid)?.kill(sig)) process.kill(pid, sig); } catch (e) { if (pid < 0 && e.code === 'ESRCH') { try { process.kill(-pid, sig); continue; } catch { /* as below */ } } sh.complain(st, `kill: (${pid}) - ${e.code === 'ESRCH' ? 'No such process' : problem(e)}`); code = 1; }
       if (pid === process.pid && sig) await new Promise((r) => setTimeout(r, 20));
     }
     return code;
   },
   disown: () => 0, suspend: () => 0, bind: () => 0, complete: () => 0, compopt: () => 0, history: () => 0, enable: (sh, st, args) => { if (args[0] === '-n') { st.disabled = new Set([...(st.disabled ?? []), ...args.slice(1)]); } else for (const a of args) st.disabled?.delete(a); return 0; },
-  fg: async (sh, st, args) => { const j = job(st, args[0]); if (!j) throw new ShellError(`fg: ${args[0] ?? 'current'}: no such job`); await sh.print(st, `${j.text}\n`); const c = await j.done; st.jobs = st.jobs.filter((x) => x !== j); return c; },
+  fg: async (sh, st, args) => { const j = job(st, args[0]); if (!j) throw new ShellError(`fg: ${args[0] ?? 'current'}: no such job`); await sh.print(st, `${j.text}\n`);
+    // Now it is in front, and a Ctrl+C is for it and what it started
+    const child = running.get(j.pid); if (child) child.stays = false; const off = child ? onHit(() => { try { process.kill(-child.pid, 'SIGINT'); } catch { /* it ended */ } }) : undefined;
+    let c; try { c = await j.done; } finally { off?.(); if (child) child.stays = true; }
+    st.jobs = st.jobs.filter((x) => x !== j); return c; },
   bg: (sh, st, args) => { if (!job(st, args[0])) throw new ShellError(`bg: ${args[0] ?? 'current'}: no such job`); return 0; },
   getopts: (sh, st, args) => {
     if (args.length < 2) throw new ShellError('getopts: usage: getopts optstring name [arg ...]', 2);

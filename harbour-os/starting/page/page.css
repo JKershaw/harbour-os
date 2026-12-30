@@ -21,6 +21,28 @@ html[data-look="dark"] .starting-line, html[data-look="dark"] .starting-card { b
 @media (prefers-reduced-motion: reduce) { .starting-line i { animation: none; } }
 .starting-line[hidden] { display: none; }
 
+/* Until the desktop can be used, it isn't shown (starting.md). Whatever the parts have put into the page is out of
+   sight and out of reach, except what is Starting's own, a card that waits for the person, and the page at /stack. */
+html.starting-up body > :not(.starting-line, .starting-card, .starting-harbour, .starting-for-ais, .files-cover, #stack-page, noscript) {
+  visibility: hidden !important; opacity: 0 !important; pointer-events: none !important;
+}
+html.starting-up body { background: var(--desktop, #f0f1f3) !important; }
+html.starting-up[data-look="dark"] body { background: var(--desktop, #0f1117) !important; }
+html.starting-up body::before, html.starting-up body::after { display: none !important; }
+/* Below the ship, over its water. */
+html.starting-up .starting-line {
+  top: calc(52% + 28px); z-index: 2147481500; flex-direction: column; gap: 8px; text-align: center;
+  padding: 0; background: none; border: 0; box-shadow: none; color: var(--muted, #6b7280);
+}
+html.starting-up[data-look="dark"] .starting-line { background: none; color: var(--muted, #9ca3af); }
+html.starting-up .starting-line i { display: none; }
+.starting-line p { margin: 0; max-width: 36em; }
+.starting-line button {
+  pointer-events: auto; min-height: 44px; padding: 0 18px; cursor: pointer; font: inherit; font-weight: 600;
+  border: 1px solid var(--border, #d1d5db); border-radius: var(--corner, 8px); background: var(--window, #ffffff); color: var(--text, #1a1d27);
+}
+html[data-look="dark"] .starting-line button { background: var(--window, #1a1d27); color: var(--text, #e4e4e7); border-color: var(--border, #2a2d3a); }
+
 .starting-card {
   position: fixed; z-index: 2147483001; left: 50%; top: 50%; transform: translate(-50%, -50%); box-sizing: border-box;
   width: min(440px, calc(100vw - 24px)); max-height: calc(100% - 24px); overflow: auto; padding: 24px;
@@ -35,3 +57,6 @@ html[data-look="dark"] .starting-line, html[data-look="dark"] .starting-card { b
   border: 0; border-radius: var(--corner, 8px); background: var(--accent, #0d9488); color: var(--window, #ffffff);
 }
 html[data-look="dark"] .starting-card button { color: var(--window, #1a1d27); }
+.starting-card button + button { margin-left: 8px; }
+.starting-card p[role="status"] { margin: 12px 0 0; }
+.starting-card p[role="status"]:empty { display: none; }

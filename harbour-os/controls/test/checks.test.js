@@ -434,3 +434,36 @@ test('about says whether the tab can be closed, and while something is to be dec
   assert.equal(gone.workspace, null);
   assert.doesNotMatch(gone.text, /This is the workspace/);
 });
+
+test('a secret that a line break cuts in two is covered, also in a line of Activity from before it was known', async () => {
+  const { os, controls, do: act } = desktop();
+  const key = 'sk-abcdefghijklmnopqrstuvwxyz';
+  const [one, two] = [key.slice(0, 14), key.slice(14)];
+  controls.handle('run', () => ({}));
+  await act('run', { command: `echo ${one}\\\n${two}` }, AI);
+  await act('run', { command: `true ${'x '.repeat(30)}${one}\n${two}` }, AI);
+  const { program } = os.programs.start('hello');
+  os.programs.print(program, `│ ${one} │\n│ ${two} │\n`);
+  os.permissions.secrets.set('ai', key);
+  controls.handle('read_terminal', () => ({ text: os.programs.text(program) }));
+  const given = JSON.stringify([await act('list', { what: 'activity' }, AI), await act('read_terminal', { program }, AI)]);
+  assert.doesNotMatch(given, /efghij|pqrstu/);
+  // No line is lost, so that what counts lines still can.
+  assert.equal((await act('read_terminal', { program }, AI)).text.split('\n').length, 3);
+  for (const text of [`│ ${key.slice(0, 5)}`, `${key.slice(20)} │`, one, `${one}\n${two}`, `${one} │\n│ ${two}`]) {
+    assert.equal((await act('wait', { program, for: 'text', text, seconds: 0 }, AI)).happened, false, text);
+  }
+});
+
+test('install takes a program that runs, with a name and a command for that alone', async () => {
+  const { os, controls, do: act } = desktop();
+  let got;
+  controls.handle('install', (input) => { got = input; return { app: 'mine', kept: false, note: 'No room.' }; });
+  const { program } = os.programs.start('hello', { line: 'node x.js' });
+  assert.deepEqual(await act('install', { source: `program:${program}`, name: 'Mine', command: 'node y.js' }, AI), { ok: true, app: 'mine', kept: false, note: 'No room.' });
+  assert.deepEqual(got, { source: `program:${program}`, name: 'Mine', command: 'node y.js', seconds: 120 });
+  await act('install', { source: `program:${program}` }, AI);
+  assert.deepEqual(os.records.all('activity').map((one) => one.text), ['Installed Mine as an app', 'Installed node x.js as an app']);
+  await fails(act('install', { source: 'npm:x', name: 'X' }, AI), 'bad_input', /`name` goes only with/);
+  await fails(act('install', { source: 'program:' }, AI), 'bad_input', /program:ID/);
+});

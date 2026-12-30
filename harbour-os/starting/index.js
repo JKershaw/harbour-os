@@ -5,7 +5,8 @@
 import { createSequence } from './sequence.js';
 import { ROOT, putCommands } from './commands.js';
 import { wouldLose, TELL_TYPED, TYPED_FOR } from './losing.js';
-import { describeFailure } from './failure.js';
+import { describeFailure, isFull } from './failure.js';
+import { createStall, howFar, waitingFor } from './slow.js';
 import { showLine, showFailure } from './screen.js';
 import { registerWelcome } from './welcome.js';
 import { startShip } from './ship.js';
@@ -15,8 +16,10 @@ export function create(os) {
   const page = typeof document === 'undefined' ? null : document;
   const version = page?.querySelector('meta[name="harbour-version"]')?.content || 'dev';
   const listeners = new Set();
-  let stage = 'Starting up';
+  let stage = 'Getting ready';
   let ready = false;
+  /** The step of `sequence.js` that is under way. */
+  let phase = 'lock';
 
   // At `/stack` the server's page lies over the desktop, which starts without a word behind it.
   const atStack = page !== null && globalThis.location?.pathname === '/stack';
@@ -29,8 +32,42 @@ export function create(os) {
       return null; // It can't say yet.
     }
   };
-  const state = () => ({ version, stage, ready, blocked: card ?? inFiles() });
+  const inProgress = () => {
+    try {
+      return os.files.state().progress ?? null;
+    } catch {
+      return null;
+    }
+  };
+  /** Whether loading the page now would lose something. A first start has changed nothing that is saved. */
+  const unsaved = () => {
+    if (!sequence.atRisk()) return false;
+    try {
+      const { saved } = os.files.state();
+      return saved !== 'saved' && saved !== 'without packages';
+    } catch {
+      return true;
+    }
+  };
+  const stall = createStall(() => tell());
+  /** What the screen says while it starts, or `null` once the desktop can be used. */
+  const now = () => {
+    if (ready) return null;
+    const sentence = howFar(stage, inProgress());
+    if (!stall.level) return { sentence };
+    return { sentence, second: waitingFor(phase, unsaved()), offer: stall.level > 1 };
+  };
+  /** What `status` says as `stage`: the same, in one piece, and since when nothing has moved. */
+  const said = () => {
+    const shown = now();
+    if (!shown) return stage;
+    if (!shown.second) return shown.sentence;
+    return `${shown.sentence.replace(/[.…]+$/, '')}. Nothing has moved for ${stall.seconds} seconds. ${shown.second}`;
+  };
+  const state = () => ({ version, stage: said(), ready, blocked: card ?? inFiles() });
   const tell = () => {
+    // Waiting for the person, or for a button on a card, isn't taking long.
+    stall.at(ready || card || inFiles() ? null : JSON.stringify([phase, stage, inProgress()?.done ?? null]));
     for (const fn of [...listeners]) {
       try {
         fn(state());
@@ -106,6 +143,9 @@ export function create(os) {
 
   const sequence = createSequence(os, {
     atStack,
+    step(name) {
+      phase = name;
+    },
     say(sentence) {
       stage = sentence;
       tell();
@@ -123,9 +163,11 @@ export function create(os) {
     },
     fail(failure) {
       console.error(failure.error);
-      const said = describeFailure({ ...failure, chromium: Boolean(globalThis.navigator?.userAgentData?.brands.some((b) => b.brand === 'Chromium')) });
-      card = { why: said.title, choices: ['Reload the page'] };
-      if (page) showFailure(page, said);
+      const told = describeFailure({ ...failure, chromium: Boolean(globalThis.navigator?.userAgentData?.brands.some((b) => b.brand === 'Chromium')) });
+      // Only when there is no room (files/room.md), and only where the work has been read.
+      const copy = isFull(failure.error) ? failure.copy : null;
+      card = { why: told.title, choices: ['Reload the page', ...(copy ? ['Take a copy'] : [])] };
+      if (page) showFailure(page, told, copy);
       tell();
     },
   });
@@ -133,13 +175,17 @@ export function create(os) {
   /** Puts up the line and the card, the Welcome screen, and everything that waits for the person or the browser. */
   function begin() {
     if (!page) return;
-    on(() => showLine(page, ready ? null : stage));
+    on(() => {
+      // From here on the desktop is shown. A restart doesn't take it away again.
+      if (ready) page.documentElement.classList.remove('starting-up');
+      showLine(page, now());
+    });
     // Files says when its card comes and goes, and whoever asks here hears of it.
-    let waiting = null;
+    let waiting = JSON.stringify([null, null]);
     os.files.on?.(() => {
-      const now = inFiles()?.why ?? null;
-      if (now === waiting) return;
-      waiting = now;
+      const next = JSON.stringify([inFiles()?.why ?? null, ready ? null : inProgress()?.done ?? null]);
+      if (next === waiting) return;
+      waiting = next;
       tell();
     });
     registerWelcome(os, () => ready);

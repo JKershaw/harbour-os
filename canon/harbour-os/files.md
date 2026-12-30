@@ -5,7 +5,7 @@ Every workspace has a home folder, `/home/me`. Everything in it is still there a
 - Everything means everything: hidden files, packages in `node_modules`, folders called `build`. Only when [there isn't room for everything](files/room.md#when-there-isnt-room-for-everything) do packages wait, and that is said.
 - Nothing is left out quietly, except `/home/me/.harbour-os`, which holds the system's own commands and is made afresh at every start. `/home/me/.harbour` belongs to an app, which keeps its data there.
 - Saving happens by itself. What was changed in a few small files is safe a second later, also while somebody goes on writing, so a reload loses the last second at most, or as much as the next line says.
-- **One's own work never waits for packages.** When folders that [can be fetched again](files/room.md#when-there-isnt-room-for-everything) have changed as well, as after installing or updating something, everything else is saved first and whole, and they come in a save after it.
+- **One's own work never waits for packages, or for the code of an app.** When folders that [can be fetched again](files/room.md#when-there-isnt-room-for-everything) have changed as well, as after installing or updating something, everything else is saved first and whole, and they come in a save after it.
 - A save that takes longer than three seconds says how far it is: "saving, 40 of 75 MB", or what it is doing where the total isn't known. What was changed meanwhile isn't called saved.
 - **"Can I close this tab?" always has an answer.** While something is being saved, whatever says so also says whether everything of one's own is safe already and only packages are on their way, or since when it isn't. That it is saved in this browser is said only when it is.
 - After a save that took long, the next one waits ten times as long as it took, up to 15 seconds, so that a program that never stops writing doesn't slow everything down.
@@ -25,7 +25,7 @@ Every workspace has a home folder, `/home/me`. Everything in it is still there a
 - The files, the apps, the windows with their places and sizes, and the position and zoom of the desktop all come back. While they do, no window pushes another one aside.
 - Programs are started again. They don't carry on from where they were, and what their terminals said is gone.
 - **A line that was given to `run`** is run again only if that line itself was still running and was serving a page, because it may be something that mustn't happen twice. One that has ended isn't, also if a program that it left behind serves a page. Otherwise its window comes back with **Start again**.
-- If the line has ended, it is never run again, also when something that it left in the background was serving a page. That isn't started either. Whoever needs it starts it.
+- If the line has ended, it is never run again, also when something that it left in the background was serving a page. That isn't started either. Whoever needs it starts it. Programs hears from the runtime's `itself` that a line has ended.
 - A line that was typed is never run again: a terminal comes back as a fresh shell.
 - The window of an extra page opens again, in the place and size it had, when its program serves that page.
 - What comes back is what the person had open, not what happened to be alive. An app that had crashed or finished keeps its window, with a **Start again** button.

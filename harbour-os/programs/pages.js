@@ -43,6 +43,8 @@ export function createPages({ runs, onOpen, onClose }) {
       run.ports.add(port);
       onOpen(run, { port, address });
     },
+    /** Its program has died, so it is closed without a word of the runtime. */
+    drop: close,
     isOpen: (port) => open.has(port),
     owner: (port) => open.get(port),
     /** The runtime has gone, and every port with it. */

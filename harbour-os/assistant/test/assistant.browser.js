@@ -190,10 +190,17 @@ try {
     await small.page.reload();
     const c = small.page.locator('#chat');
     await shot(small.page, `8-${name}-form`);
+    const phone = name.startsWith('phone');
     await c.getByText('A small one in this browser').click();
-    await c.getByRole('button', { name: 'Download 1 GB' }).waitFor();
-    await c.getByText('Better, 2.5 GB').click();
-    await c.getByRole('button', { name: 'Download 2.5 GB' }).waitFor();
+    // On a phone Tiny is chosen already, and Better isn't offered. On a computer Small is.
+    await c.getByRole('button', { name: phone ? 'Download 0.4 GB' : 'Download 1 GB' }).waitFor();
+    assert.equal(await c.getByText('Better, 2.5 GB').count(), phone ? 0 : 1);
+    if (!phone) {
+      await c.getByText('Better, 2.5 GB').click();
+      await c.getByRole('button', { name: 'Download 2.5 GB' }).waitFor();
+    }
+    await c.getByText('Tiny, 0.4 GB').click();
+    await c.getByRole('button', { name: 'Download 0.4 GB' }).waitFor();
     await c.getByText('Small, 1 GB').click();
     await shot(small.page, `9-${name}-small`);
     await c.getByRole('button', { name: 'Download 1 GB' }).click();
@@ -208,7 +215,7 @@ try {
     await small.page.locator('#chat').getByText('watch it being done').waitFor({ timeout: 10000 });
     await c.getByRole('button', { name: 'Make it dark' }).click();
     await c.getByText('It is dark now.').waitFor();
-    await c.getByText('Read 1,024 tokens, wrote 42 · free').waitFor();
+    await c.getByText('Read 512 tokens, wrote 21 · free').waitFor();
     assert.deepEqual(await c.locator('.assistant-line').allTextContents(), ['Changed the look to dark']);
     await shot(small.page, `11-${name}-small-chat`);
     // After a reload the first question starts it.
@@ -218,7 +225,31 @@ try {
     await c.getByRole('button', { name: 'Send' }).click();
     await c.getByText(/Starting the AI/).waitFor();
     await idle(small.page);
-    assert.deepEqual(await small.page.evaluate(() => window.os.assistant.ask('small')), { ok: true, text: '{"do":"change","input":{"look":"dark"}}', why: null });
+    assert.deepEqual(await small.page.evaluate(() => window.os.assistant.ask('small')), { ok: true, text: 'Hello there.', why: null });
+
+    // Looked up on Wikipedia, from the page itself; then an AI that talks nonsense.
+    await small.context.route('https://*.wikipedia.org/**', (route) => route.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { query: { pages: { 1: { index: 1, title: 'Eiffel Tower', extract: 'An iron tower.', fullurl: 'https://en.wikipedia.org/wiki/Eiffel_Tower' } } } } }));
+    const send = async (text) => { await c.locator('textarea').fill(text); await c.getByRole('button', { name: 'Send' }).click(); };
+    await send('look up the Eiffel Tower');
+    await c.getByText('Looked up Eiffel Tower on Wikipedia').waitFor();
+    await c.getByText('It is a tower in Paris.').waitFor();
+    await c.getByText('What came back').click();
+    await c.getByText('An iron tower.', { exact: false }).first().waitFor();
+    await shot(small.page, `11b-${name}-look-up`);
+    await small.page.evaluate(() => { window.smallAnswer = 'Once there was привет สวัสดี 你好 and so on and on'; });
+    await send('tell me a story');
+    await c.getByText('This AI doesn’t work on this device: what it writes makes no sense.').waitFor();
+    await idle(small.page);
+    assert.equal(await c.getByText('Once there', { exact: false }).count(), 0);
+    await c.getByRole('button', { name: 'Use another AI' }).waitFor();
+    await shot(small.page, `11c-${name}-nonsense`);
+    {
+      await c.getByRole('button', { name: 'Try the Tiny one' }).click();
+      await c.getByRole('button', { name: 'Download 0.4 GB' }).waitFor();
+      await c.getByText('It talked nonsense on this device.').waitFor();
+      await shot(small.page, `11d-${name}-offer`);
+      await c.getByRole('button', { name: 'Back to the chat' }).click();
+    }
     await small.page.evaluate(() => window.os.assistant.removeSmall());
     assert.equal((await small.page.evaluate(() => window.os.assistant.ask('small'))).why, 'It hasn’t been downloaded yet.');
     await c.getByText('Choose an AI').waitFor();

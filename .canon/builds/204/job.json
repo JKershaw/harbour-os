@@ -1,0 +1,98 @@
+{
+  "number": 204,
+  "kind": "build",
+  "part": "starting",
+  "pages": [
+    "harbour-os/starting.md",
+    "harbour-os/starting/hosting.md",
+    "harbour-os/starting/relay.md"
+  ],
+  "lines": 6,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-29T20:46:07.543Z",
+  "ended": "2026-12-29T21:04:52.403Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.2,
+  "dollars": 12,
+  "minutes": 90,
+  "in_use": true,
+  "from": 198,
+  "changed": [
+    {
+      "page": "harbour-os/starting.md",
+      "line": "**Until the desktop can be used, it isn't shown.** A page of its own fills the tab, in the colours of the look that was chosen, with nothing of the desktop behind it or on it: no icon, no dock, no button that doesn't work yet. Half a desktop looks like a broken one."
+    },
+    {
+      "page": "harbour-os/starting.md",
+      "line": "On it a small sailing ship, drawn in thin teal lines, comes in over a line of waves to the middle, and drops anchor as the desktop is ready. The water sinks and becomes the dock, and the desktop is there, whole. It never makes anybody wait: when the desktop is ready sooner, it is there sooner."
+    },
+    {
+      "page": "harbour-os/starting.md",
+      "line": "Below the ship one line says what is happening, in the words of `status`: \"Getting ready\", \"Bringing back your files, 40 of 170 MB\", \"Starting what was open\". It changes when the next thing begins, and has a number only where the total is known."
+    },
+    {
+      "page": "harbour-os/starting.md",
+      "line": "**When it takes longer than usual, it says so.** After 10 seconds in which nothing moved on, a second line says what it is waiting for, and that nothing is lost. After 30 there is a button as well, **Load the page again**. It goes on trying meanwhile, and the button goes away when it moves on."
+    },
+    {
+      "page": "harbour-os/starting.md",
+      "line": "`status` gives the same while it starts: what it is doing, how far it is, since when nothing has moved, and whether anything is at risk. Whoever wants less movement sees the ship lie still. [The drawing](starting/arriving.html) shows it, and how it moves is firm."
+    },
+    {
+      "page": "harbour-os/starting.md",
+      "line": "When starting fails, a card says what happened and what to try, with a button that reloads the page, and [Take a copy](files/room.md) beside it when there is no room. Known cases:"
+    }
+  ],
+  "made_from": {
+    "harbour-os/starting.md": "ac822f16bba6c522e714ec9195777a8ccf1eca934b2b3b68895f5b31b1bd2ec5",
+    "harbour-os/starting/hosting.md": "a9099d5e0335740206f47e8b752b8de0b825d9c337e714e0ecc0f1d1eb498171",
+    "harbour-os/starting/relay.md": "4e33e5bcdb76621ba2ba35ca8815a60c2b67fc1e54e0304c3d101fedabfe2f3b",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "1d52ef97d9a7549cd77ae84a693e73f20d187700f578581e02ab19ecfc59a016",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/controls": "af3d2afbf4f895fa9bb6ae7a176dec8b29e8f9a24b93ebaafa5fbc2f7bb07128",
+    "parts/runtime": "463b5c3bc7b9334195b0ccec6cfe0831ef141f918544470501179983e37f2d4c",
+    "parts/files": "3021560bc9b147e4159cc00933066b574d9314944cc1acbc511bc40cf6f58ead",
+    "parts/apps": "c0062fa078237d6e7e1c65c31ddcfa423eacbf99857bae7fba486d3dec23258e",
+    "parts/stack": "09b4a964405c722c40bc5c7368d701fe19fd587fdbca419577c32b9066fc88f1",
+    "parts/settings": "c154cc94157263194eb8abc4df04978174fbfa791d35422f42f252a923b06a63",
+    "packs/github-sign-in.md": "5959ef9759f1437ab0e5bfe88849ebec595c050122634328a920930cd020da1d"
+  },
+  "harbour": {
+    "job": "b5663336-7c95-42aa-9203-d1c521e21e87",
+    "dispatch_id": "7eb9f7e6-f77e-4a69-977f-af7d53fa375a",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "8c3c559fea491c2cb4348ace99529beffb73ba106c3ea44b8de83f62301fd8aa",
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "github-sign-in",
+      "chosen": true
+    }
+  ],
+  "used": [
+    [
+      "2026-12-29T22:50:25.017Z",
+      null
+    ]
+  ]
+}

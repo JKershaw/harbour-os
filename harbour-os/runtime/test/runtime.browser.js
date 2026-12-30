@@ -18,9 +18,10 @@ await page.route('**/runtime-part.js', (route) => route.fulfill({ contentType: '
 await page.goto(`${desk.base}manifest.webmanifest`); // a page of this server with nothing in it
 const old = [...fs.readFileSync(path.join(here, 'saved-with-webcontainers.bin'))];
 const checks = {
-  async 'what it says while it starts has nothing about a runtime in it'() {
+  async 'it says a sentence for each step while it starts'() {
     const said = await page.evaluate(async () => { const { create } = await import('/runtime-part.js'); const os = {}; const runtime = create(os); const l = []; await runtime.start({ name: 'other', onStage: (s) => l.push(s) }); await runtime.stop(); return l; });
-    assert.deepEqual([...new Set(said)], ['Getting ready']);
+    assert.equal(said[0], 'Getting ready');
+    assert.ok(new Set(said).size > 1 && said.every((one) => typeof one === 'string' && one), said.join(' | '));
   },
   async 'work that was saved with WebContainers comes back: contents, marks, links and empty folders'() {
     const r = await page.evaluate(async (old) => {

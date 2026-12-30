@@ -134,11 +134,12 @@ export function pretendRuntime() {
     async run(what) {
       if (!me.answering || me.startsNothing) return new Promise(() => {});
       if (what.args[1] === '0') return { ended: Promise.resolve({ code: 0 }) }; // only asked whether it works
-      let end;
+      let end, left;
       const listeners = new Set();
       const program = {
         what, written: [], size: what.size, asked: 0, forced: 0,
         ended: new Promise((resolve) => { end = (code) => resolve({ code }); }),
+        itself: new Promise((resolve) => { left = resolve; }),
         onOutput(fn) { listeners.add(fn); return () => listeners.delete(fn); },
         async write(text) { program.written.push(text); program.onWrite?.(text); },
         async resize(size) { program.size = size; },
@@ -146,7 +147,8 @@ export function pretendRuntime() {
         async force() { program.forced += 1; if (!program.immortal) end(137); },
         // for tests
         print: (text) => { for (const fn of listeners) fn(text); },
-        end: (code) => end(code),
+        end: (code) => { left(); end(code); },
+        leave: () => left(), // its own process has ended, and what it left behind serves on
         serve: (port, known = true) => me.port({ port, open: true, address: `https://${port}.example`, program: known ? program : null }),
         unserve: (port) => me.port({ port, open: false, address: `https://${port}.example`, program }),
       };

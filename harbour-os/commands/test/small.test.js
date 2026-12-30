@@ -1,4 +1,5 @@
 // node --test commands/test/*.test.js
+import './own-path.cjs';
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -116,7 +117,9 @@ describe("what has no original here", () => {
       child.kill();
       return [...pages, code];
     };
-    assert.deepEqual(await shown("seq 500 | less", [" ", "b", "G", "/", "q\x03", "q"]), ["1", "10", "1", "492", "492", "492", 0]);
+    // The computer's own seq: ours is a Node program, and Node puts the terminal back as it was when it ends. On a slow
+    // machine that came after less had set it, and then no key reached less. In Harbour OS nothing does that.
+    assert.deepEqual(await shown("/usr/bin/seq 500 | less", [" ", "b", "G", "/", "q\x03", "q"]), ["1", "10", "1", "492", "492", "492", 0]);
     assert.deepEqual(await shown("yes | less", [" ", "q"]), ["y", "y", 0]);
     assert.deepEqual(await shown("seq 500 > /tmp/harbour-less-test; less /tmp/harbour-less-test; rm /tmp/harbour-less-test", ["/77\r", "q"]), ["1", "77", 0]);
   });

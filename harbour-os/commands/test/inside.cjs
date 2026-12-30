@@ -4,6 +4,7 @@
 //   node test/inside.cjs small|bash|git [from] [count]
 //
 // Lines that are meant to differ are left out, as in the tests. `HARBOUR_SHOW=N` shows more than the first 8.
+require('./own-path.cjs');
 const fs = require("node:fs"), path = require("node:path"), os = require("node:os");
 const { pathToFileURL } = require("node:url");
 const tool = require("../tools/inside.cjs");

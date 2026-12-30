@@ -14,22 +14,24 @@ const { withoutBrowser } = require('./without-browser.cjs');
 const here = path.join(import.meta.dirname, '..');
 const ENGINE = `export async function start(how) {
   const fns = {}, scripts = [];
+  globalThis.starts = (globalThis.starts ?? 0) + 1;
+  for (const step of globalThis.steps ?? []) how.onStage(step);
   if (globalThis.hang) await globalThis.hang;
   const takes = (name) => (fn) => { (fns[name] ??= new Set()).add(fn); return () => fns[name].delete(fn); };
   const files = new Map();
   const pieces = [new Blob(['a']), new Blob(['b'])];
   globalThis.engine = { how, scripts, pieces, saved: [], restored: [], tell: (name, news) => fns[name]?.forEach((fn) => fn(news)), count: (name) => fns[name]?.size ?? 0 };
   return {
-    async save(how) { globalThis.engine.saved.push(how); return globalThis.knows && how.apart ? { pieces, apart: how.apart.map((folder) => ({ folder, pieces })) } : pieces; },
+    async save(how) { globalThis.engine.saved.push(how); return globalThis.knows && how.apart ? { pieces, apart: how.apart.filter((folder) => !globalThis.leftOut?.includes(folder)).map((folder) => ({ folder, pieces })) } : pieces; },
     async restore(saved, ...more) {
       if (more.length || !Array.isArray(saved?.pieces) || Object.keys(saved).some((key) => !['pieces', 'apart', 'without'].includes(key))) throw Object.assign(new Error('restore takes one thing, { pieces, apart, without }'), { code: 'ERR_INVALID_ARG_TYPE' });
       if ((await new Blob(saved.pieces).slice(0, 4).text()) !== 'a' && (await new Blob(saved.pieces).slice(0, 4).text()) !== 'NIAT') throw Object.assign(new Error('These aren’t pieces.'), { code: 'EINVAL' });
       globalThis.engine.restored.push(saved);
     },
-    ...(globalThis.knows && { async figures() { return { memory: 5, programs: [{ pid: 2, parent: 1, command: 'node', since: 3 }] }; } }),
+    ...(globalThis.knows && { async figures() { return { memory: 5, programs: [{ pid: 2, parent: 1, command: 'node', folder: '/home/me/p', since: 3 }] }; } }),
     onPort: takes('port'), onLink: takes('link'), onPageError: takes('pageError'), ...(!globalThis.old && { onNoAnswer: takes('noAnswer') }), async addToPages(script) { scripts.push(script); },
-    files: { async list(at) { return [...files.keys()].filter((k) => k.startsWith(at + '/')).map((k) => ({ name: k.slice(at.length + 1) })); }, async write(k, v) { files.set(k, v); }, watch: (path, fn) => takes('watch')(fn) },
-    async run(what) { globalThis.engine.ran = what; return { pid: 7, serves: false, empty: Promise.resolve(), ended: Promise.resolve(globalThis.exit ?? { code: 0 }) }; }, async stop() { globalThis.stopped = (globalThis.stopped ?? 0) + 1; },
+    files: { async list(at) { return globalThis.tree ? (globalThis.tree[at] ?? []) : [...files.keys()].filter((k) => k.startsWith(at + '/')).map((k) => ({ name: k.slice(at.length + 1) })); }, async write(k, v) { files.set(k, v); }, watch: (path, fn) => takes('watch')(fn) },
+    async run(what) { globalThis.engine.ran = what; if (globalThis.look) return globalThis.look(what); return { pid: 7, serves: false, empty: Promise.resolve(), ended: Promise.resolve(globalThis.exit ?? { code: 0 }) }; }, async stop() { globalThis.stopped = (globalThis.stopped ?? 0) + 1; },
   };
 }`;
 
@@ -217,7 +219,7 @@ async function open() {
         delete globalThis.knows;
         return [told, await (await started({})).figures().catch((e) => e.code)];
       });
-      assert.deepEqual(r, [{ memory: 5, most: null, programs: [{ pid: 2, parent: 1, command: 'node', since: 3 }] }, 'ENOSYS']);
+      assert.deepEqual(r, [{ memory: 5, most: null, programs: [{ pid: 2, parent: 1, command: 'node', folder: '/home/me/p', since: 3 }] }, 'ENOSYS']);
     },
     async 'a missing exit code is a failure'() {
       const r = await page.evaluate(async () => {
@@ -227,6 +229,62 @@ async function open() {
         return got;
       });
       assert.deepEqual(r, [1, 1, 3, 0]);
+    },
+    async 'onStage says what starting.md has for it, once, and none of the engine’s own sentences'() {
+      const r = await page.evaluate(async () => {
+        const { create } = await import('/runtime/index.js');
+        globalThis.steps = ['One.', 'Two.'];
+        const said = [], late = [];
+        const runtime = create({});
+        await Promise.all([runtime.start({ name: 'me', onStage: (s) => said.push(s) }), runtime.start({ name: 'me', onStage: (s) => late.push(s) })]);
+        delete globalThis.steps;
+        return [said, late];
+      });
+      assert.deepEqual(r, [['Getting ready'], ['Getting ready']]);
+    },
+    async 'two starts are one engine, and one stop shuts it down, also while it is still starting'() {
+      const r = await page.evaluate(async () => {
+        const { create } = await import('/runtime/index.js');
+        const runtime = create({}), got = [];
+        const count = () => [globalThis.starts, globalThis.stopped ?? 0];
+        globalThis.starts = 0; globalThis.stopped = 0;
+        await Promise.all([runtime.start({ name: 'me' }), runtime.start({ name: 'me' })]);
+        await runtime.start({ name: 'me' });
+        got.push(await runtime.start({ name: 'other' }).catch((e) => e.code));
+        await runtime.stop(); got.push(count());
+        const starting = runtime.start({ name: 'me' }), stopping = runtime.stop();
+        await stopping; await starting;
+        got.push(count(), await runtime.files.list('/').catch((e) => e.code));
+        // start, stop, start, stop without waiting for any
+        await Promise.all([runtime.start({ name: 'me' }), runtime.stop(), runtime.start({ name: 'me' }), runtime.stop()]);
+        got.push(count(), await runtime.files.list('/').catch((e) => e.code));
+        await runtime.start({ name: 'me' }); await Promise.all([runtime.stop(), runtime.stop(), runtime.start({ name: 'me' })]);
+        got.push(count(), await runtime.files.list('/home/me'));
+        return got;
+      });
+      assert.deepEqual(r, ['EBUSY', [1, 1], [2, 2], 'ESRCH', [4, 4], 'ESRCH', [6, 5], []]);
+    },
+    async 'a file, a link and a path through a link named apart are an error, and a missing or nested folder isn’t'() {
+      const r = await page.evaluate(async () => {
+        globalThis.knows = true;
+        const runtime = await started({}), got = [];
+        const folder = (name) => ({ name, folder: true });
+        globalThis.tree = { '/home/me': [folder('a'), folder('ln'), { name: 'f', folder: false }], '/home/me/a': [folder('b')], '/home/me/ln': [folder('sub')] };
+        let looked = [];
+        const looks = (code, said) => (what) => { looked.push(what.args.slice(3)); return { onOutput: (fn) => { if (said) fn(said); }, serves: false, ended: Promise.resolve({ code }) }; };
+        globalThis.leftOut = ['nothing', 'f/x'];
+        got.push((await runtime.save({ apart: ['/home/me/nothing', '/home/me/f/x'] })).apart.length, looked.length);
+        globalThis.leftOut = ['ln'];
+        globalThis.look = looks(3, '/home/me/ln');
+        got.push(await runtime.save({ apart: ['/home/me/ln'] }).catch((e) => [e.code, e.message.startsWith('/home/me/ln can’t')]));
+        globalThis.look = looks(1);
+        got.push(await runtime.save({ apart: ['/home/me/ln'] }).catch((e) => e.code));
+        globalThis.leftOut = ['a/b']; globalThis.look = looks(0);
+        got.push((await runtime.save({ apart: ['/home/me/a', '/home/me/a/b'] })).apart.map((one) => one.folder));
+        delete globalThis.look; delete globalThis.leftOut; delete globalThis.tree; delete globalThis.knows;
+        return [got, looked];
+      });
+      assert.deepEqual(r, [[0, 0, ['EINVAL', true], 'EIO', ['/home/me/a']], [['ln'], ['ln'], ['a/b']]]);
     },
     // Last, because the clock of the page is ours from here on
     async 'an engine that doesn’t start fails after 30 seconds with a sentence, is shut down if it comes later, and the next start works'() {
@@ -238,9 +296,9 @@ async function open() {
         runtime.start({ name: 'me' }).catch((error) => { failure = [error.code, error.message]; });
         delete globalThis.engine;
       });
-      await page.clock.runFor(28_000);
+      await page.clock.runFor(29_900);
       assert.equal(await page.evaluate(() => failure), null);
-      await page.clock.runFor(2_000);
+      await page.clock.runFor(100);
       assert.deepEqual(await page.evaluate(() => failure), ['ENETUNREACH', 'The runtime didn’t start within 30 seconds. Check your network, then reload the page.']);
       const r = await page.evaluate(async () => {
         release(); delete globalThis.hang;

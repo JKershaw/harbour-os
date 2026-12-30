@@ -16,8 +16,9 @@ export function limit(promise, ms, message = 'It took too long.') {
 /**
  * @param {object} os the parts
  * @param {{ say(sentence: string): void, ready(value: boolean): void, putCommands(): Promise<void>,
- *   fail(failure: { phase: string, error: Error, took: number }): void, atStack?: boolean }} hooks `atStack` is for the
- *   page at `/stack`, where Welcome doesn't open.
+ *   fail(failure: { phase: string, error: Error, took: number, copy: null | (() => Promise<any>) }): void,
+ *   step?(name: string): void, atStack?: boolean }} hooks `atStack` is for the page at `/stack`, where Welcome doesn't
+ *   open. `copy` hands the person their work, where enough of it has been read for that.
  */
 export function createSequence(os, hooks, limits = LIMITS) {
   let phase = 'lock';
@@ -26,31 +27,47 @@ export function createSequence(os, hooks, limits = LIMITS) {
   let broken = false;
   let saving = false;
   let restarting = null;
+  // What has been read, which decides whether a copy can be taken when the rest fails.
+  let filesIn = false;
+  let recordsIn = false;
   /** Counts the restarts, so that what an earlier start still had to do is left alone. */
   let round = 0;
 
   const step = (name, sentence) => {
     phase = name;
     since = Date.now();
+    hooks.step?.(name);
     if (sentence) hooks.say(sentence);
   };
   const report = (error) => {
     broken = true;
-    hooks.fail({ phase, error, took: Date.now() - since });
+    hooks.fail({ phase, error, took: Date.now() - since, copy: filesIn ? copy : null });
   };
+
+  async function loadRecords() {
+    const read = await os.files.loadRecords();
+    recordsIn = true;
+    return read;
+  }
+  /** A copy without the windows and apps would be half a one, so they are read first if they weren't. */
+  async function copy() {
+    if (!recordsIn) await loadRecords();
+    return os.files.workspaces.download();
+  }
 
   async function runtimeAndFiles() {
     step('runtime', 'Getting ready');
     await limit(os.runtime.start({ name: 'me', onStage: (sentence) => hooks.say(sentence) }), limits.runtime, 'The runtime didn’t answer within 30 seconds.');
     step('files', 'Bringing back your files');
     await os.files.loadFiles();
+    filesIn = true;
     step('commands', 'Putting the commands in place');
     await hooks.putCommands();
   }
 
   async function programsAndSaving(start) {
     // The programs start with the desktop already usable.
-    phase = 'programs';
+    step('programs', 'Starting what was open');
     const mine = round;
     let late = false;
     try {
@@ -62,6 +79,7 @@ export function createSequence(os, hooks, limits = LIMITS) {
     }
     // A restart has taken over, and begins saving when its own files are back.
     if (mine !== round) return;
+    hooks.say('Ready');
     if (late) console.warn('The programs are slow to come back. Saving begins anyway.');
     await beginSaving();
   }
@@ -84,7 +102,7 @@ export function createSequence(os, hooks, limits = LIMITS) {
       await os.files.lock();
       await runtimeAndFiles();
       step('records', 'Bringing back your windows');
-      const { welcome, strange } = await os.files.loadRecords();
+      const { welcome, strange } = await loadRecords();
       step('apps', 'Setting up your apps');
       await os.apps.setUp();
       started = true;
@@ -104,7 +122,7 @@ export function createSequence(os, hooks, limits = LIMITS) {
     hooks.ready(false);
     step('stop', 'Stopping programs');
     await limit(os.programs.stopAll(), limits.stopAll).catch((error) => console.error(error));
-    hooks.say('Saving your files');
+    step('save', 'Saving your files');
     try {
       // Without the need to save, a runtime that has gone isn't waited for.
       await (unsaved ? limit(os.files.save(), limits.unsaved) : os.files.save());
@@ -120,7 +138,8 @@ export function createSequence(os, hooks, limits = LIMITS) {
       console.error(error);
     }
     try {
-      hooks.say('Stopping the runtime');
+      step('halt', 'Stopping the runtime');
+      filesIn = false;
       await limit(os.runtime.stop(), limits.stop).catch((error) => console.error(error));
       // `loadFiles` ends saving.
       saving = false;

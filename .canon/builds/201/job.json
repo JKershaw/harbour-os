@@ -1,0 +1,99 @@
+{
+  "number": 201,
+  "kind": "build",
+  "part": "runtime",
+  "pages": [
+    "harbour-os/runtime.md"
+  ],
+  "lines": 9,
+  "again": 8,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-29T20:07:22.247Z",
+  "ended": "2026-12-29T20:12:25.716Z",
+  "state": "done",
+  "why": null,
+  "cost": 1,
+  "dollars": 6.68,
+  "minutes": 90,
+  "in_use": true,
+  "from": 103,
+  "changed": [
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "`figures()` gives a promise of `{ memory, most, programs }`: how much memory all of it uses and the most it can have, in bytes, each `null` if the browser doesn't tell, and for each process `{ pid, parent, command, folder, since }`, `folder` being the one in which it was started."
+    },
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "`start({ name, onStage })`: Starts it, with `/home/NAME` as the home folder. Calls `onStage` with a sentence for each step. Fails after 30 seconds with a reason a person can read"
+    },
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "`onPort(fn)`: `fn({ port, open, address, program })` each time a port opens or closes, except one that answers [426](programs.md#whose-page-is-it). `program` is what `run` returned, however deep inside it the server is, or `null` if that can't be known"
+    },
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "`onPageError(fn)`: `fn({ port, kind, message, where })` when something goes wrong inside a page that a program serves. `kind` is `error`, `promise` or `logged`, and `where` is the file and line, if known"
+    },
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "`addToPages(script)`: Puts a script at the start of every page that programs serve from now on"
+    },
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "`stop()`: Shuts it down. After that, `start` works again without reloading the page"
+    },
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "`save` gives `{ pieces, apart }`. `pieces` is a list of `Blob`s with everything but the folders that `apart` names, and the `apart` that comes back is a list of `{ folder, pieces }`, one for each of them that is there. So one save serves both, somebody's own work alone and all of it."
+    },
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "Folders are named with full paths, as everywhere here. Node in a tab gets them as it [wants them](https://github.com/JKershaw/node-in-a-tab/blob/main/canon/node-in-a-tab/files.md#keeping-them), below the home folder. A folder that can't be left out is an error and never ignored, because then somebody's work could seem saved and not be."
+    },
+    {
+      "page": "harbour-os/runtime.md",
+      "line": "Each piece in which nothing changed is the very same object as last time, so that whoever keeps them only has to write the others."
+    }
+  ],
+  "made_from": {
+    "harbour-os/runtime.md": "d4a65764b600eafb2ef116beb9b87c31e6e226050d6e7f70ba16f0c09582e16e",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "1d52ef97d9a7549cd77ae84a693e73f20d187700f578581e02ab19ecfc59a016",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/programs": "ccb728ef7299d26fe66a3a44e365f55ac0ae80542aec20f02d1dcb565385349d",
+    "parts/settings": "c154cc94157263194eb8abc4df04978174fbfa791d35422f42f252a923b06a63",
+    "parts/starting": "4c0d8839f6823d3f0dfee1807c9590274ed837552f91d6be4e9fd09c8405cba0",
+    "parts/commands": "49f963d0e96005345be90332150da071565c2b9fa06bd209db7ca5917f17f47b"
+  },
+  "harbour": {
+    "job": "5b6e9220-3270-4d8c-93e3-b9662c7a5225",
+    "dispatch_id": "534d34bb-8333-4b84-a9a7-56006427c4d5",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "463b5c3bc7b9334195b0ccec6cfe0831ef141f918544470501179983e37f2d4c",
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "used": [
+    [
+      "2026-12-29T22:50:25.017Z",
+      null
+    ]
+  ]
+}

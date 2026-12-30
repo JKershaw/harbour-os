@@ -11,7 +11,7 @@ Opening an app starts a program, and its window opens at once with the terminal 
 - Each start reads the app's record afresh. "Start again" with changed settings uses the new ones.
 - It gets: the app's settings, `PORT` with a number no other program was given, counting up from 4001, `HOME`, `PATH`, and the terminal's size.
 - `npm`, `npx`, `pnpm`, `yarn` and `npm install -g` all work with these, from the first start.
-- If an app's packages [weren't saved](files/room.md#when-there-isnt-room-for-everything), they are fetched before it starts, and until then its window says "Fetching its packages again", with how far it is. If that fails, it says why, with **Try again**.
+- If an app's packages or its code [weren't saved](files/room.md#when-there-isnt-room-for-everything), they are fetched before it starts, and until then its window says so, with how far it is. If that fails, it says why, with **Try again**.
 - "Start again" makes a new program in the same window. If the old one is still alive, it is stopped first.
 - A command that doesn't exist is a crash with a clear sentence, not a program that seems to be running.
 
@@ -73,6 +73,7 @@ The runtime can run out of memory and take every program with it.
 - It can also stop answering while nothing seems to have crashed, because a save or an install took the last of the memory. So while a save, an install or an action has waited for it for 20 seconds, try a tiny program now and then.
 - If there is no answer to that either, show the same message, and say that it probably ran out of memory.
 - Whatever was waiting ends with that reason. Nothing ever waits for a runtime that has gone.
+- One program that dies without a word, while the others live, is noticed within 5 seconds, and is a crash like any other.
 - Its files can't be saved any more then, so the message itself says how old the last save is, and one press on its button is enough.
 
 ## By itself again

@@ -1,4 +1,5 @@
 // Runs one line with the real commands and with ours, on the same files, and compares.
+import './own-path.cjs';
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -13,8 +14,8 @@ await build(OUT);
 process.on("exit", () => fs.rmSync(OUT, { recursive: true, force: true }));
 
 const BIN = path.join(OUT, "bin");
-// Where the real ones are looked for. node is kept on it for ours.
-const REAL = [path.dirname(process.execPath), "/usr/local/bin", "/usr/bin", "/bin"].join(":");
+// Where the real ones are looked for: see own-path.cjs. node is on it for ours.
+const REAL = process.env.PATH;
 const DATE = new Date("2025-03-04T05:06:07Z");
 
 export function fixtures(dir) {

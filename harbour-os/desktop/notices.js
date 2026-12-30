@@ -31,7 +31,7 @@ export function createNotices(d) {
     // With the keyboard up, the questions stand at the top too, under the notices.
     const above = (list.childElementCount ? list.offsetHeight + 8 : 0) + (asked ? panels.offsetHeight + 8 : 0);
     const next = d.keyboard && !d.view.showing ? above : 0;
-    if (next !== room || under !== below) { room = next; below = under; d.windows.placeAll(); }
+    if (next !== room || under !== below) { room = next; below = under; d.windows.placeAll(); d.views?.placeLine(); }
   }
   const watch = new ResizeObserver(makeRoom);
   for (const one of [list, panels]) watch.observe(one);

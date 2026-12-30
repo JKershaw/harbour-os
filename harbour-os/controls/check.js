@@ -97,6 +97,7 @@ const RULES = {
   delete_file(input) { fullPath(input, 'path'); },
   install(input) {
     input.source = input.source.trim();
-    if (!/^(npm|github|file):\S|^built-in:[a-z]+$|^https:\/\/\S+\.tgz$/i.test(input.source)) bad(`\`source\` has to start with what kind it is: \`npm:NAME\`, \`github:OWNER/PROJECT\` or \`file:PATH\`. Or it is the full \`https\` address of a package file that ends in \`.tgz\`.`);
+    if (!/^(npm|github|file|program):\S|^built-in:[a-z]+$|^https:\/\/\S+\.tgz$/i.test(input.source)) bad(`\`source\` has to start with what kind it is: \`npm:NAME\`, \`github:OWNER/PROJECT\`, \`file:PATH\` or \`program:ID\`. Or it is the full \`https\` address of a package file that ends in \`.tgz\`.`);
+    for (const key of ['name', 'command']) if (key in input && !input.source.startsWith('program:')) bad(`\`${key}\` goes only with a \`source\` that is \`program:ID\`.`);
   },
 };

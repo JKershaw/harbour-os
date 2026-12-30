@@ -1,5 +1,6 @@
 // The commands as they are used: all of them built together, so that inside `bash` a separate command takes the
 // place of one of the library's where the library answers wrongly. `bash`'s own tests build `bash` alone.
+import './own-path.cjs';
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

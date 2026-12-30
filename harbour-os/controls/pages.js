@@ -7,7 +7,7 @@ import { cutBetweenWords } from './small.js';
 const words = (value, most) => (typeof value === 'string' ? value.slice(0, most) : '');
 const finite = (value) => (Number.isFinite(value) ? value : 0);
 
-export function createPages(os) {
+export function createPages(os, { hidden }) {
   const listeners = new Set();
   const atIt = new Set();
   const retitles = new Set();
@@ -42,7 +42,7 @@ export function createPages(os) {
       const record = os.records.get('windows', window);
       if (!known.has(source) || (record.shows.port === undefined && record.errors?.length)) return;
     }
-    const news = { window, kind: retitled ? 'loaded' : data.harbour, title: cutBetweenWords(os.permissions.hide(String(data.title ?? '')), 300), ...(retitled && { retitled }) };
+    const news = { window, kind: retitled ? 'loaded' : data.harbour, title: cutBetweenWords(hidden(String(data.title ?? '')), 300), ...(retitled && { retitled }) };
     // Whatever it says, this is where it is.
     if (news.kind === 'loaded') news.address = origin;
     if (news.kind === 'leads') Object.assign(news, { port: finite(data.port), path: words(data.path, 4000) });

@@ -10,6 +10,7 @@ import { pathToFileURL } from 'node:url';
 import { pretendGithub } from '../try/parts/permissions/stand-ins/github.js';
 import { handle, serve } from '../server.js';
 import { createSequence } from '../sequence.js';
+import { createStall, howFar, waitingFor } from '../slow.js';
 import { wouldLose } from '../losing.js';
 import { describeFailure, checkBrowser } from '../failure.js';
 import { handedOut, mergeNeeds, unlistedNames } from '../build-rules.js';
@@ -679,4 +680,47 @@ test('there is one drawing of the anchor, teal on white in the icon', () => {
     assert.match(svg, /stroke-width="2" stroke-linecap="round"/);
   }
   assert.match(icon, /fill="#fff"[\s\S]*stroke="#0d9488"/);
+});
+
+test('how far it is has a number only where the total is known', () => {
+  assert.equal(howFar('Bringing back your files', { done: 40e6, total: 170e6 }), 'Bringing back your files, 40 of 170 MB');
+  assert.equal(howFar('Bringing back your files', { done: null, total: null }), 'Bringing back your files');
+  assert.equal(howFar('Getting ready', null), 'Getting ready');
+  assert.match(waitingFor('files', false), /saved files.*Nothing is lost/);
+  assert.doesNotMatch(waitingFor('stop', true), /Nothing is lost/);
+});
+
+test('nothing having moved is told later, and forgotten when it moves on', async () => {
+  let told = 0;
+  const stall = createStall(() => told++, { says: 10, offers: 30 });
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  stall.at('one');
+  await wait(60);
+  assert.deepEqual([stall.level, told], [2, 2]);
+  stall.at('two');
+  assert.equal(stall.level, 0);
+  stall.at(null);
+  await wait(60);
+  assert.equal(stall.level, 0);
+});
+
+test('a copy is offered only where the files and the windows can be read', async () => {
+  for (const [at, offered] of [['loadFiles', false], ['setUp', true]]) {
+    const { calls, all } = parts();
+    const hooks = { say() {}, ready() {}, putCommands: async () => {} };
+    let copy;
+    const broken = async () => { throw new Error('no'); };
+    if (at === 'loadFiles') all.files.loadFiles = broken;
+    else all.apps.setUp = broken;
+    all.files.workspaces = { download: async () => calls.push('download') };
+    await createSequence(all, { ...hooks, fail: (failure) => { copy = failure.copy; } }).start();
+    assert.equal(Boolean(copy), offered);
+    if (copy) await copy();
+    assert.equal(calls.includes('download'), offered);
+  }
+});
+
+test('the browser’s word for no room counts also inside another error', () => {
+  const error = new Error('It couldn’t be read.', { cause: new DOMException('', 'QuotaExceededError') });
+  assert.equal(describeFailure({ phase: 'files', error }).title, 'This browser has no room left');
 });

@@ -1,0 +1,286 @@
+{
+  "number": 205,
+  "kind": "build",
+  "part": "assistant",
+  "pages": [
+    "harbour-os/controls/assistant.md",
+    "harbour-os/controls/assistant/small.md",
+    "harbour-os/controls/assistant/talk.md"
+  ],
+  "lines": 53,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-29T21:04:52.532Z",
+  "ended": "2026-12-29T21:14:07.957Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.93,
+  "dollars": 12,
+  "minutes": 90,
+  "in_use": true,
+  "from": 181,
+  "changed": [
+    {
+      "page": "harbour-os/controls/assistant.md",
+      "line": "It is a screen of the desktop. It does things only through the [Controls](../controls.md), with the same actions and the same answers as anybody else. Only the small AI has one thing of its own: it can [look something up on Wikipedia](assistant/small.md#what-it-gives), which touches nothing on the desktop."
+    },
+    {
+      "page": "harbour-os/controls/assistant.md",
+      "line": "Choosing it in the form shows three sizes, before anything is downloaded: **Tiny**, 0.4 GB, **Small**, 1 GB, and **Better**, 2.5 GB, which wants a good graphics card. It says what this AI can do: open things, write a note, look after files, look something up on Wikipedia, and talk a little, one thing after another. And that it makes mistakes. The button says how much it downloads: **Download 0.4 GB**."
+    },
+    {
+      "page": "harbour-os/controls/assistant.md",
+      "line": "On a phone and a tablet **Tiny** is chosen already, and **Better** isn't offered. On a computer **Small** is."
+    },
+    {
+      "page": "harbour-os/controls/assistant.md",
+      "line": "One that [talked nonsense](assistant/small.md#when-it-talks-nonsense) on this device says so where it is offered."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "**The idea** comes from [Browser Agent](https://github.com/JKershaw/Browser-agent), which has measured it: a small AI can't hold a plan, but it can do one step. The person's own sentence is the plan, and code walks it. The AI chooses one action from a short list, code does it, and only when there is something to read does the AI say what it means."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "`createSmall({ engine, act, lookUp, apps, steps, saved })` gives what `createTalk` gives: `send`, `stop`, `on`, `lines` and `save`, with the same events, the same endings and the same meaning. `steps` is 8 if not given. There is no `waiting` event, it never ends as `declined`, and the cost is 0. What `save()` gives is its own record, and a talk can't go on with it."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "`lookUp(words, { signal })` gives a promise of `{ ok, title, text, address }` or `{ ok: false, message }`. The Assistant's window makes it: it asks Wikipedia from the page itself, which Wikipedia allows, finds the article whose title fits the words best, and gives its introduction, in the language of the browser if there is one there and otherwise in English."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "What the person wrote is taken apart into steps by code, before the AI sees it. It is cut where the sentence itself says that something comes next: \", then\", \"; then\", \". Then\", \"and then\", and an \"and\" or \"and also\" with a word right behind it that begins something new, such as open, make, create, copy, rename, delete, write, install, fetch, look up."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "It isn't cut where the second half only says what to do with the answer, as in \"and tell me what it says\", or behind an \"if\", \"when\", \"unless\" or \"once\", or when a piece would be shorter than eight letters. With more than three steps nothing is cut."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "Each step is a request of its own to the AI: the instructions, and that step as the last thing said. Of what came before it gets the last two requests with their answers, so that \"and delete it again\" can be understood."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "When a step fails, the ones after it aren't done, and the last line says which those were."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "The AI gets these instructions, word for word, because this is what was measured. The names in the line about `open` and the sentence about the game follow what is installed, as below. ``` You are the assistant of a small desktop computer. The person asks, and you answer with ONE line: one of these actions, or a short plain answer in words. open: NAME            opens one of: terminal, hello, sheep, notes, files, store, settings, activity colours: dark         or light folder: NAME          makes a new folder copy: FILE | NEW      copies a file rename: OLD | NEW     renames or moves a file delete: FILE          throws a file away write: FILE | TEXT    makes a new file with this text read: FILE            shows what a file says run: COMMAND          any other bash command: disk space, the date, the time, versions install: NAME         puts a new program on this computer look up: WORDS        looks something up on Wikipedia fetch: ADDRESS        gets what is at an address that starts with http \"files\" shows the person's files, \"store\" has more apps, \"activity\" shows what happened today, \"sheep\" is a game. Examples: open the store -> open: store move a.txt into the folder old -> rename: a.txt | old/a.txt good morning -> Good morning! What can I do for you? how big is the folder music? -> run: du -sh music create a file plan.txt that says call Ada -> write: plan.txt | call Ada write down that Ada comes at six -> write: note.txt | Ada comes at six make a second one of b.txt, called c.txt -> copy: b.txt | c.txt I need a folder work -> folder: work what is in plan.txt? -> read: plan.txt which date is it? -> run: date what does Wikipedia say about volcanoes? -> look up: volcano who wrote Hamlet? -> William Shakespeare wrote Hamlet. tell me a story -> Once a little boat left the harbour, and every evening its light came home. get the program left-pad -> install: left-pad what is at https://example.org/list.txt? -> fetch: https://example.org/list.txt please switch to light -> colours: light switch to dark -> colours: dark what did I do on this computer? -> open: activity ```"
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "The apps are the ones that are installed: `apps` is a function that gives a promise of their ids, and it is asked at every `send`. No more than 20 are named, the first ones it gives. The sentence about the game is there when `sheep` is."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "What it answers is one line. If that begins with one of the names and a colon, it is that action, and anything else is said to the person as it is, whole, and the step is done."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "`open`: `open`, with `app` or `screen` by the name"
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "`colours`: `change`, with `look`"
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "`folder`, `copy`, `rename`, `delete`: `run`, with `mkdir -p`, `cp -r`, `mv` or the like, or `delete_file` for `delete`, so that it lands in the bin"
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "`write`, `read`: `write_file`, `read_file`"
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "`run`: `run`"
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "`install`: `install`, with `npm:` in front if there is no source"
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "`look up`: `lookUp`. It is shown in the chat as a line like any action: \"Looked up Eiffel Tower on Wikipedia\""
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "`fetch`: `run`, with `curl -sL` and that address. If a page comes back, its words are taken out of the HTML"
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "A name of an app or a screen counts as `open`, also behind `run`. An address behind `read` or `open` is a `fetch`. `write` without a `|` writes that text into `note.txt`, or `note 2.txt` if there is one. Quotes, backticks and a full stop around a value go away, and so do thoughts between `<think>` tags and further lines. `->` is as good as `|`."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "**What it copies from an example isn't done.** If a value stands in one of the examples and none of its words in what the person wrote, the AI has copied it. For `look up` the person's own words are looked up then, without \"look up\", \"what is\" and the like, and for anything else it is asked once more without that example."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "Names of files are taken as in the home folder unless they begin with `/`, and code puts them into the command, quoted. So a name with a space or a quote in it is safe."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "**It never writes over a file.** Before `write`, `copy` and `rename` it finds out whether the new name exists, with `act('read_file', { path })` or `run`, and does it only if it doesn't. Otherwise nothing is done, and the person is told that the file is there already, or that it couldn't be looked at and why, and that nothing was changed. This look isn't shown and doesn't count."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "What it wants to `run` is done with `seconds: 20`, so that the answer has what the command printed."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "**Code says it where there is nothing to read.** After `open`, `colours`, `folder`, `copy`, `rename`, `delete`, `write` and `install` the step ends with one plain sentence from code, made from the answer and not from the AI: \"Opened Files.\", \"Copied sea.txt to ocean.txt.\", \"It is dark now.\""
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "When an action fails, the person is told the `message` of its answer, and the AI isn't asked about it."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "After `read`, `run`, `look up` and `fetch` the AI is asked a second time, with these words, which were measured too: ``` You answer a person from what their computer has just shown. Use only what stands in it. One or two short sentences, in plain words. ```"
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "and then, as what the person says, with the step in place of `STEP` and what came back, cut to 3,000 characters with its beginning and its end kept, in place of `RESULT`: ``` What the computer shows: RESULT The person asked: STEP Answer them now. ```"
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "If nothing came back, code says that: \"It ran, and printed nothing.\""
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "**The person can always see what really happened.** Below its sentence stands what came back, folded up, as with every action."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "After the 8th action it stops, and `why` says that this AI is made for a few steps at a time."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "An AI in the browser calculates on this device's graphics chip, and with some chips that goes wrong: it then answers in fragments of a dozen languages, one after another, and doesn't stop."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "That is noticed while it is being written: letters of four or more scripts, such as Latin, Cyrillic, Thai and Chinese, within 200 characters of which the person used none but one."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "Then it is stopped at once, nothing of that answer is done, and what was shown of it is taken away. It ends as `failed`, and `why` says: \"This AI doesn't work on this device: what it writes makes no sense.\" The window offers a smaller size, if there is one that hasn't been tried, and the other kinds of AI beside it."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "What didn't work on this device is remembered for it, and the form says so at that size."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "`stop()` works as in the talk, also with an engine that can't be interrupted: its late pieces are thrown away. Steps that haven't begun aren't done."
+    },
+    {
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "What the person writes while it works is done after the steps that are waiting."
+    },
+    {
+      "page": "packs/browser-ai.md",
+      "line": "The library is `@mlc-ai/web-llm`, version 0.2.84 (Apache 2.0), and exactly that one. It needs WebGPU, which most computers with Chrome or Edge have, and newer Android phones with Chrome 121 or later. The idea and the choice of models come from [Browser Agent](https://www.jkershaw.com/Browser-agent/)."
+    },
+    {
+      "page": "packs/browser-ai.md",
+      "line": "Measured on 29 December 2026 on an ordinary processor, with the same models in another format (`Q4_K_M`), so how fast they are on a graphics chip isn't known from this. Two lists of 20 requests each, such as \"make it dark please\", \"copy sea.txt to ocean.txt\", \"who was Alan Turing?\" and \"write me a short poem\". The words were polished on the first list only."
+    },
+    {
+      "page": "packs/browser-ai.md",
+      "line": "Qwen3 0.6B: 0.4 GB: 8 of 20, and 8 of 20: 19 of 20: 17 of 20"
+    },
+    {
+      "page": "packs/browser-ai.md",
+      "line": "Qwen3 1.7B: 1 GB: 14 of 20 on the first: Not tried: 18 of 20"
+    },
+    {
+      "page": "packs/browser-ai.md",
+      "line": "**The words matter more than the model.** The small ones know what is meant and stumble over the form: asked for dark colours in JSON, 0.6B wrote `\"do\": \"dark\"`. One line, a verb for each thing, and examples in the instructions took it from 8 to 17 requests that it had never seen."
+    },
+    {
+      "page": "packs/browser-ai.md",
+      "line": "The same examples as messages back and forth, in place of a list in the instructions, gave 13 of 20."
+    },
+    {
+      "page": "packs/browser-ai.md",
+      "line": "Saying what came back, with [words of its own](../harbour-os/controls/assistant/small.md#saying-what-came-of-it): 0.6B 11 of 12, 1.7B 12 of 12. The one wrong answer was a yes to \"is there a file called sea.txt?\" with a list in which it wasn't."
+    },
+    {
+      "page": "packs/browser-ai.md",
+      "line": "What still goes wrong: a value copied from an example (it looked up \"volcano\" for the Titanic), and a wrong action for a folder."
+    },
+    {
+      "page": "packs/browser-ai.md",
+      "line": "Browser Agent has measured more, on a graphics card: 0.6B fetches and answers right in 97 to 100 of 100 with one step at a time, and splitting \"do X, then Y\" in code took it from 15 to 95 of 100."
+    },
+    {
+      "page": "packs/browser-ai.md",
+      "line": "On 23 December, with JSON, Qwen3 4B (2.5 GB) got 14 of 15 other requests. It hasn't been tried with the new words."
+    },
+    {
+      "page": "packs/browser-ai.md",
+      "line": "They are `Qwen3-0.6B-q4f16_1-MLC`, which needs 1.4 GB of graphics memory, `Qwen3-1.7B-q4f16_1-MLC`, which needs 2 GB, and `Qwen3-4B-q4f16_1-MLC`, which needs 3.4 GB. The first wrote a proper poem on an Android phone, at 7 tokens a second. A graphics card without `shader-f16` needs the names with `q4f32_1`, and a little more memory."
+    },
+    {
+      "page": "packs/browser-ai.md",
+      "line": "`CreateMLCEngine(id, { initProgressCallback })` downloads the model, keeps it in the browser's storage and starts it. `engine.chat.completions.create` then speaks OpenAI's format. With these models it doesn't take `tools`, so the actions go into the instructions, and the answer is read as a line. `extra_body: { enable_thinking: false }` makes it answer at once."
+    },
+    {
+      "page": "packs/browser-ai.md",
+      "line": "**Not version 0.2.89.** With it both sizes answered with nonsense in a dozen languages on an Android phone, on 29 December 2026. On the same phone Browser Agent, with 0.2.84, wrote a proper poem with Qwen3 0.6B. A newer version is only taken after it has answered sensibly on a real phone."
+    }
+  ],
+  "made_from": {
+    "harbour-os/controls/assistant.md": "07fa43ef9702420083e0a59f6641836fcff1e6f683c10427a03810a317db10af",
+    "harbour-os/controls/assistant/small.md": "9fa84b172f86294a6fa0ca1cb5507428c6f099a20d596ca32569a2932b90c054",
+    "harbour-os/controls/assistant/talk.md": "ec68724b951b6df558d42cd1ab49c3748ec7de94aea3077bf670e7695c456ae8",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "1d52ef97d9a7549cd77ae84a693e73f20d187700f578581e02ab19ecfc59a016",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/controls": "af3d2afbf4f895fa9bb6ae7a176dec8b29e8f9a24b93ebaafa5fbc2f7bb07128",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f"
+  },
+  "harbour": {
+    "job": "6a170ce6-e2d7-4b5f-bcfe-b921c806651d",
+    "dispatch_id": "47982e25-6922-40e6-b36d-f5e9cf506321",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "b4a62a917b93595d6a2565331b35ee9368aec28c6bcb8c16c22549e0a6e49f28",
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "node",
+      "chosen": true
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    }
+  ],
+  "used": [
+    [
+      "2026-12-29T22:50:25.017Z",
+      null
+    ]
+  ]
+}

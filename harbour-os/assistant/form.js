@@ -77,8 +77,11 @@ function modelBox(id) {
 export function drawForm(host, ctx, { done = () => {}, cancel = null, label = 'Start', error: told = null, say = () => {}, name = null } = {}) {
   const n = ++instances;
   const now = config.load();
-  let kind = ctx.engines.progress ? 'small' : now.ai ?? 'anthropic';
-  let size = ctx.engines.progress?.size ?? now.size;
+  // A size that was asked for, as after one that talked nonsense.
+  const asked = ctx.size;
+  ctx.size = null;
+  let kind = ctx.engines.progress || asked ? 'small' : now.ai ?? 'anthropic';
+  let size = ctx.engines.progress?.size ?? asked ?? config.chosenSize(ctx.os, now);
   let key = null; // the one that is kept
   let generation = 0;
   let busy = false;
@@ -132,8 +135,12 @@ export function drawForm(host, ctx, { done = () => {}, cancel = null, label = 'S
 
   async function smallFields() {
     const sizes = el('fieldset', { class: 'assistant-sizes' }, el('legend', { text: 'Size' }),
-      ...Object.entries(SIZES).map(([id, s]) => choice(`assistant-size-${n}`, id, id === size, `${s.name}, ${s.gb}`, s.about, () => { size = id; smallButton(); })));
-    const about = el('p', { text: 'This AI can do one or two steps at a time, such as opening an app or writing a note, and it makes mistakes. It runs on your computer: what you say to it doesn’t leave it.' });
+      ...config.offered(ctx.os).map((id) => {
+        const s = SIZES[id];
+        const note = config.load().nonsense.includes(id) ? ' It talked nonsense on this device.' : '';
+        return choice(`assistant-size-${n}`, id, id === size, `${s.name}, ${s.gb}`, `${s.about}${note}`, () => { size = id; smallButton(); });
+      }));
+    const about = el('p', { text: 'This AI can open things, write a note, look after files, look something up on Wikipedia, and talk a little, one thing after another. It makes mistakes. It runs on your computer: what you say to it doesn’t leave it, except the words that are looked up on Wikipedia or fetched from an address.' });
     const rest = el('div');
     fields.replaceChildren(about, rest);
     submit.hidden = true;

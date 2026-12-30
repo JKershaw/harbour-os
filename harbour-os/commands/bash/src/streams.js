@@ -159,7 +159,10 @@ export class Collector extends Stream {
   write(b) { if (b.length) { holdable(this.size += b.length); this.parts.push(Buffer.from(b)); } }
   drop() { super.drop(); if (this.holders <= 1) this.free?.(); }
   /** Waits until no program that was left running can still write here. */
-  alone() { return this.holders <= 1 ? undefined : new Promise((r) => { this.free = r; }); }
+  alone() {
+    if (this.holders <= 1) return undefined;
+    return new Promise((r) => { const off = onHit(() => { if (interrupt.aborted) done(); }); const done = () => { off(); r(); }; this.free = done; });
+  }
   bytes() { return this.parts.length === 1 ? this.parts[0] : Buffer.concat(this.parts); }
 }
 
@@ -176,7 +179,11 @@ export function pipe() {
         if (s.list.length) { const b = s.list.length === 1 ? s.list[0] : Buffer.concat(s.list); s.list = []; s.size = 0; wakeWriters(); return b; }
         // What stopped the writer stops the reader too, so that it doesn't answer for half of its input
         if (s.ended) { if (interrupt.aborted) throw stopped(); return null; }
-        await new Promise((r) => { s.reader = r; });
+        // A Ctrl+C ends the wait also when a job holds the other end, which it doesn't end
+        const at = interrupt.hits; let off;
+        await new Promise((r) => { s.reader = r; off = onHit(() => { if (interrupt.aborted) r(); }); });
+        off();
+        if (interrupt.aborted && interrupt.hits !== at) throw stopped();
       }
     }
     close() { s.gone = true; s.list = []; s.size = 0; wakeWriters(); }

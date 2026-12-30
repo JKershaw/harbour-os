@@ -6,7 +6,7 @@ It is [Node in a tab](https://github.com/JKershaw/node-in-a-tab), a project of i
 
 | Call | What it does |
 | --- | --- |
-| `start({ name, onStage })` | Starts it, with `/home/NAME` as the home folder. Calls `onStage` with a sentence for each step. Fails after 30 seconds with a reason a person can read |
+| `start({ name, onStage })` | Starts it, with `/home/NAME` as the home folder. Calls `onStage` with a sentence for each step, in the words that [Starting up](starting.md) has for it, and none about how the runtime is made. Fails after 30 seconds with a reason a person can read |
 | `run({ command, args, folder, env, size, record })` | Starts a program and gives a promise of it, as below, kept as soon as it is alive. `record` is the `id` of its record, if it has one, for a question that is asked for it. `size` is `{ cols, rows }`. `env` is added to the runtime's own. The command `shell` is the shell that people type into, whatever the runtime calls it |
 | `onPort(fn)` | `fn({ port, open, address, program })` each time a port opens or closes, except one that answers [426](programs.md#whose-page-is-it). `program` is what `run` returned, however deep inside it the server is, or `null` if that can't be known |
 | `onLink(fn)` | `fn(address)` when a program asks for a link to be opened |
@@ -26,7 +26,8 @@ What `run` returns:
 | `resize({ cols, rows })` | Tells the program the size of its terminal |
 | `ask()` and `force()` | Ask it to stop, or make it. Both include everything it started. The promise of `ask` is done when all have been asked, and after it `ended` waits for all of them |
 | `pid` | The number of its own process, as `figures()` has it |
-| `ended` | A promise of `{ code }`. A command that doesn't exist ends with 127 |
+| `ended` | A promise of `{ code }`. A command that doesn't exist ends with 127. One that ends well and leaves a server behind goes on until that has ended too |
+| `itself` | A promise that is kept when its own process has ended, also when what it left behind goes on |
 
 ## Rules
 
@@ -58,4 +59,4 @@ What `run` returns:
 
 ## For Activity
 
-- `figures()` gives a promise of `{ memory, most, programs }`: how much memory all of it uses and the most it can have, in bytes, each `null` if the browser doesn't tell, and for each process `{ pid, parent, command, since }`.
+- `figures()` gives a promise of `{ memory, most, programs }`: how much memory all of it uses and the most it can have, in bytes, each `null` if the browser doesn't tell, and for each process `{ pid, parent, command, folder, since }`, `folder` being the one in which it was started.

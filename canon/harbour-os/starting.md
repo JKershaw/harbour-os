@@ -2,8 +2,11 @@
 
 Open the address, and a few seconds later there is a desktop.
 
-- The desktop appears first, empty and quiet, in the right colours, with one line that says what is happening: "Getting ready", "Bringing back your files". It can be moved around, but nothing can be opened until the runtime is ready.
-- Meanwhile a small sailing ship, drawn in thin teal lines, comes in over a line of waves to the middle, and drops anchor as the desktop is ready. The water sinks and becomes the dock. It never makes anybody wait: when the desktop is ready sooner, it is there sooner. Whoever wants less movement sees the ship lie still. [The drawing](starting/arriving.html) shows it, and how it moves is firm.
+- **Until the desktop can be used, it isn't shown.** A page of its own fills the tab, in the colours of the look that was chosen, with nothing of the desktop behind it or on it: no icon, no dock, no button that doesn't work yet. Half a desktop looks like a broken one.
+- On it a small sailing ship, drawn in thin teal lines, comes in over a line of waves to the middle, and drops anchor as the desktop is ready. The water sinks and becomes the dock, and the desktop is there, whole. It never makes anybody wait: when the desktop is ready sooner, it is there sooner.
+- Below the ship one line says what is happening, in the words of `status`: "Getting ready", "Bringing back your files, 40 of 170 MB", "Starting what was open". It changes when the next thing begins, and has a number only where the total is known.
+- **When it takes longer than usual, it says so.** After 10 seconds in which nothing moved on, a second line says what it is waiting for, and that nothing is lost. After 30 there is a button as well, **Load the page again**. It goes on trying meanwhile, and the button goes away when it moves on.
+- `status` gives the same while it starts: what it is doing, how far it is, since when nothing has moved, and whether anything is at risk. Whoever wants less movement sees the ship lie still. [The drawing](starting/arriving.html) shows it, and how it moves is firm.
 - What happens in which order is in [Parts](../parts.md#starting-and-restarting). Saving begins last.
 - On the first visit there is one window, Welcome. It says what kind of computer this is: "This is a computer that lives in this browser, on this device. What you make stays here until this browser's data is cleared, which the browser may also do by itself when the disk is nearly full." And that it is an experiment.
 - It has buttons that do something: play a game, write a note, try an example that serves a page, open the store, open a terminal. On a phone they stand in this order, and with a keyboard the terminal comes first.

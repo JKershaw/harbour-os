@@ -5,6 +5,39 @@
       "line": "Without a relay everything goes straight there, as far as the service answers web pages. The strip says beforehand if this service doesn't. When [the sites](../settings/sites.md) are set to **None**, nothing goes there, and the strip says that this is why, and leads to the setting.",
       "asked": "Does the strip promise the relay when the sites are All except these and the service's host is one of those left out?",
       "decided": "No. As with None, lastStep.relay is false, because nothing goes through our server to that host."
+    },
+    {
+      "number": 728,
+      "page": "harbour-os/programs.md",
+      "line": "One program that dies without a word, while the others live, is noticed within 5 seconds, and is a crash like any other.",
+      "asked": "What does it say, with no exit code and no last words?",
+      "decided": "\"It died without a word.\", and no exit code is shown. A Terminal that dies so is a crash, also after somebody typed.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 208
+    },
+    {
+      "number": 729,
+      "page": "harbour-os/programs.md",
+      "line": "One program that dies without a word, while the others live, is noticed within 5 seconds, and is a crash like any other.",
+      "asked": "Has a program died whose own process has gone while something that it started goes on?",
+      "decided": "Yes, unless that serves on one of its ports: then the program was the way to start a server, and goes on as it.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 208
+    },
+    {
+      "number": 730,
+      "page": "harbour-os/programs.md",
+      "line": "Stopping a program stops everything it started, and all of it gets the same 5 seconds. It is asked once and not twice, because the second time ends many programs at once.",
+      "asked": "What happens to a process that is still there after 5 seconds, when the runtime no longer reaches it, also one that was started with nohup, or by a script that has finished and whose window is closed?",
+      "decided": "It is ended with SIGKILL. It is not asked a second time.",
+      "why": null,
+      "undone": "hardly",
+      "by": "builder",
+      "build": 208
     }
   ],
   "commands": [
@@ -54,6 +87,39 @@
       "undone": "easily",
       "by": "builder",
       "build": 190
+    },
+    {
+      "number": 731,
+      "page": "harbour-os/commands.md",
+      "line": "`bash` inside `bash` reads what is typed or piped into it, as deep as one likes. Ctrl+C ends what runs in front, and never a job that was sent into the background with `&`.",
+      "asked": "How is a job kept from a terminal's Ctrl+C?",
+      "decided": "Every job is started detached, with a process group of its own. So it also lives on when its terminal is closed after bash has ended, and Stop finds it only by looking for what the program started.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 210
+    },
+    {
+      "number": 732,
+      "page": "harbour-os/commands.md",
+      "line": "`bash` inside `bash` reads what is typed or piped into it, as deep as one likes. Ctrl+C ends what runs in front, and never a job that was sent into the background with `&`.",
+      "asked": "What does a program get when the script that bash reads comes through standard input?",
+      "decided": "An empty input, so that the lines after it are still run. A shell asked for by way of a program still gets the rest.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 210
+    },
+    {
+      "number": 733,
+      "page": "harbour-os/commands.md",
+      "line": "`bash` inside `bash` reads what is typed or piped into it, as deep as one likes. Ctrl+C ends what runs in front, and never a job that was sent into the background with `&`.",
+      "asked": "Do nested shells at a prompt have their own history?",
+      "decided": "No, they share one, and the keyboard with it.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 210
     }
   ],
   "starting": [
@@ -140,6 +206,61 @@
       "undone": "easily",
       "by": "builder",
       "build": 198
+    },
+    {
+      "number": 700,
+      "page": "harbour-os/starting.md",
+      "line": "**Until the desktop can be used, it isn't shown.** A page of its own fills the tab, in the colours of the look that was chosen, with nothing of the desktop behind it or on it: no icon, no dock, no button that doesn't work yet. Half a desktop looks like a broken one.",
+      "asked": "Is the desktop hidden again during a restart?",
+      "decided": "No. Only until it can first be used. A restart keeps it, with the line at the top.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 204
+    },
+    {
+      "number": 701,
+      "page": "harbour-os/starting.md",
+      "line": "On it a small sailing ship, drawn in thin teal lines, comes in over a line of waves to the middle, and drops anchor as the desktop is ready. The water sinks and becomes the dock, and the desktop is there, whole. It never makes anybody wait: when the desktop is ready sooner, it is there sooner.",
+      "asked": "Does the desktop wait until the water has sunk?",
+      "decided": "No. It is shown the moment it can be used, and the water sinks over it.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 204
+    },
+    {
+      "number": 702,
+      "page": "harbour-os/starting.md",
+      "line": "**When it takes longer than usual, it says so.** After 10 seconds in which nothing moved on, a second line says what it is waiting for, and that nothing is lost. After 30 there is a button as well, **Load the page again**. It goes on trying meanwhile, and the button goes away when it moves on.",
+      "asked": "What does the second line say while a restart has something unsaved?",
+      "decided": "Instead of \"Nothing is lost\": \"What isn’t saved yet is only in this tab.\"",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 204
+    },
+    {
+      "number": 703,
+      "page": "harbour-os/starting.md",
+      "line": "`status` gives the same while it starts: what it is doing, how far it is, since when nothing has moved, and whether anything is at risk. Whoever wants less movement sees the ship lie still. [The drawing](starting/arriving.html) shows it, and how it moves is firm.",
+      "asked": "How does status give what the screen says?",
+      "decided": "In the sentence called stage, with the seconds since anything moved once it is slow.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 204
+    },
+    {
+      "number": 704,
+      "page": "harbour-os/starting.md",
+      "line": "When starting fails, a card says what happened and what to try, with a button that reloads the page, and [Take a copy](files/room.md) beside it when there is no room. Known cases:",
+      "asked": "Is Take a copy there when the files weren’t read yet?",
+      "decided": "No. A button that hands over nothing, or half, would be worse than none.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 204
     }
   ],
   "permissions": [
@@ -349,6 +470,50 @@
       "undone": "easily",
       "by": "builder",
       "build": 196
+    },
+    {
+      "number": 716,
+      "page": "harbour-os/desktop/windows.md",
+      "line": null,
+      "asked": "How does the desktop know that a page would lose something, and who asks?",
+      "decided": "The page is sent away before its window closes, so the browser's own question is asked, about the page that says so. The desktop has no question of its own. Words that an AI or a script filled in don't make the browser ask unless somebody has pressed in that page.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 206
+    },
+    {
+      "number": 717,
+      "page": "harbour-os/desktop/windows.md",
+      "line": null,
+      "asked": "Extra windows of a program?",
+      "decided": "Closing one asks in the same way. Closing the main window asks the extra pages first, one at a time, and closes each that leaves; if the person keeps one, the main window and the program stay, and those already closed stay closed. Two pages with typed text give two questions.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 206
+    },
+    {
+      "number": 718,
+      "page": "harbour-os/desktop/windows.md",
+      "line": null,
+      "asked": "What does `close` answer while the browser's question waits?",
+      "decided": "After 1 second, `waiting`. The window closes if the person says to leave.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 206
+    },
+    {
+      "number": 719,
+      "page": "harbour-os/desktop/windows.md",
+      "line": null,
+      "asked": "How does the window offer Load the page again, and in what words?",
+      "decided": "A strip at the bottom of the window: “Nothing has come from this page yet.” with the button. It takes the place of “No page yet”.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 206
     }
   ],
   "records": [
@@ -365,7 +530,41 @@
       "decided": "At the time the workspace is loaded again."
     }
   ],
-  "runtime": [],
+  "runtime": [
+    {
+      "number": 686,
+      "page": "harbour-os/runtime.md",
+      "line": "`start({ name, onStage })`: Starts it, with `/home/NAME` as the home folder. Calls `onStage` with a sentence for each step. Fails after 30 seconds with a reason a person can read",
+      "asked": "What is said while it starts?",
+      "decided": "\"Getting ready\", then the engine’s own sentence for each step. Before, every step said \"Getting ready\".",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 201
+    },
+    {
+      "number": 687,
+      "page": "harbour-os/runtime.md",
+      "line": "`start({ name, onStage })`: Starts it, with `/home/NAME` as the home folder. Calls `onStage` with a sentence for each step. Fails after 30 seconds with a reason a person can read",
+      "asked": "What does a second start do while one is under way or done?",
+      "decided": "It is the same start. For another name it fails with EBUSY. A stop during a start waits for it and shuts it down.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 201
+    },
+    {
+      "number": 688,
+      "page": "harbour-os/runtime.md",
+      "line": "Folders are named with full paths, as everywhere here. Node in a tab gets them as it [wants them](https://github.com/JKershaw/node-in-a-tab/blob/main/canon/node-in-a-tab/files.md#keeping-them), below the home folder. A folder that can't be left out is an error and never ignored, because then somebody's work could seem saved and not be.",
+      "asked": "What does save do with a file or a link that is named apart?",
+      "decided": "It fails with EINVAL and saves nothing, also for a path through a link. A missing folder, and one inside another that is apart, are no error.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 201
+    }
+  ],
   "settings": [
     {
       "page": "harbour-os/settings/ais.md",
@@ -432,6 +631,72 @@
       "line": "A project that was fetched with `git clone` opens as a folder, a private one too. By its address on GitHub none opens in here yet, and the app says so.",
       "asked": "Where is it said, when Canon’s own message blames something else?",
       "decided": "On Canon’s page in the Store, with Your projects and `git clone` as the ways to fetch it first."
+    },
+    {
+      "number": 694,
+      "page": "harbour-os/apps.md",
+      "line": "**If none of the three is there, but a script that starts something is,** the first of `dev`, `serve`, `preview` and `develop` counts. Before installing, the Store says so: \"It doesn't say how it is started. Its script `dev` looks right.\" The person can choose another of its scripts there, and later in the app's settings. The action `install` takes that one and says it in `note`.",
+      "asked": "Does a library from npm with a `dev` script count as an app?",
+      "decided": "Only if what the script names comes along: node, a file, or a tool among its dependencies. Projects and folders always count.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 203
+    },
+    {
+      "number": 695,
+      "page": "harbour-os/apps.md",
+      "line": "**If none of the three is there, but a script that starts something is,** the first of `dev`, `serve`, `preview` and `develop` counts. Before installing, the Store says so: \"It doesn't say how it is started. Its script `dev` looks right.\" The person can choose another of its scripts there, and later in the app's settings. The action `install` takes that one and says it in `note`.",
+      "asked": "Is the person asked which script for an update, or for one on our list?",
+      "decided": "No. An update keeps what was chosen.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 203
+    },
+    {
+      "number": 696,
+      "page": "harbour-os/apps.md",
+      "line": "**An AI does the same** with `install` and `source` as `program:ID`, where `ID` is the program's, with `name` and `command` if it wants others. The person is asked as for any app from a folder. The descriptions of `install` and of `run` say so, and also that `file:PATH` installs a folder.",
+      "asked": "Is there a question before an AI keeps a program?",
+      "decided": "No, as for any folder today, although the running program is ended for it.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 203
+    },
+    {
+      "number": 697,
+      "page": "harbour-os/apps.md",
+      "line": "The folder in which it was started, from the same place, is the app's. It is copied to `/home/me/apps/ID` like any app that comes from a folder, with its files as data and code, and the form says how large it is. The folder itself stays as it is, and nothing in it is changed.",
+      "asked": "Which of the copied files are data?",
+      "decided": "As for any folder: what is there after installing is code, what comes later is data.",
+      "why": null,
+      "undone": "hardly",
+      "by": "builder",
+      "build": 203
+    },
+    {
+      "number": 698,
+      "page": "harbour-os/apps.md",
+      "line": "It asks three things in one small form, all filled in already: the **name**, from the `package.json` or the folder, the **command** that started it, as the runtime's `figures()` names it for the process that opened the page, or without a page for the one that the shell started, and an **icon**, which is the first letter on a colour, or a picture chosen from the folder.",
+      "asked": "Which process, when the runtime names no port?",
+      "decided": "What the shell started, the latest one if there are several.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 203
+    },
+    {
+      "number": 699,
+      "page": "harbour-os/apps/store.md",
+      "line": "how much there is to download and how much room it takes, as far as npm, GitHub or our list knows. For a project on GitHub that is the size GitHub names, \"about 170 MB\".",
+      "asked": "Where does a GitHub project’s size show?",
+      "decided": "Beside Install under Your projects, and at the end of the question before installing.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 203
     }
   ],
   "doom": [
@@ -559,6 +824,61 @@
       "undone": "easily",
       "by": "builder",
       "build": 194
+    },
+    {
+      "number": 689,
+      "page": "harbour-os/files/screen.md",
+      "line": "New file, new folder, rename, move, delete, upload, download, and drag files in from the real computer.",
+      "asked": "What can't be moved?",
+      "decided": "The folders of apps, `apps` itself, `.harbour-os` and the bin. The screen says why.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 202
+    },
+    {
+      "number": 690,
+      "page": "harbour-os/files/screen.md",
+      "line": "**Moving** something is dragging it onto a folder in the tree, or **Move to…** in its menu, which shows the folders to choose from. If something with that name is there, it asks, and nothing is replaced by itself. What is open in the editor stays open at its new place.",
+      "asked": "What does it offer when the name is taken?",
+      "decided": "Replace, which puts the old one into the bin, Keep both, or Cancel.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 202
+    },
+    {
+      "number": 691,
+      "page": "harbour-os/files/screen.md",
+      "line": "A text keeps the line ends that it had, line by line, also when it has both kinds. A new line gets the kind of the line above it.",
+      "asked": "Which kind is a new line that is put in above the first line, or splits a line?",
+      "decided": "At the very top, that of the line below. A split line hands its kind to both parts.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 202
+    },
+    {
+      "number": 692,
+      "page": "harbour-os/files/room.md",
+      "line": "An app's code goes by folders. One in which nothing was changed, added or taken away since installing is left out as a whole. In any other one the folders below it are looked at in the same way, and the files that lie in it directly are saved. `package.json`, `package-lock.json` and what we keep about the app are saved always.",
+      "asked": "Are files directly in an app's folder left out when nothing in it was changed?",
+      "decided": "No. They are always saved, because the runtime can leave out only folders, and package.json and what is kept about the app are saved always.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 202
+    },
+    {
+      "number": 693,
+      "page": "harbour-os/files/room.md",
+      "line": "**The code of an app** that was installed from npm, from GitHub or from an address, as long as it is as it was when it was installed. In the app's folder, what the app has written since and what somebody has changed is their own. An app from a file or a folder has no other place to come from, so its code is somebody's own too.",
+      "asked": "What about an app that was installed before this build?",
+      "decided": "All of its code is saved, since nothing says what was changed in it. Updating or installing it again changes that.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 202
     }
   ],
   "sheep": [
@@ -675,6 +995,83 @@
       "undone": "easily",
       "by": "builder",
       "build": 195
+    },
+    {
+      "number": 721,
+      "page": "harbour-os/controls/actions.md",
+      "line": "No action reads or sets a secret. In whatever an answer holds, a secret is covered up, also where a narrow terminal or a line break cuts it in two, except in a file that the person reads. `wait` for a text that is a secret, or a piece of one, says no, whether it was printed or not. A program that has a secret and prints it changed or in pieces can't be kept from that.",
+      "asked": "What counts as a line break that cuts a secret, and what is shown in its place?",
+      "decided": "A new line, also with a box's frame, indentation, a `\\` at its end, or the `⏎` of Activity, and a space inside a secret that became a new line. The dots stand on the first line and no line is taken away.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 207
+    },
+    {
+      "number": 722,
+      "page": "harbour-os/controls/actions.md",
+      "line": "No action reads or sets a secret. In whatever an answer holds, a secret is covered up, also where a narrow terminal or a line break cuts it in two, except in a file that the person reads. `wait` for a text that is a secret, or a piece of one, says no, whether it was printed or not. A program that has a secret and prints it changed or in pieces can't be kept from that.",
+      "asked": "A line of Activity is shortened right where a line break was. Half a key might stay for ever.",
+      "decided": "The word before that line break goes too.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 207
+    },
+    {
+      "number": 723,
+      "page": "harbour-os/controls/actions.md",
+      "line": "`use`: `handle`; `text` to fill it in, or none to press it: `{ text, busy }`: what its window shows a moment later. `busy` is `true` when the page is still loading something then, also through a frame in it, a worker or a WebSocket that has just been opened, and `look` shows what became of it. A request that has been open for more than 3 seconds and brings nothing doesn't count, because many pages keep one on purpose",
+      "asked": "How long does a WebSocket count as just opened, and a stream of events?",
+      "decided": "A WebSocket for 3 seconds from when it is made, whatever comes over it. A stream of events as long as it brought something in the last 3 seconds.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 207
+    },
+    {
+      "number": 724,
+      "page": "harbour-os/controls/actions.md",
+      "line": "`use`: `handle`; `text` to fill it in, or none to press it: `{ text, busy }`: what its window shows a moment later. `busy` is `true` when the page is still loading something then, also through a frame in it, a worker or a WebSocket that has just been opened, and `look` shows what became of it. A request that has been open for more than 3 seconds and brings nothing doesn't count, because many pages keep one on purpose",
+      "asked": "What a worker loads can't be seen from the page.",
+      "decided": "A worker is waited for from when it is made or told something until it answers, 3 seconds at most.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 207
+    },
+    {
+      "number": 725,
+      "page": "harbour-os/controls/actions.md",
+      "line": "`use`: `handle`; `text` to fill it in, or none to press it: `{ text, busy }`: what its window shows a moment later. `busy` is `true` when the page is still loading something then, also through a frame in it, a worker or a WebSocket that has just been opened, and `look` shows what became of it. A request that has been open for more than 3 seconds and brings nothing doesn't count, because many pages keep one on purpose",
+      "asked": "Is a slow next page a request that brings nothing, which stops counting after 3 seconds?",
+      "decided": "No: nobody keeps one on purpose, and the page is plainly still loading. The window's own next page counts for 30 seconds at most, as before. In a frame inside a page it counts 3 seconds.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 207
+    },
+    {
+      "number": 726,
+      "page": "harbour-os/controls/actions.md",
+      "line": "`use`: `handle`; `text` to fill it in, or none to press it: `{ text, busy }`: what its window shows a moment later. `busy` is `true` when the page is still loading something then, also through a frame in it, a worker or a WebSocket that has just been opened, and `look` shows what became of it. A request that has been open for more than 3 seconds and brings nothing doesn't count, because many pages keep one on purpose",
+      "asked": "A page with something in it that never arrives never finishes loading.",
+      "decided": "When nothing has arrived for 3 seconds, the page counts as loaded, so that it can be seen and isn't busy.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 207
+    },
+    {
+      "number": 727,
+      "page": "harbour-os/controls/actions.md",
+      "line": "`install`: `source`: `npm:NAME`, `github:OWNER/PROJECT`, `file:PATH`, `program:ID` for [one that runs](../apps.md#keeping-what-runs), or the `https` address of a `.tgz`; `name` and `command` for that one; `seconds`, 120 if not given: `{ app, kept, note }`, when every file is there. `kept` is `false` when there is [no room to keep it](../files/room.md#when-there-isnt-room-for-everything), and `note` says it then. If not every file is there, [as below](#rules)",
+      "asked": "May `name` and `command` come with another source?",
+      "decided": "No, they are refused with a sentence: they are only for `program:ID`.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 207
     }
   ],
   "assistant": [
@@ -719,6 +1116,127 @@
       "line": "What the person sees being written is the text of `say` and never JSON. A `text` event comes as soon as there is something of it to show.",
       "asked": "The message about an answer that can’t be read, and the one about `close`, can reach the person and had JSON in them.",
       "decided": "Both are now said in words."
+    },
+    {
+      "number": 705,
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "What the person wrote is taken apart into steps by code, before the AI sees it. It is cut where the sentence itself says that something comes next: \", then\", \"; then\", \". Then\", \"and then\", and an \"and\" or \"and also\" with a word right behind it that begins something new, such as open, make, create, copy, rename, delete, write, install, fetch, look up.",
+      "asked": "Which words begin something new, after \"such as\"?",
+      "decided": "Also read, run, move, remove, switch and turn. Nothing is cut inside quotation marks.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 205
+    },
+    {
+      "number": 706,
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "It isn't cut where the second half only says what to do with the answer, as in \"and tell me what it says\", or behind an \"if\", \"when\", \"unless\" or \"once\", or when a piece would be shorter than eight letters. With more than three steps nothing is cut.",
+      "asked": "What only says what to do with the answer?",
+      "decided": "\"tell/say/explain/summarise/show me/give me\" with a word that points back (it, that, them…), \"let me know\", \"read it to me\". \"tell me a story\" is a step of its own.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 205
+    },
+    {
+      "number": 707,
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "What it answers is one line. If that begins with one of the names and a colon, it is that action, and anything else is said to the person as it is, whole, and the step is done.",
+      "asked": "The AI answers only JSON, such as {} or a list. Is that said to the person as it is?",
+      "decided": "No: it is no answer in words, so the person is told that the AI had nothing to say. The owner once saw {} shown and called it wrong.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 205
+    },
+    {
+      "number": 708,
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "**What it copies from an example isn't done.** If a value stands in one of the examples and none of its words in what the person wrote, the AI has copied it. For `look up` the person's own words are looked up then, without \"look up\", \"what is\" and the like, and for anything else it is asked once more without that example.",
+      "asked": "What if the second answer is the same value again?",
+      "decided": "It is done, unless it is copied from one of the examples that were still there; then nothing is done and the person is told.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 205
+    },
+    {
+      "number": 709,
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "A name of an app or a screen counts as `open`, also behind `run`. An address behind `read` or `open` is a `fetch`. `write` without a `|` writes that text into `note.txt`, or `note 2.txt` if there is one. Quotes, backticks and a full stop around a value go away, and so do thoughts between `<think>` tags and further lines. `->` is as good as `|`.",
+      "asked": "The AI names note.txt for a note that the person did not name.",
+      "decided": "Code takes it as no name, so a second note is note 2.txt.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 205
+    },
+    {
+      "number": 710,
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "When an action fails, the person is told the `message` of its answer, and the AI isn't asked about it.",
+      "asked": "Has a command that ends with an error failed, although its answer says ok?",
+      "decided": "Yes. Its last printed line is told, and the steps behind it are not done. A search that finds nothing ends so too.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 205
+    },
+    {
+      "number": 711,
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "If nothing came back, code says that: \"It ran, and printed nothing.\"",
+      "asked": "What is said for an empty file?",
+      "decided": "\"The file is empty.\"",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 205
+    },
+    {
+      "number": 712,
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "**The person can always see what really happened.** Below its sentence stands what came back, folded up, as with every action.",
+      "asked": "Where does what came back stand?",
+      "decided": "Folded up below the sentence, for reading and for a failed command, besides the action line above.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 205
+    },
+    {
+      "number": 713,
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "That is noticed while it is being written: letters of four or more scripts, such as Latin, Cyrillic, Thai and Chinese, within 200 characters of which the person used none but one.",
+      "asked": "Are the three Japanese scripts and Chinese four scripts?",
+      "decided": "No, they count as one, so that an answer in Japanese is not taken for nonsense.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 205
+    },
+    {
+      "number": 714,
+      "page": "harbour-os/controls/assistant/small.md",
+      "line": "Then it is stopped at once, nothing of that answer is done, and what was shown of it is taken away. It ends as `failed`, and `why` says: \"This AI doesn't work on this device: what it writes makes no sense.\" The window offers a smaller size, if there is one that hasn't been tried, and the other kinds of AI beside it.",
+      "asked": "What is a size that has not been tried?",
+      "decided": "One that has never answered or talked nonsense here; the largest smaller one is offered.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 205
+    },
+    {
+      "number": 715,
+      "page": "harbour-os/controls/assistant.md",
+      "line": "For somebody without a key. It costs nothing, and what is said to it doesn't leave the computer.",
+      "asked": "Looking up sends words to Wikipedia, but the page says that what is said to it does not leave the computer.",
+      "decided": "The form says that it doesn’t leave, except the words that are looked up or fetched.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 205
     }
   ],
   "notes": [
@@ -784,6 +1302,17 @@
       "undone": "easily",
       "by": "builder",
       "build": 188
+    },
+    {
+      "number": 720,
+      "page": "harbour-os/apps/notes.md",
+      "line": "Closing the window or the tab in the middle of saving loses nothing, however long the note is, also one of 200,000 letters.",
+      "asked": "A closing page can send only 64 KiB. Where does a longer unsaved text go?",
+      "decided": "It is kept in the browser and written into the file when Notes is next opened. Until then the file can hold the older text, for Files or an AI that reads it meanwhile. If something else wrote the file in between, both are kept.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 209
     }
   ],
   "outside": [

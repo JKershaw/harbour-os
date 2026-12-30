@@ -76,7 +76,7 @@ export function readTyped(text) {
   if (WEB.test(web)) return { source: readSource(web).text };
   const page = /^(?:https?:\/\/)?(?:www\.)?npmjs\.com\/package\/((?:@[^/\s]+\/)?[^/?#\s]+)(?:\/v\/([^/?#\s]+))?/i.exec(typed);
   if (page) return { source: readSource(`npm:${page[1]}${page[2] ? `@${page[2]}` : ''}`).text };
-  const github = /^(?:(?:git\+)?(?:https?|ssh|git):\/\/(?:git@)?|git@)?(?:www\.)?github\.com[/:]([^/\s]+)\/([^/?#\s]+)(?:\/(?:tree|commits)\/([^?#\s]+))?/i.exec(typed);
+  const github = /^(?:(?:git\+)?(?:https?|ssh|git):\/\/(?:git@)?|git@)?(?:www\.)?github\.com[/:]([^/\s]+)\/([^/?#\s]+)(?:\/(?:tree|commits?)\/([^?#\s]+))?/i.exec(typed);
   if (github) return { source: readSource(`github:${github[1]}/${github[2].replace(/\.git$/, '')}${github[3] ? `#${github[3].replace(/\/$/, '')}` : ''}`).text };
   if (/^(~|\/home\/me)\//.test(typed)) return { source: readSource(`file:${typed}`).text };
   if (/^@[^/\s]+\/[^/\s]+$/.test(typed) || /^[^@\s/]+@[\w.+-]+$/.test(typed)) return { source: readSource(`npm:${typed}`).text };

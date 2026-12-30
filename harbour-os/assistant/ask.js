@@ -1,6 +1,8 @@
 // Built from canon/parts.md, "`assistant`": `ask(which)`, for **Try it** in Settings. It asks once for one word.
 import { createTalk } from './talk/index.js';
 import { graphics } from './engine.js';
+import { watcher } from './small/nonsense.js';
+import { NONSENSE } from './small/index.js';
 import * as config from './config.js';
 
 const QUESTION = 'Say one word.';
@@ -43,10 +45,18 @@ async function askSmall(engines, session, wait) {
     engines.busy();
     const answer = (async () => {
       const pieces = await engine.chat.completions.create({
-        messages: [{ role: 'user', content: QUESTION }], stream: true, temperature: 0, max_tokens: 20, extra_body: { enable_thinking: false },
+        messages: [{ role: 'user', content: QUESTION }], stream: true, temperature: 0.6, top_p: 0.1, max_tokens: 20, extra_body: { enable_thinking: false },
       });
       let text = '';
-      for await (const piece of pieces) text += piece.choices?.[0]?.delta?.content ?? '';
+      const senseless = watcher(QUESTION);
+      for await (const piece of pieces) {
+        const more = piece.choices?.[0]?.delta?.content ?? '';
+        text += more;
+        if (senseless(more)) {
+          Promise.resolve(engine.interruptGenerate?.()).catch(() => {});
+          return null;
+        }
+      }
       return text.replace(/<think>[\s\S]*?(<\/think>|$)/g, '').trim();
     })();
     const late = new Promise((_, reject) => {
@@ -56,6 +66,11 @@ async function askSmall(engines, session, wait) {
       }, wait);
     });
     const text = await Promise.race([answer, late]);
+    if (text === null) {
+      config.did(size, { nonsense: true });
+      engines.release();
+      return no(NONSENSE);
+    }
     return text ? { ok: true, text, why: null } : no('It said nothing.');
   } catch (error) {
     console.error(error);

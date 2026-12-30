@@ -20,6 +20,14 @@ async function ask(path, token, signal) {
   }
 }
 
+// GitHub names it in units of 1024 bytes. An empty or brand new one has 0, which says nothing.
+const sizeFrom = (project) => (project?.size > 0 ? project.size * 1024 : undefined);
+
+/** How large GitHub says that a project is, in bytes, or nothing if it doesn't say. */
+export async function sizeOnGitHub(name, token) {
+  return sizeFrom((await ask(`repos/${name}`, token)).body);
+}
+
 /** Whether a project can be started as an app, as far as can be told without its files. Null when GitHub doesn't say. */
 export async function canBeApp(name, token) {
   const top = await ask(`repos/${name}/contents/`, token);
@@ -42,7 +50,8 @@ function readPackage(file) {
 /**
  * @param {{ name: string, ref?: string }} source
  * @param {string | null} token the person's, used only when the project can't be seen without it
- * @returns {Promise<{ private: boolean | null, commit: string | null, pkg: object | null }>} `null` for what couldn't be found out
+ * @returns {Promise<{ private: boolean | null, commit: string | null, pkg: object | null, size?: number }>} `null` for what couldn't be found out.
+ *   `size` is in bytes
  */
 export async function lookAt(source, token, signal) {
   const { name, ref } = source;
@@ -66,6 +75,6 @@ export async function lookAt(source, token, signal) {
     ask(`repos/${name}/commits/${encodeURIComponent(ref ?? project.body.default_branch)}`, used, signal),
     ask(`repos/${name}/contents/package.json${ref ? `?ref=${encodeURIComponent(ref)}` : ''}`, used, signal),
   ]);
-  if (ref && (head.status === 404 || head.status === 422)) throw problem('not_found', `The project ${name} on GitHub has no branch or tag called ${ref}.`);
-  return { private: project.body.private === true, commit: head.body?.sha ?? null, pkg: readPackage(file.body) };
+  if (ref && (head.status === 404 || head.status === 422)) throw problem('not_found', `The project ${name} on GitHub has no branch, tag or commit called ${ref}.`);
+  return { private: project.body.private === true, commit: head.body?.sha ?? null, pkg: readPackage(file.body), size: sizeFrom(project.body) };
 }

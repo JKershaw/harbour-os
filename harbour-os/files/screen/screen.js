@@ -1,7 +1,7 @@
 // Built from canon/harbour-os/files.md ("The Files screen"). The tree at the left, one file at the right,
 // and in a narrow window one of the two at a time.
 
-import { HOME, SYSTEM, badName, folderOf, freeName, isIn, join, nameOf, short } from '../paths.js';
+import { BIN, HOME, SYSTEM, badName, folderOf, freeName, inOrder, isIn, join, nameOf, short } from '../paths.js';
 import { createZip } from '../zip.js';
 import { asText } from '../kinds.js';
 import { hand, pack } from '../carry.js';
@@ -13,6 +13,8 @@ import { icons } from './icons.js';
 import { make, tool } from './make.js';
 
 const PERSON = { by: 'person' };
+/** What is dragged from the tree, to be moved. */
+const ROW = 'application/x-harbour-path';
 
 /** Draws the screen into an element, and gives a function that ends it. */
 export function drawFiles(host, about, { os, disk, bin, drafts, worked, over, files, appIn }) {
@@ -83,7 +85,7 @@ export function drawFiles(host, about, { os, disk, bin, drafts, worked, over, fi
         ...(isIn(path, SYSTEM) ? [] : [[icons.upload, 'Copy here', () => pick(folder ? path : folderOf(path))], [icons.file, 'Open in an app…', () => openIn(path)]]),
         ...(!isIn(path, SYSTEM) && (folder ? project : /\.(tgz|html?|jsx|tsx)$/i.test(path)) ? [[icons.newFolder, 'Install as an app', () => trying(() => act('install', { source: `file:${path}` }))]] : []),
         [icons.download, folder ? 'Download as .zip' : 'Download', () => download(path, folder)],
-        ...(path === SYSTEM ? [] : [[icons.rename, 'Rename', () => rename(path)], [icons.remove, 'Delete', () => remove(path)]]),
+        ...(path === SYSTEM ? [] : [[icons.rename, 'Rename', () => rename(path)], [icons.folder, 'Move to…', () => moveTo(path)], [icons.remove, 'Delete', () => remove(path)]]),
         ]);
       }
     },
@@ -209,6 +211,71 @@ export function drawFiles(host, about, { os, disk, bin, drafts, worked, over, fi
     tree.moved(path, to);
     if (viewer.path && isIn(viewer.path, path)) { viewer.renamed(to + viewer.path.slice(path.length)); remember({ path: viewer.path }); }
     await tree.refresh();
+  }
+
+  /** Why this can't be moved, or nothing. */
+  function stays(path) {
+    if (path === HOME || isIn(path, SYSTEM) || isIn(path, BIN)) return `${short(path)} stays where it is.`;
+    const app = appIn(path);
+    if (app?.fixed) return `${app.name} belongs to Harbour OS and can't be moved.`;
+    if (app?.all) return 'This folder holds all your apps, so it can\'t be moved.';
+    return app ? `This is the folder of the app ${app.name}. It would stop working anywhere else.` : '';
+  }
+
+  /** The folders that something can be moved to, as in the tree. */
+  async function foldersFor(path) {
+    const found = [{ value: HOME, level: 0 }];
+    const walk = async (folder, level) => {
+      for (const one of inOrder(await disk.list(folder).catch(() => []))) {
+        const at = join(folder, one.name);
+        if (!one.folder || found.length >= 2000 || at === SYSTEM || at === BIN || (one.name.startsWith('.') && !tree.dots) || isIn(at, path)) continue;
+        found.push({ value: at, level });
+        // What is inside these is there for programs, and is far too much to choose from.
+        if (one.name !== 'node_modules' && one.name !== '.git' && level < 24) await walk(at, level + 1);
+      }
+    };
+    await walk(HOME, 1);
+    return found.filter((one) => one.value !== folderOf(path)).map((one) => ({ ...one, text: one.value === HOME ? 'Home' : nameOf(one.value), label: `Move into ${short(one.value)}` }));
+  }
+
+  async function moveTo(path) {
+    if (stays(path)) return say(stays(path), true);
+    const folders = await trying(() => foldersFor(path));
+    if (ended || !folders) return;
+    if (!folders.length) return say('There is no other folder to move it to. Make one first.', true);
+    const folder = await asker.folders({ title: `Move ${nameOf(path)} to…`, folders });
+    if (folder && !ended) await move(path, folder);
+  }
+
+  async function move(path, folder) {
+    if (folderOf(path) === folder) return;
+    if (stays(path)) return say(stays(path), true);
+    if (isIn(folder, path)) return say(`${nameOf(path)} can't be moved into itself.`, true);
+    if (isIn(folder, SYSTEM)) return say('Nothing can be kept there. It is made afresh at every start.', true);
+    await trying(async () => {
+      const taken = await names(folder);
+      let name = nameOf(path);
+      if (taken.has(name)) {
+        // What holds the thing that is moved, or an app, can't make room for it.
+        const there = join(folder, name);
+        const replaceable = !isIn(path, there) && !appIn(there);
+        const answer = await asker.choice({ title: `${name} is there already`, text: `It is in ${short(folder)}.${replaceable ? ' If you replace it, the old one goes to the bin.' : ''}`,
+          choices: [...(replaceable ? [{ text: 'Replace', value: 'replace', main: true }] : []), { text: 'Keep both', value: 'both', main: !replaceable }] });
+        if (!answer || ended) return;
+        if (answer === 'replace') await bin.put(there);
+        else name = freeName(name, taken);
+      }
+      const to = join(folder, name);
+      await disk.rename(path, to);
+      worked();
+      drafts.move(path, to);
+      if (ended) return;
+      tree.moved(path, to);
+      if (viewer.path && isIn(viewer.path, path)) { viewer.renamed(to + viewer.path.slice(path.length)); remember({ path: viewer.path }); }
+      await tree.show(to);
+      say(name === nameOf(path) ? `${name} is now in ${short(folder)}.` : `${nameOf(path)} is now in ${short(folder)}, as ${name}.`);
+      await refresh();
+    });
   }
 
   async function remove(path) {
@@ -357,6 +424,48 @@ export function drawFiles(host, about, { os, disk, bin, drafts, worked, over, fi
     const folder = folderAt(event);
     const list = dropped(event.dataTransfer);
     trying(async () => upload(folder, await list));
+  });
+
+  // Dragging something in the tree onto a folder, or below all of them for Home
+  let dragged = null;
+  let into = null;
+  const lit = (element) => {
+    if (into === element) return;
+    into?.classList.remove('files-over');
+    into = element;
+    element?.classList.add('files-over');
+  };
+  const destination = (event) => {
+    const row = event.target.closest?.('.files-row');
+    if (!dragged || (row && !tree.isFolder(row.dataset.path))) return null;
+    const folder = row ? row.dataset.path : HOME;
+    return folder === folderOf(dragged) || isIn(folder, dragged) || isIn(folder, SYSTEM) ? null : { folder, element: row ?? tree.element };
+  };
+  tree.element.addEventListener('dragstart', (event) => {
+    dragged = event.target.closest?.('.files-row')?.dataset.path ?? null;
+    if (!dragged) return;
+    event.dataTransfer.setData(ROW, dragged);
+    event.dataTransfer.effectAllowed = 'move';
+  });
+  tree.element.addEventListener('dragend', () => { dragged = null; lit(null); });
+  tree.element.addEventListener('dragover', (event) => {
+    if (!event.dataTransfer?.types.includes(ROW)) return;
+    const to = destination(event);
+    lit(to?.element ?? null);
+    if (!to) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'move';
+  });
+  tree.element.addEventListener('dragleave', (event) => { if (!tree.element.contains(event.relatedTarget)) lit(null); });
+  tree.element.addEventListener('drop', (event) => {
+    if (!event.dataTransfer?.types.includes(ROW)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const to = destination(event);
+    const path = dragged;
+    dragged = null;
+    lit(null);
+    if (to) move(path, to.folder);
   });
 
   // Noticing what programs change. At most once in 400 ms, and not while nobody sees the window.

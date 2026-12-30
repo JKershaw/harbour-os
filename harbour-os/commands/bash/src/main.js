@@ -7,6 +7,7 @@ import { Jump, SET_LETTERS, SET_NAMES, SHOPT_NAMES, VERSION, ShellError } from '
 import { hearClosing, Inherited } from './streams.js';
 import { halt, inFront, running, stopAll } from './programs.js';
 import { interrupt, hit } from './interrupt.js';
+import { keyboard, CANCELLED } from './keyboard.js';
 import { decode, encode } from './text.js';
 import { prompt } from './expand.js';
 
@@ -68,7 +69,13 @@ export async function runShell(argv, { env, cwd, fds, nested = false }) {
       const l = await input?.until(10); const text = l ? decode(l.bytes) + (l.whole ? '\n' : '') : null;
       if (text !== null) waiting += text;
       if (text !== null && unfinished(waiting)) continue;
-      if (waiting) { const run = waiting; waiting = ''; await sh.runText(st, run, { line, top: true }); line += run.split('\n').length - 1; }
+      if (waiting) {
+        const run = waiting; waiting = '';
+        // A program can't be asked how much of a pipe it has read, so it isn't handed the rest of the script
+        const was = input?.script; if (input) input.script = true;
+        try { await sh.runText(st, run, { line, top: true }); } finally { if (input) input.script = was; }
+        line += run.split('\n').length - 1;
+      }
       if (text === null) { code = st.status; break; }
     }
   } catch (e) { code = sh.ending(st, e); }
@@ -79,20 +86,28 @@ function heredocOpen(text) { for (const m of text.matchAll(/<<(-?)\s*(\\?)(['"]?
 
 /** A small shell to type into. The one that people normally type into is the runtime's own. */
 async function talk(sh, st, input) {
-  st.interactive = true; input.prompted = true; st.shopt.expand_aliases = true; const readline = await import('node:readline');
+  st.interactive = true; st.shopt.expand_aliases = true;
+  // Typed at a terminal, or piped in. What is piped in is taken a line at a time, so that whatever the line starts,
+  // such as another shell, can read the rest.
+  const typed = input.fd === 0 && input.isTTY(); if (typed) input.prompted = true;
   const rc = path.join(st.get('HOME') ?? '/', '.bashrc'); if (fs.existsSync(rc)) { try { await sh.runText(st, decode(fs.readFileSync(rc))); } catch (e) { sh.ending(st, e); } }
-  const rl = readline.createInterface({ input: process.stdin, output: process.stderr, terminal: input.isTTY(), historySize: 1000 }); let waiting = '';
-  const lines = []; let wake; let over = false; rl.on('line', (l) => { lines.push(l); wake?.(); }); rl.on('close', () => { over = true; wake?.(); }); rl.on('SIGINT', () => { waiting = ''; process.stderr.write('^C\n'); rl.write(null, { ctrl: true, name: 'u' }); rl.prompt(); });
+  let waiting = ''; let line = 1;
   for (;;) {
-    rl.setPrompt(waiting ? prompt(st, st.get('PS2') ?? '> ') : prompt(st, st.get('PS1') ?? '\\s-\\v\\$ ')); rl.prompt(); rl.resume();
-    if (!lines.length && !over) await new Promise((r) => { wake = r; }); if (!lines.length && over) break;
-    waiting += `${lines.shift()}\n`; if (unfinished(waiting)) continue; const text = waiting; waiting = ''; rl.pause(); interrupt.aborted = false; if (input.isTTY()) process.stdin.setRawMode?.(false);
-    // What a command reads from the keyboard is not for the prompt too.
-    const listening = process.stdin.listeners('data'); for (const l of listening) process.stdin.removeListener('data', l);
-    try { await sh.runText(st, text); } catch (e) { if (e instanceof Jump && e.kind === 'exit') { rl.close(); return sh.finish(st, e.value); } st.status = e instanceof ShellSyntaxError ? 2 : sh.ending(st, e); }
+    const ps = waiting ? prompt(st, st.get('PS2') ?? '> ') : prompt(st, st.get('PS1') ?? '\\s-\\v\\$ ');
+    let text;
+    try {
+      if (typed) text = await keyboard.line(ps);
+      else { process.stderr.write(ps); const l = await input?.until(10); text = l ? decode(l.bytes) : null; }
+    } catch (e) { if (!(e instanceof Jump) || e.kind !== 'interrupt') throw e; text = CANCELLED; }
+    if (text === CANCELLED) { waiting = ''; interrupt.aborted = false; continue; }
+    if (text === null) break;
+    waiting += `${text}\n`; if (unfinished(waiting)) continue; const run = waiting; waiting = ''; interrupt.aborted = false;
+    // A program that the line starts must not be given the lines that follow it: see the script below
+    const was = input?.script; if (!typed && input) input.script = true;
+    try { await sh.runText(st, run, { line }); } catch (e) { if (e instanceof Jump && e.kind === 'exit') return sh.finish(st, e.value); st.status = e instanceof ShellSyntaxError ? 2 : sh.ending(st, e); } finally { if (input) input.script = was; }
+    line += run.split('\n').length - 1;
     if (interrupt.aborted) { interrupt.aborted = false; st.status = 130; process.stderr.write('\n'); }
-    input.release?.(); for (const l of listening) process.stdin.on('data', l);
-    if (input.isTTY()) process.stdin.setRawMode?.(true);
+    if (typed) input.release?.();
   }
   return sh.finish(st, st.status);
 }
@@ -107,7 +122,7 @@ function catchSignals(sh, st) {
     // A program in front decides, and we follow. Without one, a shell that is typed into gives up its line, and a
     // script ends as if it were stopped.
     const front = sig === 'SIGINT' && inFront();
-    if (sig === 'SIGINT' && (front || st.interactive || talking)) { if (!process.stdin.isTTY) for (const c of running.values()) c.kill(sig); hit(!front); return; }
+    if (sig === 'SIGINT' && (front || st.interactive || talking)) { if (!process.stdin.isTTY) for (const c of running.values()) if (!c.apart) c.kill(sig); hit(!front); return; }
     if (stopping) return; stopping = true; halt.on = true;
     await stopAll(sig); halt.on = false;
     if (st.traps.get('EXIT')) { st.status = 128 + numbers[sig]; await sh.finish(st, st.status); }

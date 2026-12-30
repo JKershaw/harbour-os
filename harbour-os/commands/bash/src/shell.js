@@ -501,20 +501,19 @@ export class Shell {
   }
 
   // Jobs
-  /** cmd & : a program of its own, so that it lives on when this shell has ended. */
+  /** cmd & : a program of its own, so that it lives on when this shell has ended. It is `detached`, which gives it a group
+   * of its own: a Ctrl+C at the terminal is for what runs in front, and a runtime ends what is on a terminal with that. */
   async background(st, node, words) {
     const s = st.fork(); s.level = st.level; s.job = true; if (!node.rd?.some((r) => r.op[0] === '<' && (r.fd ?? 0) === 0)) s.fds.set(0, new Nothing());
     let known; const pid = new Promise((r) => { known = r; });
     const canPass = (f) => !f || f.nothing || (f.fd !== undefined && f.fd <= 2) || (f.fd !== undefined && !copies);
     const name = node.k === 'simple' && node.words[0]?.length === 1 && node.words[0][0].t === 'lit' ? node.words[0][0].v : null;
     const t = name && !node.as.some((a) => a.array) ? this.find(s, name) : null;
-    // The runtime ends what is on a terminal together with that. These two are there so that something goes on
-    const apart = name === 'nohup' || name === 'setsid';
     let done;
     if (t?.kind === 'program' && firstLine(t.file).how === 'program' && canPass(s.fds.get(1)) && canPass(s.fds.get(2)) && (!copies || node.rd.every((r) => r.op === '>&' || (r.word && wordText(r.word) === '/dev/null')))) {
       s.traps = new Map();
       done = (async () => {
-        const run = this.program; const me = Object.create(this); me.program = (a, b, c) => run.call(this, a, b, c, { onStart: known, stays: true });
+        const run = this.program; const me = Object.create(this); me.program = (a, b, c) => run.call(this, a, b, c, { onStart: known, stays: true, detached: true });
         try { return await me.simple(s, node); } catch (e) { return this.ending(s, e); }
       })();
     } else {
@@ -523,7 +522,7 @@ export class Shell {
       fs.writeFileSync(f, JSON.stringify(data), { mode: 0o600 });
       // When all it prints goes to files, it must not hold on to our output: whoever started us may be waiting for its end
       const goes = (n) => node.rd?.some((r) => r.op[0] !== '<' && (r.op[0] === '&' || (r.fd ?? 1) === n)); const own = new Map(s.fds); for (const n of [1, 2]) if (goes(n)) own.set(n, new Nothing());
-      done = start(process.execPath, ['node', process.argv[1], '--harbour-job', f], { cwd: s.cwd, env: s.environment(), fds: own, onStart: known, stays: true, detached: apart }).then((r) => r.code);
+      done = start(process.execPath, ['node', process.argv[1], '--harbour-job', f], { cwd: s.cwd, env: s.environment(), fds: own, onStart: known, stays: true, detached: true }).then((r) => r.code);
     }
     const job = { id: (st.jobs.at(-1)?.id ?? 0) + 1, text: words, state: 'Running' };
     job.done = done.then((c) => { job.code = c; job.state = c ? `Exit ${c}` : 'Done'; known(0); return c; });

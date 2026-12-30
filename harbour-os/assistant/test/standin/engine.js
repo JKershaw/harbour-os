@@ -10,9 +10,9 @@ export function pretendEngine(answers, { interruptible = true, slow = 0 } = {}) 
     chat: { completions: { async create(request) {
       asked.push(request);
       interrupted = false;
-      const answer = answers.shift() ?? '{"do":"say","input":{"text":"Done."}}';
+      const answer = answers.shift() ?? 'Done.';
       return (async function* () {
-        for (const piece of answer.match(/.{1,3}/gs) ?? []) {
+        for (const piece of answer.match(/.{1,3}/gsu) ?? []) {
           if (slow) await new Promise((r) => setTimeout(r, slow));
           if (interrupted) return;
           yield { choices: [{ delta: { content: piece } }] };

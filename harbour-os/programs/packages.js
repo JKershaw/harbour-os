@@ -4,6 +4,8 @@ import { fullPath } from './environment.js';
 import { fail, whyNotFetched } from './words.js';
 
 const FETCHING = 'Fetching its packages again';
+/** For an app whose code waits, which Files lists as the app's own folder and not as a `node_modules`. */
+const FETCHING_CODE = 'Fetching it again';
 
 export function createPackages(os) {
   /**
@@ -49,13 +51,14 @@ export function createPackages(os) {
       const folders = waits().filter(({ app }) => app === run.app).map(({ folder }) => folder);
       for (const [n, folder] of folders.entries()) {
         const which = folders.length > 1 ? ` (${n + 1} of ${folders.length})` : '';
+        const code = !/(^|\/)node_modules\/?$/.test(folder);
         // One line, written over again.
         const say = (stage) => {
           if (run.ended) return;
           // Files says how far it is after the same words, or names the app whose code it is fetching first.
           const said = String(stage ?? '').replace(/\s+/g, ' ');
           const far = said.startsWith(FETCHING) ? said.slice(FETCHING.length).replace(/^:\s*/, '') : said;
-          const line = far.startsWith('Fetching ') ? `${far}${which}` : `${FETCHING}${which}${far && `: ${far}`}`;
+          const line = far.startsWith('Fetching ') ? `${far}${which}` : `${code && !said.startsWith(FETCHING) ? FETCHING_CODE : FETCHING}${which}${far && `: ${far}`}`;
           run.output.add(`\r\x1b[K${line}`);
         };
         say();
@@ -66,7 +69,7 @@ export function createPackages(os) {
           // Whoever wants to know what npm said finds it in the browser's console.
           console.warn('Programs:', error.message);
           // The record says so, and its button is then Try again (things/records.md).
-          throw fail(error.code ?? 'failed', whyNotFetched(error.message), { notFetched: true });
+          throw fail(error.code ?? 'failed', whyNotFetched(error.message, code), { notFetched: true });
         }
         if (run.ended) return;
       }

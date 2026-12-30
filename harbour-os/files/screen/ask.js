@@ -49,6 +49,14 @@ export function createAsker(root) {
       const buttons = choices.map((one) => make('button', { type: 'button', class: one.main ? 'primary' : null, onclick: () => end(one.value) }, one.text));
       return show(title, [make('p', {}, text), make('div', { class: 'files-buttons' }, ...buttons, make('button', { type: 'button', onclick: () => end(null) }, 'Cancel'))], () => buttons[0]);
     },
+    /**
+     * Shows folders to choose from.
+     * @param {{ title: string, folders: { text: string, value: string, level: number, label: string }[] }} about
+     */
+    folders({ title, folders }) {
+      const buttons = folders.map((one) => make('button', { type: 'button', 'aria-label': one.label, style: `--files-level:${one.level}`, onclick: () => end(one.value) }, one.text));
+      return show(title, [make('div', { class: 'files-folders' }, ...buttons), make('div', { class: 'files-buttons' }, make('button', { type: 'button', onclick: () => end(null) }, 'Cancel'))], () => buttons[0]);
+    },
     end: () => end(null),
   };
 }

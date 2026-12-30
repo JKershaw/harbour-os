@@ -4,6 +4,7 @@ import { bytes, h, masked, part, rich, said } from './dom.js';
 import { sentence } from './errors.js';
 import { given, hostsOf, missing } from './facts.js';
 import { alivePrograms, folderOf } from './folder.js';
+import { notKept } from './kept-here.js';
 import { BUILT_IN } from './install.js';
 import { appCalled, jobCalled } from './line.js';
 import { doom, entryFor } from './list.js';
@@ -27,7 +28,7 @@ export function drawApp({ os, installer, roomOf, change, act, go, icons, tell, c
   let ended = false;
 
   // What this page finds out, and what the person has open on it.
-  const state = { hosts: null, size: null, newest: undefined, asking: false, failed: null, saved: null, restart: [], says: null };
+  const state = { scripts: null, hosts: null, size: null, newest: undefined, asking: false, failed: null, saved: null, restart: [], says: null };
 
   const parts = {};
   const place = (name) => { const at = h('section', { 'data-part': name }); parts[name] = part(at); return at; };
@@ -57,9 +58,11 @@ export function drawApp({ os, installer, roomOf, change, act, go, icons, tell, c
 
   if ([...entry?.before ?? [], ...entry?.notes ?? []].some((note) => note.relay || note.noRelay)) Promise.resolve(os.starting?.relay?.()).catch(() => null).then((hosts) => { state.hosts = hosts ?? []; draw(); });
 
+  const scripts = () => installer.scriptsOf(id).then((found) => { state.scripts = found; draw(); }, () => {});
+
   function update() {
     installer.dismiss(source.key);
-    press('install', { source: app().source }).then(() => { state.newest = undefined; if (source.kind !== 'file' && !ended) lookForNewer(); size(); });
+    press('install', { source: app().source }).then(() => { state.newest = undefined; if (source.kind !== 'file' && !ended) lookForNewer(); size(); scripts(); });
   }
 
   function draw() {
@@ -80,7 +83,9 @@ export function drawApp({ os, installer, roomOf, change, act, go, icons, tell, c
         newer && h('button', { type: 'button', onclick: update }, `Update to ${newer}`),
         id !== 'terminal' && h('button', { type: 'button', onclick: (event) => { const box = event.currentTarget.getBoundingClientRect(); os.desktop.askUninstall(id, { x: box.left, y: box.bottom, below: true }); tell(`The question about uninstalling ${now.name} is asked.`); } }, 'Uninstall…'))));
 
-    parts.says([state.says, lacks.map((want) => want.name)], () => [
+    const without = notKept(os, id);
+    parts.says([state.says, lacks.map((want) => want.name), without], () => [
+      without && h('p.muted', { role: 'status' }, without),
       state.says && h('p.apps-message', { role: 'alert' }, state.says),
       lacks.length > 0 && h('div.apps-card.apps-needs', { role: 'status' }, h('strong', {}, `${now.name} can’t start yet. `), `It needs ${new Intl.ListFormat('en').format(lacks.map((want) => want.name))}. Fill it in below.`),
     ]);
@@ -102,6 +107,7 @@ export function drawApp({ os, installer, roomOf, change, act, go, icons, tell, c
       h('button.apps-link', { type: 'button', 'aria-label': `Which AI, in Settings: ${now.name}`, onclick: () => press('open', { screen: 'settings', about: 'ais' }) }, 'Which AI'),
       ' in Settings says whether it can be used now.'));
 
+    parts.script([state.scripts], () => state.scripts && script(state.scripts));
     parts.settings([now.wants, now.settings, now.extraArgs, now.start, now.wants?.some((want) => want.name === GITHUB) && [now.allowed, permissions.github.state()]], () => settings(now));
     parts.saved([state.saved, state.restart.filter((one) => alive.some((program) => program.id === one))], () => saved(alive));
 
@@ -136,6 +142,24 @@ export function drawApp({ os, installer, roomOf, change, act, go, icons, tell, c
     parts.hands([now.hands_out], () => id !== 'terminal' && handsOut(now.hands_out ?? 'device'));
 
     parts.about([now.version, now.source, state.size, state.newest, state.asking, state.failed, alive.length > 0, job && [job.state, job.stage, job.error?.message]], () => about(now, alive, job));
+  }
+
+  /** For one that doesn't say how it is started: which of its scripts does. */
+  function script({ now, all }) {
+    const pick = h('select', {
+      'aria-label': 'Script that starts it',
+      onchange: async () => {
+        state.says = null;
+        try {
+          await installer.useScript(id, pick.value);
+          tell(`It starts with its script ${pick.value} from now on.`, 'script');
+        } catch (error) { state.says = sentence(error); }
+        await scripts();
+        draw();
+      },
+    }, all.map((name) => h('option', { value: name }, name)));
+    pick.value = now;
+    return [h('h2', {}, 'How it starts'), h('p.muted', {}, 'It doesn’t say how it is started, so one of its scripts does it.'), h('div.apps-keyline', {}, pick)];
   }
 
   /** Where the files go that its page hands out: `device`, `ask` or the path of a folder. */
@@ -289,13 +313,14 @@ export function drawApp({ os, installer, roomOf, change, act, go, icons, tell, c
   }
 
   root.append(h('div.apps-page.apps-single', {}, h('button.apps-link.apps-back', { type: 'button', onclick: () => go() }, '‹ All apps'),
-    ['head', 'job', 'says', 'which', 'signIn', 'notes', 'settings', 'saved', 'commands', 'crash', 'hands', 'allowed', 'about'].map(place)));
+    ['head', 'job', 'says', 'which', 'signIn', 'notes', 'script', 'settings', 'saved', 'commands', 'crash', 'hands', 'allowed', 'about'].map(place)));
   draw();
+  scripts();
   toSettings?.(root.querySelector('[data-part="settings"]'));
   size();
   if (source && source.kind !== 'file' && !stays) lookForNewer();
   let waiting = 0;
-  const ends = [installer.on(draw), permissions.github.on(draw), commands.on(draw), records.on(({ kind, id: which }) => {
+  const ends = [installer.on(draw), os.files?.on?.(draw) ?? (() => {}), permissions.github.on(draw), commands.on(draw), records.on(({ kind, id: which }) => {
     if ((kind !== 'apps' || which !== id) && kind !== 'programs') return;
     clearTimeout(waiting);
     waiting = setTimeout(draw, 30);

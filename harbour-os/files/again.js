@@ -110,7 +110,7 @@ export function createAgain(os, disk) {
     if (!app) return;
     const folder = `${APPS}/${app.id}`;
     const source = sourceOf(app);
-    onStage?.(`Fetching ${app.name} again`);
+    onStage?.('Fetching it again');
     const before = await names(folder).catch(() => new Set());
     const beside = `/tmp/harbour-refetch-${app.id}`;
     try {

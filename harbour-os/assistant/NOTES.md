@@ -28,13 +28,21 @@ says for screen readers what a press changed.
 - Changing between the small AI and another starts a new memory. The chat stays on screen and says so.
 - A stopped action's line says "stopped before it answered", not "Couldn't": it may still happen.
 - Pictures in answers are shown as links, so that nothing is fetched from an address an AI chose.
-- `install` for the small AI accepts `npm:`, `github:`, `file:` and the address of a `.tgz`; its instructions only mention `npm:`.
-- Its 9,000 characters include the instructions. `read_file` errors other than `not_found` also stop a write, and the
-  message says that the file couldn't be looked at, and why.
-- It also sends `stream_options.include_usage`: the real library says nothing about usage without it.
 - OpenRouter's suggested model is the newest Claude Opus, as for Anthropic.
 - `check` sends an empty request to where the talk goes (costs nothing), except at api.anthropic.com and OpenRouter,
   whose key check needs the key. More in `decided.jsonl`.
+
+## The small AI (29 Dec 2026, built again)
+
+`small/`: `steps.js` cuts the sentence, `read.js` reads the AI's line, `plan.js` says what is done for it, `copied.js`
+knows the examples, `nonsense.js` watches the scripts, `result.js` what came back, `index.js` walks the steps.
+`wikipedia.js` is `lookUp`. `decided.jsonl` has what was decided.
+
+- "Stop" drops the steps that are waiting, and they are not remembered.
+- `npm test` (79, Node 25) and `npm run test:browser` pass (Playwright 1.63.0 from npm's cache, its own Chromium). The
+  inputs of every small AI action pass the real Controls' check.
+- **Not tried:** a real model, so not how well the words work or what the code makes of real answers; a chip that talks
+  nonsense; the real Wikipedia; a real phone; `curl` and the other commands in Harbour's `bash`.
 
 - `ready()` gives `service` as `signed_out`, `ready` or `in_use` and `small` as `cannot`, `missing`, `ready` or `in_use`
   (the words of `ais.json`); `why` is about the small one. It never loads the library. **Settings has to read it so.**
@@ -63,7 +71,7 @@ says for screen readers what a press changed.
 
 - `panel` draws no heading: Settings has it, as parts.md says. It once drew its own, and the words stood there twice.
 - Real, from a page: Anthropic and OpenRouter with made-up keys (refused, said plainly), OpenRouter's model list, and
-  the real `web-llm` 0.2.89 downloading part of Qwen3 1.7B, Cancel, and removing it (software graphics adapter).
+  the real `web-llm` (then 0.2.89) downloading part of Qwen3 1.7B, Cancel, and removing it (software graphics adapter).
 - **Not tried:** a real key, so no real model has used the desktop. No real answer from the small AI, no real graphics
   card, no real phone. Not beside the other parts' real code.
 - 28 Dec 2026, later: `npm test` (35) and `npm run test:browser` pass (Playwright 1.63.0, its own Chromium). **Stop it**
@@ -89,3 +97,6 @@ says for screen readers what a press changed.
 
 - `ready()` has no `on`. The chat's value changes when a request starts and ends; a new key or a finished download
   tells nobody.
+
+- The Controls give only the last 200 lines that `run` printed, so a long page that is fetched loses its beginning. For
+  `fetch` they would have to give the whole of it.

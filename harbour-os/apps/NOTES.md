@@ -6,6 +6,7 @@ Packs: node, storage
 ## How it is laid out
 
 - `index.js` is what the others see. `install.js` does the installing, `start.js` and `facts.js` decide how something starts, `builtin.js` is `setUp()`, `store.js` and `store-app.js` are the screen, `list.js` is our own list, and `relay.json` the hosts on it that refuse web pages (a test compares the two). `list()` in `index.js` gives it to whoever needs the sites. `commands.js` writes the apps' commands for Terminal, `tried.json` and `tried.js` are what has been tried and how that is said, `works-here.js` is that page, `try.js` writes `tried.json`, `tgz.js` fetches or reads a package file, `projects.js` knows the person's projects on GitHub, and `store-projects.js` draws them. `line.js` is the line of the Store that says to screen readers what a press changed, and counts apps and jobs of one name.
+- `keep.js` makes an app of a program from a terminal, and `keep-form.js` is its form.
 - `work.js` holds a small Node program as text. It runs inside the runtime and does what can't be done from the page: npm, git, moving and counting files.
 - An app's folder has `.harbour-app/app.json` (what the maker decides) and `.harbour-app/code.txt` (the paths of its code). Everything else in it is data.
 - Installing happens in `/home/me/apps/.installing-ID` and is moved into place at the end. The old code waits in `.old-ID` until that has worked. `setUp()` puts right what a closed tab interrupted.
@@ -134,3 +135,17 @@ Packs: node, storage
 - **Desktop** (`handing.js`) and **Controls** (the script that takes the file): an answer of 500 is reported as handed to the device; it should be “the file can’t be read”, with **Try again**. A file over 200 MB is left to the browser with no notice; there should be one that says so. Neither part was in `parts/`, so which of the two is at fault wasn’t seen. Apps gives Desktop only the record’s `hands_out`.
 - Get at a project now allows `git:OWNER/NAME`, as settings/github.md says. It names the app `terminal`, because `allow` wants one and the yes is kept for the workspace. **Permissions** should ignore the app for such a name.
 - Tried in Chromium beside the stand-ins, with a pretend npm and GitHub and no internet: the sizes, searching, Which AI, a folder installed, the pages of Claude Code and Canon, Get. `screen.browser.js` for what needs no npm: two pass, and two fail for lack of npm, as they did before these changes. The other `.browser.js` tests were not run. Real npm, GitHub, Canon and Harbour OS were not tried.
+
+## 29 December 2026: new lines of the description
+
+- **Scripts** (`scriptInstead` in `facts.js`): the choice is a waiting state of the job (`job.choice`), drawn in its line. `.harbour-app/app.json` has `script` and `base`.
+- **Keep as an app**: `os.apps.keep`, `os.apps.keepForm(program, { x, y, below, window })` and `install` with `program:ID`. `app.json` has `kept`, so that an update keeps the command, name and icon.
+- **GitHub**: a commit is fetched with all of the history and checked out, and `app.json` has it whole. A typed `…/commit/SHA` address takes that commit too.
+- **`try.js`** leaves entries with `by_hand` alone.
+- **For other parts:** Desktop: the menu, the notice and the command list call `keepForm`. Controls: `install` takes `program:ID`, `name` and `command`, and the descriptions of `install` and `run` say so and name `file:PATH`. Runtime: `figures()` should give each process its `ports`. Files: fetch again by the `commit` in `app.json`.
+- **Tried** in Node with real git and node, pretend parts, GitHub and npm, and a fake DOM: 42 unit tests pass (Node 25), and the stand-in server serves the new files. **Not tried:** a browser (no Playwright), so no looks or layout of the script choice and the form; real npm, GitHub, WebContainers, Desktop, Programs or Controls; the `.browser.js` tests.
+
+## 30 December 2026: Keep as an app
+
+- `os.apps.canKeep(program)` is there for Desktop, which draws the menu, the notice and the command list.
+- **No room to keep it** (`kept-here.js`): what `install` answers has `kept`, and a `note` when it is `false`. A notice says it to whoever pressed Install, and the app's page has it for as long as Files says that something of the app waits.

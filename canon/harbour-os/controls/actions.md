@@ -16,10 +16,10 @@ Everything that can be done on this computer, for a program. Each does the same 
 | `start_again` | `program` | `{ window, program }` |
 | `type` | `program`, `text`, where a new line is Enter | `{}` |
 | `press` | `window`, `key`, such as `Enter`, `ArrowDown` or `Ctrl+C`. In an app's page the page is only told about the key, so it types nothing there | `{}` |
-| `use` | `handle`; `text` to fill it in, or none to press it | `{ text, busy }`: what its window shows a moment later. `busy` is `true` when the page is still loading something then, and `look` shows what became of it |
+| `use` | `handle`; `text` to fill it in, or none to press it | `{ text, busy }`: what its window shows a moment later. `busy` is `true` when the page is still loading something then, also through a frame in it, a worker or a WebSocket that has just been opened, and `look` shows what became of it. A request that has been open for more than 3 seconds and brings nothing doesn't count, because many pages keep one on purpose |
 | `write_file` | `path`, `text` | `{}`. If it replaces a file that the same AI or script hasn't written itself, the old one goes to the bin first |
 | `delete_file` | `path` | `{}`. It goes to the bin, as in the Files screen. The folder of an app is refused, and the message names `uninstall` |
-| `install` | `source`: `npm:NAME`, `github:OWNER/PROJECT`, `file:PATH`, or the `https` address of a `.tgz`; `seconds`, 120 if not given | `{ app }`, when every file is there. If not, [as below](#rules) |
+| `install` | `source`: `npm:NAME`, `github:OWNER/PROJECT`, `file:PATH`, `program:ID` for [one that runs](../apps.md#keeping-what-runs), or the `https` address of a `.tgz`; `name` and `command` for that one; `seconds`, 120 if not given | `{ app, kept, note }`, when every file is there. `kept` is `false` when there is [no room to keep it](../files/room.md#when-there-isnt-room-for-everything), and `note` says it then. If not every file is there, [as below](#rules) |
 | `uninstall` | `app`, `keep_data`, true if not given | `{}` |
 | `change` | `app`, `settings`, `extraArgs`; or `look`: `light`, `dark` or `system` | `{ restart }`: the programs that need starting again |
 | `answer` | `question`, `allow`, and `ticked`, true if the box beside the question is to be ticked | `{}`. Only for an AI that the person has said may answer for them. Everybody else, a script in the page included, gets `not_allowed` |
@@ -44,7 +44,7 @@ Everything that can be done on this computer, for a program. Each does the same 
 - It says there too that a program gets a free port in `PORT`, and that `PORT` is why a server may not use its usual one.
 - The description of `list` says that files are found with `read_file`, and the description of `install` names the apps that need no question.
 - What a phone doesn't have, such as moving a window, is refused there with a sentence that says so.
-- No action reads or sets a secret. In whatever an answer holds, a secret is covered up, also where a narrow terminal cuts it in two, except in a file that the person reads. `wait` for a text that is a secret, or a piece of one, says no, whether it was printed or not. A program that has a secret and prints it changed or in pieces can't be kept from that.
+- No action reads or sets a secret. In whatever an answer holds, a secret is covered up, also where a narrow terminal or a line break cuts it in two, except in a file that the person reads. `wait` for a text that is a secret, or a piece of one, says no, whether it was printed or not. A program that has a secret and prints it changed or in pieces can't be kept from that.
 - Every request says who it comes from: the person, the Assistant, or the outside AI by its name. That decides what is [allowed](../permissions.md), and Activity shows it.
 - There is no action that a person has no way of doing on the screen.
 - Everything an action does shows on the screen at once and in Activity.

@@ -1,0 +1,93 @@
+{
+  "number": 207,
+  "kind": "build",
+  "part": "controls",
+  "pages": [
+    "harbour-os/controls.md",
+    "harbour-os/controls/actions.md",
+    "harbour-os/controls/arriving.md"
+  ],
+  "lines": 3,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-29T21:37:12.081Z",
+  "ended": "2026-12-29T21:52:27.467Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.55,
+  "dollars": 12,
+  "minutes": 90,
+  "in_use": true,
+  "from": 195,
+  "changed": [
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`use`: `handle`; `text` to fill it in, or none to press it: `{ text, busy }`: what its window shows a moment later. `busy` is `true` when the page is still loading something then, also through a frame in it, a worker or a WebSocket that has just been opened, and `look` shows what became of it. A request that has been open for more than 3 seconds and brings nothing doesn't count, because many pages keep one on purpose"
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "`install`: `source`: `npm:NAME`, `github:OWNER/PROJECT`, `file:PATH`, `program:ID` for [one that runs](../apps.md#keeping-what-runs), or the `https` address of a `.tgz`; `name` and `command` for that one; `seconds`, 120 if not given: `{ app, kept, note }`, when every file is there. `kept` is `false` when there is [no room to keep it](../files/room.md#when-there-isnt-room-for-everything), and `note` says it then. If not every file is there, [as below](#rules)"
+    },
+    {
+      "page": "harbour-os/controls/actions.md",
+      "line": "No action reads or sets a secret. In whatever an answer holds, a secret is covered up, also where a narrow terminal or a line break cuts it in two, except in a file that the person reads. `wait` for a text that is a secret, or a piece of one, says no, whether it was printed or not. A program that has a secret and prints it changed or in pieces can't be kept from that."
+    }
+  ],
+  "made_from": {
+    "harbour-os/controls.md": "20cabf57c107e27daadd6f41d008f8c127977a331074f26f6d9b3ddfb67744b3",
+    "harbour-os/controls/actions.md": "f87e1b9b77623f0ad49ea134da9ee502e48d19e66121283b345dec9cc39d53b4",
+    "harbour-os/controls/arriving.md": "7f3c6950c410986508fcd882dbdcc78ee4df61603bf118b6a972ece3f2ab3e67",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "1d52ef97d9a7549cd77ae84a693e73f20d187700f578581e02ab19ecfc59a016",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/records": "732d803eb15a35ec5207a49e6c410a56f9369b01b5016b02c8693da8415283cb",
+    "parts/permissions": "16e76e635ad16dfe0b174fd4f98e81d0b063d33ad34d777a7102008f76b7a20a",
+    "parts/desktop": "923831dbd788591ba9d87f7b7395b53a66ef71574cae816c27568bc9c5969694",
+    "parts/files": "3021560bc9b147e4159cc00933066b574d9314944cc1acbc511bc40cf6f58ead",
+    "parts/apps": "c0062fa078237d6e7e1c65c31ddcfa423eacbf99857bae7fba486d3dec23258e",
+    "parts/settings": "c154cc94157263194eb8abc4df04978174fbfa791d35422f42f252a923b06a63",
+    "parts/assistant": "b4a62a917b93595d6a2565331b35ee9368aec28c6bcb8c16c22549e0a6e49f28",
+    "parts/outside": "20bac91d1f9a87fa406185b92fa4c9c448e552d7dac9c23a434def6778e488f2",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f"
+  },
+  "harbour": {
+    "job": "20292756-da9b-4006-adc7-64cf5a8d90f9",
+    "dispatch_id": "6fde7bd2-dbfc-4b1e-980c-432e7e44e117",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "ed77b0c0d54233087dc7a2bdd2ae10d2bf99e97fffc774df4cfbad49625602d3",
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "node",
+      "chosen": true
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    }
+  ],
+  "used": [
+    [
+      "2026-12-29T22:50:25.017Z",
+      null
+    ]
+  ]
+}

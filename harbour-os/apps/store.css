@@ -124,3 +124,13 @@
 .apps-table th, .apps-table td { padding: 4px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
 .apps-yes { color: var(--good); }
 .apps-no { color: var(--bad); }
+
+/* Keeping what runs */
+.apps-keep { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1000; box-sizing: border-box; width: min(420px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow: auto; padding: 16px; background: var(--raised); color: var(--text); border: 1px solid var(--border); border-radius: var(--corner-panel); box-shadow: var(--shadow-panel); font-family: var(--font); }
+.apps-keep h2 { margin-top: 0; }
+.apps-keep input[type="text"], .apps-keep select { box-sizing: border-box; width: 100%; }
+.apps-keep .apps-setting { margin-bottom: 10px; }
+.apps-keep .apps-icon { flex: none; width: 36px; height: 36px; }
+.apps-keep .apps-icon img { width: 100%; height: 100%; object-fit: contain; }
+.apps-also { max-height: 30vh; overflow: auto; border: 1px solid var(--border); border-radius: var(--corner-small); }
+.apps-also label { display: block; padding: 2px 0; }

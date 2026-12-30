@@ -97,6 +97,7 @@ export function createWindows(d) {
       asked: h('div.desktop-asked', { hidden: true }),
       errors: h('div.desktop-errors', { hidden: true, role: 'region', 'aria-label': 'Errors in this page' }),
       sign: h('div.desktop-strip.desktop-sign', { hidden: true }), late: h('div.desktop-strip', { hidden: true }),
+      quiet: h('div.desktop-strip.desktop-quiet', { hidden: true, role: 'status' }, h('span', {}, 'Nothing has come from this page yet.'), h('button', { onclick: () => d.act('reload', { window: id }, { quiet: 'timed_out', said: `${d.called(id)} loaded again` }) }, 'Load the page again')),
       ended: h('div.desktop-strip.desktop-ended', { hidden: true }), keys: h('div.desktop-keys', { hidden: true, role: 'toolbar', 'aria-label': 'Keys' }),
       shield: h('div.desktop-shield', { onclick: () => d.goTo(id) }),
       draw: () => draw(win),
@@ -106,7 +107,7 @@ export function createWindows(d) {
     win.body = h('div.desktop-body', {}, win.holder, win.paper, win.sheet, win.starting, win.asked);
     win.edges = EDGES.map((edge) => h(`div.desktop-edge.desktop-edge-${edge}`, { data: { edge } }));
     win.element = h('section.desktop-window', { data: { window: id }, tabIndex: -1 },
-      h('div.desktop-frame-of-window', {}, win.bar, win.body, win.errors, win.sign, win.late, win.ended, win.keys), win.edges, win.shield);
+      h('div.desktop-frame-of-window', {}, win.bar, win.body, win.errors, win.sign, win.late, win.quiet, win.ended, win.keys), win.edges, win.shield);
     win.element.addEventListener('pointerdown', (event) => {
       if (event.button === 1 || win.shield.contains(event.target) || event.target.closest('.desktop-title-buttons')) return;
       if (d.front() !== id) act({ front: true });
@@ -267,7 +268,8 @@ export function createWindows(d) {
     if (!win.starting.hidden) setText(win.starting.children[1], long ? `${name} hasn’t shown anything for ${wait < 120000 ? `${Math.floor(wait / 1000)} seconds` : `${Math.floor(wait / 60000)} minutes`}. On a phone, starting can take a minute or more.` : `Starting ${name}`);
     clearTimeout(win.clock);
     const late = alive && !win.extra && run?.expects && !run.shown;
-    win.late.hidden = !(late && wait >= 10000);
+    win.quiet.hidden = !win.page?.quiet;
+    win.late.hidden = !(late && wait >= 10000) || !win.quiet.hidden;
     if (late) {
       setText(win.late, `No page yet, after ${wait < 120000 ? `${Math.floor(wait / 1000)} seconds` : `${Math.floor(wait / 60000)} minutes`}.`);
       win.clock = setTimeout(() => draw(win), wait < 10000 ? 10000 - wait : nextFigure(wait));
@@ -296,7 +298,7 @@ export function createWindows(d) {
     const count = (record.errors ?? []).reduce((sum, one) => sum + one.times, 0);
     if (count) label(win.wrong, `${count} ${count === 1 ? 'error' : 'errors'} in ${called}`);
     // What is written on a button comes first in its name. An arrow has its word from `title`.
-    for (const button of [win.starting.lastChild, win.ended.querySelector('button')]) if (button) label(button, `${button.textContent}: ${called}`);
+    for (const button of [win.starting.lastChild, win.quiet.lastChild, win.ended.querySelector('button')]) if (button) label(button, `${button.textContent}: ${called}`);
     for (const key of win.keys.children) label(key, `${key.title}: ${called}`);
     const field = win.term?.element.querySelector('textarea');
     if (field) label(field, called);
@@ -315,6 +317,7 @@ export function createWindows(d) {
     if (win.page) items.push({ text: 'Load the page again', press: () => d.act('reload', { window: id }, { quiet: 'timed_out', said: `${d.called(id)} loaded again` }) });
     if (win.page && !win.extra) items.push({ text: showsPage(win) ? 'Show the terminal' : 'Show the page', press: () => { const to = showsPage(win) ? 'terminal' : 'page'; d.act('arrange', { window: id, side: to }, { said: `${d.called(id)} shows its ${to}` }).then(() => d.focus(id)); } });
     if (win.program && !win.extra) items.push({ text: againWords(programOf(win)), press: () => d.startAgain(win.program, d.called(id)) });
+    items.push(...keepItems(win, { x: box.right, y: box.bottom, below: true }));
     if (d.views.wide) items.push({ text: 'Put another beside it', press: () => d.views.putBeside(id) });
     items.push({ text: 'Close', press: () => d.act('close', { window: id }, { said: `${d.called(id)} closed` }) });
     const all = () => { const more = sizeItems(win); return more.length ? [...items, null, ...more] : items; };
@@ -330,9 +333,13 @@ export function createWindows(d) {
     if (now.computer) items.push(stay('computer', now.computer));
     return items;
   }
+  /** Page: apps.md, "Keeping what runs". */
+  function keepItems(win, at) {
+    return win.program && os.apps?.canKeep?.(win.program) ? [{ text: 'Keep as an app…', press: () => os.apps.keepForm(win.program, { ...at, window: main(win.program)?.id }) }] : [];
+  }
   function sizeMenu(win, at) {
-    const items = sizeItems(win);
-    if (items.length) d.popups.menu(items, { ...at, below: undefined }, { title: title(win.id), again: () => sizeItems(win) });
+    const all = () => { const items = sizeItems(win), keep = keepItems(win, { ...at, below: true }); return items.length && keep.length ? [...keep, null, ...items] : [...keep, ...items]; };
+    if (all().length) d.popups.menu(all(), { ...at, below: undefined }, { title: title(win.id), again: all });
   }
 
   /**
@@ -519,7 +526,7 @@ export function createWindows(d) {
     titles.delete(id);
     clearTimeout(win.clock); clearTimeout(win.soon);
     win.watched?.disconnect();
-    if (win.page) { clearTimeout(win.page.judge); clearTimeout(win.page.slide); }
+    if (win.page) { clearTimeout(win.page.judge); clearTimeout(win.page.slide); clearTimeout(win.page.silence); }
     win.term?.end();
     win.element.remove();
     try { win.stop?.(); } catch (error) { console.error(error); }

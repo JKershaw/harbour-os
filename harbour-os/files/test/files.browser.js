@@ -854,6 +854,164 @@ test('the words for what is typed, left out and not saved', async (page) => {
   assert.equal(now.own.safe, false);
 });
 
+test('the screen: move by dragging and in words, and nothing is replaced by itself', async (page) => {
+  await go(page);
+  for (const [path, text] of [['a.txt', 'one'], ['docs/a.txt', 'other'], ['docs/in/keep.txt', 'k'], ['box/x.txt', 'x']]) await write(page, `${H}/${path}`, text);
+  await files(page);
+  const row = (path) => page.locator(`.files-row[data-path="${H}/${path}"]`);
+  const menu = async (path) => { await row(path).click({ button: 'right' }); await page.getByRole('menuitem', { name: 'Move to…' }).click(); };
+  await row('a.txt').click();
+  await page.locator('.files-text').fill('typed');
+  // Onto a folder in the tree, where there is something of that name.
+  const drag = (from, to) => page.evaluate(([from, to]) => {
+    const data = new DataTransfer();
+    const at = (path) => (path ? document.querySelector(`.files-row[data-path="/home/me/${path}"]`) : document.querySelector('.files-tree'));
+    const send = (on, type) => on.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: data }));
+    const source = at(from);
+    send(source, 'dragstart');
+    const taken = !send(at(to), 'dragover');
+    if (taken) send(at(to), 'drop');
+    send(source, 'dragend');
+    return taken;
+  }, [from, to]);
+  assert.equal(await drag('a.txt', 'docs'), true);
+  await page.getByText('a.txt is there already').waitFor();
+  assert.equal(await read(page, `${H}/docs/a.txt`), 'other'); // it asks first
+  await page.getByRole('button', { name: 'Keep both' }).click();
+  await page.getByText('a.txt is now in docs, as a 2.txt.').waitFor();
+  assert.deepEqual([await read(page, `${H}/docs/a.txt`), await read(page, `${H}/docs/a 2.txt`), await read(page, `${H}/a.txt`)], ['other', 'one', 'ENOENT']);
+  // What is open stays open, with what was typed.
+  assert.equal(await page.locator('.files-path').getAttribute('title'), `${H}/docs/a 2.txt`);
+  assert.equal(await page.locator('.files-text').inputValue(), 'typed');
+  await page.locator('.files-text').press('Control+s');
+  await page.waitForFunction(() => !os.files.state().typed.length);
+  assert.equal(await read(page, `${H}/docs/a 2.txt`), 'typed');
+  // In words, with the folders to choose from: not itself, what is in it, or where it is.
+  await menu('docs');
+  assert.deepEqual(await page.locator('.files-folders button').evaluateAll((all) => all.map((one) => one.ariaLabel)), ['Move into box']);
+  await page.getByRole('button', { name: 'Move into box' }).click();
+  await page.getByText('docs is now in box.').waitFor();
+  assert.equal(await read(page, `${H}/box/docs/in/keep.txt`), 'k');
+  assert.equal(await page.locator('.files-path').getAttribute('title'), `${H}/box/docs/a 2.txt`);
+  // Folders don't go into themselves, and a file is no place to drop on.
+  assert.deepEqual([await drag('box', 'box/docs'), await drag('box/x.txt', 'box'), await drag('box/docs', 'box/x.txt')], [false, false, false]);
+  // Back to Home, and Replace puts the old one into the bin.
+  await write(page, `${H}/x.txt`, 'old');
+  await row('x.txt').waitFor();
+  assert.equal(await drag('box/x.txt', null), true);
+  await page.getByRole('button', { name: 'Replace' }).click();
+  await page.getByText('x.txt is now in Home.').waitFor();
+  assert.equal(await read(page, `${H}/x.txt`), 'x');
+  assert.equal(await page.evaluate(() => os.runtime.nodes().size && [...os.runtime.nodes().keys()].some((one) => /harbour-bin\/[^/]+\/x\.txt$/.test(one))), true);
+  // What holds the thing can't be replaced by it.
+  await write(page, `${H}/box/box/y`, 'y');
+  await page.locator('.files-name').getByText('box').first().click(); await page.locator('.files-name').getByText('box').first().click();
+  await row('box/box').waitFor();
+  await drag('box/box', null);
+  await page.getByText('box is there already').waitFor();
+  assert.equal(await page.getByRole('button', { name: 'Replace' }).count(), 0);
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  assert.equal(await read(page, `${H}/box/box/y`), 'y');
+});
+
+test('line ends stay as they were, line by line', async (page) => {
+  await go(page);
+  await write(page, `${H}/m.txt`, 'a\r\nbb\ncc\r\nd\n');
+  await files(page, `${H}/m.txt`);
+  const text = page.locator('.files-text');
+  await text.waitFor();
+  const save = async () => { await text.press('Control+s'); await page.waitForFunction(() => !os.files.state().typed.length); return read(page, `${H}/m.txt`); };
+  const caret = (at, to = at) => text.evaluate((t, [a, b]) => { t.focus(); t.setSelectionRange(a, b); }, [at, to]);
+  await caret(1); await page.keyboard.type('!'); // in the first line
+  await caret(5); await page.keyboard.press('Enter'); // at the end of the second
+  await page.keyboard.type('new');
+  assert.equal(await save(), 'a!\r\nbb\nnew\ncc\r\nd\n');
+  await caret(3); await page.keyboard.press('Enter'); // before the second: the line above has Windows ends
+  assert.equal(await save(), 'a!\r\n\r\nbb\nnew\ncc\r\nd\n');
+  await caret(12); await page.keyboard.press('Enter'); // in the middle of `cc`
+  assert.equal(await save(), 'a!\r\n\r\nbb\nnew\nc\r\nc\r\nd\n');
+  // Taking lines away and bringing them back brings their ends back.
+  await caret(3, 8); await page.keyboard.press('Delete');
+  await caret(3); await page.evaluate(() => document.execCommand('undo'));
+  assert.equal(await save(), 'a!\r\n\r\nbb\nnew\nc\r\nc\r\nd\n');
+});
+
+/** An app from GitHub with 3 MB of code, as installing leaves it. */
+async function fromGitHub(page) {
+  await page.evaluate(async () => {
+    const big = () => { const b = new Uint8Array(1e6); for (let i = 0; i < b.length; i += 65536) crypto.getRandomValues(b.subarray(i, i + 65536)); return b; };
+    const put = (path, data) => os.runtime.files.write(`/home/me/apps/g/${path}`, data);
+    await put('package.json', '{}'); await put('index.js', 'main'); await put('src/a.bin', big()); await put('src/deep/b.bin', big()); await put('assets/c.bin', big());
+    await put('data/mine.json', 'mine');
+    await put('.harbour-app/code.txt', 'package.json\nindex.js\nsrc/a.bin\nsrc/deep/b.bin\nassets/c.bin\n.harbour-app/code.txt\n');
+    os.records.add('apps', { id: 'g', name: 'G', source: 'github:o/p', version: 'abc1234', settings: {}, allowed: [] });
+  });
+}
+const apartNow = (page) => page.evaluate(async () => {
+  const db = await new Promise((done) => { indexedDB.open('harbour-os-3-files').onsuccess = (e) => done(e.target.result); });
+  const row = await new Promise((done) => { db.transaction('workspaces').objectStore('workspaces').get(os.files.workspace.id).onsuccess = (e) => done(e.target.result); });
+  db.close();
+  return (row.apart ?? []).filter((one) => one.code).map((one) => one.folder.slice('/home/me/apps/g/'.length)).sort();
+});
+const size = (page, path) => page.evaluate(async (p) => { try { return (await os.runtime.files.read(p)).length; } catch (e) { return e.code; } }, path);
+
+test('the code of an app is apart as far as nothing in it was changed', async (page) => {
+  await go(page); await page.evaluate(() => os.files.save());
+  await fromGitHub(page);
+  assert.deepEqual(await page.evaluate(() => os.files.keeps('g')), { kept: true, bytes: 0 });
+  assert.deepEqual(await apartNow(page), ['assets', 'src']);
+  await write(page, `${H}/apps/g/src/notes.txt`, 'added'); await page.evaluate(() => os.files.save());
+  assert.deepEqual(await apartNow(page), ['assets', 'src/deep']);
+  await write(page, `${H}/apps/g/assets/c.bin`, 'changed'); await page.evaluate(() => os.files.save());
+  assert.deepEqual(await apartNow(page), ['src/deep']);
+  await page.reload(); await booted(page);
+  assert.deepEqual([await read(page, `${H}/apps/g/assets/c.bin`), await read(page, `${H}/apps/g/src/notes.txt`), await size(page, `${H}/apps/g/src/deep/b.bin`)], ['changed', 'added', 1e6]);
+  await page.evaluate(() => os.files.save());
+  assert.deepEqual(await apartNow(page), ['src/deep']);
+});
+
+test('no room for the code of an app: one\'s own is saved, and it is fetched again', async (page) => {
+  await go(page); await page.evaluate(() => os.files.save());
+  await room(page, 2e6);
+  await fromGitHub(page);
+  await write(page, `${H}/note.txt`, 'new note');
+  const kept = await page.evaluate(() => os.files.keeps('g'));
+  assert.ok(!kept.kept && kept.bytes > 2.9e6, JSON.stringify(kept));
+  await until(page, 'without packages');
+  assert.ok((await tries(page)) <= 1); // it comes to rest
+  let now = await state(page);
+  assert.deepEqual(now.waits.map((w) => [w.folder, w.app]), [[`${H}/apps/g`, 'g']]);
+  assert.match(now.words.sentence, /code and packages of G, 3 MB/);
+  await page.reload(); await booted(page);
+  assert.deepEqual([await read(page, `${H}/note.txt`), await read(page, `${H}/apps/g/data/mine.json`), await read(page, `${H}/apps/g/index.js`), await size(page, `${H}/apps/g/src/a.bin`)], ['new note', 'mine', 'main', 'ENOENT']);
+  await page.evaluate(() => os.files.save());
+  assert.deepEqual((await state(page)).waits.map((w) => w.app), ['g']);
+  await room(page);
+  const stages = await page.evaluate(async () => {
+    const same = new Uint8Array(1e6);
+    os.runtime.other = (command, args, folder, fs) => {
+      if (command === 'git') { if (args[0] === 'clone') fs.write(`${args.at(-1)}/index.js`, 'main'); return { code: 0 }; }
+      if (command !== 'node' || args[0] !== '-e') return undefined;
+      for (const path of ['src/a.bin', 'src/deep/b.bin', 'assets/c.bin']) fs.write(`/home/me/apps/g/${path}`, same);
+      return { code: 0 };
+    };
+    const said = [];
+    await os.files.fetchAgain('/home/me/apps/g', (text) => said.push(text));
+    return said;
+  });
+  assert.equal(stages[0], 'Fetching it again');
+  await until(page, 'saved');
+  assert.deepEqual((await state(page)).waits, []);
+});
+
+test('a tab that only says the workspace is open elsewhere loses nothing by closing', async (one, tab) => {
+  await go(one);
+  const two = await tab(); await two.goto(`${address}/`);
+  await card(two).getByText('open in another tab').waitFor();
+  const told = await two.evaluate(() => { const s = os.files.state(); return [s.saved, s.own.safe, s.words.sentence, !window.dispatchEvent(new Event('beforeunload', { cancelable: true }))]; });
+  assert.deepEqual(told, ['saved', true, 'No workspace is open here, so closing this tab loses nothing.', false]);
+});
+
 // Each has a browser of its own as far as storage goes, so four can go at the same time.
 await Promise.all([1, 2, 3, 4].map(async () => { while (waiting.length) await run(...waiting.shift()); }));
 await browser.close();

@@ -6,6 +6,7 @@
 //   workspaces  id → { id, name, made, opened, saved (times in ms), holder, bytes, files, apps: [name],
 //                      pieces: [[key, size]] or null, parts, apart, waits, running, taken, fresh,
 //                      zip, tried, back, replaces, connect, fetchNow }
+//               One of `apart` with `code`, the app's version, is a folder of that app's code.
 //               Each of `apart` also has `lock`, the hash of its project's package-lock.json, and `behind` when it
 //               is of other versions than the rest and a newer one is still being written: it isn't put back.
 //               `pieces`, one after another, are the Blobs that runtime.save() gave as `pieces`, and `parts` says
@@ -44,6 +45,7 @@ import { hideCard, onWaiting, showCard, waitsFor } from './card.js';
 import { createWorkspaces, FIRST, note, readNote } from './workspaces.js';
 import { changedSince, hand, ownFiles, packChanged, unpack } from './carry.js';
 import { createAgain } from './again.js';
+import { createCode, folderOfApp } from './code.js';
 import { connecting } from './connect.js';
 import { createFetched, stopped, STORE } from './fetched.js';
 import { BIN, HOME, SYSTEM, folderOf, isIn, size, wrong } from './paths.js';
@@ -76,6 +78,21 @@ function named(paths) {
 const keys = (row) => new Set([row, row.lean, ...(row.apart ?? [])].flatMap((one) => one?.pieces ?? []).map(([key]) => key));
 const sum = (list) => list.reduce((all, one) => all + (one.bytes ?? 0), 0);
 const appOf = (folder) => /^\/home\/me\/apps\/([^/]+)\//.exec(folder)?.[1];
+/**
+ * What waits, made of folders that were left out. The folders of one app's code are one line, for the app's own
+ * folder, and those of an installation that is under way are none: it is thrown away if it stops.
+ */
+function asWaits(list) {
+  const out = [];
+  for (const { folder, app, bytes, code } of list) {
+    if (/^\/home\/me\/apps\/\.installing-/.test(folder) && !folder.includes('/node_modules')) continue;
+    if (!code) { out.push({ folder, app, bytes }); continue; }
+    const was = out.find((one) => one.code && one.app === app);
+    if (was) was.bytes += bytes;
+    else out.push({ folder: folderOfApp(app), app, bytes, code });
+  }
+  return out;
+}
 
 export function create(os) {
   watchBlobs();
@@ -113,6 +130,7 @@ export function create(os) {
   let ownAt = null; // and since when
   let packing = false; // whether packages are on their way, after everything else
   const again = createAgain(os, disk);
+  const code = createCode(os, disk);
   /** The apps that a small copy left out are fetched by themselves, one after another. */
   async function fetchLeftOut() {
     for (const one of waits.filter((wait) => wait.app)) await files.fetchAgain(one.folder).catch((error) => console.warn('Files:', error.message));
@@ -194,15 +212,29 @@ export function create(os) {
    * One save of the runtime, which gives the folders that can be fetched again apart from all the rest. Those
    * folders aren't cut yet, because somebody's own work doesn't wait for them.
    */
-  async function fromRuntime(apart) {
-    const got = await disk.guarded(os.runtime.save({ apart }));
+  async function fromRuntime(found) {
+    let planned;
+    let got;
+    for (let turn = 0; ; turn++) {
+      planned = await code.folders(found);
+      got = await disk.guarded(os.runtime.save({ apart: [...found, ...planned.map((one) => one.folder)] }));
+      if (await code.check(planned, got.apart, found)) break;
+      if (turn >= 2) code.giveUp();
+    }
     if (going) going.total += [got.pieces, ...got.apart.map((one) => one.pieces)].flat().filter((blob) => !seen(blob)).reduce((all, blob) => all + blob.size, 0);
     const rest = await cutUp(got.pieces);
     const folders = [];
     for (const one of got.apart) {
+      const bytes = one.pieces.reduce((all, blob) => all + blob.size, 0);
+      const own = planned.find((other) => other.folder === one.folder);
+      if (own) {
+        // Code of another version than the rest isn't put back, which is what `lock` sees to.
+        folders.push({ folder: one.folder, app: own.app, blobs: one.pieces, bytes, lock: `code ${own.version}`, code: own.app ? own.version : undefined, ofCode: true });
+        continue;
+      }
       const id = appOf(one.folder);
       const lock = await lockOf(one.folder);
-      folders.push({ folder: one.folder, app: id && os.records.get('apps', id) ? id : null, blobs: one.pieces, bytes: one.pieces.reduce((all, blob) => all + blob.size, 0), lock, mark: `${await hashOf(one.folder, 'package.json')} ${lock}` });
+      folders.push({ folder: one.folder, app: id && os.records.get('apps', id) ? id : null, blobs: one.pieces, bytes, lock, mark: `${await hashOf(one.folder, 'package.json')} ${lock}` });
     }
     return { ...rest, apart: folders };
   }
@@ -212,11 +244,11 @@ export function create(os) {
     const still = [];
     for (const one of waits) {
       // The code of an app waits as long as the app is there in the version that was left out.
-      if (one.code) { if (os.records.get('apps', one.app)?.version === one.code) still.push(one); continue; }
+      if (one.code) { if (os.records.get('apps', one.app)?.version === one.code && (fetching.has(one.folder) || await code.missing(one.app))) still.push(one); continue; }
       if (left.some((out) => out.folder === one.folder) && !found.includes(one.folder)) continue; // somebody has deleted or moved it
       if (fetching.has(one.folder) || await fetched.missing(one.folder, found)) still.push(one);
     }
-    const gone = out.map(({ folder, app, bytes: size }) => ({ folder, app, bytes: size, code: still.find((one) => one.folder === folder)?.code }));
+    const gone = asWaits(out);
     return [...still.filter((one) => !gone.some((is) => is.folder === one.folder)), ...gone].sort((a, b) => a.folder.localeCompare(b.folder));
   }
 
@@ -240,7 +272,7 @@ export function create(os) {
   const namesOf = (list) => named(list.map((one) => `${HOME}/${one.name}`));
   const zipName = () => `${here.name.replace(/[\\/:*?"<>|]/g, '-')} not saved.zip`;
 
-  const entry = ({ folder, app, bytes: size, lock, behind, pieces: own, parts }) => ({ folder, app, bytes: size, lock, behind, pieces: own, parts });
+  const entry = ({ folder, app, bytes: size, code: version, lock, behind, pieces: own, parts }) => ({ folder, app, bytes: size, code: version, lock, behind, pieces: own, parts });
   const sameKeys = (one, other) => !!one && one.pieces.length === other.pieces.length && one.pieces.every(([key], i) => key === other.pieces[i][0]);
 
   // A save from before there was `apart` holds the packages with the rest, and a copy that is being brought back
@@ -270,7 +302,7 @@ export function create(os) {
           rest.push(one);
           const stale = !was || was.behind || was.lock !== one.lock;
           if (was) apart.push(entry({ ...was, behind: stale || undefined }));
-          if (stale) behind.push({ folder: one.folder, app: one.app, bytes: one.bytes });
+          if (stale) behind.push(...asWaits([one]));
         }
         const next = { pieces: lump.pieces, parts: lump.parts, lean: null, apart };
         const fresh = keys(next);
@@ -285,7 +317,8 @@ export function create(os) {
           }
         }
         for (const key of old) if (!fresh.has(key)) tables.pieces.delete([here.id, key]);
-        const waitingNow = [...gone.filter((one) => !behind.some((is) => is.folder === one.folder)), ...behind];
+        const late = asWaits(behind);
+        const waitingNow = [...gone.filter((one) => !late.some((is) => is.folder === one.folder)), ...late];
         Object.assign(now, next, { bytes: lump.bytes + sum(apart), taken: lump.taken, waits: waitingNow, fresh: false });
         saved = now.bytes;
         if (now.zip) connect = now.connect ?? null; // it is all in
@@ -353,11 +386,13 @@ export function create(os) {
       if (decide && small && await deleted(found)) small = false;
       lump = await fromRuntime(found);
       lump.taken = from;
-      lump.marks = lump.apart.map(({ folder, mark }) => ({ folder, mark }));
+      lump.marks = lump.apart.filter((one) => !one.ofCode).map(({ folder, mark }) => ({ folder, mark }));
       bytes = lump.bytes + sum(lump.apart);
       // A folder that is being fetched is only half there, so it isn't kept.
-      const out = lump.apart.filter((one) => small || fetching.has(one.folder));
-      gone = await waiting(found, out.filter((one) => !fetching.has(one.folder)));
+      const half = (one) => fetching.has(one.folder) || !!one.app && fetching.has(folderOfApp(one.app));
+      // The code of an installation that is under way isn't written at all: the next start throws it away.
+      const out = lump.apart.filter((one) => small || half(one) || one.ofCode && !one.app);
+      gone = await waiting(found, out.filter((one) => !half(one)));
       lump.apart = lump.apart.filter((one) => !out.includes(one));
       // Those that are as they were cost nothing to cut, and can go with the rest. Where all go in one, all are cut.
       const alone = apartAlone(await at(['workspaces'], 'readonly', async ({ workspaces: table }) => mine(await ask(table.get(here.id)))));
@@ -475,7 +510,7 @@ export function create(os) {
           if (!full(error) || away) throw error;
           await sweep().catch(() => {});
           if (!withFiles) { withFiles = true; continue; }
-          if (!small && (await fetched.find()).length) { small = true; continue; }
+          if (!small && ((await fetched.find()).length || (await code.folders([])).length)) { small = true; continue; }
           if (!await giveUpPackages()) throw error;
         }
       }
@@ -544,7 +579,7 @@ export function create(os) {
       if (!now.apart?.length && !now.lean) return false;
       const old = keys(now);
       if (now.apart?.length) {
-        const gone = now.apart.map(({ folder, app, bytes: size }) => ({ folder, app, bytes: size }));
+        const gone = asWaits(now.apart);
         const before = (now.waits ?? []).filter((one) => !gone.some((is) => is.folder === one.folder));
         Object.assign(now, { bytes: now.bytes - sum(gone), waits: [...before, ...gone], apart: [] });
       } else {
@@ -761,8 +796,9 @@ export function create(os) {
         return () => { if (live === show) live = null; end(); };
       }, about: 'Everything that is kept here' });
       os.runtime.files.watch(HOME, changedFiles);
-      os.records.on(({ kind, record }) => {
+      os.records.on(({ kind, id, record }) => {
         if (kind === 'questions') return;
+        if (kind === 'apps') code.heard(id, record);
         if (kind === 'programs' && record && saver.on) work = true;
         changes++;
         saver.touch();
@@ -864,6 +900,7 @@ export function create(os) {
       if (away || saver.on) return;
       filesDirty = true;
       lastRecords = '';
+      code.begin();
       saver.start().catch(() => {});
       sayNoRoom();
       bin.clean().catch(() => {});
@@ -898,6 +935,16 @@ export function create(os) {
       const now = { ...state, saved, progress: progress(), typed: drafts.paths(), bytes, savedBytes, waits: waits.map((one) => ({ ...one })), unsaved: state.why ? unsaved ?? { files: [], more: 0 } : null, own: { safe, at: ownAt }, blocked };
       now.words = words(now, { packages: packing, unkept, unopened, appName: (id) => os.records?.get('apps', id)?.name });
       return now;
+    },
+
+    /**
+     * Whether all of an app was saved, and how much of it waits: done when the first save after installing it is.
+     */
+    async keeps(app) {
+      let failed = false;
+      await files.save().catch(() => { failed = true; });
+      const mine = waits.filter((one) => one.app === app);
+      return { kept: !failed && !mine.length, bytes: sum(mine) };
     },
 
     /** Saves everything at once, packages too. */
@@ -936,7 +983,9 @@ export function create(os) {
      * fetch. When `signal` is aborted this one stops waiting, and the fetch stops once nobody else waits for it.
      */
     fetchAgain(folder, onStage, { signal } = {}) {
-      const one = waits.find((wait) => [folder, `${folder}/node_modules`].includes(wait.folder));
+      const one = waits.find((wait) => [folder, `${folder}/node_modules`].includes(wait.folder))
+        // An app's code is waited for at the app's own folder, also by who asks for its packages.
+        ?? waits.find((wait) => wait.code && folder === `${wait.folder}/node_modules`);
       if (!one || one.folder === STORE) return Promise.resolve();
       if (signal?.aborted) return Promise.reject(stopped());
       let job = fetching.get(one.folder);
@@ -948,14 +997,14 @@ export function create(os) {
         job = { stages, stop, wanted: 0 };
         fetching.set(one.folder, job);
         const stage = (text) => { for (const fn of stages) fn?.(text); };
-        job.done = (one.code ? again.fetch(one, stage, fetched.fetch, stop.signal) : fetched.fetch(one.folder, stage, stop.signal))
+        job.done = (one.code ? code.fetching(one.app).then(() => again.fetch(one, stage, fetched.fetch, stop.signal)) : fetched.fetch(one.folder, stage, stop.signal))
           .then(() => { fetching.delete(one.folder); waits = waits.filter((wait) => wait.folder !== one.folder); },
             (error) => { fetching.delete(one.folder); throw error; })
-          .finally(() => { changedFiles(); tell(); });
+          .finally(() => { if (one.code) code.fetched(one.app); changedFiles(); tell(); });
       }
       job.wanted++;
       job.stages.add(onStage);
-      onStage?.('Fetching its packages again');
+      onStage?.(one.code ? 'Fetching it again' : 'Fetching its packages again');
       if (!signal) return job.done;
       const current = job;
       return new Promise((done, fail) => {

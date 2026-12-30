@@ -90,6 +90,27 @@ const checks = {
     await context.close();
   },
 
+  async 'until the desktop can be used it isn’t shown, and a slow start says so'() {
+    const { context, page } = await visit({ viewport: { width: 1280, height: 800 } });
+    let release;
+    await page.route('**/assets/commands-*.json', async (route) => { await new Promise((done) => (release = done)); await route.continue(); });
+    await page.goto(url);
+    await page.waitForSelector('.desktop-dock', { state: 'attached' });
+    assert.equal(await page.locator('.desktop-dock').isVisible(), false);
+    const line = page.locator('.starting-line');
+    assert.equal(await line.innerText(), 'Putting the commands in place');
+    await page.waitForSelector('.starting-line p', { timeout: 15_000 });
+    assert.match(await line.innerText(), /Still waiting for the commands.*Nothing is lost/);
+    assert.equal(await line.locator('button').count(), 0);
+    await page.waitForSelector('.starting-line button', { timeout: 25_000 });
+    assert.match(await page.evaluate(() => window.tried.starting.state().stage), /Nothing has moved for \d+ seconds\..*Nothing is lost/);
+    release();
+    await ready(page);
+    assert.equal(await page.locator('.starting-line button').count(), 0);
+    assert.equal(await page.locator('.desktop-dock').isVisible(), true);
+    await context.close();
+  },
+
   async 'less movement: the ship lies still, and is gone once the desktop is ready'() {
     const { context, page } = await visit({ reducedMotion: 'reduce', viewport: { width: 1280, height: 800 } });
     let release;

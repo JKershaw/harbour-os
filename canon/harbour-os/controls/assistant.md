@@ -2,7 +2,7 @@
 
 A chat in a window of its own. Ask for something, and watch it being done on your desktop.
 
-- It is a screen of the desktop. It does things only through the [Controls](../controls.md), with the same actions and the same answers as anybody else.
+- It is a screen of the desktop. It does things only through the [Controls](../controls.md), with the same actions and the same answers as anybody else. Only the small AI has one thing of its own: it can [look something up on Wikipedia](assistant/small.md#what-it-gives), which touches nothing on the desktop.
 - What it does shows up twice: on the desktop, where the window it is using has the teal outline, and in the chat, as one short line for each action. Pressing a line opens it to show what was asked and answered.
 - A line says it in the words that are on the screen: "Pressed Allow in Settings", and never the handle of a button. When it hasn't happened, the line says that too: "Couldn't read nothing.txt", "Installing json-server, waiting for you".
 - A **Stop** button is there the whole time it is working. It stops at once, and whatever is already running on the desktop carries on.
@@ -39,7 +39,9 @@ How to talk to the first three is in the pack about [AI services](../../packs/ai
 
 For somebody without a key. It costs nothing, and what is said to it doesn't leave the computer.
 
-- Choosing it in the form shows two sizes, before anything is downloaded: **Small**, 1 GB, and **Better**, 2.5 GB, which wants a good graphics card. It says that this AI can do one or two steps at a time, such as opening an app or writing a note, and that it makes mistakes. The button says how much it downloads: **Download 1 GB**.
+- Choosing it in the form shows three sizes, before anything is downloaded: **Tiny**, 0.4 GB, **Small**, 1 GB, and **Better**, 2.5 GB, which wants a good graphics card. It says what this AI can do: open things, write a note, look after files, look something up on Wikipedia, and talk a little, one thing after another. And that it makes mistakes. The button says how much it downloads: **Download 0.4 GB**.
+- On a phone and a tablet **Tiny** is chosen already, and **Better** isn't offered. On a computer **Small** is.
+- One that [talked nonsense](assistant/small.md#when-it-talks-nonsense) on this device says so where it is offered.
 - When the browser has no WebGPU, or finds no graphics card, there is no button. A sentence says that this browser or this computer can't run it, and that Chrome or Edge on a newer computer can.
 - While it downloads, the window shows how far it is and has **Cancel**. The rest of the desktop can be used meanwhile. What has arrived is kept, so it goes on from there after a reload.
 - It isn't started with the desktop. The first question starts it, and the chat says "Starting the AI" until it is ready. After ten minutes without a question its memory is given back.

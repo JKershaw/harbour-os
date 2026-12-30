@@ -12,7 +12,7 @@ const MOMENT = 350;
 const MOST_TEXT = 40000;
 const short = (text) => (text.length > MOST_TEXT ? `${text.slice(0, MOST_TEXT)}\n[There is more. \`look\` gives it in parts.]` : text);
 
-export function createUse(os, { pages, looking, pressAs }) {
+export function createUse(os, { pages, looking, pressAs, hidden }) {
   function mayTouch(el, from) {
     const mark = personMark(el);
     if (mark === null || from.by === 'person' || (mark === 'answer' && from.mayAnswer)) return;
@@ -45,7 +45,7 @@ export function createUse(os, { pages, looking, pressAs }) {
 
   /** What the window shows, once the page that a link leads to is there, and whether its page is still loading. */
   async function after(window, from, signal) {
-    const shown = (text, busy) => ({ text: short(os.permissions.hide(text)), busy: Boolean(busy) });
+    const shown = (text, busy) => ({ text: short(hidden(text)), busy: Boolean(busy) });
     if (window === null) {
       const all = await looking.everything(from, signal);
       return shown(all.text, all.busy);

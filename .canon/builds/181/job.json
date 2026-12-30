@@ -55,7 +55,7 @@
     "packs/ai-services.md": "56e724cf98758e5b6a75dde7d1879f40a6e7bcc241467a17e5c6d5a4f160bfdc",
     "parts/controls": "bec0cec81f317623fe9e545558d857a79b6b3fceaaffec8149b3398feca0d31d"
   },
-  "in_use": true,
+  "in_use": false,
   "packs": [
     {
       "name": "through-a-relay",
@@ -95,5 +95,13 @@
       "aa494028b1d2ec541de66afcb0fb769115c05ce0eba2925716c263bd68c49054",
       "b890ffcd2ba6237c9506b02574b552f8d420bb0ea2af06a1dba61ea377d361c3"
     ]
-  }
+  },
+  "extra": true,
+  "was_in_use": "2026-12-29T22:50:25.017Z",
+  "used": [
+    [
+      "2026-12-28T08:04:22.515Z",
+      "2026-12-29T22:50:25.017Z"
+    ]
+  ]
 }

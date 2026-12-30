@@ -7,6 +7,7 @@ import { about as account } from './about.js';
 import { copy, names } from './actions.js';
 import { createBusy, PATIENCE } from './busy.js';
 import { check } from './check.js';
+import { cover } from './cover.js';
 import { createLine } from './line.js';
 import { createLook } from './look.js';
 import { createPages } from './pages.js';
@@ -39,9 +40,12 @@ export function create(os) {
   /** Who made `use` or `press` press something in the desktop, while it is being pressed. */
   let pressing = null;
 
-  const pages = createPages(os);
-  const looking = createLook(os, { pages, screenOf });
-  const using = createUse(os, { pages, looking, pressAs });
+  /** Secrets covered, also those that a line break cuts in two. Everything that Controls gives out goes through this. */
+  const hidden = (text) => cover(text, os.permissions.hide);
+
+  const pages = createPages(os, { hidden });
+  const looking = createLook(os, { pages, screenOf, hidden });
+  const using = createUse(os, { pages, looking, pressAs, hidden });
   const waiting = createWait(os, { pages });
   const busy = createBusy(os, { pages });
   /** Per window, what waits for the person to be still, in the order in which it came. */
@@ -167,7 +171,7 @@ export function create(os) {
 
   /** Covers up secrets, and writes the line for Activity. */
   function finish(answer, action, who, input, is) {
-    const hide = begun ? (text) => os.permissions.hide(text) : (text) => text;
+    const hide = begun ? hidden : (text) => text;
     // The person's own editor must get the file as it is. Saving it again would put the dots into it.
     const asItIs = action?.name === 'read_file' && who.by === 'person' && answer.ok;
     const clean = copyWith(answer, asItIs ? (text) => text : hide);
@@ -269,6 +273,10 @@ export function create(os) {
       return { window, program: input.program, app, name: command ?? (window !== undefined ? os.desktop.title(window) : os.records.get('apps', app)?.name ?? app) };
     }
     if (input.app !== undefined) return { app: input.app, name: os.records.get('apps', input.app).name ?? input.app };
+    if (name === 'install' && input.source.startsWith('program:')) {
+      const program = os.records.get('programs', input.source.slice('program:'.length));
+      return { name: input.name ?? program?.line ?? os.records.get('apps', program?.app)?.name ?? input.source, program: program?.id };
+    }
     if (input.screen !== undefined) return { name: os.desktop.screens().find((one) => one.name === input.screen)?.title ?? input.screen };
     if (input.question !== undefined) return { name: os.records.get('questions', input.question).text };
     return { name: '' };
@@ -335,7 +343,8 @@ export function create(os) {
     try {
       if (fn) return (await fn({ program, what: 'screen' }, from, new AbortController().signal)).text ?? '';
     } catch { /* then as much as would fit on one */ }
-    return ((await os.programs.text(program)) ?? '').trimEnd().split('\n').slice(-24).join('\n');
+    // Covered before it is cut, or the second half of a secret could be left at the top.
+    return hidden((await os.programs.text(program)) ?? '').trimEnd().split('\n').slice(-24).join('\n');
   }
 
   const controls = {

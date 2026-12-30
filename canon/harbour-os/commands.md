@@ -12,6 +12,7 @@ The small programs people, npm scripts and coding agents expect to find on any c
   - the internet: `curl`, `git`, `wget`
 - Use an existing JavaScript library where there is a good one, and put the familiar command in front of it.
 - What a command prints appears as it comes, also inside `bash` and in a pipe, and stopping `bash` stops everything it started.
+- `bash` inside `bash` reads what is typed or piped into it, as deep as one likes. Ctrl+C ends what runs in front, and never a job that was sent into the background with `&`.
 - Whoever asks for a shell gets our `bash`, as `bash` or `sh`, by name or as `/bin/sh` or `/bin/bash`: `npm run`, Node's `exec`, a coding agent, and the action `run`.
 - The shell people type into in Terminal stays the runtime's own, which is quicker and has a history. Anything typed there that it can't read works after `bash -c`.
 - They start quickly. Half a second is fine, and a second and a half is only for `bash`.
@@ -37,7 +38,7 @@ How they behave. All of this is firm.
 They are a part of their own, in `harbour-os/commands`, and know nothing about the desktop. All of this is firm.
 
 - `node commands/build.js OUT` fills the folder `OUT` with everything that belongs in `/home/me/.harbour-os`. `OUT/bin` has one file for each command, named after it with no ending, which starts with `#!/usr/bin/env node`. Whatever they need besides is in `OUT/lib`. Together it is less than 4 MB. The first time, it fetches its libraries from npm.
-- One command can be tried with plain Node on any computer: `node OUT/bin/grep -c a file.txt`. That is how they are tested, side by side with the real ones.
+- One command can be tried with plain Node on any computer: `node OUT/bin/grep -c a file.txt`. That is how they are tested, side by side with the real ones. The tests give `PATH` a value of their own, so that no program that happens to be on that computer changes what comes out.
 - Each small command is a file in `commands/small`, and `bash` and `git` have a folder each.
 - This is a pack that carries its code. It is tested, and what is there stays as it is, except for what `type` says about [an app's command](apps.md#its-commands-work-in-terminal) and how [`git` asks for a key](commands/git.md). What it can't do is in its `NOTES.md`: there is no way for `lsof` to name the program that holds a port, or for `df` to say how much room there is.
 

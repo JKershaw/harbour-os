@@ -76,3 +76,40 @@ test('the server makes the text whole again, keeps what another wrote, and refus
   assert.equal((await call('save', parting({ hash: 'x', text: 'never seen' }, 'never seen!'))).status, 409);
   assert.equal(read(), before);
 });
+
+test('a save sent again, also after a restart, neither goes over what was written since nor makes a copy', async (t) => {
+  const data = fs.mkdtempSync(path.join(os.tmpdir(), 'notes-'));
+  const port = 6900 + Math.floor(Math.random() * 400);
+  let server;
+  const start = async () => {
+    server = spawn(process.execPath, [path.join(__dirname, '..', 'server.js')], { env: { ...process.env, PORT: String(port), DATA_DIR: data } });
+    await new Promise((r) => server.stdout.once('data', r));
+  };
+  const stop = async () => { const gone = new Promise((r) => server.once('exit', r)); server.kill(); await gone; };
+  await start();
+  t.after(async () => { await stop(); fs.rmSync(data, { recursive: true, force: true }); });
+  const call = async (p, body) => (await fetch(`http://127.0.0.1:${port}/api/${p}`, body && { method: 'POST', body: JSON.stringify(body) })).json();
+  const files = () => fs.readdirSync(path.join(data, 'notes')).filter((n) => !n.startsWith('.'));
+  const read = (name) => fs.readFileSync(path.join(data, 'notes', name), 'utf8');
+  const wait = () => new Promise((r) => setTimeout(r, 1200));
+  const home = (await call('state')).id;
+  assert.ok(home);
+  const first = { name: null, base: null, text: 'New\none', page: 'p', draft: 1, seq: 1 };
+  const had = await call('save', first);
+  await wait(); await stop(); await start();
+  assert.equal((await call('state')).id, home);
+  // Heard already: what somebody else wrote since stays, and nothing is added.
+  fs.writeFileSync(path.join(data, 'notes', had.name), 'New\ntheirs');
+  await wait();
+  await call('save', first);
+  assert.deepEqual(files(), ['New.md']);
+  assert.equal(read('New.md'), 'New\ntheirs');
+  // Typed on and never heard: it is written, and theirs is kept beside it.
+  const answer = await call('save', { ...first, text: 'New\none two', seq: 2 });
+  assert.equal(read('New.md'), 'New\none two');
+  assert.equal(read(answer.conflict), 'New (changed elsewhere)\ntheirs');
+  // Typed on where nobody else wrote: the same note, also with another title, and no copy.
+  await wait(); await stop(); await start();
+  await call('save', { ...first, text: 'Renamed\none two three', seq: 3 });
+  assert.deepEqual(files().sort(), [answer.conflict, 'Renamed.md'].sort());
+});

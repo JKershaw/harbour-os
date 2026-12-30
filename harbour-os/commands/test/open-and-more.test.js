@@ -1,5 +1,6 @@
 // `open` with a stand-in desktop, `wget` beside the real one, and what this computer has no original for.
 // For harbour-os/commands.md, "open", `wget` and "The ones we need".
+import './own-path.cjs';
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

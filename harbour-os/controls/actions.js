@@ -76,7 +76,8 @@ const ACTIONS = [
   action('run', true,
     'Runs a command in `bash`, in a new terminal window that ends with it, so its exit code is the command\'s. With `seconds` it waits for the end, and the answer has `ended`, `exit` and `text`, the last 200 lines printed so far. If it hasn\'t ended by then it goes on running, and `wait` and `read_terminal` tell the rest. A line that ended well in that time makes room: your next `run` opens in its place. '
     + 'What happens by itself: a program that serves a page gets a window for it, and that window closes when the program ends, so nothing has to be opened. Every program gets a free port in the environment variable `PORT`. A server that reads `PORT` uses that one, which is why it may not be on its usual port. '
-    + 'So start a server without `seconds`, and then use `wait` with `for: "page"`.',
+    + 'So start a server without `seconds`, and then use `wait` with `for: "page"`. '
+    + 'To keep a program that runs as an app, use `install` with `program:ID`. `install` with `file:PATH` installs a folder.',
     {
       command: text('What to run, one line or several, exactly as `bash` should read it.'),
       folder: text('The folder to run it in, as a full path. The home folder, `/home/me`, if not given.'),
@@ -151,9 +152,11 @@ const ACTIONS = [
     { path: text(PATH) }, ['path']),
 
   action('install', true,
-    'Installs an app, and answers when every file is there. The person is asked first, except for these, which have been tried: `npm:@anthropic-ai/claude-code@2.1.112`, `npm:@earendil-works/pi-coding-agent@1.11.0`, `npm:@moonshot-ai/kimi-code@2.11.0`, `npm:@jkershaw/harbour`, `npm:tiddlywiki`, `npm:node-red`, `npm:@marp-team/marp-cli`, `npm:json-server`, `npm:http-server` and `npm:@jkershaw/canon`, and those that came with Harbour OS. When the time runs out the answer is `waiting`, with the question that the person hasn\'t answered yet, or `timed_out`. The installing goes on all the same, and asking for the same source again carries on waiting. `not_allowed` means that the person said "Not now". It doesn\'t open the app. For a library that a project needs, use `run` with `npm install` instead.',
+    'Installs an app, and answers when every file is there, with its `app` id. `kept` is false when there is no room to keep it, and `note` says it then. `file:PATH` installs a folder or a single file. `program:ID` makes an app of a program that was started from a terminal and still runs, from the folder that it runs in, and the app takes its place in its window. The person is asked first, except for these, which have been tried: `npm:@anthropic-ai/claude-code@2.1.112`, `npm:@earendil-works/pi-coding-agent@1.11.0`, `npm:@moonshot-ai/kimi-code@2.11.0`, `npm:@jkershaw/harbour`, `npm:tiddlywiki`, `npm:node-red`, `npm:@marp-team/marp-cli`, `npm:json-server`, `npm:http-server` and `npm:@jkershaw/canon`, and those that came with Harbour OS. When the time runs out the answer is `waiting`, with the question that the person hasn\'t answered yet, or `timed_out`. The installing goes on all the same, and asking for the same source again carries on waiting. `not_allowed` means that the person said "Not now". It doesn\'t open the app. For a library that a project needs, use `run` with `npm install` instead.',
     {
-      source: text('`npm:NAME`, `github:OWNER/PROJECT`, `file:PATH` for a folder or a single file in this workspace, the full `https` address of a package file that ends in `.tgz`, `built-in:doom`, or `built-in:notes`, `built-in:hello` or `built-in:sheep` to bring back one that came with Harbour OS.'),
+      source: text('`npm:NAME`, `github:OWNER/PROJECT`, `file:PATH` for a folder or a single file in this workspace, `program:ID` for a program that runs (the `ID` from `list` or `run`), the full `https` address of a package file that ends in `.tgz`, `built-in:doom`, or `built-in:notes`, `built-in:hello` or `built-in:sheep` to bring back one that came with Harbour OS.'),
+      name: text('What the app is called, if not after its `package.json` or its folder. Only with `program:ID`.'),
+      command: text('The command that starts the app, if not the one that the program was started with. Only with `program:ID`.'),
       seconds: seconds('How many seconds to wait at most.', 120),
     }, ['source']),
 

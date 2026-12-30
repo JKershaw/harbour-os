@@ -21,6 +21,10 @@ function forms(name, input, answer, names) {
   const three = (doing, done, verb) => [doing, done, `Couldn’t ${verb}`];
   switch (name) {
     case 'about': return three('Reading about this computer', 'Read about this computer', 'read about this computer');
+    case 'look_up': {
+      const what = quote(input.words);
+      return [`Looking up ${what} on Wikipedia`, `Looked up ${answer?.title ?? what} on Wikipedia`, `Couldn’t look up ${what} on Wikipedia`];
+    }
     case 'status': return three('Checking how things are', 'Checked how things are', 'check how things are');
     case 'list': {
       if (input.what === 'ais') return three('Checking which AIs there are', 'Checked which AIs there are', 'check which AIs there are');

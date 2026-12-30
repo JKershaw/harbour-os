@@ -542,12 +542,15 @@
     const text = write(read());
     if (!dirty) return; // Only what somebody changed is written: opening and leaving a note never rewrites its file.
     firstDirty = 0;
-    if (note.name === null && !text.trim()) { dirty = false; showSaved(''); return; }
+    if (note.name === null && !text.trim()) { dirty = false; forget(keyOfSave({ page, draft: shown })); showSaved(''); return; }
     saves++;
     const at = shown; // The answer is about this note, and not about one opened meanwhile.
     saving = (async () => {
       try {
-        const answer = await call('api/save', wish(text));
+        const say = wish(text);
+        hold(say, true); // Before it is sent: the page may be closed while it is on its way.
+        const answer = await call('api/save', say);
+        letGo(say);
         if (at !== shown) return;
         const renamed = answer.name !== note.name;
         rename(answer.name);
@@ -578,22 +581,70 @@
     return { name: note.name, base: note.hash, text, fromTitle: note.name === null ? undefined : note.title, page, draft: shown, seq: ++sent, ...more };
   }
 
+  // ---- What the server hasn't said it has is also kept in the browser, until it has. ----
+  // A closing page can't send more than 64 KiB, and a longer upload that is on its way is cut off. What is kept here
+  // is sent when Notes is opened again. It is written at once, so it is there however soon the page is gone.
+  const KEPT = 'notes-kept:';
+  let home = null; // Which folder of notes this is: nothing is ever sent into another one.
+  const held = new Map(); // key -> { seq, name, text } of what this page has kept
+  const keyOfSave = (say) => `${KEPT}${say.page}:${say.draft}`;
+  function hold(say, open) {
+    const key = keyOfSave(say);
+    if (sizeOf(say.text) > 4 * 1024 * 1024) return forget(key); // The server never takes it (its limit).
+    try {
+      localStorage.setItem(key, JSON.stringify({ ...say, leaving: undefined, home, open, at: Date.now() }));
+      held.set(key, { seq: say.seq, name: say.name, text: say.text });
+    } catch { forget(key); } // No room, or not allowed: an older one is not left to come back instead.
+  }
+  function forget(key) {
+    held.delete(key);
+    try { localStorage.removeItem(key); } catch {}
+  }
+  /** The server has this save, so what was kept up to it, or with the same words, can go. */
+  function letGo(say) {
+    const key = keyOfSave(say), has = held.get(key);
+    if (has && (has.seq <= say.seq || has.text === say.text)) forget(key);
+  }
+  /** What a page before this one kept is sent now. Says the name of the note that was open in it, if it got there. */
+  async function recover() {
+    const found = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key.startsWith(KEPT)) continue;
+        try { const say = JSON.parse(localStorage.getItem(key)); if (say.home === home && typeof say.text === 'string') found.push(say); } catch {}
+      }
+    } catch { return null; }
+    let open = null;
+    for (const { home: _, open: was, at, ...say } of found.sort((a, b) => a.at - b.at)) {
+      held.set(keyOfSave(say), { seq: say.seq, name: say.name, text: say.text });
+      const item = { wish: say, text: '', kept: true };
+      unsent.add(item);
+      const name = await deliver(item);
+      if (was && name) open = name;
+    }
+    return open;
+  }
+
   // ---- A note that was left while it couldn't be saved is still sent, every second, until it is. ----
-  const unsent = new Set(); // { wish, text }: the save, and the text the server last confirmed
+  const unsent = new Set(); // { wish, text, kept }: the save, and the text the server last confirmed
   function sendLater() {
     const item = { wish: wish(write(read()), { leaving: true }), text: note.text };
     unsent.add(item);
+    hold(item.wish, false);
     deliver(item);
   }
   async function deliver(item) {
     if (!unsent.has(item)) return; // Opened again meanwhile, and saved from the editor.
     try {
       const answer = await call('api/save', item.wish);
+      letGo(item.wish);
       if (!unsent.delete(item)) return;
       const ref = refs.get(item.wish.name);
       if (ref && ref.name !== answer.name) { refs.delete(ref.name); ref.name = answer.name; refs.set(ref.name, ref); }
       if (answer.conflict) offer(`“${nameOf(answer.name)}” was changed elsewhere at the same time. Yours stays, and the other is now the note “${nameOf(answer.conflict)}”.`, '', 10, () => {});
       refresh(true);
+      return answer.name;
     } catch (error) {
       if (!unsent.has(item)) return;
       offer(`“${titleOf(item.wish.text) || 'A note'}” is not saved yet: ${error.message}`, '', 2, () => {});
@@ -605,7 +656,12 @@
     const mine = [...unsent].filter((item) => note.name !== null && item.wish.name === note.name);
     if (!mine.length) return;
     mine.forEach((item) => unsent.delete(item));
-    render(parse(mine[mine.length - 1].wish.text));
+    const last = mine[mine.length - 1];
+    render(parse(last.wish.text));
+    // From a page before this one: what something else wrote since is seen as that, and stays beside.
+    if (last.kept) note.hash = last.wish.base;
+    mine.forEach((item) => forget(keyOfSave(item.wish)));
+    hold(wish(last.wish.text), true);
     dirty = true;
     showSaved('Saving…');
     saveTimer = setTimeout(save, 0);
@@ -622,20 +678,22 @@
   }
   /** Everything that a page going away still has to send. */
   function parting() {
-    const bodies = [...unsent].map((item) => bodyOf(item.wish, item.text));
+    // What an earlier page kept is still kept, and needs nothing more.
+    const all = [...unsent].filter((item) => !item.kept).map((item) => ({ say: item.wish, was: item.text, open: false }));
     const text = write(read());
-    if (dirty && !(note.name === null && !text.trim())) bodies.push(bodyOf(wish(text, { leaving: true }), note.text));
-    return bodies;
+    if (dirty && !(note.name === null && !text.trim())) all.push({ say: wish(text, { leaving: true }), was: note.text, open: true });
+    return all.map((one) => ({ ...one, body: bodyOf(one.say, one.was) }));
   }
   function flushNow() {
-    for (const body of parting()) {
+    for (const { say, open, body } of parting()) {
+      hold(say, open); // What is sent from here is never heard of again by this page.
       const fits = sizeOf(body) < ROOM;
       if (!fits || !navigator.sendBeacon || !navigator.sendBeacon('api/save', new Blob([body], { type: 'text/plain' }))) fetch('api/save', { method: 'POST', body, keepalive: fits }).catch(() => {});
     }
   }
   // Where even the change is too much to go with a closing page (a long paste just made), the browser asks first.
   addEventListener('beforeunload', (e) => {
-    if (parting().some((body) => sizeOf(body) >= ROOM)) { e.preventDefault(); e.returnValue = ''; }
+    if (parting().some(({ body }) => sizeOf(body) >= ROOM)) { e.preventDefault(); e.returnValue = ''; }
   });
   addEventListener('pagehide', flushNow);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushNow(); });
@@ -735,6 +793,9 @@
         return;
       }
     }
+    // What was kept of it mustn't bring it back when Notes is next opened.
+    forget(keyOfSave({ page, draft: shown }));
+    for (const [key, has] of held) if (was.name && has.name === was.name) forget(key);
     await refresh(true);
     const next = notes.find((n) => n.name !== was.name && !n.why);
     show(next || null);
@@ -866,9 +927,10 @@
   // ---- Starting ----
   (async () => {
     render(parse(''));
-    await refresh(true);
     let last = null;
-    try { last = (await call('api/state')).last; } catch {}
+    try { ({ last = null, id: home = null } = await call('api/state')); } catch {}
+    last = (home && await recover()) || last;
+    await refresh(true);
     const used = last && notes.find((n) => n.name === last);
     const found = (used && !used.why && used) || notes.find((n) => !n.why) || null;
     show(found);

@@ -12,7 +12,9 @@ export class MLCEngine {
     localStorage.setItem('pretend-models', JSON.stringify([...new Set([...have(), id])]));
     this.chat = { completions: { create: async ({ messages }) => {
       const last = messages.at(-1).content;
-      const answer = last.startsWith('Answer:') ? '{"do":"say","input":{"text":"It is dark now."}}' : '{"do":"change","input":{"look":"dark"}}';
+      const answer = last.startsWith('What the computer shows:') ? 'It is a tower in Paris.'
+        : /eiffel/i.test(last) ? 'look up: Eiffel Tower'
+        : window.smallAnswer ?? (/dark/i.test(last) ? 'colours: dark' : 'Hello there.');
       return (async function* () {
         for (const piece of answer.match(/.{1,4}/g)) { await new Promise((r) => setTimeout(r, 10)); yield { choices: [{ delta: { content: piece } }] }; }
         yield { choices: [], usage: { prompt_tokens: 512, completion_tokens: 21 } };

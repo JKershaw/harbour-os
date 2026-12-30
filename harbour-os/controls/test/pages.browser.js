@@ -1,5 +1,5 @@
 // Looking at screens and pages and using them, in a real browser with a stand-in desktop.
-// `node --test controls/test/pages.browser.js`. Takes about 15 seconds, because several run side by side.
+// `node --test controls/test/pages.browser.js`. Takes about a minute, with several side by side.
 
 import test, { before, after, describe } from 'node:test';
 import assert from 'node:assert/strict';
@@ -481,5 +481,80 @@ check('use of a button of the desktop says busy while a page that it set loading
   assert.equal((await act('use', { handle: thing(seen, 'Still').handle })).busy, false);
   assert.equal((await act('use', { handle: thing(seen, 'Elsewhere').handle })).busy, true);
 });
+
+// What a page loads by other ways than its own `fetch`, and what it keeps open on purpose.
+const hang = () => new Promise(() => {});
+Object.assign(PAGES, {
+  '/hang.txt': hang,
+  '/hang.png': hang,
+  '/drip.txt': { drip: 7000 },
+  '/work.js': 'onmessage = async () => { postMessage((await (await fetch("/slow.txt")).text())); };',
+  '/inner.html': `<title>Inner</title><button onclick="fetch('/slow.txt').then((a) => a.text()).then((t) => { this.textContent = t; })">Inside</button>`,
+  '/stuck.html': '<title>Stuck</title><h1>Stuck</h1><button>Still</button><img src="/hang.png">',
+  '/blank.html': '<title>Blank</title><script defer src="/hang.txt"></script><p></p>',
+  '/more.html': `<title>More</title><p id="o">nothing</p><script>
+    const say = (text) => { document.querySelector('#o').textContent = text; };
+    const does = {
+      Socket: () => new WebSocket(location.origin.replace('http', 'ws') + '/socket'),
+      Worker: () => { const w = new Worker('/work.js'); w.onmessage = (e) => say(e.data); w.postMessage(1); },
+      Kept: () => fetch('/hang.txt'),
+      Asked: () => { const x = new XMLHttpRequest(); x.open('GET', '/hang.txt'); x.send(); },
+      Drip: async () => { const reader = (await fetch('/drip.txt')).body.getReader(); while (!(await reader.read()).done); say('dripped'); },
+      Whole: async () => say((await (await fetch('/drip.txt')).text()).slice(-4)),
+      Copied: async () => say((await new Response((await fetch('/later.txt')).body).text())),
+      Unseen: () => { const picture = new Image(); picture.onload = () => say('picture there'); picture.src = '/slow.png'; },
+      Still: () => say(document.querySelector('#o').textContent),
+    };
+    for (const name of Object.keys(does)) { const b = document.createElement('button'); b.textContent = name; b.onclick = does[name]; document.body.append(b); }
+  </script>`,
 });
 
+const press = async (act, window, name) => act('use', { handle: thing(await act('look', { window }), name).handle });
+const later = (ms) => new Promise((go) => setTimeout(go, ms));
+
+// Then: whether it still is busy four seconds later.
+for (const [name, then] of [['Socket', false], ['Worker', false], ['Kept', false], ['Asked', false], ['Drip', true], ['Whole', true], ['Copied', false], ['Unseen', false]]) {
+  check(`busy through other ways, and for how long: ${name}`, async ({ act, open }) => {
+    const { window } = await open('/more.html');
+    const answer = await press(act, window, name);
+    assert.deepEqual([answer.ok, answer.busy], [true, true], JSON.stringify(answer));
+    await later(4000);
+    assert.equal((await press(act, window, 'Still')).busy, then);
+  });
+}
+
+check('use in a frame says busy, and so does a frame that is being turned to another page', async ({ page, act, open }) => {
+  PAGES['/outer.html'] = '<title>Outer</title><iframe src="/inner.html"></iframe><button>Still</button>';
+  const { window } = await open('/outer.html');
+  await later(500);
+  assert.equal((await press(act, window, 'Inside')).busy, true);
+  await later(3500);
+  assert.equal((await press(act, window, 'Still')).busy, false);
+  await page.frames().find((one) => one.url().endsWith('/inner.html')).evaluate(() => { location.href = '/far.html'; });
+  await later(300);
+  assert.equal((await press(act, window, 'Still')).busy, true);
+});
+
+check('a frame that asks for something makes its page busy', async ({ page, act, open }) => {
+  PAGES['/framed.html'] = `<title>Framed</title><iframe src="${site.pages.replace('127.0.0.1', 'localhost')}/inner.html"></iframe><button>Still</button>`;
+  const { window } = await open('/framed.html');
+  await later(500);
+  await page.refresh?.();
+  const inner = page.frames().find((one) => one.url().endsWith('/inner.html'));
+  assert.equal((await press(act, window, 'Still')).busy, false);
+  await inner.evaluate(() => document.querySelector('button').click());
+  await later(400);
+  assert.equal((await press(act, window, 'Still')).busy, true);
+  await later(3500);
+  assert.equal((await press(act, window, 'Still')).busy, false);
+});
+
+check('something that never arrives doesn\'t keep a page busy', async ({ act, open }) => {
+  for (const path of ['/stuck.html', '/blank.html']) {
+    const { window } = await open(path);
+    await later(3500);
+    assert.doesNotMatch((await act('look', { window })).text, /hasn't loaded/);
+    if (path === '/stuck.html') assert.equal((await press(act, window, 'Still')).busy, false);
+  }
+});
+});

@@ -1,0 +1,83 @@
+{
+  "number": 208,
+  "kind": "build",
+  "part": "programs",
+  "pages": [
+    "harbour-os/programs.md",
+    "harbour-os/programs/signing-in.md",
+    "harbour-os/programs/opens-another.md"
+  ],
+  "lines": 2,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-29T21:52:27.591Z",
+  "ended": "2026-12-29T22:03:49.936Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.42,
+  "dollars": 12,
+  "minutes": 90,
+  "in_use": true,
+  "from": 186,
+  "changed": [
+    {
+      "page": "harbour-os/programs.md",
+      "line": "If an app's packages or its code [weren't saved](files/room.md#when-there-isnt-room-for-everything), they are fetched before it starts, and until then its window says so, with how far it is. If that fails, it says why, with **Try again**."
+    },
+    {
+      "page": "harbour-os/programs.md",
+      "line": "One program that dies without a word, while the others live, is noticed within 5 seconds, and is a crash like any other."
+    }
+  ],
+  "made_from": {
+    "harbour-os/programs.md": "09f1226bd09ca6ad4dbe699e8d72a794afa86844f82b63dfd6a101f8ab7e7326",
+    "harbour-os/programs/signing-in.md": "c877370630fbffd800726b69e229e1bfcbb50b725b7954635bf14340fdb636a5",
+    "harbour-os/programs/opens-another.md": "26ac7c1d4af0262890cfa530dd6a90bdb8be215d4ec03f1f42766160e5634a94",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "1d52ef97d9a7549cd77ae84a693e73f20d187700f578581e02ab19ecfc59a016",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/controls": "ed77b0c0d54233087dc7a2bdd2ae10d2bf99e97fffc774df4cfbad49625602d3",
+    "parts/desktop": "923831dbd788591ba9d87f7b7395b53a66ef71574cae816c27568bc9c5969694",
+    "parts/runtime": "463b5c3bc7b9334195b0ccec6cfe0831ef141f918544470501179983e37f2d4c",
+    "parts/files": "3021560bc9b147e4159cc00933066b574d9314944cc1acbc511bc40cf6f58ead",
+    "parts/settings": "c154cc94157263194eb8abc4df04978174fbfa791d35422f42f252a923b06a63",
+    "parts/starting": "8c3c559fea491c2cb4348ace99529beffb73ba106c3ea44b8de83f62301fd8aa",
+    "parts/commands": "49f963d0e96005345be90332150da071565c2b9fa06bd209db7ca5917f17f47b",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635"
+  },
+  "harbour": {
+    "job": "4041e715-7186-4991-91a6-f40a78d26705",
+    "dispatch_id": "4720cc8c-ad41-45f1-9719-a6983b45878a",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "98850849959ba62154d27622fc4766ba7717c5aa30aa4a88b5f79abf89e34599",
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "node",
+      "chosen": true
+    }
+  ],
+  "used": [
+    [
+      "2026-12-29T22:50:25.017Z",
+      null
+    ]
+  ]
+}

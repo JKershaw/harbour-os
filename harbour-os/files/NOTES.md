@@ -52,8 +52,21 @@ On WebContainers, which were the runtime before, with stand-ins for the rest and
 - **Erase** also removes everything in `localStorage` that starts with `harbour-os-3`, light or dark too.
 - **The bin** is `/home/me/.harbour-bin`, so it is saved, counts as room, and programs such as `grep -r` see it. It is looked through at a start and at most once an hour. `write_file` puts a copy there and writes over the file in place, so its "may be run" mark stays.
 - **Paths**: `read_file` and the others also take `notes.txt` and `~/notes.txt`. Outside `/home/me` they say that a terminal can reach it.
-- **The screen**: `.harbour-os` is shown pale. Texts up to 5 MB can be edited. A file keeps its Windows line ends. After a conflict, the one that wasn't kept goes to the bin. Below 520 pixels the tree and the file take turns. Tab types a tab or two spaces, and Esc and then Tab leaves the text.
-- New folder, rename, upload and emptying the bin go straight to the runtime and not through Controls, because there is no action for them. So they aren't in Activity.
+- **The screen**: `.harbour-os` is shown pale. Texts up to 5 MB can be edited. A text keeps its line ends line by line (`ends.js`). After a conflict, the one that wasn't kept goes to the bin. Below 520 pixels the tree and the file take turns. Tab types a tab or two spaces, and Esc and then Tab leaves the text.
+- New folder, rename, move, upload and emptying the bin go straight to the runtime and not through Controls, because there is no action for them. So they aren't in Activity.
+
+## Moving, and line ends
+
+- **Move** is a drag in the tree onto a folder, or below the last row for Home, and **Move to…** in the menu of a row. The list to choose from leaves out where it is, itself, the insides of `node_modules` and `.git`, hidden folders unless they are shown, and stops at 2,000. If the name is taken it asks: **Replace** (the old one goes to the bin), **Keep both** or **Cancel**. What holds the thing that is moved, and an app's folder, can't be replaced. Apps' folders, `apps` itself, `.harbour-os` and the bin can't be moved.
+- **Line ends**: a text field has one kind, so `keepEnds` puts them back from the text before the change, by where the caret is. A line that is split or typed after hands its kind to the new one; an empty line put in above a line gets that of the line above. The last 100 states are remembered, so that undoing brings the ends back.
+
+## The code of an app (`code.js`)
+
+- Apps from GitHub or an address. From npm it is all packages. When a record gets a new `source` or `version` while saving is on, `.harbour-app/installed.json` is written: size and SHA-256 of each file that `code.txt` names. The highest folders that are still so go into `apart`. The app's own folder never does, and files directly in it are always saved, since the runtime takes only folders apart.
+- Folders are looked at again when what a save gives for them differs, and once after each start. That reads every file of such an app once; later only those with another size or time.
+- An app without `installed.json`, as every one installed before 29 December 2026, is saved whole: nothing says what was changed in it. Installing or updating it writes the note.
+- In the row, a folder of code in `apart` has `code` (the version). In `waits` an app has one line, for its own folder.
+- While an app is installed, the folders in `.installing-ID` aren't written at all, and while its code is fetched, those that weren't there before.
 
 ## When there isn't room
 
@@ -99,8 +112,9 @@ On WebContainers, which were the runtime before, with stand-ins for the rest and
 
 ## Doesn't work, or not tried
 
-- Moving something to another folder in the screen. A terminal can. `files/screen.md` doesn't ask for it (`ideas.jsonl`).
-- Files whose line ends are mixed get one kind when they are saved. The screen says so.
+- Moving by touch: a finger can't drag in the tree, so **Move to…** is the way there. Dragging was tried with a mouse in headless Chrome only, not in Firefox or Safari.
+- The code of an app was tried with the stand-in runtime and pretended git, with 3 MB of code at most. Not with the real runtime's `apart` Blobs, a real app from GitHub, or 170 MB.
+- On 29 December 2026, after moving, line ends and the code of apps: 43 browser tests and 17 unit tests passed on Node 25, with headless Chrome 1260 and a small substitute for Playwright, not kept.
 - After an attempt to bring back a workspace whose tab was closed halfway, that workspace stays in the list, and opening it tries again.
 - **Aborting a fetch** takes away `node_modules` and, for an app's code, what `code.txt` names and wasn't there before. Tried with pretended npm and git only.
 - On 29 December 2026 all 38 browser tests and 17 unit tests passed on Node 25. Playwright's library wasn't there, so its headless Chrome was driven by a small substitute, not kept. Node 22 wasn't tried. Some take over 30 seconds each.
@@ -110,6 +124,11 @@ On WebContainers, which were the runtime before, with stand-ins for the rest and
 - In a private window Chrome doesn't soon count what was deleted, so giving up the earlier packages doesn't help there at once.
 - Earlier changes of 28 December 2026 were tried without Playwright and without `runtime/`: with a small substitute for Playwright, not kept, and the stand-in runtime. Settings from `parts/` was drawn over Files that way. `test/runtime.browser.js` wasn't run.
 - A tab that was taken over without answering asks before it is reloaded, as long as it holds changes that aren't saved.
+
+## For other parts, seen on 29 December 2026 (later)
+
+- **Apps**: after installing, and on the app's page, call `files.keeps(app)` and say "Installed. There is no room to keep it here, so after a reload it is fetched again, 174 MB." when `kept` is `false`; `install` answers the same (`files/room.md`). Neither does yet.
+- **Apps**: an app from an address leaves `package.tgz` directly in its folder, where it is saved as one's own. In a folder of its own, such as `.package/`, it could be left out, if `code.txt` names it.
 
 ## For screen readers
 

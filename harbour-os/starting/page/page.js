@@ -72,6 +72,22 @@
     else if (event.filename === new URL(me.getAttribute('data-script'), location.href).href) card('Harbour OS couldn’t start', 'Reload the page. If this comes back, try Chrome or Edge on a computer.');
   });
 
+  // The desktop's own script may take long to come. Once it has, it says itself what it waits for (starting.md).
+  function slow(offer) {
+    var line = document.querySelector('.starting-line');
+    if (window.harbourRunning || !line || document.querySelector('.starting-card')) return;
+    if (!line.querySelector('p')) {
+      line.appendChild(document.createElement('p')).textContent = 'Still waiting for Harbour OS itself, which comes from the server of this page. Nothing is lost.';
+    }
+    if (!offer) return;
+    var button = line.appendChild(document.createElement('button'));
+    button.type = 'button';
+    button.textContent = 'Load the page again';
+    button.onclick = function () { location.reload(); };
+  }
+  setTimeout(slow, 10000, false);
+  setTimeout(slow, 30000, true);
+
   leaveOldWorker().then(function (leaving) {
     if (leaving) return;
     function start() {

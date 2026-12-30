@@ -3,6 +3,7 @@
 
 import { whatIs, LONGEST } from '../kinds.js';
 import { hash } from '../pieces.js';
+import { keepEnds, toEditor } from '../ends.js';
 import { HOME, folderOf, nameOf, short, size } from '../paths.js';
 import { icons } from './icons.js';
 import { make, tool } from './make.js';
@@ -22,8 +23,7 @@ export function createViewer({ disk, bin, drafts, save, say, heard, act, menu, b
   let bytes = null; // the file as it was when last looked at
   let found = null;
   let base = '';
-  let ends = '\n';
-  let mixed = false;
+  let states = []; // `[in the field, in the file]` of what was here lately, so that undoing brings the line ends back
   let asWords = false; // a picture that is shown as its text
   let editor = null;
   let picture = null;
@@ -51,8 +51,6 @@ export function createViewer({ disk, bin, drafts, save, say, heard, act, menu, b
   ]), { class: 'files-quiet files-rest' });
   const wordsButton = make('button', { type: 'button', onclick: () => { asWords = !asWords; draw(); heard(`${nameOf(path)} shown as ${asWords ? 'text' : 'a picture'}`); } });
 
-  const toEditor = (text) => text.replace(/\r\n?/g, '\n');
-  const toFile = (text) => (ends === '\n' ? text : text.replace(/\n/g, ends));
   const isText = () => found?.kind === 'text' || (asWords && found?.text !== undefined);
 
   function dress() {
@@ -116,9 +114,14 @@ export function createViewer({ disk, bin, drafts, save, say, heard, act, menu, b
   }
 
   function typed() {
-    if (mixed && !drafts.get(path)) say('Some lines in this file end in the Windows way and some don\'t. Saving makes them all alike.');
-    const text = toFile(editor.value);
-    if (!missing && !conflict && text === toFile(toEditor(found.text))) drafts.drop(path, me);
+    const value = editor.value;
+    const before = drafts.get(path)?.text ?? found.text;
+    const unchanged = value === toEditor(found.text);
+    const text = unchanged ? found.text : states.findLast((one) => one[0] === value)?.[1] ?? keepEnds(before, value, editor.selectionEnd);
+    states.push([toEditor(before), before]);
+    let room = 2e7;
+    states = states.slice(-100).reverse().filter((one) => (room -= one[1].length) > 0).reverse();
+    if (!missing && !conflict && unchanged) drafts.drop(path, me);
     else drafts.set(path, text, drafts.get(path)?.base ?? base, me);
     dress();
   }
@@ -139,9 +142,6 @@ export function createViewer({ disk, bin, drafts, save, say, heard, act, menu, b
     found = whatIs(nameOf(path), now);
     if (found.text !== undefined) {
       base = await hash(now);
-      const crlf = found.text.split('\r\n').length - 1;
-      ends = crlf && crlf * 2 >= found.text.split('\n').length - 1 ? '\r\n' : '\n';
-      mixed = crlf > 0 && crlf !== found.text.split('\n').length - 1;
     }
   }
 
@@ -155,14 +155,14 @@ export function createViewer({ disk, bin, drafts, save, say, heard, act, menu, b
       const draft = drafts.get(next);
       if (mine !== turn) return;
       if (!draft || error.code !== 'not_found') { clear(); throw error; }
-      path = next; asWords = false; conflict = null; missing = true; bytes = new Uint8Array(); base = draft.base; ends = '\n';
+      path = next; asWords = false; conflict = null; missing = true; bytes = new Uint8Array(); base = draft.base;
       found = { kind: 'text', text: '' };
       draw();
       return;
     }
     if (mine !== turn) return;
     if (now.items) throw Object.assign(new Error(`${short(next)} is a folder.`), { code: 'bad_input', folder: true });
-    path = next; asWords = false; conflict = null; missing = false;
+    path = next; asWords = false; conflict = null; missing = false; states = [];
     await take(now.bytes);
     if (mine !== turn) return;
     const draft = drafts.get(path);
@@ -210,7 +210,7 @@ export function createViewer({ disk, bin, drafts, save, say, heard, act, menu, b
 
   async function store() {
     if (!path || !isText() || saving) return;
-    const text = drafts.get(path)?.text ?? (missing ? toFile(editor.value) : null);
+    const text = drafts.get(path)?.text ?? (missing ? editor.value : null);
     if (text === null) return;
     if (conflict) { bar.querySelector('button')?.focus(); return; }
     if (await put(text, missing ? null : base)) heard(`${nameOf(path)} saved`);
@@ -273,7 +273,15 @@ export function createViewer({ disk, bin, drafts, save, say, heard, act, menu, b
   return {
     element, open, clear, look,
     get path() { return path; },
-    renamed(to) { path = to; draw(); },
+    /** The file has another place. It stays as it was here, with the caret where it was. */
+    renamed(to) {
+      turn++;
+      path = to;
+      missing = false;
+      const at = editor && [editor.selectionStart, editor.selectionEnd, editor.scrollTop, editor.scrollLeft];
+      draw();
+      if (at && editor) { editor.setSelectionRange(at[0], at[1]); [editor.scrollTop, editor.scrollLeft] = [at[2], at[3]]; }
+    },
     end() { off(); if (picture) URL.revokeObjectURL(picture); },
   };
 }

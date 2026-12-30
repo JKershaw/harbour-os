@@ -6,8 +6,8 @@ Packs: node, storage
 `index.js` exports `create(os)`. It needs no packages and has no styles, because nothing of it can be seen.
 
 - `actions.js` is the list, `check.js` the input checks, `line.js` the order, `say.js` the lines for Activity.
-- `look.js`, `use.js`, `wait.js`, `about.js` and `pages.js` are the actions that are ours. `tools.js` offers the list to WebMCP. `parts.js` cuts a long `look`, `secret.js` is what `wait` may say, and `busy.js` is "the person goes first".
-- `inside/loading.js` notes what a page is still waiting for, for `busy` of `use`. It has to run before the page's own scripts.
+- `look.js`, `use.js`, `wait.js`, `about.js` and `pages.js` are the actions that are ours. `tools.js` offers the list to WebMCP. `parts.js` cuts a long `look`, `cover.js` covers secrets, also across line breaks, and everything that Controls gives out goes through it, `secret.js` is what `wait` may say, and `busy.js` is "the person goes first".
+- `inside/loading.js` notes what a page is still waiting for, for `busy` of `use`. It has to run before the page's own scripts. A frame in a page runs only this, and tells the page around it.
 - `inside/` is what reads and presses. It runs in the desktop and in every page. After a change there, run `node controls/build.js`, which makes `page-script.js`. A test says when it was forgotten. The script is kept as a text because a packer may rename what is inside a function.
 - Tests: `node --test controls/test/*.test.js` (2 seconds), and the same with `*.browser.js` (about 15 seconds). `test/stand-ins.js` has simple stand-ins for the other parts.
 
@@ -48,10 +48,13 @@ Packs: node, storage
 
 ## Doesn't work
 
-- `busy` can't see what comes over a WebSocket or EventSource, a `fetch` of a worker or of a frame inside the page, `import()`, a picture that is loaded without being put into the page, or a body that is passed into a new `Response`. A page that always has a request open (long polling) is always `busy`. After a link that turns out to be a download it may be `busy` for 30 seconds.
-
+- `busy` can't see `import()`. A frame from another site, or a `srcdoc` one, counts only until it has loaded.
+- What a worker loads can't be seen. A worker is waited for, 3 seconds at most, from when it is made or told something until it answers. So one that answers first and loads afterwards, or loads on its own clock, isn't seen, and one that only computes counts as loading.
+- A picture, script, style sheet or body piped with `pipeTo` doesn't say that pieces still arrive. After 3 seconds it no longer counts, also if it is a large one that is still coming.
+- A secret that stands across lines is covered in what Controls gives out. Half of one, with the other half gone from the text, can't be found: scrolled off the top of a screen, or cut off by `last` (see Desktop below).
 - Things in a frame from another site inside a page can't be read, and Ctrl+K in any frame inside a page isn't noticed.
-- `wait` can be asked for a text that the asker prints itself. It answers no for a piece of a secret and yes for other text, which tells them apart. The line as it is can't prevent that.
+- `wait` can be asked for a text that the asker prints itself. It answers no for a piece of a secret and yes for other text, which tells them apart, letter by letter. The line asks for both answers, so it can't be prevented here (see `ideas.jsonl`).
+- `wait` knows the pieces only of the secrets that `permissions.secrets.names()` lists, not of those of other workspaces or of GitHub keys from earlier.
 - Something that appears only when a script hears the pointer come near isn't listed. What style sheets show that way is.
 - When a link in a page leads to plain text, `look` can't tell that from a busy page, and says that it may be either.
 - A link that opens a new browser tab can't be pressed by an AI, because the browser forbids it. The answer gives the address.
@@ -65,10 +68,10 @@ Packs: node, storage
 
 ## Last tried (2026-12-29)
 
-- `node --test test/*.test.js` passes (24 tests, Node 25).
-- `pages.browser.js`: 31 of 32 pass in Playwright's headless Chromium. There was no Playwright package, so a small stand-in for the calls that the tests make drove the browser. `the whole desktop` fails, as it did before this change: it presses a Close button, and nothing in the test does `close`, so `use` says so.
-- `real.browser.js` was not run.
-- The real Records and Files with Controls, in two tabs, with stand-ins for Starting, the runtime, Programs and Desktop: `status` and `about` while saved, saving, not saved and open in another tab.
+- `node --test test/*.test.js` passes (26 tests, Node 25), also with the finished parts beside it.
+- `pages.browser.js`: 40 of 43 pass in Playwright's headless Chromium, with a small stand-in of my own for the Playwright calls, because the package isn't here. With process isolation on, `a drawing … and one that is busy` passes too (the stand-in turns it off otherwise). `what a page tells the desktop` (mouse input through the stand-in) and `the whole desktop` fail the same way without this change.
+- One run from beginning to end in a page with the real Records, Apps and Permissions' secret store: a page, `look`, `find`, `read_terminal`, `wait`, `use`, `install` with `program:ID`, Activity. Apps' `begin` stopped half way there for lack of a GitHub stand-in, after it had taken `install`.
+- Not tried: the real runtime, Programs, Files, Desktop and Starting; Firefox and Safari; `real.browser.js`; a `SharedWorker` or `EventSource`.
 
 ## For other parts
 
@@ -78,8 +81,11 @@ Seen from outside and not mended here, because the cause isn't in Controls.
 - **Files**: in a tab that hasn't got its workspace, `state()` says `saving`, `own.safe` false, and "Keep the tab open until it is". Nothing is at risk there: it should say that this tab holds nothing and can be closed. `status` and `about` pass on what it says.
 
 - **Desktop**: `arrange` with `side: "page"` on a window without a page says `not_ready`, and should say `bad_input`. A second `open` of an app that lacks a setting says `was_open: false`. Activity's "1 process" buttons all have one name; "1 process: Terminal 2" would do. Zoom in, Zoom out and 100% say nothing to a screen reader. `loaded()` should only take the title from news with `retitled`, and not drop errors or count it as the page having moved. `pressed` isn't heard, and `clicked` comes only from a real pointer.
-- **Permissions**: `hide` covers a kept secret only when it stands in one piece. `controls/actions.md` asks for it "also where a narrow terminal cuts it in two", so it should cover it over a line break too, as `hideForNow` does.
+- **Permissions**: `hide` covers a kept secret only when it stands in one piece. `controls/actions.md` asks for it "also where a narrow terminal cuts it in two", so it should cover it over a line break too, as `hideForNow` does. Controls does that for its own answers with `cover.js`, but what Desktop shows on the screen and what Records keeps is only as good as `hide`.
 - **Records**: a line of Activity is cut at 2,000 characters wherever that falls. It should cut between words, or half of a key that becomes known later stays readable. Controls now shortens its own lines before that.
 - **Programs**: `run` in a folder that isn't there says `failed` and leaves a crashed program and a notice; it should say `not_found` first. `text(id)` leaves colour codes written with colons (`ESC[38:2:255:0:0m`, `ESC[4:3m`), and is empty once the window of an ended program is used again or closed.
 - **Files**: `write_file` with a name of 300 letters answers with ENAMETOOLONG and the whole path, not a sentence.
 - **Apps** (and Settings, which calls it): `change` made twice answers with an empty `restart` although the program still needs a restart.
+- **Apps**: `install` answers `{ app, note }` and never `kept`, which `controls/actions.md` now asks for. It should give `kept: false` when `files.keeps(app)` says there is no room, and `true` otherwise. Controls passes it on.
+- **Desktop**: `read_terminal` with `last` cuts the lines before it calls `hide`, so half of a key that is broken over two lines can be left, and nobody can know it for one. It should cover first and cut then.
+- **Programs**: the same for the last 200 lines of `run`.

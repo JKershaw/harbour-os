@@ -1,0 +1,139 @@
+{
+  "number": 202,
+  "kind": "build",
+  "part": "files",
+  "pages": [
+    "harbour-os/files.md",
+    "harbour-os/files/room.md",
+    "harbour-os/files/copies.md",
+    "harbour-os/files/screen.md"
+  ],
+  "lines": 15,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-29T20:12:25.847Z",
+  "ended": "2026-12-29T20:31:41.542Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.53,
+  "dollars": 12,
+  "minutes": 90,
+  "in_use": true,
+  "from": 194,
+  "changed": [
+    {
+      "page": "harbour-os/files.md",
+      "line": "**One's own work never waits for packages, or for the code of an app.** When folders that [can be fetched again](files/room.md#when-there-isnt-room-for-everything) have changed as well, as after installing or updating something, everything else is saved first and whole, and they come in a save after it."
+    },
+    {
+      "page": "harbour-os/files.md",
+      "line": "So a second tab with the same workspace says that it is open in another tab of this browser, and offers three things: **Take over here**, **Open another workspace**, which gives [the list](settings/workspaces.md), and **New workspace**. Nothing is open there yet, so closing it loses nothing, and whoever asks is told so."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "**What can be fetched again** is three things. Everything else is somebody's own: files, notes, settings, what apps have written, the history in `.git`, and the windows."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "Each folder `node_modules` that has a `package.json` beside it."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "npm's own store of packages, `/home/me/.npm/_cacache`."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "**The code of an app** that was installed from npm, from GitHub or from an address, as long as it is as it was when it was installed. In the app's folder, what the app has written since and what somebody has changed is their own. An app from a file or a folder has no other place to come from, so its code is somebody's own too."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "An app's code goes by folders. One in which nothing was changed, added or taken away since installing is left out as a whole. In any other one the folders below it are looked at in the same way, and the files that lie in it directly are saved. `package.json`, `package-lock.json` and what we keep about the app are saved always."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "So a new note is safe in a browser with 20 MB of room, also right after an app of 170 MB from GitHub was installed. **Whatever has been installed, one's own work is saved.**"
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "**An app that is installed and one that is kept are two things.** Right after installing, and on its page in the Store for as long as it is so, stands: \"Installed. There is no room to keep it here, so after a reload it is fetched again, 174 MB.\" What answers an AI's `install` says the same."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "**After coming back,** an app whose packages or code weren't saved is there with its name, its settings and its data. When it is opened, or was open, its window says \"Fetching its packages again\" or \"Fetching it again\", with how far it is, and then it starts."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "**It is the very same code.** From GitHub that is the commit that was installed, and not what the project has become since, and from an address the same file, known by its hash. What is fetched is put in only where something is missing, so no file of somebody's own is written over. If it is there no longer, the window says so, offers the newest one, and touches nothing of the app's data."
+    },
+    {
+      "page": "harbour-os/files/room.md",
+      "line": "Packages are the versions that were there before, as the `package-lock.json` beside them says. If they can't be fetched, the window says why, with **Try again**, and nothing of the app's data is touched."
+    },
+    {
+      "page": "harbour-os/files/screen.md",
+      "line": "New file, new folder, rename, move, delete, upload, download, and drag files in from the real computer."
+    },
+    {
+      "page": "harbour-os/files/screen.md",
+      "line": "**Moving** something is dragging it onto a folder in the tree, or **Move to…** in its menu, which shows the folders to choose from. If something with that name is there, it asks, and nothing is replaced by itself. What is open in the editor stays open at its new place."
+    },
+    {
+      "page": "harbour-os/files/screen.md",
+      "line": "A text keeps the line ends that it had, line by line, also when it has both kinds. A new line gets the kind of the line above it."
+    }
+  ],
+  "made_from": {
+    "harbour-os/files.md": "c1615d5af9b655e62fddee14e535d3d72df849c931cdfcc58d61478140c26fae",
+    "harbour-os/files/room.md": "5379d48eb0e9ca2b7c07b5b944a4c7644ff81e8eb3b0d18556ae848c895a6b1e",
+    "harbour-os/files/copies.md": "b44a9823ca5f32525cb49fe5490eb55df904234c4127b502dcffcc5da37e7f66",
+    "harbour-os/files/screen.md": "9f5af74ea15565c2616a02089ce6e00a47c02e852141952da44f306a0b4b7bc3",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "1d52ef97d9a7549cd77ae84a693e73f20d187700f578581e02ab19ecfc59a016",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/runtime": "463b5c3bc7b9334195b0ccec6cfe0831ef141f918544470501179983e37f2d4c",
+    "parts/apps": "cea3d72af0e6052d633834afbc9d8bfa51ba94e2751de4350682a941f3ead3b6",
+    "parts/settings": "c154cc94157263194eb8abc4df04978174fbfa791d35422f42f252a923b06a63",
+    "parts/commands": "49f963d0e96005345be90332150da071565c2b9fa06bd209db7ca5917f17f47b",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f"
+  },
+  "harbour": {
+    "job": "2838b4fc-606e-4bfb-81b6-75688e96c88d",
+    "dispatch_id": "d6921caa-6c89-43a1-ae30-87f019b39c92",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "3021560bc9b147e4159cc00933066b574d9314944cc1acbc511bc40cf6f58ead",
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "node",
+      "chosen": true
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    }
+  ],
+  "used": [
+    [
+      "2026-12-29T22:50:25.017Z",
+      null
+    ]
+  ]
+}

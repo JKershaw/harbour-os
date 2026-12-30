@@ -1,7 +1,8 @@
 // Built from canon/harbour-os/apps.md, "Apps": which of the ways to start an app works, now that its files are there.
 
 import { problem } from './errors.js';
-import { binOf, waysToStart } from './facts.js';
+import { binOf, scriptInstead, waysToStart } from './facts.js';
+import { simpleWords } from './words.js';
 
 const BASH = '/home/me/.harbour-os/bin/bash';
 /** Commands that every program finds, so that a `start` script may begin with one. */
@@ -19,9 +20,10 @@ const SERVES_A_BUILD = /^(next start|nuxt start|vite preview|astro preview|remix
  * @param {'npm'|'github'|'file'} given.kind
  * @param {string} given.called what it is called in a message
  * @param {() => Promise<void>} [given.build] runs its `build` script
- * @returns {Promise<{ command: string, args: string[], folder: string }>}
+ * @param {string} [given.script] the one of its scripts that the person chose, where it doesn't say how it is started
+ * @returns {Promise<{ command: string, args: string[], folder: string, script?: string }>} `script` is the one that was taken then
  */
-export async function findStart({ files, root, home, base, pkg, kind, called, build }) {
+export async function findStart({ files, root, home, base, pkg, kind, called, build, script }) {
   const seen = new Map();
   const names = (folder) => {
     if (!seen.has(folder)) seen.set(folder, files.list(folder).then((all) => new Map(all.map((one) => [one.name, one.folder])), () => new Map()));
@@ -72,7 +74,7 @@ export async function findStart({ files, root, home, base, pkg, kind, called, bu
       const rel = await settle(within(way.file));
       return rel && { ...(await withRunner(rel, [])), folder: home };
     }
-    const byNpm = { command: 'npm', args: ['run', 'start', '--'], folder };
+    const byNpm = { command: 'npm', args: ['run', way.name ?? 'start', '--'], folder };
     if (way.script) return byNpm;
     let [command, ...words] = way.words;
     if (command === 'npx') {
@@ -112,6 +114,21 @@ export async function findStart({ files, root, home, base, pkg, kind, called, bu
     }
     if (start) return start;
   }
+  // Nothing of the three is there, also where `main` names a file that isn't. Then one of its scripts counts.
+  const suggested = scriptInstead(pkg, kind);
+  if (suggested) {
+    const name = typeof pkg.scripts[script] === 'string' ? script : suggested;
+    if (canBuild && !built && SERVES_A_BUILD.test(pkg.scripts[name].trim())) await makeIt();
+    const words = pkg.scripts[`pre${name}`] || pkg.scripts[`post${name}`] ? null : simpleWords(pkg.scripts[name]);
+    const way = words ? { words, name } : { script: true, name };
+    let start = await attempt(way);
+    if (!start && canBuild && !built) {
+      await makeIt();
+      start = await attempt(way);
+    }
+    if (start) return { ...start, script: name };
+    throw problem('failed', `The script “${name}” of ${called} starts with a file that isn’t in it.`);
+  }
   if (!ways.length) throw library(called, kind, pkg);
   const wanted = ways.map((way) => way.file ?? way.words?.join(' ')).filter(Boolean).map((one) => `“${one}”`).join(' or ');
   throw problem('failed', `${called} says that it starts with ${wanted}, but that file isn’t in it.`);
@@ -124,7 +141,5 @@ export function library(called, kind, pkg = {}) {
   }
   // Its npm can't fetch a file from an ordinary web host. `curl` can.
   if (kind === 'web') return problem('bad_input', `${called} is a library: there is nothing in it to start. A project of yours can use it.`, { library: called, address: pkg });
-  const others = Object.keys(pkg.scripts ?? {}).filter((name) => ['dev', 'serve', 'preview', 'develop'].includes(name));
-  const hint = others.length ? ` It has a script called “${others[0]}”: get its files in a terminal, and run “npm install” and “npm run ${others[0]}” there.` : '';
-  return problem('bad_input', `There is nothing in ${called} to start: its package.json has no bin, no start script and no main file.${hint}`, { nothing: called });
+  return problem('bad_input', `There is nothing in ${called} to start: its package.json has no bin, no start script, no main file and no script such as “dev”.`, { nothing: called });
 }

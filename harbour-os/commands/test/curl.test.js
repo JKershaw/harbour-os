@@ -1,5 +1,6 @@
 // `curl`, side by side with the original against a server of our own: the same exit code, output, words after
 // `curl: (N)`, and the same request at the server.
+import './own-path.cjs';
 import { test, describe, before, after } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

@@ -78,6 +78,7 @@ export function standinOs() {
     },
     desktop: {
       screens: {},
+      layout: () => ({ chosen: 'automatic', now: innerWidth < 600 ? 'phone' : 'desktop' }),
       screen(name, spec) { this.screens[name] = spec; },
       title: (id) => ({ w1: 'Hello', w2: 'Terminal', w3: 'Settings' })[id] ?? '',
     },

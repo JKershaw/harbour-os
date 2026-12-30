@@ -5,6 +5,7 @@
 //   #: sh                call it as sh
 //   #: differs REASON    we know that it differs, and why. It fails if it doesn't, so that the list stays true
 //   #: errors REASON     only the words of the error messages differ
+import '../../test/own-path.cjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

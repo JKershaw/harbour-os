@@ -173,3 +173,20 @@ On 27 December 2026, with the finished Records, Controls, Programs, Apps, Assist
 - **For Settings** (`parts/settings/words.js`, `savedness`) and **Controls**: parts.md says they show `words` and have none of their own. Settings has its own. Not changed here.
 - Left: notices lie over the bottom of a window or of Open until they go. The pages only ask for room on the home screen and above a question.
 - Tried: the unit tests, and headless Chrome over its debugging protocol with `test/stand-ins.js`, native modules and a stand-in for xterm.js. The changed and new steps of `desktop.browser.js` and `views.browser.js` were replayed that way; the test files themselves weren't run (no Playwright or esbuild packages). No real Files, parts, phone, keyboard or screen reader.
+
+## Changed on 29 December 2026: closing a page with typed text, slow pages, the line between two
+
+- **Close** (`index.js` `close`, `pages.js` `askToLeave`). Cause: the frame was taken out of the document, which asks a page nothing. Now it is first sent to `about:blank`; a page with `beforeunload` that somebody has been at gets the browser's question, and the window closes when the frame has left. Stay is never heard of, so nothing has to be undone. What was decided is in `decided.jsonl`.
+  - A frozen page that has a `beforeunload` handler never leaves, so Close does nothing to it (seen for 14 s). Stop in Activity ends it. Nothing tells a frozen page from one whose question waits.
+  - Still ask nothing, and weren't changed: **Start again** and uninstalling take a page away with what was typed in it.
+  - After Stay, Controls' page script counts the page as busy for up to 30 s (`goingSince`), though it stayed. Controls should forget that when the page is still there.
+- **20 seconds** (`pages.js` `expect`): a page that the desktop asked for and of which nothing has come offers **Load the page again**.
+- **The `#`**: an address announced with a `#` lost it (`new URL('', address)`). Load the page again also judged by the address of the port before.
+- **Line between two** (`views.js` `placeLine`): it ran on under a waiting question.
+- **For Controls (and parts.md):** a slow page that goes by itself is still loaded over after 2 s, and after it has gone its `#` isn't known. Controls' script should tell the desktop through `onPage`, as soon as a page starts to leave (`beforeunload`, `navigate`), that it is going, and with `loaded` the whole address, not only the origin. parts.md has no kind for the first and says origin for the second, so both pages change. Desktop would then wait for one that is going, and keep the whole address.
+- Tried: the 31 unit tests, and Playwright's headless Chromium over its debugging protocol with `test/stand-ins.js` (each port given an origin of its own), Controls' page script and `pages.js` from `parts/`, and a stand-in for xterm.js. The `*.browser.js` tests weren't run or extended (no Playwright or esbuild packages). No Safari, Firefox, phone, screen reader, or real Programs, runtime or Controls actions.
+
+## 30 December 2026: Keep as an app
+
+- The menu of a window, the command list and a notice call `os.apps.keepForm`, where `os.apps.canKeep(program)` says so. The notice comes once in a workspace, which the value `desktop-keep-offered` remembers.
+- "A slow page is asked for twice" was partly the runtime: before it says that a port has opened, it asks for `/` once itself.

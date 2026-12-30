@@ -3,7 +3,7 @@
 
 const LIBRARY = '/small-ai/web-llm.js';
 const IDLE = 10 * 60 * 1000;
-const MODELS = { small: 'Qwen3-1.7B', better: 'Qwen3-4B' };
+const MODELS = { tiny: 'Qwen3-0.6B', small: 'Qwen3-1.7B', better: 'Qwen3-4B' };
 
 export const modelId = (size, f16) => `${MODELS[size]}-q4f${f16 ? 16 : 32}_1-MLC`;
 

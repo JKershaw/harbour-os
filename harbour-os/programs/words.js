@@ -39,7 +39,7 @@ export function whyCrashed(code, said, command) {
 
 /** What stands in the words of npm, git or our own fetching when something couldn't be fetched, and what that means. */
 const NOT_FETCHED = [
-  [/ENOTFOUND|EAI_AGAIN|ECONNREFUSED|ECONNRESET|ETIMEDOUT|ENETUNREACH|\bnetwork\b|'proxy' config|Could not resolve host|fetch failed/i, () => 'the server that has them couldn’t be reached'],
+  [/ENOTFOUND|EAI_AGAIN|ECONNREFUSED|ECONNRESET|ETIMEDOUT|ENETUNREACH|\bnetwork\b|'proxy' config|Could not resolve host|fetch failed|Failed to fetch|NetworkError/i, () => 'the server that has them couldn’t be reached'],
   [/ETARGET|\bnotarget\b|No matching version|package version that doesn/, () => 'a version that it needs isn’t there'],
   [/E404|\s404\s|not in this registry|tarball, folder|Repository not found/, () => 'something that it needs isn’t there any more'],
   [/ENOSPC|QuotaExceeded|no space left/i, () => 'there is no room for them'],
@@ -53,20 +53,22 @@ const NOT_FETCHED = [
  * One sentence about why something couldn't be fetched again. Files says it with the last lines that npm or git printed,
  * which are no help to most people.
  * @param {string} message what Files failed with
+ * @param {boolean} [code] it was an app's code that was being fetched, and not only packages
  */
-export function whyNotFetched(message) {
+export function whyNotFetched(message, code = false) {
   const gone = /^The version of .+? is gone, so it wasn't fetched\./.exec(message)?.[0];
   if (gone) return gone;
-  // An app's own code is fetched in the same way, and then it isn't its packages.
-  const what = message.startsWith('It couldn\'t be fetched') ? 'It couldn’t be fetched again' : 'Its packages couldn’t be fetched again';
+  // An app's code brings its packages with it, and either of the two can be what failed.
+  const app = !message.startsWith('The packages of ') && (code || message.startsWith('It couldn\'t be fetched'));
+  const what = app ? 'It couldn’t be fetched again' : 'Its packages couldn’t be fetched again';
   // The folder's name is the person's, and says nothing about what happened.
   const said = message.replace(/^(The packages of .+? couldn't be fetched\.|It couldn't be fetched[.:])/, '');
   for (const [sign, why] of NOT_FETCHED) {
     const found = sign.exec(said);
-    if (found) return `${what}, because ${why(found)}.`;
+    if (found) return `${what}, because ${app ? why(found).replace(/\bthem\b/, 'it') : why(found)}.`;
   }
-  const code = /(?:npm|git|node) ended with (\d+)/.exec(said)?.[1];
-  return `${what}, because fetching them ended with ${code ? `code ${code}` : 'an error'}.`;
+  const status = /(?:npm|git|node) ended with (\d+)/.exec(said)?.[1];
+  return `${what}, because fetching ${app ? 'it' : 'them'} ended with ${status ? `code ${status}` : 'an error'}.`;
 }
 
 /** How long ago something was, in words. */

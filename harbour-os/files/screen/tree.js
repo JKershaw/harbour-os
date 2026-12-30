@@ -74,7 +74,7 @@ export function createTree({ disk, open: before, press, menu, dirty, remember, d
     const name = make('button', { type: 'button', class: 'files-name', tabindex: '-1' },
       make('span', { class: 'files-arrow', html: node.folder ? icons.arrow : '' }), make('span', { class: 'files-icon', html: node.folder ? icons.folder : icons.file }), make('span', { class: 'files-label' }, node.name), make('span', { class: 'files-dot' }));
     const more = make('button', { type: 'button', class: 'files-more', tabindex: '-1', html: icons.more, 'aria-label': `More for ${node.name}`, title: 'More' });
-    const found = make('div', { class: 'files-row', role: 'treeitem' }, name, more);
+    const found = make('div', { class: 'files-row', role: 'treeitem', draggable: isIn(node.path, SYSTEM) ? 'false' : 'true' }, name, more);
     found.dataset.path = node.path;
     if (node.path === SYSTEM) { found.classList.add('files-system'); name.title = 'The system\'s own commands. Made afresh at every start, and never saved'; }
     name.addEventListener('click', () => choose(node.path, node.folder));
@@ -212,6 +212,7 @@ export function createTree({ disk, open: before, press, menu, dirty, remember, d
       remember([...open]);
     },
     get chosen() { return chosen; },
+    get dots() { return dots; },
     isFolder: (path) => path === HOME || (lists.get(folderOf(path)) ?? []).some((one) => one.folder && one.name === nameOf(path)),
     end() { ended = true; },
   };

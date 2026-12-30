@@ -1,6 +1,7 @@
 // node --test commands/test/for-node/for-desktop.test.mjs
 // Both sides are the ones that are used: `git`'s, with its own X25519, and the desktop's, with the browser's way of
 // doing it (commands/desktop.md: what they write to each other is theirs alone).
+import '../own-path.cjs';
 import assert from 'node:assert';
 import fs from 'node:fs';
 import http from 'node:http';

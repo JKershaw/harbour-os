@@ -1,6 +1,7 @@
 // Built from canon/harbour-os/controls/assistant.md: the chat of the open workspace, and the request being worked on.
 import { createTalk } from './talk/index.js';
-import { createSmall } from './small/index.js';
+import { createSmall, NONSENSE } from './small/index.js';
+import { lookUp } from './wikipedia.js';
 import { createAct } from './act.js';
 import { instructions, appList } from './instructions.js';
 import { describe, SCREENS } from './words.js';
@@ -12,6 +13,7 @@ const KEPT = 40000;
 /** What the AI remembers, without keeping long answers twice: its lines are only used to sum up. */
 function slim(record) {
   for (const line of record?.lines ?? []) {
+    if (line.came?.length > 1000) line.came = `${line.came.slice(0, 1000)}…`;
     if (line.from !== 'action' || !line.answer) continue;
     const whole = JSON.stringify(line.answer);
     if (whole.length > 1000) line.answer = { ok: line.answer.ok, cut: `${whole.slice(0, 1000)}…` };
@@ -61,7 +63,8 @@ export function createSession(os, engines) {
   function tellCutShort() {
     const since = log.slice(log.findLastIndex((e) => e.t === 'usage' || e.t === 'note') + 1);
     const answer = since.findLast((e) => e.t === 'action')?.answer;
-    if (answer?.ok === false && !answer.stopped && answer.message) log.push({ t: 'ai', text: String(answer.message) });
+    const told = since.slice(since.findLastIndex((e) => e.t === 'action') + 1).some((e) => e.t === 'ai');
+    if (!told && answer?.ok === false && !answer.stopped && answer.message) log.push({ t: 'ai', text: String(answer.message) });
   }
 
   function persist() {
@@ -112,10 +115,18 @@ export function createSession(os, engines) {
     let writing = null;
     talk.on((event) => {
       if (request !== current) return;
+      if (event.type === 'text' && event.gone) {
+        const at = writing ? log.indexOf(writing) : -1;
+        if (at >= 0) log.splice(at, 1);
+        writing = null;
+        tell({ type: 'all' });
+        persistSoon();
+        return;
+      }
       if (event.type === 'text') {
         setStatus({ kind: 'writing' });
         if (event.begins) writing = null;
-        if (!writing) writing = add({ t: 'ai', text: '' });
+        if (!writing) writing = add({ t: 'ai', text: '', ...(event.came ? { came: event.came } : {}) });
         writing.text += event.text;
         tell({ type: 'change', entry: writing });
         persistSoon();
@@ -167,6 +178,7 @@ export function createSession(os, engines) {
     const steps = Math.max(1, Math.round(Number(chosen.steps)) || 50);
     if (chosen.ai === 'small') {
       current.family = 'small';
+      current.size = chosen.size;
       setStatus({ kind: 'starting' });
       // Starting one size would end the download of the other.
       if (engines.progress && engines.progress.size !== chosen.size) {
@@ -181,7 +193,7 @@ export function createSession(os, engines) {
       }
       engines.busy();
       return createSmall({
-        engine, act, steps: Math.min(8, steps), saved: ai?.family === 'small' ? ai.record : undefined,
+        engine, act, lookUp, steps: Math.min(8, steps), saved: ai?.family === 'small' ? ai.record : undefined,
         apps: async () => appList(os).map((a) => a.id),
       });
     }
@@ -203,7 +215,11 @@ export function createSession(os, engines) {
     request = null;
     const u = current.usage;
     if (u && (u.read || u.written || current.family === 'small')) add({ t: 'usage', ...u, free: current.family === 'small' });
-    if (outcome.why) add({ t: 'note', text: outcome.why, bad: outcome.ended === 'failed' || outcome.ended === 'declined', offer: outcome.ended === 'failed' });
+    const nonsense = current.family === 'small' && outcome.why === NONSENSE;
+    // Only an AI that has been asked something has been tried.
+    if (current.talk && current.family === 'small' && (nonsense || outcome.ended === 'answered')) config.did(current.size, { nonsense });
+    const smaller = nonsense ? config.smaller(current.size) : null;
+    if (outcome.why) add({ t: 'note', text: outcome.why, bad: outcome.ended === 'failed' || outcome.ended === 'declined', offer: outcome.ended === 'failed', ...(smaller ? { smaller } : {}) });
     if (current.family === 'small') {
       if (outcome.ended === 'failed') engines.release();
       else engines.rest();

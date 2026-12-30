@@ -4,8 +4,6 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { createTalk, check } from '../talk/index.js';
 import { misfit } from '../talk/fit.js';
-import { createSmall } from '../small/index.js';
-import { read } from '../small/read.js';
 import { createSession } from '../session.js';
 import { standinOs } from './standin/os.js';
 import { pretendEngine } from './standin/engine.js';
@@ -89,111 +87,27 @@ for (const [name, key, sent, raw] of [
   });
 }
 
-function small(answers, { act = async (name) => name === 'read_file' ? { ok: false, code: 'not_found', message: 'no file' } : { ok: true }, ...more } = {}) {
-  const engine = pretendEngine(answers, more);
-  const acted = [];
-  const s = createSmall({ engine, apps: async () => ['hello'], act: async (name, input) => { acted.push(name); return act(name, input, s); }, ...more });
-  return { s, engine, acted };
-}
-const run = (n) => `{"do":"run","input":{"command":"echo ${n}"}}`;
-
-test('a message typed during the last allowed action is answered', async () => {
-  const x = small([run(1), run(2), '{"say":"Both."}'], { steps: 1, act: async (n, i, s) => { if (i.command === 'echo 1') s.send('and two'); return { ok: true }; } });
-  const out = await x.s.send('one');
-  assert.equal(x.acted.length, 2);
-  assert.equal(out.ended, 'limit');
-  const y = small([run(1), '{"say":"Yes."}'], { steps: 1, act: async (n, i, s) => { s.send('well?'); return { ok: true }; } });
-  assert.deepEqual(await y.s.send('one'), { ended: 'answered', why: null });
-  assert.equal(y.s.lines().at(-1).text, 'Yes.');
-});
-
-test('a message typed while nothing is said, or while it repeats itself, is answered', async () => {
-  let x;
-  x = small(['{"say":""}', '{"say":"Here."}']);
-  const first = x.s.send('a');
-  x.s.on((e) => { if (e.type === 'usage' && x.engine.asked.length === 1) x.s.send('b'); });
-  await first;
-  assert.equal(x.s.lines().at(-1).text, 'Here.');
-  const bad = '{"do":"open","input":{"app":"nope"}}';
-  const y = small([bad, bad, '{"say":"Here."}']);
-  y.s.on((e) => { if (e.type === 'usage' && y.engine.asked.length === 2) y.s.send('b'); });
-  await y.s.send('a');
-  assert.equal(y.engine.asked.length, 3);
-});
-
-for (const [name, input] of [['run', '{"command":"rm x"}'], ['write_file', '{"path":"/home/me/a","text":"t"}']]) {
-  test(`Stop, pressed as ${name} begins: it isn’t done`, async () => {
-    const x = small([`{"do":"${name}","input":${input}}`]);
-    x.s.on((e) => { if (e.type === 'action') x.s.stop(); });
-    assert.equal((await x.s.send('go')).ended, 'stopped');
-    assert.deepEqual(x.acted, []);
-  });
-}
-
-test('Stop while it looks whether a file is there: nothing is written', async () => {
-  const x = small(['{"do":"write_file","input":{"path":"/home/me/a","text":"t"}}'], { act: (n, i, s) => { queueMicrotask(() => s.stop()); return { ok: false, code: 'not_found' }; } });
-  await x.s.send('go');
-  await new Promise((r) => setTimeout(r, 20));
-  assert.deepEqual(x.acted, ['read_file']);
-});
-
-test('JSON is never shown as the AI’s words', async () => {
-  for (const raw of ['{}', '[]', '{ }', '[1, 2]', '["a","b"]', '{{}}', '```json\n[]\n```', 'Sure! {}', 'Here: ["a.txt"]', 'Answer: []', '{}.', '[1, 2,', '<think>x</think>[]']) {
-    assert.deepEqual(read(raw), { broken: true, empty: true }, raw);
-    const x = small([raw, raw]);
-    await x.s.send('go');
-    assert.deepEqual(x.s.lines().filter((l) => l.from !== 'person'), [], raw);
-  }
-  for (const words of ['Use {} for that.', 'find . -exec rm {} \; does it.', 'Set ${HOME} first.', '[1] is the first.', 'There are 42.', '[Note] done.']) {
-    assert.deepEqual(read(words), { text: words }, words);
-  }
-  assert.deepEqual(read('"Hello"'), { text: 'Hello' });
-  const x = small(['{"do":"open","input":{"app":"nope"}}', '{}', '{"say":"Done!"}']);
-  await x.s.send('open nope');
-  assert.match(x.s.lines().at(-1).text, /no app called `nope`/);
-});
-
-test('Stop while the AI says all went well: the failure is still the last line', async () => {
-  const x = small(['{"do":"open","input":{"app":"nope"}}', `{"say":"${'All went well. '.repeat(30)}"}`], { slow: 2 });
-  x.s.on((e) => { if (e.type === 'text' && e.text) queueMicrotask(() => x.s.stop()); });
-  assert.equal((await x.s.send('go')).ended, 'stopped');
-  const lines = x.s.lines();
-  assert.match(lines.at(-1).text, /no app called `nope`/);
-  assert.match(lines.at(-2).text, /^A/);
-});
-
-test('in the chat the failure is a line of its own, also after Stop and a reload', async () => {
-  const store = new Map([['harbour-os-3-assistant', JSON.stringify({ ai: 'small', size: 'small' })]]);
+test('in the chat: the failure is one line, also after a reload, and nonsense is remembered', async () => {
+  const store = new Map([['harbour-os-3-assistant', JSON.stringify({ ai: 'small', size: 'small', got: ['small'] })]]);
   globalThis.window = {};
   globalThis.localStorage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) };
-  const until = async (there) => { while (!there()) await new Promise((r) => setTimeout(r, 5)); };
-  const answers = () => ['{"do":"open","input":{"app":"nope"}}', `{"say":"${'All went well. '.repeat(100)}"}`];
   const engines = (engine) => ({ start: async () => engine, busy() {}, rest() {}, release() {} });
   const os = standinOs();
   os.permissions.hide ??= (s) => s;
-  const session = createSession(os, engines(pretendEngine(answers(), { slow: 3 })));
-  session.send('open nope');
-  await until(() => session.log.some((e) => e.t === 'ai' && e.text));
-  // As a reload would find it.
-  await new Promise((r) => setTimeout(r, 600));
+  const session = createSession(os, engines(pretendEngine(['open: nope', 'So привет สวัสดี 你好'])));
+  await session.send('open nope');
   const again = createSession(os, {});
   again.load();
-  assert.match(again.log.at(-1).text, /no app called `nope`/i);
-  session.stop();
-  const ai = session.log.filter((e) => e.t === 'ai');
-  assert.equal(ai.length, 2);
-  assert.match(ai[1].text, /^There is no app called `nope`/);
+  for (const log of [session.log, again.log]) {
+    const ai = log.filter((e) => e.t === 'ai');
+    assert.equal(ai.length, 1);
+    assert.match(ai[0].text, /no app called `nope`/i);
+  }
+  await session.send('hello');
+  const note = session.log.at(-1);
+  assert.match(note.text, /makes no sense/);
+  assert.equal(note.smaller, 'tiny');
+  assert.equal(session.log.filter((e) => e.t === 'ai').length, 1);
+  assert.deepEqual(JSON.parse(store.get('harbour-os-3-assistant')).nonsense, ['small']);
 });
 
-test('a look at a file that doesn’t work says so, and why', async () => {
-  for (const [look, why] of [
-    [() => ({ ok: false, code: 'not_allowed', message: 'Not yours.' }), 'Not yours'],
-    [() => { throw new Error('the runtime has gone'); }, 'the runtime has gone'],
-    [() => undefined, 'there was no answer'],
-  ]) {
-    const x = small(['{"do":"write_file","input":{"path":"/home/me/a","text":"t"}}'], { act: look });
-    await x.s.send('write');
-    assert.equal(x.s.lines().find((l) => l.from === 'action').answer.message, `/home/me/a couldn't be looked at: ${why}. Nothing was changed.`);
-    assert.deepEqual(x.acted, ['read_file']);
-  }
-});

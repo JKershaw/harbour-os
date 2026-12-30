@@ -3,27 +3,40 @@ Packs: node
 
 # Programs: notes
 
-`index.js` is the way in. `runs.js` takes a program from start to end; `tmux.js` reads what `tmux` asks in `/tmp/.harbour-tmux/ask`; `packages.js`, `pages.js`, `typing.js`, `gone.js`, `kept.js`, `output.js` and `words.js` each hold one decision.
+`index.js` is the way in. `runs.js` takes a program from start to end; `tmux.js` reads what `tmux` asks in `/tmp/.harbour-tmux/ask`; `packages.js`, `pages.js`, `processes.js`, `typing.js`, `gone.js`, `kept.js`, `output.js` and `words.js` each hold one decision.
 
-Tests, from this folder: `node --test test/*.test.js` (4 seconds, a pretend runtime) and `node --test test/programs.browser.js` (half a minute, real programs in the runtime, after `npm run build`; it imports `runtime/test/with-runtime.js`, which the finished runtime doesn't have).
+Tests, from this folder: `node --test test/*.test.js` (half a minute, a pretend runtime) and `node --test test/programs.browser.js` (half a minute, real programs in the runtime, after `npm run build`; it imports `runtime/test/with-runtime.js`, which the finished runtime doesn't have).
 
 That import is against parts.md, "For the build": a test takes nothing from another part's folder. It is still there: a harness of its own needs the runtime, a browser and the packages, and none could be run here.
 
 The start line above runs the tests. Programs is one part of Harbour OS and has no server of its own.
 
-## Packages that weren't saved
+## Packages and code that weren't saved
 
 - `packages.js` asks `files.state().waits` before every start, whichever way it was asked for, and calls `files.fetchAgain(folder, onStage, { signal })` for each folder of that app, one after another. The program stays `starting`. Two programs of one app wait for one fetching.
 - The window says it in the terminal, since this part draws nothing: one line, written over with what `onStage` gives. Files says how far it is after the same words ("…: 3 of 40 packages"), and names an app whose code it fetches first.
 - If it fails, the program is `crashed` (it never managed to start), and `why` is one sentence that `whyNotFetched` in `words.js` makes from what npm or git said. All that Files said is in the browser's console. A new kind of failure is a line in `NOT_FETCHED`.
 - Its record then has `not_fetched: true` (things/records.md), so that the button can say **Try again**. It does what Start again does.
-- **Open:** Desktop draws that button, and `parts/desktop` doesn't read `not_fetched` yet. It says **Start again** in the window, the notice, Running and the dock.
+- Desktop draws that button. `parts/desktop/dom.js` reads `not_fetched` for it.
+- **Code or packages.** Files lists an app's code as the app's own folder, and packages as a `node_modules`. By that the window says "Fetching it again" or "Fetching its packages again", also in the sentence about a failure.
+- **Open, in Files:** how far a fetching of code is. `parts/files/again.js` says only "Fetching it again" while it clones, downloads or builds, so the window has nothing to count until the packages. It should hand `onStage` how far it is, as "Fetching it again: 3 of 12 MB".
 - **Stop** during a fetching ends the program at once, and aborts the signal once no program waits for that folder any more (also by closing the window and by `stopAll`). The next start waits until the old one is over before it asks again, and shows its stages meanwhile.
 - A terminal opened in a folder of somebody's own whose packages wait, or below it, says so in one line (files.md). `waits.folder` is read as the folder or its `node_modules`, full or from the home folder.
 
 ## What a program is started with
 
 - An app's `start.env` comes with every start. The person's settings count over it, and `PORT`, `HOME`, `PATH` and ours for npm count over both (`environment.js`).
+
+## The list of processes (`processes.js`)
+
+While a program is alive, `runtime.figures()` is read every 1.5 seconds. It is used for two things.
+
+- **Died without a word.** A program whose `pid` isn't listed twice in a row, and whose end was never said, is a crash (stopped, if somebody had asked). It was seen 2 to 3 seconds after `kill -9`. If something that it started still answers on one of its ports, it was only the way to start a server, and goes on as that server for as long as anything of it is listed.
+- **Stop.** What is listed below a program is remembered, also after the process in between has ended. What is still there 5 seconds after the asking is ended by a tiny `node` program with `SIGKILL`, after the runtime's `force()`. A program that ended by itself and left something behind is ended in the same way when its window is closed.
+- **Not covered:** a process whose parent ends within 1.5 seconds of starting it, before it was ever seen. And what `ask()` doesn't reach is only forced, never asked: asking it here could ask others twice.
+- **Not covered:** a program that dies before `run` has given it, and one that dies but stays in the list.
+- A server that was only started by a command that has ended, and closes its port while it restarts, stays, because it was seen to serve before. If that restart happens before anybody saw it serve (3 seconds), it is taken for dead.
+- **For Runtime:** `ask()` and `force()` should reach everything a program started, also what is `detached` or whose parent has ended (runtime.md: "Both include everything it started"), `ended` should be done when a process dies in any way, and a dead process should be gone from `figures()`.
 
 ## Sessions that `tmux` opens
 
@@ -92,6 +105,9 @@ The start line above runs the tests. Programs is one part of Harbour OS and has 
 
 ## Not tried
 
+- Node in a tab, for all of `processes.js`: that `figures()` keeps the `parent` of a process whose parent has ended, drops one that died, and what looking every 1.5 seconds costs. If `parent` is changed to something else, only what was seen before is known. It was tried with real processes and servers on this computer and a runtime of my own (`tmp/processes.mjs`), Node 25.
+- Code fetching with the whole of Files: `parts/files/again.js` was run with real `node` from an address (`tmp/fetch.mjs`), not from GitHub, and not the npm step after it.
+
 - Canon and Node in a tab. `tmp/harness.mjs` runs the real Desktop, Controls page script and this part in Chromium (Playwright 1.66.1), with a stand-in for the runtime, the terminal (no xterm) and the other parts. What made Canon's page load a second time was not seen; an announced port is one way that does exactly what was reported.
 - With the finished starting, runtime, files and settings: `runtime/index.js`, `files/fetched.js`, `files/disk.js` and `starting/sequence.js` were run with this part in Node, on an engine of my own with real processes: a fetch that failed, one that worked, a restart and `stopAll`. The rest of Files and Starting was only read where it meets this part, and Settings reads only records.
 - Fetching in a browser: with the real runtime, the whole of Files, or Desktop's window. npm here was this computer's, with Node 25, not the one in a tab.
@@ -125,3 +141,7 @@ The start line above runs the tests. Programs is one part of Harbour OS and has 
 - **Runtime, a relay that can’t be reached.** When the module at `relay.module` (`/relay/connect.js`) can’t be loaded, the program gets the engine’s "Failed to fetch dynamically imported module … Access-Control-Allow-Origin". It should be an `ERR_HARBOUR_RELAY` in words, as `starting/relay-page.js` has them once it is loaded: "HOST: The relay of Harbour OS can’t be reached, and without it this service doesn’t answer programs in a web page."
 - **Runtime and Starting, a program’s own TLS settings.** `connect()` of `starting/relay-page.js` takes only `certificates`, which count beside the usual ones. Node in a tab should hand over the call’s `ca` and `rejectUnauthorized`, and Starting’s side and `tls/lib.rs` should take them. `http2.connect` through the relay is Runtime’s.
 - **Commands, the sites on None** (`lib/for-node.cjs`). `inWords` there says nothing if `relay.json` names the host, also when the person switched it off, so the program gets the bare error. sites.md wants "switched off here".
+
+## 30 December 2026: a line that has ended
+
+- Since jobs outlive their shell (Commands, 29 December), a line that had ended but left a server behind counted as running, and after a reload it was run again, with whatever it had sent. With the runtime’s `itself` it is let go of as soon as the line has ended.

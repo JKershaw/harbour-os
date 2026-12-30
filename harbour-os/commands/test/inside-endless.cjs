@@ -5,6 +5,7 @@
 // line prints is compared with what this computer's bash prints, where that is the same twice.
 //
 //   node test/inside-endless.cjs [text that the line has] [times]
+require('./own-path.cjs');
 const fs = require("node:fs"), path = require("node:path"), os = require("node:os");
 const { pathToFileURL } = require("node:url");
 const { spawnSync } = require("node:child_process");

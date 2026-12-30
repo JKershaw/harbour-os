@@ -8,7 +8,7 @@ Built from `canon/packs/shell-commands.md` and `canon/harbour-os/commands.md`. `
 - `declare -f` and `type` print a function the way it was written. The original lays it out again.
 - `fg` waits for a job, but can't hand it the terminal. Ctrl+Z does nothing. `history`, `bind` and `complete` accept anything and do nothing. `ulimit` changes nothing.
 - `umask` takes only numbers. `trap ... DEBUG` is accepted and never runs. `$RANDOM` gives other numbers than the original for the same seed.
-- A program inside `while read x; do ...; done` gets an empty input, not the rest of the list. A program can't be asked how much of a pipe it has read, and handing it over would end the loop after one line. In a group such as `{ read x; node y.js; }` the program gets everything that is left.
+- A program inside `while read x; do ...; done` gets an empty input, not the rest of the list. So does a program in a script that comes through bash's standard input (`... | bash`, `bash <<EOF`), so that the lines after it are still run; the original gives it what it asks for of the rest. Only a shell asked for by way of a program (`env bash`, `timeout 9 bash`) is given it. A program can't be asked how much of a pipe it has read, and handing it over would end the loop after one line. In a group such as `{ read x; node y.js; }` the program gets everything that is left.
 - `<( )` as a word streams for `awk`, `base64`, `cat`, `cut`, `grep`, `head`, `nl`, `rev`, `sed` and `uniq`, and `>( )` for `tee`: the name stands for a pipe. Not for `grep`, `sed` or `awk` with `-f`. Anything else, such as `node x.js <(command)`, gets a file after `command` has ended. `< <(command)` and `> >(command)` stream.
 - What bash holds in memory (`$( )`, a command that reads all its input, a line that doesn't end, a `<( )` put in a file) stops at 256 MB with a message. `sort`, `shuf` and `mapfile` count 100 bytes for each line too, against 512 MB.
 - `cat -n <(command)` and other options that the library's `cat` handles wait for `command` to end.
@@ -36,9 +36,9 @@ What bash does itself (`sleep`, `read`, loops, `wait`, its own `cat`, `sort` and
 
 - In a shell that is typed into, the whole line is given up and `$?` is 130. A script dies of the signal. With `trap ... INT` the wait is cut short, the trap runs and it carries on. With `trap '' INT` nothing happens.
 - While a program runs in front, that program decides. If it lives on, so does the line; bash's own `sleep` and `yes` beside it in a pipe still end.
+- A job (`cmd &`) is started `detached`, so it has a group of its own and a terminal's Ctrl+C never reaches it. When bash passes on a SIGINT itself, it leaves jobs and whatever has its own group out. A `wait`, a `$( )` or a pipe that waits for a job is cut short, and the job lives. `fg` brings one to the front: then Ctrl+C is sent to its group.
+- Because of that, a job is not ended with its terminal once bash itself has ended, and the runtime's `kill()` of a program doesn't reach a job directly (bash stops its jobs when it is asked to stop). `kill 0` in a script reaches the jobs too.
 - A command of the library that is busy computing is not interrupted.
-- A job (`cmd &`) is still ended by Ctrl+C typed at a terminal while something else runs, because it has no process group of its own. The original leaves it running.
-- Typing `bash` inside a shell that is typed into gives a shell that reads nothing. It was so before this was mended.
 - Tried in a pseudo-terminal on macOS, also with `HARBOUR_IN_TAB=1`. Not tried in Harbour OS's runtime.
 
 
@@ -49,6 +49,12 @@ In the runtime a program may not hear that its reader has gone (not tried there)
 - A file without an end (`/dev/urandom`, `/dev/zero`) is read with a short rest after each 64 KB, by bash (`src/streams.js`) and by the separate commands (`../lib/cli.js`).
 - Where there is no `/dev/zero`, both make the zeros themselves. It is known by that name only.
 - A program is stopped with the signal itself. Nothing is written into files for it.
+
+## Typed into
+
+- All shells of one program that are typed into share one reader of the keyboard (`src/keyboard.js`): a second reader on the same keyboard hears nothing. They also share its history.
+- What is piped into `bash -i` is read a line at a time, with no line editor, so that the next shell gets the rest.
+- On a computer, Ctrl+D given to a command that reads the terminal (`cat`) ends the keyboard for Node, and bash says so and leaves. The original goes on. The runtime's Ctrl+D ends no program's input (`packs/webcontainers.md`).
 
 ## Testing
 

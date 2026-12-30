@@ -1,6 +1,6 @@
 // Built from canon/harbour-os/apps.md, "Your projects": that part of the Store.
 
-import { h, picture } from './dom.js';
+import { bytes, h, picture } from './dom.js';
 import { letterIcon } from './icons.js';
 import { placeOf } from './projects.js';
 import { readSource } from './source.js';
@@ -74,7 +74,9 @@ export function drawProjects({ os, projects, installer, memory, act, press, tell
     if (job?.error) below.push(h('div.apps-below.apps-failed', { role: 'alert' }, h('span.apps-grow', {}, job.error), h('button', { type: 'button', 'aria-label': `Dismiss: fetching ${name}`, onclick: () => projects.dismiss(name) }, 'Dismiss')));
     if (installing) below.push(progress(installing));
     const facts = !here ? null : here.ours ? ['It is in ', h('code', {}, path), '.'] : ['Something else is called ', h('code', {}, path), ' already, so it can’t be fetched there.'];
-    const element = row({ icon: h('span.apps-icon', { 'aria-hidden': 'true' }, picture(letterIcon(name, name.split('/')[1]))), name, about, facts, buttons, below });
+    // Beside Install: how large GitHub says that it is.
+    const large = !app && !installing && projects.starts(project) && projects.size(project);
+    const element = row({ icon: h('span.apps-icon', { 'aria-hidden': 'true' }, picture(letterIcon(name, name.split('/')[1]))), name, about, facts: large ? [`To install: about ${bytes(large)}. `, facts] : facts, buttons, below });
     element.project = project;
     return element;
   }
@@ -88,7 +90,7 @@ export function drawProjects({ os, projects, installer, memory, act, press, tell
     const facts = shown.map((one) => {
       const { key } = readSource(`github:${one.name}`);
       const job = installer.get(key);
-      return [one, projects.job(one.name), projects.there(one.name), projects.starts(one), job && [job.state, job.stage, job.error?.message], os.records.all('apps').some((own) => own.source !== 'built-in' && readSource(own.source).key === key)];
+      return [one, projects.job(one.name), projects.there(one.name), projects.starts(one), projects.size(one), job && [job.state, job.stage, job.error?.message], os.records.all('apps').some((own) => own.source !== 'built-in' && readSource(own.source).key === key)];
     });
     paint([account, app, Boolean(memory.connecting), state.asking && !state.list, state.failed, words, all.length, facts], () => {
       if (account === null) {

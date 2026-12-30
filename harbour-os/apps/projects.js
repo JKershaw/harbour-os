@@ -3,7 +3,7 @@
 
 import { problem, sentence } from './errors.js';
 import { alivePrograms, inFolder, inHome, readJson, readText } from './folder.js';
-import { canBeApp } from './github.js';
+import { canBeApp, sizeOnGitHub } from './github.js';
 import { CANON } from './list.js';
 import { APPS, HOME, readSource } from './source.js';
 
@@ -24,6 +24,8 @@ export function createProjects(os, queue, installer) {
   let there = new Map();
   /** Whether it can be started as an app, by its name and its last change. */
   const starts = new Map();
+  /** How large GitHub says that it is, in bytes, for those that can be installed. */
+  const sizes = new Map();
 
   const account = () => os.permissions.github.state().account;
   const act = (name, input) => os.controls.do(name, input, PERSON);
@@ -67,11 +69,15 @@ export function createProjects(os, queue, installer) {
     const key = keyOf(project);
     if (starts.has(key)) return;
     starts.set(key, null);
-    const answer = await canBeApp(project.name, await os.permissions.secrets.get('github')).catch(() => null);
+    const token = await os.permissions.secrets.get('github');
+    const answer = await canBeApp(project.name, token).catch(() => null);
     if (answer === null) starts.delete(key);
     else {
       starts.set(key, answer);
-      if (answer) tell();
+      if (!answer) return;
+      const size = await sizeOnGitHub(project.name, token);
+      if (size) sizes.set(key, size);
+      tell();
     }
   }
 
@@ -191,6 +197,7 @@ export function createProjects(os, queue, installer) {
     openInCanon,
     askWhetherItStarts,
     starts: (project) => starts.get(keyOf(project)) === true,
+    size: (project) => sizes.get(keyOf(project)),
     there: (name) => there.get(name),
     job: (name) => jobs.get(name),
     dismiss(name) { jobs.delete(name); tell(); },

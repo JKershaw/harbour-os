@@ -51,6 +51,8 @@ export function start(file, argv, { cwd, env, fds, detached, onStart, stays }) {
     if (n === 0) {
       if (s.fd === 0 && !s.touched && !s.back) return 'inherit';
       if (s.loop) return 'ignore'; // the loop's own list; see NOTES.md
+      // The script that bash is reading, from here on. A shell that was asked for by way of a program still gets it
+      if (s.script && !argv.some((a) => /(^|\/)(ba)?sh$/.test(a))) return 'ignore';
       pumps.push([0, s]); return 'pipe';
     }
     if (s.fd !== undefined) {
@@ -67,8 +69,9 @@ export function start(file, argv, { cwd, env, fds, detached, onStart, stays }) {
     let child; let over = false;
     const finish = (r) => { if (over) return; over = true; if (child?.pid) running.delete(child.pid); done(r); };
     try { child = spawn(file, argv.slice(1), { cwd, env, stdio, argv0: argv[0], detached: !!detached }); } catch (error) { finish({ code: 126, signal: null, error }); return; }
-    // `stays` marks a job, which nobody waits for in front
-    if (child.pid) { child.stays = stays; running.set(child.pid, child); onStart?.(child.pid); }
+    // `stays` marks a job, which nobody waits for in front. `apart`: it has a group of its own, which a terminal's Ctrl+C
+    // doesn't reach
+    if (child.pid) { child.stays = stays; child.apart = !!detached; running.set(child.pid, child); onStart?.(child.pid); }
     let open = 0; let ended = null; let unread = false;
     // In a tab a program may not hear that nobody reads it, and nor does what it started. So they are
     // stopped. One that was about to end anyway is given a moment to do that, and keeps its own exit code.
@@ -116,17 +119,20 @@ async function feed(child, s) {
   to.end();
 }
 
-/** Every program below the ones we started, found before stopping them, because afterwards nobody knows whose they were. */
-function family(pids) {
-  const kids = new Map();
-  const add = (pid, parent) => { if (!kids.has(parent)) kids.set(parent, []); kids.get(parent).push(pid); };
+/** Every program below the ones we started, found before stopping them, because afterwards nobody knows whose they were.
+ * With `front`, what a Ctrl+C reaches: not the ones that have a group of their own, nor what is below those. */
+function family(pids, front) {
+  const kids = new Map(); const leads = new Set();
+  const add = (pid, parent, group) => { if (!kids.has(parent)) kids.set(parent, []); kids.get(parent).push(pid); if (group === pid) leads.add(pid); };
   try {
-    for (const d of fs.readdirSync('/proc')) if (/^\d+$/.test(d)) { try { const t = fs.readFileSync(`/proc/${d}/stat`, 'latin1'); add(Number(d), Number(t.slice(t.lastIndexOf(')') + 2).split(' ')[1])); } catch { /* it ended */ } }
+    for (const d of fs.readdirSync('/proc')) if (/^\d+$/.test(d)) { try { const t = fs.readFileSync(`/proc/${d}/stat`, 'latin1'); const w = t.slice(t.lastIndexOf(')') + 2).split(' '); add(Number(d), Number(w[1]), Number(w[2])); } catch { /* it ended */ } }
   } catch { // no /proc here
-    const out = String(spawnSync('ps', ['-ef'], { timeout: 2000 }).stdout ?? '');
-    for (const l of out.split('\n').slice(1)) { const w = l.trim().split(/\s+/); if (w[2] && w[2] !== '?') add(Number(w[1]), Number(w[2])); }
+    const ps = (args) => String(spawnSync('ps', args, { timeout: 2000 }).stdout ?? '').split('\n');
+    const short = ps(['-A', '-o', 'pid=,ppid=,pgid=']).map((l) => l.trim().split(/\s+/).map(Number)).filter((w) => w.length === 3 && w.every(Number.isInteger));
+    if (short.length) for (const w of short) add(...w);
+    else for (const l of ps(['-ef']).slice(1)) { const w = l.trim().split(/\s+/); if (w[2] && w[2] !== '?') add(Number(w[1]), Number(w[2])); }
   }
-  const all = []; const go = (p) => { if (all.includes(p)) return; all.push(p); for (const k of kids.get(p) ?? []) go(k); };
+  const all = []; const go = (p) => { if (all.includes(p)) return; all.push(p); for (const k of kids.get(p) ?? []) if (!front || !leads.has(k)) go(k); };
   pids.forEach(go);
   return all;
 }
@@ -134,10 +140,12 @@ const kill = (pids, signal) => { for (const p of pids) { try { process.kill(p, s
 /** For `timeout`. */
 export const stopOne = (pid, signal) => { running.get(pid)?.kill(signal); };
 export const alive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
-/** Stops everything we started: asks, and after a while insists. */
+/** Stops everything we started: asks, and after a while insists. A Ctrl+C is for what runs in front, never for a job. */
 export async function stopAll(signal, patience = 6000) {
-  if (!running.size) return;
-  const all = family([...running.keys()]).filter((p) => p !== process.pid);
+  const front = signal === 'SIGINT';
+  const roots = [...running].filter(([, c]) => !front || !c.apart).map(([pid]) => pid);
+  if (!roots.length) return;
+  const all = family(roots, front).filter((p) => p !== process.pid);
   kill(all, signal);
   const until = Date.now() + patience;
   while (all.some(alive) && Date.now() < until) await new Promise((r) => setTimeout(r, 20));

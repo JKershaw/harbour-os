@@ -1,6 +1,7 @@
 // node --test commands/test/for-node/for-node.test.cjs
 // The same checks twice: as on any computer, and as in the runtime.
 'use strict';
+require('../own-path.cjs');
 const assert = require('node:assert');
 const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');

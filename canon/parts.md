@@ -115,13 +115,14 @@ Made elsewhere than the page suggests:
 - `state()`: `{ saved, why, at, typed, bytes, savedBytes, waits, unsaved, progress, own, words, blocked }`. `on(fn)` tells of a change, also for workspaces. Desktop shows this in the dock and as the notice, and Settings shows the numbers.
   - `saved` is `saved`, `without packages`, `saving` from the first change on, or `not saved`. `typed` are the files with something typed in the Files screen that nobody has saved.
   - `bytes` is how large the workspace is now, and `savedBytes` how large it was when it was last saved, each `null` if it isn't known.
-  - `waits` is a list of `{ folder, app, bytes }`, what [can be fetched again](harbour-os/files/room.md#when-there-isnt-room-for-everything) and wasn't saved, with `app` as the `id` of the app or `null`.
+  - `waits` is a list of `{ folder, app, bytes }`, what [can be fetched again](harbour-os/files/room.md#when-there-isnt-room-for-everything) and wasn't saved, with `app` as the `id` of the app or `null`. For an app whose code waits, `folder` is the app's own folder.
   - `progress` is `null`, or `{ doing, done, total }` while a save takes longer than three seconds: `doing` in a few words, and the sizes in bytes or `null`. `own` is `{ safe, at }`: whether everything of one's own is saved, and since when the last of it is.
   - `words` is `{ mark, sentence }`, what the mark in the dock says and what is said when it is pressed, with whether the tab can be closed. Desktop, Settings and Controls show these and have none of their own, and draw them again when `on` tells of a change.
   - `blocked` is `null`, or `{ why, choices }` while its card waits for the person, `choices` being the words on the buttons.
   - `unsaved` is `null`, or `{ files, more }` while something isn't saved: up to five paths, and how many others there are.
+- `keeps(app)` is a promise, done when the first save after installing it is, of `{ kept, bytes }`: whether all of that app was saved, and how much waits. The Store and `install` say what comes of it.
 - `tryAgain()` saves everything at once, and `downloadUnsaved()` hands over the `.zip`.
-- `fetchAgain(folder, onStage, { signal })` gets the packages of such a folder, and is done when they are there. When the signal is aborted it stops, and leaves nothing half there. Programs calls it before it starts an app of which `waits` names the folder.
+- `fetchAgain(folder, onStage, { signal })` gets the packages of such a folder, or the code of such an app with its packages, and is done when they are there. When the signal is aborted it stops, and leaves nothing half there. Programs calls it before it starts an app of which `waits` names the folder.
 - `persisted()`, and `show(path)`, which has the Files screen that is open go there.
 - `workspace`: `{ id, name }`, from `/?workspace=ID`, and `missing` with that `ID` if this browser has none of it. Then nothing is opened until the person has chosen.
 - `workspaces`: `list()` of `{ id, name, bytes, files, apps, opened, saved, whole, running, open }`, `open` being `here`, `elsewhere` or `null`, `saved` when, `whole` whether everything in it is, and `running` the names of what ran then.
@@ -138,6 +139,7 @@ Made elsewhere than the page suggests:
 - `setUp()` puts in the built-in ones, and makes every record agree with its folder, even an older one.
 - `change(id, { settings, extraArgs })` gives `restart`. It hands a secret to `secrets` and writes `{ secret: true }` in the record. Settings refuses secrets in the action `change`, before it gets here.
 - `commands()` gives `[{ name, app, others }]`, which app each command starts and which others bring one of that name, and `prefer(name, app)` changes it.
+- `keep({ program, name, command, icon })` makes [an app of what runs](harbour-os/apps.md#keeping-what-runs), and gives `{ app }`. `keepForm(program, at)` opens the form for it, and `canKeep(program)` says whether that program can be kept. Desktop has it in the menu of a window, in the notice and in the command list, and draws those three.
 - `newer(id)` gives the version to which it can be updated, or `null`, and `room(id)` what it takes, in words: `{ code, data, places }`, `data` being `null` if it has none and `places` the folders outside its own.
 
 **`assistant`**: `panel(element)`, `removeSmall()`, `ready()`, a promise of `{ service, small, why }`, the first two as `state` in [`ais.json`](harbour-os/settings/ais.md#for-other-programs), and `ask(which)`, `which` being `service` or `small`: it asks that one once for one word, for **Try it**, and is a promise of `{ ok, text, why }`. **`outside`**: `panel(element)`, `who()`. Each draws its part of Settings, as `draw` does, without the heading, which Settings has.

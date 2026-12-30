@@ -19,7 +19,7 @@ function desk(t, { app = 'canon' } = {}) {
   const d = {
     os: { records, programs: { isSignIn: () => false }, permissions: { hide: (text) => text } }, look: { now: () => 'light' }, still: () => true, stays: new Set(),
     windows: { map, main: (program) => [...map.values()].find((win) => win.program === program && !win.extra), shut: (id) => { shut.push(id); map.delete(id); } },
-    bringUp() {}, cameBack() {}, titles() {}, goTo() {}, openExtra: () => `extra${++extras}`, compact: false,
+    bringUp() {}, cameBack() {}, titles() {}, goTo() {}, offerKeep() {}, openExtra: () => `extra${++extras}`, compact: false,
   };
   const pages = createPages(d);
   programs.set('a', { id: 'a', app, state: 'running', pages: [] });

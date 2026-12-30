@@ -2,6 +2,7 @@
 // What only goes wrong inside the runtime, tried there with everything `build.js` makes and what the desktop gives every
 // program (harbour-os/commands.md). It needs Playwright on the computer, and takes under a minute.
 "use strict";
+require('./own-path.cjs');
 const assert = require("node:assert/strict");
 const fs = require("node:fs"), os = require("node:os"), path = require("node:path");
 const { test, before, after } = require("node:test");

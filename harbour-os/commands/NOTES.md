@@ -25,7 +25,7 @@ The runtime is Node in a browser tab. **Nothing has been run there.** What has n
 - There may be no `/dev/zero`. `cat`, `head`, `tr`, `base64` and `od` make the zeros themselves; others say the file is missing.
 - `tmux`'s `kill-session` finds what a program started in `/proc`, or else with `ps -ef`. A runtime with neither leaves a `detached` child running. Where there is no `/proc`, a process whose parent ended before `kill-session` isn't found either.
 - The terminal's own shell has its own `echo` and `time`, and uses those before these.
-- How Ctrl+C from the terminal's own shell reaches a program there hasn't been tried. What Ctrl+C does inside `bash` is in `bash/NOTES.md`.
+- How Ctrl+C from the terminal's own shell reaches a program there hasn't been tried, nor whether a `detached` job is kept from it there, or whether a server started with `&` still gets its window. What Ctrl+C does inside `bash` is in `bash/NOTES.md`.
 - `umask` is ignored: files are made 664 and folders 775.
 
 ## What is held in memory
@@ -145,7 +145,7 @@ Where a command has to hold what it reads, it stops at 256 MB with `too much to 
 
 ## How they are tested
 
-`npm ci` and then `npm test`, in `commands`, run all of it in about two minutes on 4 processors. `node --test commands/test/small.test.js` builds the commands into a temporary folder and runs each line in `test/cases` twice in bash, once with the real commands and once with ours, on the same files. It compares standard output, the exit code, the files left behind, and whether a message was printed. `test/known.js` lists the lines that differ on purpose. It takes 30 to 55 seconds on 4 processors, depending on what else is running. `node commands/test/try.js FILE` runs one file of cases and shows the differences.
+`npm ci` and then `npm test`, in `commands`, run all of it in about two minutes on 4 processors. Every test file first loads `test/own-path.cjs`, which gives `PATH` a value of its own: node, `npm` and `npx`, then `/usr/bin` and `/bin`. So the originals are the system's, and `rg` cases need one there. `node --test commands/test/small.test.js` builds the commands into a temporary folder and runs each line in `test/cases` twice in bash, once with the real commands and once with ours, on the same files. It compares standard output, the exit code, the files left behind, and whether a message was printed. `test/known.js` lists the lines that differ on purpose. It takes 30 to 55 seconds on 4 processors, depending on what else is running. `node commands/test/try.js FILE` runs one file of cases and shows the differences.
 
 Those run on ordinary Node on Linux. **There is no test that runs inside the runtime.** The ones that were here ran it from another part's folder and were only for WebContainers. `test/for-node` runs its checks twice, the second time with `HARBOUR_IN_TAB=1`. `for-desktop.test.mjs` has one test in a browser, left out without Playwright.
 
@@ -157,10 +157,16 @@ Seen then and not changed: Ctrl+C doesn't interrupt `bash`'s own `sleep`, also t
 
 Later on 28 December 2026, on the same computer, with Playwright's test run and `less shows a page at a time` and the two above left out: about 260 fail both before and after. Of `git`'s comparisons, with the two lines that macOS's `git` writes into `.git/config` left out of both sides, 11 fail, the same ones before and after. `git` over HTTP was tried with `npm` 11 against a server of the real `git`, not against GitHub.
 
+On 29 December 2026, on the same computer (GNU's programs no longer first in `PATH`), after `bash` inside `bash`, jobs and the tests' `PATH` were mended: the suite of 595 ran with the new tests on the old code and on the new, with `less shows a page at a time` left out. 321 fail on the old and 315 on the new, none only on the new. The 275 cases of `bash/test/cases` print the same with the old code and the new. `stopping bash stops what it started: from node` fails on both on macOS. The tests for typing need `/usr/bin/python3` for a terminal, and are left out without it. Nothing was run on Linux or in the runtime.
+
+Two things went wrong in that work. `kill` was run once on what `pgrep -f "sleep 2[012]"` found, which was against the job's rule to stop only by an exact process ID: it ended the builder's own shell command, and whether it ended anything else isn't known. And a test run that was stopped left a process of its tests running, `node -e setInterval(()=>console.log(1),100)`, because on macOS the old `alive` in `bash/test/bash.test.js` answered no for a live program. It was later stopped by its ID, 99746, and the helper and cleanup there are mended. A second, silent one was suspected; a look with `lsof` by the job that drives Canon found none holding anything in the work folder.
+
 ## What another part has to do
 
 - **`tmux capture-pane -p` joins a line that is shown on two rows.** `tmux` prints the desktop's `text` for `{ do: "screen" }` as it is (`commands/desktop.md`). Programs takes it from `read_terminal` with `what: screen`, so whoever answers that (Desktop's terminal, or what Programs makes of it) has to give one line for each row that is shown.
 - **`{ do: "show", path }` says `{ ok: true }` for a path that isn't there.** `show` in `programs/runs.js` doesn't look. It has to, and to answer `{ ok: false, why }` with a sentence. `open` looks for itself, so it isn't affected.
+
+- **Stop has to find `detached` children** (Programs). `bash` now starts every job `detached`. A job of a `bash` that has ended, or was forced to end, is reached only by looking for what the program started, as Programs does with the list of processes. That Stop leaves programs alive that a script had started is a known fault there.
 
 ## `curl`
 

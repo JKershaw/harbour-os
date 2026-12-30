@@ -28,7 +28,11 @@ const textOf = (error) => String(error?.message ?? error ?? '').replace(COLOURS,
 
 const NO_ROOM = 'This browser has no room left.';
 /** The browser's own way of saying that there is no more room. Only that is about room. */
-export const isFull = (error) => error?.name === 'QuotaExceededError';
+export function isFull(error) {
+  // One part may have put its own words around the browser's, with the browser's error as the cause.
+  for (let one = error, turn = 0; one && turn < 5; one = one.cause, turn++) if (one.name === 'QuotaExceededError') return true;
+  return false;
+}
 
 /**
  * What an error says, as a sentence for the person, or nothing if it isn't one: a mistake in code, or what a program

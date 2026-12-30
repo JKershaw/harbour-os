@@ -373,7 +373,7 @@ export function createViews(d) {
   function placeLine() {
     line.hidden = seen.length < 2 || !d.compact;
     if (line.hidden) return;
-    Object.assign(line.style, { left: `${d.room.left + Math.round((d.room.width - LINE) * ratio)}px`, top: `${d.room.top}px`, height: `${d.room.height}px` });
+    Object.assign(line.style, { left: `${d.room.left + Math.round((d.room.width - LINE) * ratio)}px`, top: `${d.room.top}px`, height: `${d.room.height - (d.notices?.below ?? 0)}px` }); // it ends where the windows do
     line.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
   }
 
@@ -476,7 +476,7 @@ export function createViews(d) {
 
   return {
     elements: [homeScreen, strip],
-    decide, shown, isShown, slot, show, makeWay, goHome, openCards, gone, sync, update, load, changed, tell, hush, soon,
+    decide, shown, isShown, slot, show, makeWay, placeLine, goHome, openCards, gone, sync, update, load, changed, tell, hush, soon,
     get chosen() { return chosen; },
     get cards() { return cards; },
     get wide() { return wide(); },

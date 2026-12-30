@@ -41,22 +41,44 @@ The engine puts no port in such an address unless `PAGES` has one, so for trying
 
 ## A full browser
 
-A `QuotaExceededError`, whatever was being done, gets the card “This browser has no room left”. Before, it got
-“Harbour OS couldn’t start. Reload to try again”, because the browser often sends it without words. Tried on 28 December
-with `indexedDB.open` made to refuse, five times, with the real Apps, Files, Runtime and Settings and the stand-in engine.
-Chromium's own quota override didn't bring the card up: Files then opened without saving, with its notice.
+A `QuotaExceededError`, whatever was being done, gets the card “This browser has no room left”, also when a part has
+put it into an error of its own as its `cause`. Seen with the error thrown at five steps of a start, with the real Files.
+Chromium's quota override (29 December, 1 byte to 30 kB) brought no card: Files then opens without saving, with its
+notice and **Take a copy**.
 
-**Not done: Take a copy on that card** (files/room.md, “When there is no room to start”). **Files** has to offer a
-function that hands over the last save as a `.zip` with nothing started, and parts.md has to name it.
-`files.workspaces.download()` reads the files out of the runtime, which isn't running then, and what a save looks like is
-the runtime's business, so **Runtime** may have to read one without starting. Then Starting puts the button on the card.
-starting.md says that such a card has one button, and room.md gives it a second: the page should name the exception.
+**Take a copy** on the card is there only when the failure came after the files were read (`sequence.js`), because
+`files.workspaces.download()` reads them out of the runtime. It reads the windows first if they weren't. Before that
+there is **no button**, which is where a really full browser is most likely to stop. What is missing:
+
+- **Files** has to hand over the last save as a `.zip` with nothing started (files/room.md, “When there is no room to
+  start”), and parts.md has to name it. **Runtime** may have to read a save without starting.
+- **Files**' `at()` (`store.js`) can throw an `AbortError` in place of the transaction's own `QuotaExceededError`, when a
+  request is turned down because the transaction is given up, and `loadFiles` words a full browser anew without the
+  error as `cause`. Then the card can't tell that it is about room. Files should keep the browser's error.
+
+## Until the desktop can be used
+
+`<html>` has the class `starting-up` until the first `ready`. While it has, `page/page.css` hides every child of the body
+except Starting's line, ship and card, Files' `.files-cover` and Stack's `#stack-page`. **A part that has to show
+something during a start** needs one of those, or a change to that list. A restart doesn't hide the desktop again.
+
+The style sheet stands at the end of the body, so that the page is seen while it is on its way, with a script after it
+that holds the desktop's own script back until it is there.
+
+`slow.js` counts how long nothing has moved. `page/page.js` has its own few lines for the time before the desktop's
+script has come. `status` gets it all inside `stage`, because Controls passes on only `stage`, `ready` and `blocked`.
+**Controls** and parts.md would have to name more for fields of their own, such as since when.
+
+How far it is comes from `files.state().progress`. Files gives that while it saves (so a restart shows it), and nothing
+while it loads. **Files** should give it during `loadFiles` too (**Runtime** tells nothing of a restore), and then
+“Bringing back your files, 40 of 170 MB” shows without a change here.
 
 ## The ship
 
-`ship.js` is the drawing's `harbour()`, in a layer over the desktop that takes no press. Windows are cut out of it, by
-`desktop.element(id)`, so that they stand in front. It ends on the dock's height, 56px, or 48px on a phone or tablet, by
-`desktop.layout()`. The plus that pops up and the bar's words fading in, as the drawing has them, are Desktop's.
+`ship.js` is the drawing's `harbour()`, on the page that stands in for the desktop, and takes no press. When the desktop
+is ready it is shown at once, and the water sinks over it, with windows cut out by `desktop.element(id)`. It ends on the
+dock's height, 56px, or 48px on a phone or tablet, by `desktop.layout()`. The plus that pops up and the bar's words
+fading in, as the drawing has them, are Desktop's.
 
 ## `/stack`
 
@@ -73,8 +95,7 @@ There the desktop's style sheet comes after Stack's element, so that the page do
 - **Runtime** must look at every `run` whether the commands are there, not once at `start`. Starting puts them in after
   `start` and `loadFiles`, and writes `lib/for-node.cjs` after all the other files.
 - **Desktop**: `open({ screen: 'welcome' })` works once `begin` has registered the screen. `desktop/look.css` must exist.
-- **Files**: while `lock()` waits for another tab, Files shows the offer to take over. My line only says "Opening your
-  workspace".
+- **Files**: while `lock()` waits for another tab, Files shows the offer to take over, over the page with the ship.
 - **Settings**: `starting.installer()` gives the browser's own event. Call `.prompt()` on it. `starting.on` tells when it
   comes and goes.
 - **Runtime** asks `sites.word({ host, old })` before each connection. The page's side calls `ask({ host, old })`, one thing,
@@ -104,7 +125,7 @@ There the desktop's style sheet comes after Stack's element, so that the page do
 
 ## Decided where the pages were silent
 
-- The line about what is happening is at the top, so that it doesn't lie over whatever Files shows.
+- The line about what is happening is below the ship. In a restart, where the desktop stays, it is at the top.
 - The browser asks before the tab closes when something isn't saved, when a terminal is running something (its last
   line doesn't end with `❯`), when a `run` line that serves no page is alive, or an app with only a terminal. Not for a
   shell at its prompt, nor for an app that serves a page.
@@ -183,6 +204,10 @@ wants. parts.md, "The server", still says `harbour-os-github`: both can't be tru
 `page/harbour-sw.js` stays, although no page asks for `/harbour-sw.js` any more.
 
 ## Not tried
+
+- Take a copy from the card with a runtime that runs programs. With the stand-in engine `download()` fails, and the card
+  says why. Only the button and the call were seen to work.
+- A start that is slow because of a real network or a large workspace: requests were held back instead.
 
 - The ship with the real Desktop, in Safari or Firefox, or on a real phone.
 - The real hosts `os.harbour.cat` and `stack.harbour.cat`.

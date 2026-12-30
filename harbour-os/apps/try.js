@@ -4,7 +4,8 @@
 //   node apps/try.js http://localhost:PORT [NAME…]
 //
 // It needs a Harbour OS that runs, the internet and Playwright. Whatever it doesn't see stays `null`. It never writes
-// `signs_in` or `by_hand`: what needs an account is tried by hand.
+// `signs_in` or `by_hand`, and leaves alone what has a `by_hand`: what needs an account, or a small project
+// and a line of its own to show what it can do, is tried by hand.
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -20,6 +21,15 @@ export function turned(before, after) {
       .map(([key, words]) => `${now.name} ${now[key] ? 'now' : 'no longer'} ${words}`);
   });
   return all.length ? `Turned: ${all.join(', ')}.` : 'No entry turned.';
+}
+
+/**
+ * Those that this can try. What was tried by hand stays as it is: it needed an account, or a small project and a line
+ * of its own, and a trial without them would write over what was seen.
+ */
+export function toTry(list, names = []) {
+  const asked = list.filter((one) => one.source && (!names.length || names.includes(one.name)));
+  return { here: asked.filter((one) => !one.by_hand), byHand: asked.filter((one) => one.by_hand).map((one) => one.name) };
 }
 
 export const written = (list) => `[\n${list.map((one) => `  ${JSON.stringify(one)}`).join(',\n')}\n]\n`;
@@ -111,8 +121,9 @@ async function main([address, ...names]) {
   const after = before.map((one) => ({ ...one }));
   const browser = await chromium.launch();
   try {
-    for (const entry of after) {
-      if (!entry.source || (names.length && !names.includes(entry.name))) continue;
+    const { here, byHand } = toTry(after, names);
+    if (byHand.length) console.log(`Tried by hand, so not tried here: ${byHand.join(', ')}.`);
+    for (const entry of here) {
       console.log(`Trying ${entry.name}.`);
       try {
         const { why, version = null, ...seen } = await tryOne(browser, address, entry);

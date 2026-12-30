@@ -11,11 +11,39 @@ export const SERVICES = {
 };
 
 export const SIZES = {
+  tiny: { name: 'Tiny', gb: '0.4 GB', model: 'Qwen3-0.6B', about: 'The quickest to get, also for a newer phone.' },
   small: { name: 'Small', gb: '1 GB', model: 'Qwen3-1.7B', about: 'Runs on most computers with a graphics card.' },
   better: { name: 'Better', gb: '2.5 GB', model: 'Qwen3-4B', about: 'Wants a good graphics card.' },
 };
 
-const EMPTY = { ai: null, address: '', model: '', size: 'small', steps: 50, downloading: null, got: [] };
+const EMPTY = { ai: null, address: '', model: '', size: null, steps: 50, downloading: null, got: [], tried: [], nonsense: [] };
+
+export const onHandheld = (os) => {
+  const now = os.desktop.layout?.()?.now;
+  return now ? now !== 'desktop' : globalThis.matchMedia?.('(pointer: coarse)').matches === true;
+};
+
+/** The sizes that are offered here. */
+export const offered = (os) => Object.keys(SIZES).filter((id) => id !== 'better' || !onHandheld(os));
+
+/** The size that is chosen already: the one of before, or what suits this device. */
+export function chosenSize(os, config = load()) {
+  const before = config.ai === 'small' || config.had || config.got.length ? config.size : null;
+  return offered(os).includes(before) ? before : onHandheld(os) ? 'tiny' : 'small';
+}
+
+/** A smaller size than this one that hasn't been tried here, the largest of them, or null. */
+export function smaller(size, config = load()) {
+  const ids = Object.keys(SIZES);
+  return ids.slice(0, ids.indexOf(size)).reverse().find((id) => !config.tried.includes(id) && !config.nonsense.includes(id)) ?? null;
+}
+
+/** Remembers for this device how a size did. */
+export function did(size, { nonsense = false } = {}) {
+  const now = load();
+  const others = now.nonsense.filter((s) => s !== size);
+  store({ tried: [...new Set([...now.tried, size])], nonsense: nonsense ? [...others, size] : others });
+}
 
 export function load() {
   try {
@@ -51,6 +79,6 @@ export async function ready(os, config = load()) {
 export const got = (config = load()) => config.got.length || config.ai !== 'small' ? config.got : [config.size];
 
 export function describeAI(config = load()) {
-  if (config.ai === 'small') return `Small AI in this browser · ${SIZES[config.size].name}`;
+  if (config.ai === 'small') return `Small AI in this browser · ${SIZES[config.size]?.name ?? 'Small'}`;
   return SERVICES[config.ai] ? `${config.ai === 'other' ? config.address.replace(/^https?:\/\//, '').replace(/\/v1$/, '') : SERVICES[config.ai].name} · ${config.model}` : '';
 }

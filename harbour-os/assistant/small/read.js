@@ -1,111 +1,67 @@
-// Built from canon/harbour-os/controls/assistant/small.md, "It is forgiving about form".
+// Built from canon/harbour-os/controls/assistant/small.md, "Forgiving about form, strict about what is done".
 
-export const NAMES = ['open', 'run', 'install', 'write_file', 'read_file', 'change', 'close', 'say'];
-const MAIN = { say: 'text', run: 'command', open: 'app', install: 'source', read_file: 'path', write_file: 'path', change: 'look' };
+const ACTION = /^(open|colou?rs?|folder|copy|rename|delete|write|read|run|install|look[ _]?up|fetch)\s*:(.*)$/i;
+const NAMES = ['open', 'colours', 'colors', 'folder', 'copy', 'rename', 'delete', 'write', 'read', 'run', 'install', 'look up', 'fetch'];
 
-const withoutThoughts = (raw) => raw.replace(/<think>[\s\S]*?(<\/think>|$)/g, '');
+export const isAddress = (text) => /^https?:\/\/\S+$/i.test(text);
 
-/** JSON with the slips small models make put right: new lines inside texts, and a comma too many. */
-function parse(text) {
-  let out = '';
-  let inText = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (inText) {
-      if (c === '\\') { out += c + (text[++i] ?? ''); continue; }
-      if (c === '"') inText = false;
-      else if (c < ' ') { out += JSON.stringify(c).slice(1, -1); continue; }
-    } else if (c === '"') inText = true;
-    else if (c === ',' && /^\s*[}\]]/.test(text.slice(i + 1))) continue;
-    out += c;
+/** Without the thoughts, also one that is still being written. */
+export const withoutThoughts = (raw) => raw.replace(/<think>[\s\S]*?(<\/think>|$)/g, '').replace(/<(t(h(i(n(k)?)?)?)?)?$/, '').trim();
+
+/** Quotes, backticks and a full stop around a value. A dot that stands alone, as in `du -sh .`, is part of it. */
+export function bare(value) {
+  let text = value.trim();
+  for (;;) {
+    const next = text.replace(/(?<=[^\s./])\.$/, '').replace(/^(["'`])((?:(?!\1)[\s\S])*)\1$/, '$2').replace(/^“([^“”]*)”$/, '$1').trim();
+    if (next === text) return text;
+    text = next;
   }
-  try { return JSON.parse(out); } catch { return undefined; }
 }
 
-/** Where the object that starts at `from` ends, and what would be needed to close it if it doesn't. */
-function span(text, from) {
-  let depth = 0;
-  let inText = false;
-  for (let i = from; i < text.length; i++) {
-    const c = text[i];
-    if (inText) {
-      if (c === '\\') i++;
-      else if (c === '"') inText = false;
-    } else if (c === '"') inText = true;
-    else if (c === '{') depth++;
-    else if (c === '}' && --depth === 0) return { end: i + 1, missing: 0 };
-  }
-  return { end: text.length, missing: inText ? -1 : depth };
+/** JSON and nothing else is no answer in words. */
+function isData(text) {
+  const inside = text.replace(/^```\w*\s*|\s*```$/g, '').trim();
+  if (/^[[{][[\]{}\s,]*$/.test(inside)) return true;
+  if (!/^[[{]/.test(inside)) return false;
+  try { JSON.parse(inside); return true; } catch { return false; }
 }
 
-/** Puts an object into `{ name, input }`. `name` may be one that doesn't exist. */
-function asAction(object) {
-  let name = typeof object.do === 'string' ? object.do.trim() : null;
-  let input;
-  if (name !== null) {
-    const { do: _, input: given, ...rest } = object;
-    input = given ?? rest;
-  } else {
-    name = NAMES.find((n) => Object.hasOwn(object, n)) ?? '';
-    input = name ? object[name] : object;
-  }
-  if (typeof input === 'string') input = { [MAIN[name] ?? 'text']: input };
-  return { name, input };
+/** The first line that says something, without a fence or quotes around it. */
+function firstLine(text) {
+  const line = text.split('\n').map((l) => l.trim()).find((l) => l && !/^```\w*$/.test(l)) ?? '';
+  return line.replace(/^(`{1,3}|["'])([\s\S]*)\1\.?$/, '$2').replace(/^“([\s\S]*)”\.?$/, '$1').trim();
 }
 
 /**
- * What the AI wrote: `{ actions: [{ name, input }] }`, or `{ text }` for words without any JSON,
- * or `{ broken: true }` for JSON that can't be read. With `empty`, it is JSON that says nothing, such as `{}`.
+ * What the AI answered: `{ name, value }` for an action, `{ text }` for words, which stay as they are,
+ * or `{ empty: true }`. `opens` are the names of the apps and screens.
  */
-export function read(raw) {
+export function read(raw, opens = []) {
   const text = withoutThoughts(raw);
-  const actions = [];
-  for (let i = text.indexOf('{'); i >= 0; i = text.indexOf('{', i)) {
-    const { end, missing } = span(text, i);
-    const object = missing < 0 ? undefined : parse(text.slice(i, end) + '}'.repeat(missing));
-    if (object && typeof object === 'object' && Object.keys(object).length) {
-      actions.push(asAction(object));
-      i = end;
-    } else i += 1;
+  const line = firstLine(text);
+  const named = (word) => opens.find((n) => n.toLowerCase() === bare(word).toLowerCase());
+  const found = ACTION.exec(line);
+  if (found) {
+    let name = found[1].toLowerCase().replace(/^colou?rs?$/, 'colours').replace(/^look[ _]?up$/, 'look up');
+    let value = found[2].trim();
+    if (name === 'run' && named(value)) name = 'open';
+    if ((name === 'read' || name === 'open') && isAddress(bare(value))) name = 'fetch';
+    return { name, value };
   }
-  if (actions.length) return { actions };
-  if (/\{\s*["']?(do|input|say|open|run)["']?\s*:/.test(text) || /\{\s*"/.test(text)) return { broken: true };
-  const words = text.replace(/```\w*/g, '').trim();
-  if (isData(words)) return { broken: true, empty: true };
-  // Words in quotes, and nothing else, are JSON too: without the quotes they are what was said.
-  const quoted = /^"[\s\S]*"$/.test(words) ? parse(words) : undefined;
-  return { text: typeof quoted === 'string' ? quoted : words };
+  if (named(line)) return { name: 'open', value: line };
+  if (!text || isData(text)) return { empty: true };
+  return { text };
 }
 
-/**
- * JSON that says nothing: an empty object or a list. In the middle of a sentence `{}` or `[1]` are words, so it counts
- * when it is all there is, when it starts or ends the answer, or when it is a list of texts or objects.
- */
-function isData(words) {
-  if (/^[[{][[\]{}\s,]*$/.test(words)) return true;
-  if (/^\{\s*\}|(^|[:.!?]\s*)\{\s*\}$/.test(words) || /\[\s*["{[]/.test(words)) return true;
-  // A list that was cut off.
-  if (/^\[\s*(-?\d+\s*,|true\b|false\b|null\b)[^\]]*$/.test(words)) return true;
-  const end = /(?:^|[:.!?]\s*)(\[[^[\]]*\])$/.exec(words)?.[1] ?? words;
-  return end.startsWith('[') && Array.isArray(parse(end));
-}
-
-/** While the answer is being written: the part of what it says that is there, if it starts with `say`. */
-export function saying(raw) {
+/** While it is being written: what can be shown, which is nothing as long as it may still turn into an action. */
+export function showable(raw, opens = []) {
   const text = withoutThoughts(raw);
-  const from = text.indexOf('{');
-  if (from < 0) return '';
-  const start = /^(?:\{\s*)+(?:"do"\s*:\s*"say"\s*,\s*(?:"input"\s*:\s*\{\s*)?"text"|"say"\s*:\s*\{\s*"text"|"say")\s*:\s*"/.exec(text.slice(from));
-  if (!start) return '';
-  let body = '';
-  for (let i = from + start[0].length; i < text.length; i++) {
-    const c = text[i];
-    if (c === '"') break;
-    if (c !== '\\') { body += c < ' ' ? JSON.stringify(c).slice(1, -1) : c; continue; }
-    const length = text[i + 1] === 'u' ? 6 : 2;
-    if (i + length > text.length) break;
-    body += text.slice(i, i + length);
-    i += length - 1;
-  }
-  try { return JSON.parse(`"${body}"`).replace(/[\ud800-\udbff]$/, ''); } catch { return ''; }
+  const start = text.replace(/^(```\w*\s*|["'`“\s])+/, '').toLowerCase();
+  if (!start || /^[[{]/.test(start) || /^`{1,3}\w*$/.test(text)) return '';
+  const head = start.split('\n')[0];
+  if (ACTION.test(head)) return '';
+  const mayBecome = NAMES.some((n) => n.startsWith(head.trimEnd()) || (head.startsWith(n) && /^\s*:?\s*$/.test(head.slice(n.length))))
+    || opens.some((n) => `${n.toLowerCase()}."'\``.startsWith(head));
+  // Whatever is held back is shown when the answer is whole.
+  return mayBecome ? '' : text;
 }

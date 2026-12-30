@@ -10,10 +10,13 @@ Harbour OS on [Node in a tab](../../node-in-a-tab/NOTES.md) instead of WebContai
 - `older.js`: brings back what was saved while WebContainers were the runtime.
 - `node-in-a-tab/`: the built Node in a tab. `node runtime/bring.js [FOLDER]` fetches it from where it was built, by itself from `../node-in-a-tab`. Nothing in it is changed here.
 - `node runtime/test/meets.browser.js`: what Runtime gives Node in a tab and hands on from it, in a real browser with an engine that only writes down what it gets. It needs no build. `ENGINE=old` is one without `onNoAnswer`. Without Playwright or its Chromium, the same checks run in plain Node 22.15 or newer (`test/without-browser.cjs`), and the first line says so. That happened on 27 December 2026, when it was started where Playwright wasn't found. Such a run says nothing about a browser.
+- On 29 December 2026 `meets.browser.js` ran in plain Node only (no Playwright), and with it a walk through Starting's `sequence.js` with its stand-in engine. The `NODE_PATH` in the first line isn't on every computer.
 - **Not run since `save` took `without`, and then `apart`, and `restore` one thing** (28 December 2026): everything that needs Node in a tab, a browser or Playwright, which weren't there. That is `runtime.browser.js`, whose lines about `save` are now for `apart` and have never run, and `memory.cjs`, `github.cjs` and `test/claude/`. What this says below about them is from before.
 - **Look at this first:** whether the commit in `version.json` knows `save({ apart })`, `restore({ pieces, apart, without })`, `figures()`, and `pid` on what `run` gives. If not, name one that does. Until then `save` with folders apart fails with `ENOTSUP` and `figures()` with `ENOSYS`.
 - `node runtime/test/bring.mjs`: `bring.js` with a stand-in for GitHub and a made-up project.
-- `start` gives up after 29 seconds, for the files and the engine's start together. A missing exit code comes out as 1. Neither was tried with Node in a tab.
+- `start` gives up after 30 seconds, for a stop that is still going, the files and the engine's start together. A missing exit code comes out as 1. Neither was tried with Node in a tab.
+- There is one engine at a time: `start` and `stop` take turns. A `stop` that hangs holds up the next `start` for 10 seconds at most.
+- A name in `apart` that the engine gives no entry for is looked at: with `files.list`, and if something is there, with a small program that runs `lstat` and `realpath`, because `list` calls a link to a folder a folder.
 - `node runtime/test/runtime.browser.js`: every line of runtime.md, in a real browser, after `npm run build`. Ten seconds. It needs Playwright. `test/desk.cjs` opens the whole desktop, for trying it by hand or in a script.
 - `node runtime/test/memory.cjs`: a program uses up the memory of all, and the desktop goes on. `node runtime/test/github.cjs`: `git` and the Store with a stand-in for GitHub's API.
 - `test/real-server.js`, `test/with-runtime.js`: for the tests of the other parts, our real server and the real runtime. They need `npm run build`. Both have a small stand-in for Permissions' `sites`, which lets through what the server's relay names.
@@ -46,7 +49,9 @@ All of this is needed. `build.js` and `server.js` in the Starting that is in `pa
 
 ## Decided
 
-- **What is said while it starts** is "Getting ready", for each step, as starting.md has it. Node in a tab names its steps for those who build with it.
+- **What is said while it starts** is "Getting ready", and then the engine's own sentence for each step, as runtime.md has it. Starting shows them below the ship and in `status`. The sentences of the real engine weren't seen here.
+- **A second `start`** while one is under way or done is that one, and hears its sentences. For another name it fails with `EBUSY`. A `stop` while it is starting waits for it, and shuts it down.
+- **A file or a link in `apart`**, or a path through a link, fails the whole save with `EINVAL`. So Files must not name one, such as a `node_modules` that is a link.
 - **When memory is used up.** Files: writing fails with `ENOSPC` at 2 GB, and all goes on, also saving. Buffers: an error, as in Node. JavaScript's own memory, at about 3.5 GB: the browser ends the process of all programs. That one is no longer the desktop's, so Programs says after 6 seconds that the runtime has probably run out of memory, with **Restart**, and half a second after that everything saved is back. This is what programs.md, "When everything dies", asks for. Node-RED was installed in 40 seconds and took 870 MB at most.
 - **`save({ apart })`**: Node in a tab is given the names below the home folder. A folder that isn't below it, the home folder itself, a name with `.` or `..`, and one in `.harbour-os` are `EINVAL`. `restore` always gives the engine one thing, `{ pieces, apart, without }`, also for a list that was saved earlier and for what `older.js` makes; `apart` is then empty. That the engine takes and gives these in the form of runtime.md is assumed, not seen.
 - **`pid`** is the engine's own, because `run` gives back the engine's object. That it is the number in `figures()` is for the engine.
@@ -55,6 +60,18 @@ All of this is needed. `build.js` and `server.js` in the Starting that is in `pa
 - **Files in `/tmp` for stopping** (`/tmp/.harbour-stop-PID`) aren't written. They are for programs that can't hear a signal while they print. Here a program without a handler ends at once, busy or not. With one it is as on Linux, and `force` ends it.
 - **A page's rule about scripts** doesn't get `'self'` and `'unsafe-eval'`, as programs.md says. Our scripts are let in by a word that is made anew for each answer, so the page stays more careful than that.
 - **`process.versions.webcontainer`** isn't set. So what the commands do only for WebContainers stays off.
+
+## Seen by others, and for Node in a tab to mend
+
+Seen on the real engine by those who tried this (29 December 2026), and not again here, because the engine wasn't here. All of it comes about inside Node in a tab, which Runtime only hands on from. Nothing was changed for it here.
+
+- **A port that answers 426 after more than about 2 seconds** is told as open. It should wait for the answer before it tells of a port, or tell of it as closed once the 426 has come.
+- **A page sent with `Content-Encoding: gzip` or `deflate`** tells of no errors and gets no added script (nor with `br`). It should unpack the page before it puts its own scripts in.
+- **Errors in a Web Worker or a `srcdoc` frame, and a failed `console.assert`,** aren't told, or come with `where` cut to `ttp://…` and no file. With `require-trusted-types-for 'script'` its own `TypeError` is told as the page's, and no script runs. It should listen in workers and such frames, cut `where` properly, and use a Trusted Types policy of its own.
+- **`application/xhtml+xml` pages** are destroyed by the script that is put in, **UTF-16 pages** run none, and **without a charset** non-ASCII in an added script arrives garbled. It should put in a script that is well-formed XML there, write in the page's encoding, and keep its scripts ASCII or name their charset.
+- **`save({ apart: [a, a/b] })`** gives no entry for `a/b`, whose files are in `a`'s pieces. It should give one entry for each, and leave `a/b` out of `a`'s.
+- **`save({ apart })` after a plain `save()`** gives a few small pieces anew although nothing changed. It should remember the pieces of each way of saving, or at least of those that are apart.
+- **`figures()`** has to give `folder` for each process. Runtime hands on what it says. Only the engine knows it for what a program starts by itself.
 
 ## What in other parts only fits WebContainers
 
@@ -83,3 +100,8 @@ It was tried from its installation to `--continue` in a new tab, in 28 steps, an
 - **`python3`** is there: 3.13, with its library, for programs, pipes and files. It starts no other programs, and has no threads, no network, no `sqlite3` and no pip.
 - **One program that fills JavaScript's memory takes all others along.** On a computer it would end alone. A web page isn't told how much its workers use.
 - The tests of the Assistant, of the way in for an AI outside, of Controls and of the desktop ran on this runtime, before `save` took `without`, and passed, and a phone was tried as Playwright makes one. A real phone, Edge and a real small AI weren't here.
+
+## 30 December 2026: a line that has ended
+
+- `run` also gives `itself`, kept when the program’s own process has ended. `ended` goes on waiting for a server that it left behind.
+- `onStage` says "Getting ready" and none of the engine’s own sentences, such as "Loading Node’s library.", which the last build let through.

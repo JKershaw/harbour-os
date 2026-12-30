@@ -1,0 +1,95 @@
+{
+  "number": 206,
+  "kind": "build",
+  "part": "desktop",
+  "pages": [
+    "harbour-os/desktop.md",
+    "harbour-os/desktop/views.md",
+    "harbour-os/desktop/around.md",
+    "harbour-os/desktop/look.md",
+    "harbour-os/desktop/windows.md",
+    "harbour-os/desktop/dock.md",
+    "harbour-os/desktop/terminal.md",
+    "harbour-os/desktop/touch.md",
+    "harbour-os/desktop/telling.md",
+    "harbour-os/desktop/activity.md"
+  ],
+  "lines": 3,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-29T21:14:08.074Z",
+  "ended": "2026-12-29T21:37:11.934Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.56,
+  "dollars": 12,
+  "minutes": 90,
+  "in_use": true,
+  "from": 196,
+  "changed": [
+    {
+      "page": "harbour-os/desktop/views.md",
+      "line": "While a question waits there, the window or the home screen ends above it, so that nothing lies under it out of reach."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "Closing a program's main window stops the program, without asking first, unless somebody has typed something into its page that the page itself says would be lost, as pages do with `beforeunload`. Then it asks once. The window goes at once and stays closed. If the program can't be stopped, a notice says so, as [Programs](../programs.md) says. If the program had ended already, closing just clears it away."
+    },
+    {
+      "page": "harbour-os/desktop/windows.md",
+      "line": "A page that is still on its way isn't loaded a second time because its server is slow. Only when nothing at all has come for 20 seconds does its window offer **Load the page again**, which keeps the whole address, with what stands behind the `#`."
+    }
+  ],
+  "made_from": {
+    "harbour-os/desktop.md": "9c6f78c000a80b9892236c3d1372fb2690a454a27fd9ef632573ff7b85a10dc2",
+    "harbour-os/desktop/views.md": "77df396f38d2ca922d220e505b895106917f78569a1653ee93a080cd10ddc70b",
+    "harbour-os/desktop/around.md": "61ceb6e328d126b77b04a8845480779e78be15c67f4e27cbf2e073066ffb3885",
+    "harbour-os/desktop/look.md": "5c4e01ca1f6e9f70fe4c74969ce895968dd690835ecd07e69f4f434a8ffccac7",
+    "harbour-os/desktop/windows.md": "a2607e137cc1f489aa562678fe9cded12b7746563d6bd6eb66e3c8cc85276015",
+    "harbour-os/desktop/dock.md": "acc9cfe02d95aab9bc5821040d305bb5a8132c2089485ce721e41be03c6ea70e",
+    "harbour-os/desktop/terminal.md": "83d688cf4fe54e9eee622db1d28534acd9d7758978be6fb99b4fdd6383c7788d",
+    "harbour-os/desktop/touch.md": "25e17b4810007990b79a49c5e007ff70d223ee026a072ce692b5c1836144af13",
+    "harbour-os/desktop/telling.md": "cb8dbde38ea5dd36addc702e85e7bfb146fcad4112c413ab5af33b19283f0d9f",
+    "harbour-os/desktop/activity.md": "7b2973c31e879df4e7371830ab92311d8f117e3202cc60f64562927410d3ff14",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "1d52ef97d9a7549cd77ae84a693e73f20d187700f578581e02ab19ecfc59a016",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/records": "732d803eb15a35ec5207a49e6c410a56f9369b01b5016b02c8693da8415283cb",
+    "parts/controls": "af3d2afbf4f895fa9bb6ae7a176dec8b29e8f9a24b93ebaafa5fbc2f7bb07128",
+    "parts/programs": "ccb728ef7299d26fe66a3a44e365f55ac0ae80542aec20f02d1dcb565385349d",
+    "parts/apps": "c0062fa078237d6e7e1c65c31ddcfa423eacbf99857bae7fba486d3dec23258e",
+    "parts/settings": "c154cc94157263194eb8abc4df04978174fbfa791d35422f42f252a923b06a63",
+    "parts/assistant": "b4a62a917b93595d6a2565331b35ee9368aec28c6bcb8c16c22549e0a6e49f28"
+  },
+  "harbour": {
+    "job": "92f3ee2b-3ade-4a17-bf8c-00b6b9fe06a5",
+    "dispatch_id": "36d3167a-1eef-45b1-8dfe-e7398101cf8f",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "923831dbd788591ba9d87f7b7395b53a66ef71574cae816c27568bc9c5969694",
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "used": [
+    [
+      "2026-12-29T22:50:25.017Z",
+      null
+    ]
+  ]
+}

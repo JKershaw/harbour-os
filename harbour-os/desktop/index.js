@@ -360,6 +360,39 @@ export function create(os) {
     if (alive) Promise.resolve().then(() => os.programs.stop(program)).catch(() => { /* Programs has said so in a notice */ });
     return alive ? program : null;
   }
+  /**
+   * **Close**. A page that would lose what was typed into it is asked first, by the browser. Closing a program's main window
+   * takes its other windows along, so their pages are asked as well, and before it: whatever the person keeps, the main
+   * window and the program are still there.
+   */
+  const ASKING = 1000; // a page that asks nothing has left long before
+  function close(id, from) {
+    const record = need(id);
+    const { program, port } = record.shows;
+    const own = d.windows.map.get(id);
+    // A program that has ended is just cleared away.
+    const alive = program && (port !== undefined || ALIVE.has(records.get('programs', program)?.state));
+    const others = alive && port === undefined ? [...d.windows.map.values()].filter((win) => win !== own && win.program === program && win.page) : [];
+    if (!alive || (!own?.page && !others.length)) return { stopped: shut(id) };
+    const called = d.called(id);
+    return new Promise((done, fail) => {
+      let late = false;
+      const timer = setTimeout(() => { late = true; fail(errorOf('waiting', `The page of ${called} hasn’t left yet. If it asks whether to, the window closes when the person says so.`)); }, ASKING);
+      const finish = () => {
+        clearTimeout(timer);
+        const stopped = shut(id);
+        if (!late) return done({ stopped });
+        if (from?.by === 'person') { d.said(`${called} closed`); d.focus(d.front()); }
+      };
+      const next = () => {
+        const win = others.shift();
+        if (win) d.pages.askToLeave(win, () => { shut(win.id); next(); });
+        else if (own?.page) d.pages.askToLeave(own, finish);
+        else finish();
+      };
+      next();
+    });
+  }
   const isEnded = (record) => record.shows.program && record.shows.port === undefined && !ALIVE.has(records.get('programs', record.shows.program)?.state);
 
   // ---- Putting in order
@@ -412,6 +445,12 @@ export function create(os) {
     const answer = await d.act('start_again', { program }, { said: called && `${called} started again` });
     if (answer.ok) { const id = answer.window?.id ?? answer.window ?? win?.id; if (get(id)) d.goTo(id); }
   };
+  /** Page: apps.md, "Keeping what runs". Said when a program from a terminal shows a page, once in a workspace. */
+  d.offerKeep = (program) => {
+    if (records.value('desktop-keep-offered') || !os.apps?.canKeep?.(program)) return;
+    records.setValue('desktop-keep-offered', true);
+    d.notices.notice({ text: 'Keep this as an app?', button: 'Keep as an app…', press: () => os.apps.keepForm(program, { window: d.windows.main(program)?.id }) });
+  };
   d.commands = () => {
     const id = d.current(), record = id && get(id), win = id && d.windows.map.get(id);
     const arrange = (input) => () => d.act('arrange', { window: id, ...input }).then(() => d.focus(id));
@@ -431,6 +470,7 @@ export function create(os) {
         if (!win.extra) one('Turn over', arrange({ side: record.side === 'page' ? 'terminal' : 'page' }), { about: record.side === 'page' ? 'Show the terminal' : 'Show the page' });
         one('Load the page again', () => d.act('reload', { window: id }, { quiet: 'timed_out' }));
       }
+      if (win?.program && os.apps?.canKeep?.(win.program)) one('Keep as an app…', () => os.apps.keepForm(win.program, { window: d.windows.main(win.program)?.id }), { about: 'It gets a place among your apps', also: 'save install' });
       const sizes = d.sizes.controls(win);
       if (sizes) {
         const more = { also: 'size zoom text bigger' };
@@ -850,7 +890,7 @@ export function create(os) {
       begun = true;
       records.on(heard);
       os.controls.handle('open', doOpen);
-      os.controls.handle('close', ({ window: id, finished }) => {
+      os.controls.handle('close', ({ window: id, finished }, from) => {
         if (finished) {
           if (given(id)) throw errorOf('bad_input', 'Say `window` or `finished`, not both.');
           const over = windowsNow().filter((one) => isEnded(one) && (records.get('programs', one.shows.program)?.app ?? 'terminal') === 'terminal');
@@ -858,8 +898,7 @@ export function create(os) {
           return { closed: over.length };
         }
         if (!given(id)) throw errorOf('bad_input', 'Say which `window`, or `finished`: true.');
-        need(id);
-        return { stopped: shut(id) };
+        return close(id, from);
       });
       os.controls.handle('arrange', doArrange);
       os.controls.handle('view', doView);

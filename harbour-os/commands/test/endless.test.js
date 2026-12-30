@@ -1,4 +1,5 @@
 // Lines with no end (test/endless/lines.js): ours, here. Each has a time limit, and they run one at a time.
+import './own-path.cjs';
 import { test, before, after } from "node:test";
 import assert from "node:assert";
 import { spawn } from "node:child_process";

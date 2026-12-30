@@ -14,6 +14,9 @@ import { given, nativeOnly, readSites } from './facts.js';
 import { alivePrograms, dropSecrets, folderOf, keep, stopped } from './folder.js';
 import { storeIcon } from './icons.js';
 import { createInstaller, oneAtATime } from './install.js';
+import { canBeKept, createKeeper } from './keep.js';
+import { howKept } from './kept-here.js';
+import { createKeepForm } from './keep-form.js';
 import { search } from './npm.js';
 import { placesOf } from './places.js';
 import { doom, list } from './list.js';
@@ -30,6 +33,8 @@ export function create(os) {
   const installer = createInstaller(os, queue);
   const projects = createProjects(os, queue, installer);
   const commands = createCommands(os);
+  const keeper = createKeeper(os, installer);
+  const keepForm = createKeepForm(os, keeper, installer);
   /** What a search found out besides what `find` answers: by source, `{ native, sites }`. For the Store. */
   const known = new Map();
 
@@ -115,13 +120,24 @@ export function create(os) {
   }
 
   /** `built-in:ID` brings back one that came with Harbour OS. It is there in a second, so nobody has to watch it. */
+  /** Its commands work as soon as it says that it is installed, and it says whether it could be kept as well. */
+  async function finished(done) {
+    await commands.sync();
+    if (!done?.app) return done;
+    const { kept, note } = await howKept(os, done.app);
+    const notes = [done.note, note].filter(Boolean).join(' ');
+    return { ...done, ...(kept !== undefined && { kept }), ...(notes && { note: notes }) };
+  }
+
   async function install(input, from, signal) {
+    // `program:ID` makes an app of what runs.
+    const [, program] = /^program:(.*)$/.exec(input.source) ?? [];
+    if (program !== undefined) {
+      return finished(await keeper.keep({ program, name: input.name, command: input.command, seconds: input.seconds }, from, signal));
+    }
     const [, id] = /^built-in:(.*)$/.exec(input.source) ?? [];
     if (id === undefined || id === doom.id) {
-      const done = await installer.install(input, from, signal);
-      // Its commands work as soon as it says that it is installed.
-      await commands.sync();
-      return done;
+      return finished(await installer.install(input, from, signal));
     }
     await queue(() => putBack(os, id));
     await commands.sync();
@@ -159,6 +175,16 @@ export function create(os) {
       await commands.start();
     },
     change,
+    /** Makes an app of a program that was started from a terminal: `{ program, name, command, icon }` gives `{ app }`. */
+    async keep(input) {
+      const done = await keeper.keep({ ...input, seconds: 900 }, { by: 'person' });
+      await commands.sync();
+      return done;
+    },
+    /** Opens the form for that, for Desktop's menu and notice and for the command list. */
+    keepForm,
+    /** Whether a program was started from a terminal and still runs, so that it can be kept as an app. */
+    canKeep: (program) => canBeKept(os, program),
     /** The version that an app could be updated to, or null. For its menu. */
     newer: (id) => installer.newer(appOf(id)),
     /** How much room an app takes, in words: `{ code, data, places }`, with `data` null when it has none. `places` are outside its folder. */
@@ -186,10 +212,18 @@ export function create(os) {
       });
       // Whoever pressed Install hears how it ended.
       let working = new Map();
+      const asked = new WeakSet();
       installer.on(() => {
+        // One that waits for a script to be picked says so where it can be seen.
+        for (const job of installer.all()) {
+          if (!job.choice || open || asked.has(job.choice)) continue;
+          asked.add(job.choice);
+          desktop.notice({ text: `${job.name}: ${job.stage}`, button: 'Open the Store', press: () => controls.do('open', { screen: 'store' }, { by: 'person' }) });
+        }
         const now = new Map(installer.all().map((job) => [job.key, job]));
         for (const [key, job] of working) {
-          if (job.by !== 'person' || now.get(key)?.state === 'working') continue;
+          // What is kept of a program has its own words for how it ended.
+          if (job.by !== 'person' || job.kept || now.get(key)?.state === 'working') continue;
           const failed = now.get(key);
           const app = job.source === doom.source ? os.records.get('apps', doom.id) : os.records.all('apps').find((one) => one.source === job.source);
           if (failed) {
@@ -198,6 +232,7 @@ export function create(os) {
           } else if (app && !job.quiet) {
             // Also while the Store is open: the app leaves the line that was pressed, and is at the top, out of sight.
             sayInstalled(app.id, `${app.name} is ${job.update ? 'up to date' : 'installed'}.`);
+            howKept(os, app.id).then(({ kept, note }) => { if (kept === false) desktop.notice({ text: `${app.name}: ${note}` }); }, () => {});
           }
         }
         working = new Map([...now].filter(([, job]) => job.state === 'working'));

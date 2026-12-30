@@ -36,5 +36,8 @@ export function copyWith(value, fn) {
 export function cutBetweenWords(text, most) {
   if (text.length <= most) return text;
   const head = text.slice(0, most - 2);
-  return `${(/\s/.test(text[most - 2]) ? head : head.replace(/\S+$/, '')).trimEnd()} …`.trimStart();
+  let kept = (/\s/.test(text[most - 2]) ? head : head.replace(/\S+$/, '')).trimEnd();
+  // What ends at a line break may be the first half of a word that went on in the next line.
+  while (/[\n⏎]$/.test(kept)) kept = kept.replace(/\S*\s*[\n⏎]$/, '').trimEnd();
+  return `${kept} …`.trimStart();
 }

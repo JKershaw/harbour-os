@@ -1,5 +1,6 @@
 // Runs the same script with the real git and with ours, and compares what is printed, the exit codes, and what the real
 // git then finds in the project. Cases are in cases.txt, divided by lines that say "---"; "#: differs WHY" marks known differences.
+import '../../test/own-path.cjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

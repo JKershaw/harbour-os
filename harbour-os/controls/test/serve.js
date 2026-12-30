@@ -2,6 +2,7 @@
 
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { pageScript } from '../page-script.js';
 
 const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css' };
@@ -33,11 +34,27 @@ export async function serve(pages) {
       setTimeout(() => response.end('last'), page.later);
       return;
     }
+    // One piece every half second, for as long as it says.
+    if (page.drip) {
+      response.writeHead(200, { ...HEADERS, 'Content-Type': 'text/plain' });
+      const timer = setInterval(() => response.write('drop '), 500);
+      setTimeout(() => response.end('done'), page.drip);
+      response.on('close', () => clearInterval(timer));
+      return;
+    }
     if (page.headers) { response.writeHead(200, { ...HEADERS, 'Content-Type': 'application/octet-stream', ...page.headers }); response.end(request.method === 'HEAD' ? undefined : page.body); return; }
     const html = !/\.(txt|js|css|png)$/.test(pathname);
     response.writeHead(200, { ...HEADERS, 'Content-Type': html ? 'text/html; charset=utf-8' : { js: 'text/javascript', css: 'text/css', png: 'image/svg+xml' }[pathname.split('.').pop()] ?? 'text/plain' });
     response.end(html ? `<!doctype html><script>${pageScript(origin).replaceAll('</script', '<\\/script')}</script>${page}` : page);
   });
+  // A WebSocket that opens and then says nothing.
+  const sockets = new Set();
+  app.on('upgrade', (request, socket) => {
+    const accept = createHash('sha1').update(`${request.headers['sec-websocket-key']}258EAFA5-E914-47DA-95CA-C5AB0DC85B11`).digest('base64');
+    socket.write(`HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ${accept}\r\n\r\n`);
+    sockets.add(socket);
+    socket.on('error', () => {});
+  });
   const other = await listen(app);
-  return { desk: `${origin}/controls/test/desk.html`, origin, pages: `http://127.0.0.1:${other}`, close: () => { for (const one of [desktop, app]) { one.closeAllConnections(); one.close(); } } };
+  return { desk: `${origin}/controls/test/desk.html`, origin, pages: `http://127.0.0.1:${other}`, close: () => { for (const one of sockets) one.destroy(); for (const one of [desktop, app]) { one.closeAllConnections(); one.close(); } } };
 }

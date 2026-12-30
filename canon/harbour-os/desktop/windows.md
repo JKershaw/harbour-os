@@ -17,7 +17,7 @@ A window has a title bar, and under it whatever it shows.
 - The edges you can grab are 8px wide for a mouse and 16px for a finger, measured on the screen whatever the zoom. While a terminal is in front, a mouse can grab only the corners, so that selecting text doesn't size the window.
 - A maximised window fills the space above the dock, and goes on filling it when the tab changes size or the desktop moves.
 - A click anywhere in a window brings it to the front, and the click also does its job inside.
-- Closing a program's main window stops the program, without asking first. The window goes at once and stays closed. If the program can't be stopped, a notice says so, as [Programs](../programs.md) says. If the program had ended already, closing just clears it away.
+- Closing a program's main window stops the program, without asking first, unless somebody has typed something into its page that the page itself says would be lost, as pages do with `beforeunload`. Then it asks once. The window goes at once and stays closed. If the program can't be stopped, a notice says so, as [Programs](../programs.md) says. If the program had ended already, closing just clears it away.
 - Everything can be done from the keyboard: see the command list in [Dock](dock.md).
 - A screen lays itself out by the width of its window, not of the browser.
 - The browser tab's title is the front window's title, then the workspace's name if there are several, then "Harbour OS", with dots between them: "Notes · Garden · Harbour OS".
@@ -41,6 +41,8 @@ A page inside a window has rules of its own. These are firm.
 - Minimised windows are hidden, not removed, and with `display: none`, because that is how the page inside learns that nobody sees it and stops drawing.
 - A page swallows every movement of the pointer. While something is being dragged, all pages ignore the pointer.
 - A page has a real address of its own on another site. The desktop can't look inside it, except through the small script described in [Controls](../controls.md).
+- The menu of a window whose program can be [kept as an app](../apps.md#keeping-what-runs) has **Keep as an app…**, and so has the command list while that window is in front.
+- A page that is still on its way isn't loaded a second time because its server is slow. Only when nothing at all has come for 20 seconds does its window offer **Load the page again**, which keeps the whole address, with what stands behind the `#`.
 - The address that a page was opened with is kept whole, with its path and what stands behind the `#`, for as long as its program runs. When the page has to be made again, because its port closed and opened or was announced twice, it gets that same address. So a program that hands its page a secret word in the address isn't asked for it a second time.
 - An address belongs to one port of one program. When another page takes its place in the window, that one never gets the path or the `#` of the one before.
 - **A page that is on its way goes first.** When a program opens another port soon after somebody pressed something in its page, that page often goes there by itself, with a secret word in the address that nobody else knows. So the desktop waits up to 2 seconds for it. If the page goes, its window counts as showing the new port, and the desktop loads nothing. Only if it stays where it was does the desktop open the new port in that window.

@@ -2,6 +2,7 @@
 // programs.md, "The last step": where our server's relay doesn't go, an error says so in words. Whatever does go through it is the
 // runtime's business, and is tried there and in starting/relay-page.browser.js.
 'use strict';
+require('./own-path.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 const { test, after } = require('node:test');

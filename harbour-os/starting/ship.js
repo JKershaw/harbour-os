@@ -129,7 +129,8 @@ export function startShip(os, { atStack }) {
       q.hook.setAttribute('transform', `translate(${X - 12 * k} ${hy}) scale(${k})`);
       q.rope.setAttribute('d', `M${X} ${Y}V${hy + 2 * k}`);
     }
-    behindWindows();
+    // Until the desktop is shown there is nothing for the drawing to lie behind.
+    if (ready) behindWindows();
 
     // The water is the dock now. The real one, under it, shows through as this goes.
     if (calm === 1 && !fading) {

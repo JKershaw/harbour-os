@@ -35,7 +35,7 @@ const listed = (names) => (names.length < 2 ? names.join('') : `${names.slice(0,
 function leftOut(waits, appName) {
   const names = [...new Set(waits.map((one) => (one.app && appName(one.app)) || (one.folder.startsWith(`${HOME}/.npm/`) ? 'npm\'s store' : short(folderOf(one.folder)))))];
   const bytes = waits.reduce((all, one) => all + (one.bytes ?? 0), 0);
-  return `the packages of ${listed(names)}${bytes ? `, ${size(bytes)}` : ''}`;
+  return `the ${waits.some((one) => one.code) ? 'code and packages' : 'packages'} of ${listed(names)}${bytes ? `, ${size(bytes)}` : ''}`;
 }
 
 const sentence = (text) => (/[.!?]$/.test(text) ? text : `${text}.`);

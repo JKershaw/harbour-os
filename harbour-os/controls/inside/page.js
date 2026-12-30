@@ -9,7 +9,7 @@
 import { read } from './read.js';
 import { makeHandles, leadsAway } from './things.js';
 import { press, fill, target, tellKey } from './act.js';
-import { watchLoading } from './loading.js';
+import { watchLoading, reportLoading } from './loading.js';
 
 const desktop = window.parent;
 const around = window.location.ancestorOrigins;
@@ -27,6 +27,8 @@ if (desktop !== window && !window[mine] && (!around || !around.length || around[
   // to be a download looks the same from here, so it can't be for ever.
   let goingSince = 0;
   const loading = watchLoading(window);
+  // Where the browser doesn't say what is around, this may be a frame in a page. The desktop takes no notice of it.
+  if (!around) reportLoading(window, loading);
 
   const DOES = {
     look() {
@@ -63,7 +65,9 @@ if (desktop !== window && !window[mine] && (!around || !around.length || around[
   const watch = () => {
     if (told) return;
     if (document.readyState === 'complete') since ||= Date.now();
-    if (document.readyState !== 'loading' && (isThere() || (since && Date.now() - since > 2000))) {
+    // Something in it may never arrive. What there is by then is the page.
+    const stuck = document.readyState !== 'complete' && !loading();
+    if ((document.readyState !== 'loading' && (stuck || isThere() || (since && Date.now() - since > 2000))) || (stuck && isThere())) {
       told = true;
       // The title is often set just after the first drawing.
       setTimeout(() => { let title = document.title; tell('loaded'); setInterval(() => { if (document.title !== title) { title = document.title; tell('titled'); } }, 500); }, 50);
@@ -187,4 +191,10 @@ if (desktop !== window && !window[mine] && (!around || !around.length || around[
     event.stopImmediatePropagation();
     tell('zoom', { delta: event.deltaY * [1, 16, window.innerHeight][event.deltaMode], x: event.clientX, y: event.clientY });
   }, { capture: true, passive: false });
+}
+
+// A frame inside a page only says whether something is on its way in it, for `busy` of `use`.
+if (desktop !== window && !window[mine] && around?.length > 1 && around[around.length - 1] === DESKTOP) {
+  Object.defineProperty(window, mine, { value: true });
+  reportLoading(window, watchLoading(window));
 }

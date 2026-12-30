@@ -1,5 +1,6 @@
 // harbour-os/commands.md, "tmux". The commands as built, with a stand-in for the desktop that answers the five requests
 // as the page says and gives each window a real terminal, through `script`.
+import './own-path.cjs';
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";

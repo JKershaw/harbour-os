@@ -6,6 +6,7 @@ const LOCAL = /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1?\])$/;
 const SOON = 10000; // a port that opens so soon after a press in a page is what that led to
 const WAIT = 2000; // how long a page that is on its way is waited for
 const SPEAK = 1000; // how long a page that has arrived has to say where it is
+const QUIET = 20000; // so long nothing at all comes before **Load the page again** is offered
 
 export function createPages(d) {
   const { os } = d;
@@ -154,6 +155,7 @@ export function createPages(d) {
     const { page } = win;
     page.gone = true;
     settle(page);
+    keepIn(page); clearTimeout(page.silence);
     clearTimeout(page.judge); clearTimeout(page.slide);
     win.page = null;
     win.leaving = page;
@@ -174,6 +176,7 @@ export function createPages(d) {
       const page = win.page;
       if (page?.frame !== frame) return;
       if (page.anew) { if (isBlank(frame)) page.anew(); return; }
+      came(win);
       // The first arrival after the desktop asked for an address is that one. Any later one is the page's own.
       if (page.whole && page.coming) something(win);
       page.whole = true;
@@ -183,9 +186,24 @@ export function createPages(d) {
     win.paper.append(room);
     win.draw();
   }
-  const addressOf = (program, { port, address }) => new URL(runs.get(program)?.kept.get(port) ?? '', address).href;
+  // An empty path resolved against an address would take away what stands behind its `#`.
+  const addressOf = (program, { port, address }) => { const path = runs.get(program)?.kept.get(port); return (path === undefined ? new URL(address) : new URL(path, address)).href; };
+  /** The desktop has asked for a page. If nothing at all comes, the window says so and offers to load it again. */
+  function expect(win) {
+    const { page } = win;
+    came(win);
+    page.silence = setTimeout(() => { if (win.page !== page || d.windows.map.get(win.id) !== win) return; page.quiet = true; win.draw(); }, QUIET);
+  }
+  function came(win) {
+    const { page } = win;
+    clearTimeout(page.silence);
+    if (!page.quiet) return;
+    page.quiet = false;
+    win.draw();
+  }
   function load(win, again = false) {
     const { page } = win;
+    keepIn(page);
     if (again) os.records.change('windows', win.id, { loaded: false, errors: [] });
     page.expected = 1; // the next `loaded` is one we asked for
     page.title = again ? page.title : '';
@@ -196,6 +214,7 @@ export function createPages(d) {
     if (!(url.includes('#') && page.url?.split('#')[0] === url.split('#')[0]) || emptied) page.whole = false;
     page.url = url;
     page.anew = null;
+    if (!page.whole) expect(win);
     // On a phone and a tablet Back is ours, and setting `src` once more would be a step that it goes to first.
     if ((emptied || (again && d.compact)) && page.frame.contentWindow) page.frame.contentWindow.location.replace(url);
     else page.frame.src = url;
@@ -204,7 +223,10 @@ export function createPages(d) {
   /** **Load the page again**. To an address with a `#` in it the browser only moves within the page, so the frame is emptied first. */
   function fresh(win) {
     const { page } = win;
-    if (!page.url.includes('#') || !page.frame.contentWindow) return load(win, true);
+    // It is the address that is about to be loaded that counts: the page may have gone to another port since the last one.
+    if (!addressOf(win.program, page).includes('#') || !page.frame.contentWindow) return load(win, true);
+    keepIn(page);
+    expect(win);
     os.records.change('windows', win.id, { loaded: false, errors: [] });
     page.expected = 1;
     page.begun = Date.now();
@@ -212,7 +234,24 @@ export function createPages(d) {
     page.anew = () => load(win, true);
     page.frame.contentWindow.location.replace('about:blank');
   }
-  /** The frame has emptied itself for `fresh`. A program's page is on another site, so this fails there. */
+  /**
+   * Sends a page away before its window closes, so that the browser asks, once, if the page says that something typed into
+   * it would be lost (`beforeunload`). Taking a frame out of the document asks nothing. `gone` is called when it has left.
+   * One that the person keeps stays as it is, and nothing more is heard.
+   */
+  function askToLeave(win, gone) {
+    const { page } = win;
+    const { frame } = page;
+    keepIn(page);
+    page.anew = null;
+    const left = () => { if (!isBlank(frame)) return; keepIn(page); gone(); };
+    page.letting = () => frame.removeEventListener('load', left);
+    frame.addEventListener('load', left);
+    frame.contentWindow.location.replace('about:blank');
+  }
+  /** It isn't waited for any more to leave. */
+  function keepIn(page) { page.letting?.(); page.letting = null; }
+  /** The frame has emptied itself for `fresh` or `askToLeave`. A program's page is on another site, so this fails there. */
   const isBlank = (frame) => { try { return frame.contentWindow.location.href === 'about:blank'; } catch { return false; } };
 
   // A page in HTML says itself that it has loaded. Of anything else the browser only says that something has arrived.
@@ -227,6 +266,7 @@ export function createPages(d) {
     const { page } = win;
     if (!page) return;
     clearTimeout(page.judge);
+    came(win);
     const record = os.records.get('windows', win.id);
     if (!record) return;
     if (title !== undefined) page.title = title;
@@ -252,6 +292,7 @@ export function createPages(d) {
     }
     win.draw();
     d.titles();
+    d.offerKeep(win.program);
   }
 
   /**
@@ -264,6 +305,7 @@ export function createPages(d) {
     if (other?.page.clicked) return false;
     const waited = settle(win.page); // then the window has been brought up already
     Object.assign(win.page, { port, address: runs.get(win.program).ports.get(port) });
+    came(win); // it has got there
     if (win.extra) os.records.change('windows', win.id, { shows: { program: win.program, port } });
     if (other?.extra) d.windows.shut(other.id);
     if (!waited) d.bringUp(win.id, win.program);
@@ -399,7 +441,7 @@ export function createPages(d) {
   }
 
   return {
-    follow, heard, wrong, asked, go, serving, show, leave,
+    follow, heard, wrong, asked, go, serving, show, leave, askToLeave,
     forget(program) { runs.delete(program); signIns.delete(program); },
     run: (program) => runs.get(program),
     shows: (program) => [...d.windows.map.values()].some((win) => win.program === program && win.page),

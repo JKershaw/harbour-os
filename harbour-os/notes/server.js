@@ -154,7 +154,8 @@ const begun = new Set([].concat(readState().begun || []));
 const goneBegun = new Set(); // Names of begun notes that were deleted, in case they are put back.
 function keepState(change) {
   const next = { ...readState(), ...change, begun: [...begun] };
-  fs.writeFileSync(STATE, JSON.stringify(next));
+  fs.writeFileSync(`${STATE}.saving`, JSON.stringify(next));
+  fs.renameSync(`${STATE}.saving`, STATE); // In one step, since it is written with every save.
   return next;
 }
 function begin(name, is) {
@@ -241,18 +242,30 @@ setInterval(() => {
   }
 }, 100).unref();
 
-// What each shown note of a page was last saved as: `page:draft` -> { seq, name, hash, title, changed }.
-const drafts = new Map();
+// What each shown note of a page was last saved as: `page:draft` -> { seq, name, hash, title, changed, page }.
+// It outlives the server: a page sends again what it wasn't told had arrived, also after a restart, and that must
+// neither go over what was written later nor make a copy.
+const drafts = new Map(Object.entries(readState().heard || {}));
+for (const last of drafts.values()) { ours.set(last.name, last.hash); wroteIt.set(last.name, last.page); }
+function heard(key, last) {
+  drafts.delete(key);
+  drafts.set(key, last);
+  if (drafts.size > 100) drafts.delete(drafts.keys().next().value);
+  try { keepState({ heard: Object.fromEntries(drafts) }); } catch { /* The note itself is saved. */ }
+}
+// A name for this folder of notes, so that what a page kept for one is never sent into another.
+if (!readState().id) try { keepState({ id: crypto.randomUUID() }); } catch { /* Then nothing kept is sent again. */ }
 function save({ name, base, text, fromTitle, page, draft, seq }) {
   if (typeof text !== 'string') throw Object.assign(new Error('There is no text.'), { status: 400 });
   if (Buffer.byteLength(text) > LARGEST) throw Object.assign(new Error('The note is larger than 4 MB.'), { status: 413 });
   if (name != null) keepText(name, text);
   const key = draft === undefined ? null : `${page}:${draft}`;
   const last = key && drafts.get(key);
-  // One sent earlier that arrives later has nothing to add.
-  if (last && seq < last.seq) return { conflict: null, name: last.name, hash: last.hash, changed: last.changed };
-  // A new note whose first save was still on its way when the next was sent: the same note.
-  if (name == null && last) ({ name, hash: base, title: fromTitle } = last);
+  // One sent earlier that arrives later, or a second time, has nothing to add.
+  if (last && seq <= last.seq) return { conflict: null, name: last.name, hash: last.hash, changed: last.changed };
+  // A new note whose first save was still on its way when the next was sent: the same note. So is one whose
+  // earlier save gave the file another name.
+  if (last && (name == null || (safeName(name) && !exists(name) && exists(last.name)))) ({ name, hash: base, title: fromTitle } = last);
   const answer = { conflict: null };
   let current = null;
   if (name != null) {
@@ -282,7 +295,9 @@ function save({ name, base, text, fromTitle, page, draft, seq }) {
   wroteIt.set(target, page);
   if (name && target !== name) busy.delete(name);
   busy.set(target, { until: Date.now() + 2000, text });
-  if (key) drafts.set(key, { seq, name: target, hash: note.hash, title: titleOf(text), changed: note.changed });
+  // A very long first line isn't kept a hundred times over; without it the file only isn't renamed.
+  const title = titleOf(text);
+  if (key) heard(key, { seq, name: target, hash: note.hash, title: title.length > 200 ? undefined : title, changed: note.changed, page });
   return { ...answer, name: target, hash: note.hash, changed: note.changed };
 }
 

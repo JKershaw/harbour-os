@@ -124,7 +124,7 @@ export async function holdings(os, disk, { kind = 'all', waits = [], fetching = 
       const list = await disk.read(`${HOME}/apps/${app.id}/.harbour-app/code.txt`).then((bytes) => new TextDecoder().decode(bytes), () => '');
       for (const path of list.split('\n')) if (path && leftOut(source, path)) code.add(`apps/${app.id}/${path}`);
       // An app from npm is all packages, and ours are put in at every start.
-      if (['github', 'web', 'doom'].includes(source)) codes.push({ folder: `${HOME}/apps/${app.id}/node_modules`, app: app.id, bytes: 0, code: String(app.version ?? '') });
+      if (['github', 'web', 'doom'].includes(source)) codes.push({ folder: `${HOME}/apps/${app.id}`, app: app.id, bytes: 0, code: String(app.version ?? '') });
     }
   }
   // Packages that are being fetched this moment aren't there yet: half of them is left out, like the rest.
@@ -141,8 +141,9 @@ export async function holdings(os, disk, { kind = 'all', waits = [], fetching = 
       if (waiting) waiting.bytes += one.size ?? 0;
     } else entries.push(one);
   }
-  const left = [...skipped.values()].filter((one) => !codes.some((is) => is.folder === one.folder)).map(({ half, ...one }) => one);
-  for (const one of codes) one.bytes += skipped.get(short(one.folder))?.bytes ?? 0;
+  const ofCode = (one) => codes.find((is) => one.folder === `${is.folder}/node_modules`);
+  const left = [...skipped.values()].filter((one) => !ofCode(one)).map(({ half, ...one }) => one);
+  for (const one of skipped.values()) if (ofCode(one)) ofCode(one).bytes += one.bytes;
   left.push(...codes);
   // What had been left out before and isn't back is still to be fetched.
   for (const one of waits) if (!left.some((is) => is.folder === one.folder) && (one.code || await disk.kind(one.folder) !== 'folder')) left.push(one);
@@ -224,7 +225,8 @@ async function opened(blob) {
   if (!about?.records) throw fail('The harbour-workspace.json in this .zip has no records in it.');
   const files = zip.files.filter((one) => !one.folder && placeOf(one.name));
   // Folders of packages that weren't there when it was made, so that they can still be fetched.
-  const waits = isList(about.waits).filter((one) => typeof one.folder === 'string' && /^\/home\/me(\/(?!\.\.?\/)[^/]+)*\/node_modules$/.test(one.folder))
+  const place = (one) => /^\/home\/me(\/(?!\.\.?\/)[^/]+)*\/node_modules$/.test(one.folder) || typeof one.code === 'string' && /^\/home\/me\/apps\/(?!\.\.?$)[^/]+$/.test(one.folder);
+  const waits = isList(about.waits).filter((one) => typeof one.folder === 'string' && place(one))
     .map(({ folder, app, bytes, code }) => ({ folder, app: typeof app === 'string' ? app : null, bytes: Number.isFinite(bytes) ? bytes : null, ...(typeof code === 'string' && code.length <= 80 ? { code } : {}) }));
   const kind = about.kind === 'own' ? 'own' : 'all';
   return { zip, about, files, waits, kind, connect: connections(about.connect) };

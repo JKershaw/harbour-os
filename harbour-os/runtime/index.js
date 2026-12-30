@@ -71,6 +71,54 @@ function below(home, folder) {
   return name;
 }
 
+/** Exits with 3 and prints the first of these that is there and isn't a folder, or is reached through a link. */
+const ONLY_FOLDERS = `const fs = require('fs'), [home, ...names] = process.argv.slice(1), real = fs.realpathSync(home);
+for (const name of names) {
+  try {
+    if (fs.realpathSync(home + '/' + name) === real + '/' + name && fs.statSync(home + '/' + name).isDirectory()) continue;
+    process.stdout.write(home + '/' + name);
+    process.exitCode = 3;
+    break;
+  } catch (error) {
+    if (error.code !== 'ENOENT' && error.code !== 'ENOTDIR') throw error;
+  }
+}`;
+
+/** Which of these names have something there. Most that were left out of a save are simply missing, and need no program. */
+async function thoseThere(files, home, names) {
+  const lists = new Map(), there = [];
+  const list = (at) => {
+    if (!lists.has(at)) lists.set(at, files.list(at).catch((error) => { if (error.code === 'ENOENT' || error.code === 'ENOTDIR') return []; throw error; }));
+    return lists.get(at);
+  };
+  for (const name of names) {
+    let at = home, found = true;
+    for (const part of name.split('/')) {
+      found = (await list(at)).some((entry) => entry.name === part);
+      if (!found) break;
+      at = `${at}/${part}`;
+    }
+    if (found) there.push(name);
+  }
+  return there;
+}
+
+/**
+ * The engine leaves a file or a link that is named apart where it is, and says nothing. That is an error here. A real folder
+ * that it has no entry for is none: it was made just now, or lies in another that is apart, and its files are in that one.
+ * `list` can't tell a link from a folder, so a small program looks.
+ */
+async function onlyFolders(now, home, names) {
+  const there = await thoseThere(now.files, home, names);
+  if (!there.length) return;
+  const program = await now.run({ command: 'node', args: ['-e', ONLY_FOLDERS, home, ...there], folder: home, env: { HOME: home }, size: { cols: 80, rows: 24 } });
+  let said = '';
+  program.onOutput((text) => { said += text; });
+  const { code } = await program.ended;
+  if (code === 3) throw refuse('EINVAL', `${said.trim()} can’t be saved apart, because it is a file or a link, or is reached through one. Nothing was saved.`);
+  if (code !== 0) throw refuse('EIO', 'It couldn’t be checked that the folders can be saved apart, so nothing was saved.');
+}
+
 export function create(os) {
   let node = null;
   let home = '/home/me';
@@ -78,6 +126,10 @@ export function create(os) {
   const standing = new Set();
   /** What each program's record is called, by what `run` gave. */
   const records = new WeakMap();
+  /** The start that no `stop` has been asked after, so that another `start` is this one. */
+  let asked = null;
+  /** `start` and `stop` take turns: what the next of them waits for, or `null`. */
+  let turn = null;
 
   const engine = () => { if (!node) throw GONE(); return node; };
   function stand(give) {
@@ -85,31 +137,65 @@ export function create(os) {
     standing.add(one);
     return () => { standing.delete(one); one.end?.(); one.end = null; };
   }
+  /** The next one waits until this is over, but no longer than `longest` from when it began, so that one which hangs doesn't hold up all. */
+  function take(work, longest) {
+    const before = turn ?? Promise.resolve();
+    const done = before.then(work);
+    let timer;
+    const over = () => new Promise((go) => { timer = setTimeout(go, longest); });
+    const mine = before.then(() => Promise.race([done.then(() => {}, () => {}), over()])).then(() => { clearTimeout(timer); if (turn === mine) turn = null; });
+    turn = mine;
+    return done;
+  }
+  /** Takes the engine that runs out of use. */
+  function detach() {
+    const now = node;
+    node = null;
+    for (const one of standing) one.end = null;
+    return now;
+  }
 
   return {
-    async start({ name, onStage = () => {} }) {
-      onStage('Getting ready');
-      // One limit for all of it, the files and the start of what is in them
-      let timer, givenUp = false, why = 'The runtime’s files didn’t come within 30 seconds.';
-      const late = new Promise((_, failed) => { timer = setTimeout(() => { givenUp = true; failed(unreachable(why)); }, 29_000); });
-      const coming = (async () => {
-        const [[{ start }, { pages }], relay] = await Promise.all([load(), relayed(os?.permissions?.sites, (program) => (program ? records.get(program) : undefined))]);
-        if (givenUp) return null;
-        why = 'The runtime didn’t start within 30 seconds.';
-        // starting.md: the person reads "Getting ready", and nothing about a runtime. So its own steps are told in those words
-        return start({ name, onStage: () => { if (!givenUp) onStage('Getting ready'); }, ...(pages && { pages }), ...(relay && { relay }) });
-      })();
-      try {
-        node = await Promise.race([coming, late]);
-      } catch (error) {
-        // One that comes after all is shut down, so that it doesn't run beside the next
-        if (givenUp) coming.then((tooLate) => tooLate?.stop()).catch((failed) => console.error(failed));
-        throw error;
-      } finally {
-        clearTimeout(timer);
+    // One engine at a time: a second `start` while one is under way, or running, is that one, and hears its sentences.
+    start({ name, onStage = () => {} }) {
+      if (asked) {
+        if (asked.name !== name) return Promise.reject(refuse('EBUSY', `The runtime is running for ${asked.name}. Stop it first.`));
+        if (!node) {
+          asked.said.forEach(onStage);
+          asked.hearers.add(onStage);
+        }
+        return asked.done;
       }
-      home = `/home/${name}`;
-      for (const one of standing) one.end = one.give(node);
+      const one = { name, said: [], hearers: new Set([onStage]) };
+      const say = (sentence) => { one.said.push(sentence); one.hearers.forEach((hear) => hear(sentence)); };
+      // One limit for all of it: what is left of a stop, the files, and the start of what is in them
+      let timer, givenUp = false, why = 'The runtime didn’t stop, so it couldn’t start again within 30 seconds.';
+      const late = new Promise((_, failed) => { timer = setTimeout(() => { givenUp = true; failed(unreachable(why)); }, 30_000); });
+      const boot = async () => {
+        if (givenUp) return late;
+        say('Getting ready');
+        why = 'The runtime’s files didn’t come within 30 seconds.';
+        const coming = (async () => {
+          const [[{ start }, { pages }], relay] = await Promise.all([load(), relayed(os?.permissions?.sites, (program) => (program ? records.get(program) : undefined))]);
+          if (givenUp) return null;
+          why = 'The runtime didn’t start within 30 seconds.';
+          // The engine's own sentences are about how it is made, and the person reads those of starting.md
+          return start({ name, onStage: () => { if (!givenUp && one.said.at(-1) !== 'Getting ready') say('Getting ready'); }, ...(pages && { pages }), ...(relay && { relay }) });
+        })();
+        try {
+          node = await Promise.race([coming, late]);
+        } catch (error) {
+          // One that comes after all is shut down, so that it doesn't run beside the next
+          if (givenUp) coming.then((tooLate) => tooLate?.stop()).catch((failed) => console.error(failed));
+          throw error;
+        }
+        home = `/home/${name}`;
+        for (const standingOne of standing) standingOne.end = standingOne.give(node);
+      };
+      one.done = Promise.race([take(boot, 30_000), late]).finally(() => clearTimeout(timer));
+      one.done.catch(() => { if (asked === one) asked = null; });
+      asked = one;
+      return one.done;
     },
 
     async run({ env, record, ...what }) {
@@ -122,7 +208,8 @@ export function create(os) {
         if (code === 0 && program.serves) await program.empty;
         return { code: Number.isInteger(code) ? code : 1 }; // none at all is a failure
       });
-      return Object.assign(program, { ended }); // the very object that onPort names
+      const itself = program.ended.then(() => {}); // Files, "Coming back": a line that has ended is never run again
+      return Object.assign(program, { ended, itself }); // the very object that onPort names
     },
 
     onPort: (fn) => stand((now) => now.onPort(({ program = null, ...news }) => fn({ ...news, program }))),
@@ -155,6 +242,8 @@ export function create(os) {
         if (names.length) throw refuse('ENOTSUP', 'This runtime can’t save folders apart, so nothing was saved.');
         return { pieces: saved, apart: [] };
       }
+      const kept = new Set(saved.apart.map(({ folder }) => folder)), left = names.filter((name) => !kept.has(name));
+      if (left.length) await onlyFolders(now, home, left);
       return { pieces: saved.pieces, apart: saved.apart.map(({ folder, pieces }) => ({ folder: `${home}/${folder}`, pieces })) };
     },
     // Takes what `save` gives, or the list that was saved before there was `apart`. What was saved while WebContainers were
@@ -189,11 +278,11 @@ export function create(os) {
       return { memory, most, programs };
     },
 
-    async stop() {
-      const now = node;
-      node = null;
-      for (const one of standing) one.end = null;
-      await now?.stop();
+    // What runs now is out of use at once. What is still starting is shut down as soon as it is there
+    stop() {
+      asked = null;
+      const running = detach();
+      return take(async () => { await Promise.all([running?.stop(), detach()?.stop()]); }, 10_000);
     },
   };
 }

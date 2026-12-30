@@ -1,0 +1,148 @@
+{
+  "number": 203,
+  "kind": "build",
+  "part": "apps",
+  "pages": [
+    "harbour-os/apps.md",
+    "harbour-os/apps/store.md",
+    "harbour-os/apps/list.md",
+    "harbour-os/apps/works-here.md",
+    "harbour-os/apps/handing-out.md"
+  ],
+  "lines": 15,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-29T20:31:41.676Z",
+  "ended": "2026-12-29T20:46:07.398Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.87,
+  "dollars": 12,
+  "minutes": 90,
+  "in_use": true,
+  "from": 178,
+  "changed": [
+    {
+      "page": "harbour-os/apps.md",
+      "line": "**If none of the three is there, but a script that starts something is,** the first of `dev`, `serve`, `preview` and `develop` counts. Before installing, the Store says so: \"It doesn't say how it is started. Its script `dev` looks right.\" The person can choose another of its scripts there, and later in the app's settings. The action `install` takes that one and says it in `note`."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "A folder or a project without a `package.json` that has an `index.html` is an app too, and is served as it is."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "Somebody writes a program in a terminal, its page opens, and it works. One press makes an app of it."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "**Keep as an app…** is in the menu of every window whose program was started from a terminal and still runs: at the page behind the three dots or a right click on the title bar, and at the terminal too. It is in the command list as well. The first time that a program from a terminal shows a page, a notice offers it once: \"Keep this as an app?\""
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "It asks three things in one small form, all filled in already: the **name**, from the `package.json` or the folder, the **command** that started it, as the runtime's `figures()` names it for the process that opened the page, or without a page for the one that the shell started, and an **icon**, which is the first letter on a colour, or a picture chosen from the folder."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "The folder in which it was started, from the same place, is the app's. It is copied to `/home/me/apps/ID` like any app that comes from a folder, with its files as data and code, and the form says how large it is. The folder itself stays as it is, and nothing in it is changed."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "If it has no `package.json`, the app gets one with that name and command. If it has one that starts something else, the command that the person kept is the one that counts."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "The home folder itself can't be kept. If the program was started there, the form names the file that the command starts, and keeps only that one, with whatever else the person ticks."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "Afterwards the app starts in the same window, from its new place, and the notice says \"Kept. It is in your apps now.\" The running program from the terminal is ended for that, because both would want the same port."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "**An AI does the same** with `install` and `source` as `program:ID`, where `ID` is the program's, with `name` and `command` if it wants others. The person is asked as for any app from a folder. The descriptions of `install` and of `run` say so, and also that `file:PATH` installs a folder."
+    },
+    {
+      "page": "harbour-os/apps.md",
+      "line": "As apps: Terminal, Hello, a small web server that needs no packages, [Sheep](apps/sheep.md), a small game for when you need a break, and [Notes](apps/notes.md), for lists and what you don't want to forget. Their ids are `terminal`, `hello`, `sheep` and `notes`. [Stack](apps/stack.md) stands among them, although it is a page of the desktop's own, like a screen."
+    },
+    {
+      "page": "harbour-os/apps/list.md",
+      "line": "Canon: `npm:@jkershaw/canon`, started in `/home/me`: A project as a picture to fly into, with its description, and how far each line of it is true"
+    },
+    {
+      "page": "harbour-os/apps/store.md",
+      "line": "**A project on GitHub is installed as it was at one moment.** `github:OWNER/PROJECT#NAME` takes a branch, a tag or a commit, a whole one or its first seven letters and more. Which commit it was is always written down whole, so that the same can be fetched again."
+    },
+    {
+      "page": "harbour-os/apps/store.md",
+      "line": "how much there is to download and how much room it takes, as far as npm, GitHub or our list knows. For a project on GitHub that is the size GitHub names, \"about 170 MB\"."
+    },
+    {
+      "page": "harbour-os/apps/works-here.md",
+      "line": "`node apps/try.js` writes it, by installing each in a fresh Harbour OS in a browser and using it. So nothing in it is assumed. What needs an account, or a small project and a line of its own to show what it can do, as Prettier does, is tried by hand, and `by_hand` says on which day."
+    }
+  ],
+  "made_from": {
+    "harbour-os/apps.md": "d7a09cd002ae348958a9c9cbdf9c0eccda6e8d48f37c40d8bb719f5ac20cbec4",
+    "harbour-os/apps/store.md": "0700e41a2c693144baffc8ad7a3304877129e8984249abee2c5e71de1c59ae12",
+    "harbour-os/apps/list.md": "21c27fd8b8c1a9ffa451a1818f1758bf83c05580b61c620bb0c00f881b7dfc23",
+    "harbour-os/apps/works-here.md": "9e402bf268706f08e8d2580e03211ba5bb9dd1d28612de87e33a6b396b6d610f",
+    "harbour-os/apps/handing-out.md": "ecfc430f339396ac7cd2446df42c929b7982d95ef9018cb89f1072700cad07e3",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "1d52ef97d9a7549cd77ae84a693e73f20d187700f578581e02ab19ecfc59a016",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/runtime": "463b5c3bc7b9334195b0ccec6cfe0831ef141f918544470501179983e37f2d4c",
+    "parts/programs": "ccb728ef7299d26fe66a3a44e365f55ac0ae80542aec20f02d1dcb565385349d",
+    "parts/files": "3021560bc9b147e4159cc00933066b574d9314944cc1acbc511bc40cf6f58ead",
+    "parts/sheep": "b59a367fcf06bd110db3d4fd59ded6bcc8deb6e2aad22c2022e1071e9f63bf4f",
+    "parts/doom": "c4076fae402a8cf215dfc8dbab540b87f190e243dcc7582a098f70778e449178",
+    "parts/notes": "733b8531f37b17984d0bb286cb265fe6ba4e9b2efe49b8182ad2d8f2c8464bcc",
+    "parts/stack": "09b4a964405c722c40bc5c7368d701fe19fd587fdbca419577c32b9066fc88f1",
+    "parts/settings": "c154cc94157263194eb8abc4df04978174fbfa791d35422f42f252a923b06a63",
+    "parts/assistant": "1807b33a7b118844b3a7d292e4b5865b8f99fa32b920df41e2b051a848ba555e",
+    "parts/starting": "4c0d8839f6823d3f0dfee1807c9590274ed837552f91d6be4e9fd09c8405cba0",
+    "parts/commands": "49f963d0e96005345be90332150da071565c2b9fa06bd209db7ca5917f17f47b",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f"
+  },
+  "harbour": {
+    "job": "7f5cc6cf-81ac-4311-8569-65689583a1bf",
+    "dispatch_id": "2d01f391-3198-4ad6-b26a-a559212390be",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "c0062fa078237d6e7e1c65c31ddcfa423eacbf99857bae7fba486d3dec23258e",
+  "packs": [
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "node",
+      "chosen": true
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    }
+  ],
+  "used": [
+    [
+      "2026-12-29T22:50:25.017Z",
+      null
+    ]
+  ]
+}

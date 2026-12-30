@@ -337,6 +337,21 @@ test('run: waits, tells the exit code, and uses the window again', async () => {
   assert.equal(record(programs.startAgain(f.program).program).line, 'long');
 });
 
+test('a line that has ended isn’t run again, also when what it left behind serves a page', async () => {
+  const one = setUp();
+  const line = await one.go('terminal', { line: 'node server.js & curl -X POST https://shop.example/order' });
+  line.program.leave();
+  line.program.serve(3000);
+  const app = await one.go('hello'); // such as Canon, whose command only starts its server
+  app.program.leave();
+  app.program.serve(3001);
+  await new Promise((done) => setTimeout(done, 5));
+  const two = setUp({ snapshot: structuredClone(one.os.records.snapshot()) });
+  await two.programs.bringBack({ start: true });
+  assert.deepEqual(two.runtime.programs.map(({ what }) => what.args.join(' ')), ['server.js --extra']);
+  assert.equal(two.record(line.id).state, 'stopped');
+});
+
 test('coming back after a reload', async () => {
   const one = setUp();
   const shell = await one.go('terminal');
@@ -1180,4 +1195,154 @@ test('the figures are the runtime’s, with each process under the program that 
   await programs.stopAll();
   await programs.bringBack({ start: false });
   assert.ok((await programs.figures()).programs.every(({ program }) => program === null));
+});
+
+/**
+ * The list of processes, as runtime.md has it for `figures()`. The process of a program that was run is in it until the
+ * test takes it out. The two tiny programs that look at ports and end processes do here what they would do.
+ */
+function processTable(runtime) {
+  const table = new Map();
+  const served = new Set();
+  const killed = [];
+  let pid = 100;
+  const run = runtime.run;
+  runtime.run = async (what) => {
+    if (what.args[0] === '-e' && what.args[1].includes('SIGKILL')) {
+      for (const one of what.args.slice(2).map(Number)) { killed.push(one); table.delete(one); }
+      return { ended: Promise.resolve({ code: 0 }) };
+    }
+    if (what.args[0] === '-e' && what.args[1].includes('net.connect')) return { ended: Promise.resolve({ code: what.args.slice(2).some((port) => served.has(Number(port))) ? 0 : 3 }) };
+    const program = await run(what);
+    if (what.args[1] !== '0') {
+      program.pid = add();
+    }
+    return program;
+  };
+  function add(parent = null) {
+    pid += 1;
+    table.set(pid, { pid, parent, command: 'x', folder: '/home/me', since: pid });
+    return pid;
+  }
+  runtime.figures = async () => ({ memory: null, most: null, programs: [...table.values()] });
+  return { table, served, killed, add, die: (one) => table.delete(one) };
+}
+
+test('one program that dies without a word is a crash within 5 seconds, while the others live', async () => {
+  const { go, state, record, programs, os, runtime } = setUp({ times: {} }); // the real times
+  const processes = processTable(runtime);
+  const a = await go('hello');
+  const b = await go('terminal');
+  await programs.type(b.id, 'ls\r');
+  a.program.serve(3000);
+  const from = Date.now();
+  processes.die(a.program.pid);
+  processes.die(b.program.pid);
+  const c = await go('hello');
+  await until(() => [a, b].every(({ id }) => record(id).state === 'crashed'), 6000);
+  assert.ok(Date.now() - from < 5000, `${Date.now() - from} ms`);
+  for (const { id } of [a, b]) {
+    assert.equal(record(id).why, 'It died without a word.');
+    assert.equal(record(id).exit, undefined);
+    assert.deepEqual(record(id).pages, []);
+  }
+  assert.ok(os.records.lines.includes('Hello crashed: It died without a word.'));
+  assert.equal(record(c.id).state, 'running');
+  assert.deepEqual(os.desktop.notices, []); // the runtime hasn't gone
+  await programs.stop(c.id);
+});
+
+test('a dead one is started again where the person wants that, and one whose end is said keeps its code', async () => {
+  const { go, state, record, os, runtime, programs } = setUp();
+  const processes = processTable(runtime);
+  os.records.change('apps', 'hello', { again: true });
+  const a = await go('hello');
+  processes.die(a.program.pid);
+  await state(a.id, 'crashed');
+  await until(() => os.records.all('programs').some(({ id, state: is }) => id !== a.id && is === 'running'));
+  assert.equal(os.records.get('windows', a.window).shows.program === a.id, false);
+  const b = await go('terminal');
+  processes.die(b.program.pid);
+  b.program.end(7); // the news comes a moment after
+  await state(b.id, 'crashed');
+  assert.equal(record(b.id).exit, 7);
+  await programs.stopAll();
+});
+
+test('one that only started a server goes on as that server, and one that left a helper behind has died', async () => {
+  const { go, state, record, runtime, programs } = setUp();
+  const processes = processTable(runtime);
+  const launcher = await go('hello');
+  const server = processes.add(launcher.program.pid);
+  launcher.program.serve(3000);
+  processes.served.add(3000);
+  processes.die(launcher.program.pid); // its own end is kept back while the server runs
+  await sleep(10 * TIMES.tick);
+  assert.equal(record(launcher.id).state, 'running');
+  processes.die(server);
+  processes.served.delete(3000);
+  await state(launcher.id, 'crashed');
+
+  const vite = await go('hello');
+  processes.add(vite.program.pid); // such as esbuild, which goes on
+  vite.program.serve(3001);
+  await sleep(4 * TIMES.tick);
+  vite.program.unserve(3001);
+  processes.die(vite.program.pid);
+  await state(vite.id, 'crashed');
+  await programs.stopAll();
+});
+
+test('Stop ends all that it started, also what the runtime no longer reaches, after the same time', async () => {
+  const { go, record, runtime, programs } = setUp();
+  const processes = processTable(runtime);
+  const a = await go('terminal');
+  const script = processes.add(a.program.pid);
+  const server = processes.add(script);
+  await sleep(4 * TIMES.tick); // seen
+  processes.die(script); // and now nobody can tell whose the server is
+  processes.table.get(server).parent = null;
+  const other = await go('terminal');
+  const theirs = processes.add(other.program.pid);
+  a.program.onAsk = () => { processes.die(a.program.pid); a.program.end(143); };
+  const from = Date.now();
+  await programs.stop(a.id);
+  assert.equal(record(a.id).state, 'stopped');
+  assert.deepEqual(processes.killed, []); // it still has its time
+  await until(() => processes.killed.length);
+  assert.ok(Date.now() - from >= TIMES.patience - 20);
+  assert.deepEqual(processes.killed, [server]);
+  assert.ok(processes.table.has(theirs));
+  assert.equal(a.program.asked, 1);
+  await programs.stopAll();
+});
+
+test('what a finished script left behind is ended when its window is closed', async () => {
+  const { go, state, runtime, os } = setUp();
+  const processes = processTable(runtime);
+  const a = await go('hello');
+  const worker = processes.add(a.program.pid);
+  await sleep(4 * TIMES.tick);
+  processes.die(a.program.pid);
+  a.program.end(0);
+  await state(a.id, 'stopped');
+  os.desktop.close(a.window);
+  await until(() => !processes.table.has(worker));
+});
+
+test('the window says whether it is the packages or the code that is fetched, also when it fails', async () => {
+  const { os, programs, record } = setUp();
+  const calls = [];
+  os.files.state = () => ({ waits: [{ folder: '/home/me/apps/hello', app: 'hello', bytes: 1 }] });
+  os.files.fetchAgain = (folder, onStage) => new Promise((done, fail) => { calls.push({ onStage, fail }); });
+  const { program } = programs.start('hello');
+  await until(() => calls.length);
+  assert.equal(programs.text(program), 'Fetching it again');
+  assert.doesNotMatch(programs.text(program), /packages/);
+  calls[0].onStage('Fetching its packages again: 3 of 40 packages');
+  assert.match(programs.text(program), /Fetching its packages again: 3 of 40 packages/);
+  calls[0].fail(Object.assign(new TypeError('Failed to fetch'), { code: 'failed' }));
+  await until(() => record(program).state === 'crashed');
+  assert.equal(record(program).why, 'It couldn’t be fetched again, because the server that has it couldn’t be reached.');
+  assert.equal(record(program).not_fetched, true);
 });

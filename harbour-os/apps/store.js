@@ -308,6 +308,7 @@ function drawList({ os, installer, projects, known, memory, act, go, icons, tell
   /** What is happening with one that is being installed, or why it couldn't be. */
   const progress = (job) => {
     const called = jobCalled(installer, job);
+    if (job.state === 'working' && job.choice) return choosing(job, called);
     if (job.state === 'working') {
       return h('div.apps-below', {}, h('span.apps-busy', { 'aria-hidden': 'true' }), h('span.apps-grow', {}, job.stage), h('button', { type: 'button', 'aria-label': `Cancel installing ${called}`, onclick: job.cancel }, 'Cancel'));
     }
@@ -325,6 +326,15 @@ function drawList({ os, installer, projects, known, memory, act, go, icons, tell
       github && named('Get its files in a terminal', called, () => press('run', { command: `git clone https://github.com/${readSource(job.source).name}`, folder: HOME })),
       !library && !nothing && named('Try again', called, again, {}, needs ? 'button' : 'button.primary'),
       named('Dismiss', called, () => installer.dismiss(job.key))));
+  };
+
+  /** It doesn't say how it is started: which of its scripts is it? */
+  const choosing = (job, called) => {
+    const pick = h('select', { 'aria-label': `Script that starts ${called}`, onchange: () => { job.choice.picked = pick.value; } }, job.choice.scripts.map((name) => h('option', { value: name }, name)));
+    pick.value = job.choice.picked;
+    return h('div.apps-below', {}, h('span.apps-grow', {}, rich(job.stage)), pick,
+      h('button.primary', { type: 'button', 'aria-label': `Install with that script: ${called}`, onclick: () => job.choice?.take() }, 'Install'),
+      h('button', { type: 'button', 'aria-label': `Cancel installing ${called}`, onclick: job.cancel }, 'Cancel'));
   };
 
   /** A button whose words are on others too, so its name goes on to say what it is about. */
@@ -355,7 +365,7 @@ function drawList({ os, installer, projects, known, memory, act, go, icons, tell
 
   const parts = {};
   const place = (name) => { const at = h('section', { 'data-part': name }); parts[name] = part(at); return at; };
-  const jobView = (job) => job && [job.key, job.state, job.stage, job.error?.message];
+  const jobView = (job) => job && [job.key, job.state, job.stage, job.error?.message, Boolean(job.choice)];
 
   function draw() {
     const jobs = installer.all();

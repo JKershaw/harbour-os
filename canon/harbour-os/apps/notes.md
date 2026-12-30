@@ -4,6 +4,7 @@ A small app for a shopping list, or for anything else that you don't want to for
 
 - It opens on the note used last. The first time it is an empty one, ready for writing. Nothing asks for a name or a place.
 - What you write saves itself, and a small word says so. The first letter after a pause is saved at once, and what follows at the latest a second after the last letter. The word says "Saving" from the first letter on, so nobody is told that something is safe when it isn't yet. If it can't be saved, the word says "Not saved" and why, and it is tried again every second. There is no button for it. Going away, closing the window or reloading never loses a letter that was there a second before, as long as it could be saved.
+- Closing the window or the tab in the middle of saving loses nothing, however long the note is, also one of 200,000 letters.
 - The first line is the note's title.
 - **List** turns the line you are in, or all the lines you have chosen, into lines with a box to tick, and back. Enter begins the next box, and Enter in an empty one ends the list.
 - A ticked line stays where it is, paler and struck through. A line that is too long goes on under its words, and not under its box.

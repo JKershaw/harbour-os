@@ -16,8 +16,30 @@ export function binOf(pkg) {
   return inside(file) ? clean(file) : null;
 }
 
+/** The scripts that count when there is no `bin`, no `start` and no `main`, the first of them first. */
+const INSTEAD = ['dev', 'serve', 'preview', 'develop'];
+
+/**
+ * A package from npm or from an address comes without what its maker only develops with, and nearly every library has
+ * such a script. So there it counts only if what it names comes along.
+ */
+function comesAlong(line, pkg) {
+  const [first] = simpleWords(line) ?? [];
+  return Boolean(first) && (first === 'node' || first.includes('/') || Object.keys(pkg.dependencies ?? {}).some((name) => name.replace(/^@[^/]+\//, '') === first));
+}
+
+/** The one of its scripts that looks right, or null. It counts only without `bin`, `start` and `main`. */
+export function scriptInstead(pkg, kind) {
+  const scripts = pkg.scripts ?? {};
+  if (binOf(pkg) || (typeof scripts.start === 'string' && scripts.start.trim())) return null;
+  return INSTEAD.find((name) => typeof scripts[name] === 'string' && scripts[name].trim() && (kind !== 'npm' || comesAlong(scripts[name], pkg))) ?? null;
+}
+
+/** What is said of one that only has such a script. */
+export const looksRight = (name) => `It doesn’t say how it is started. Its script \`${name}\` looks right.`;
+
 /** Whether there is something to start. For a package from npm the `main` file doesn't count. */
-export const canStart = (pkg, kind) => Boolean(binOf(pkg) || pkg.scripts?.start || (kind !== 'npm' && pkg.main));
+export const canStart = (pkg, kind) => Boolean(binOf(pkg) || pkg.scripts?.start || (kind !== 'npm' && pkg.main) || scriptInstead(pkg, kind));
 
 /**
  * The ways to start it, in the order in which they are looked up. Which of them works depends on which files are there.

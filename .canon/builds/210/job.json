@@ -1,0 +1,83 @@
+{
+  "number": 210,
+  "kind": "build",
+  "part": "commands",
+  "pages": [
+    "harbour-os/commands.md",
+    "harbour-os/commands/git.md",
+    "harbour-os/commands/curl.md",
+    "harbour-os/commands/tmux.md",
+    "harbour-os/commands/desktop.md"
+  ],
+  "lines": 2,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-29T22:03:50.080Z",
+  "ended": "2026-12-29T22:50:24.876Z",
+  "state": "done",
+  "why": null,
+  "cost": 3.17,
+  "dollars": 12,
+  "minutes": 90,
+  "in_use": true,
+  "from": 190,
+  "changed": [
+    {
+      "page": "harbour-os/commands.md",
+      "line": "`bash` inside `bash` reads what is typed or piped into it, as deep as one likes. Ctrl+C ends what runs in front, and never a job that was sent into the background with `&`."
+    },
+    {
+      "page": "harbour-os/commands.md",
+      "line": "One command can be tried with plain Node on any computer: `node OUT/bin/grep -c a file.txt`. That is how they are tested, side by side with the real ones. The tests give `PATH` a value of their own, so that no program that happens to be on that computer changes what comes out."
+    }
+  ],
+  "made_from": {
+    "harbour-os/commands.md": "ec036d843573ad9734f740c53d2113cd9953bf6b09db02e15e1c657d05bcc046",
+    "harbour-os/commands/git.md": "3507d7e064c7cc7d09cb1831a5cf009719c316adce9b256d918edc8d82208796",
+    "harbour-os/commands/curl.md": "c9fc0ba6e7b4e78a81cb58ab01d392fb8bbdbd4b28c5ab210ee63fdabbb78bdd",
+    "harbour-os/commands/tmux.md": "0de9b80322a5b6c777a8b90300a6aaae917c9a26c8fe4ff576d5e17bded267c5",
+    "harbour-os/commands/desktop.md": "8d3b9ed22ae9afc6da49ba1f44f85baafdee0e6dfdaeffbd109a1ea19a18e7b1",
+    "harbour-os.md": "b8e1d9b2ce60c0bda0c61ff0cbad5229e22796d7d110ff977bd2ce0e6786f756",
+    "parts.md": "1d52ef97d9a7549cd77ae84a693e73f20d187700f578581e02ab19ecfc59a016",
+    "packs/shell-commands.md": "ce2bf27909071215e0c291d9fa413a35cceaa53589099ac719837a7ed104f18e",
+    "packs/through-a-relay.md": "1cc31f968a3ca4897f8b287208e1530d602f4e695812d72b5448b8bffc86999c",
+    "packs/plain-javascript.md": "261142544fd589a774e9864968c20772712b4fc3d23763af2ecd63d0306c57bc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/programs": "98850849959ba62154d27622fc4766ba7717c5aa30aa4a88b5f79abf89e34599",
+    "parts/apps": "c0062fa078237d6e7e1c65c31ddcfa423eacbf99857bae7fba486d3dec23258e",
+    "parts/settings": "c154cc94157263194eb8abc4df04978174fbfa791d35422f42f252a923b06a63"
+  },
+  "harbour": {
+    "job": "8748da00-912e-461a-b01b-89ab30025d09",
+    "dispatch_id": "3a6dd183-c826-4ad2-931b-5ebff6a995da",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "6dd24f34d61b6911d06a05640d37fb353ef85415f0a981a15d64ba20ad72c333",
+  "packs": [
+    {
+      "name": "shell-commands",
+      "chosen": false
+    },
+    {
+      "name": "through-a-relay",
+      "chosen": false
+    },
+    {
+      "name": "plain-javascript",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    }
+  ],
+  "used": [
+    [
+      "2026-12-29T22:50:25.017Z",
+      null
+    ]
+  ]
+}

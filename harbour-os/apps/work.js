@@ -73,7 +73,7 @@ function run(command, args, folder, env) {
 
 const kinds = {
   /** Gets everything an app consists of into a folder of its own. */
-  async fetch({ to, clone, copy, npm }) {
+  async fetch({ to, clone, copy, only, modules, npm }) {
     const answer = {};
     const token = process.env.GITHUB_TOKEN;
     // Nothing but git gets to see the token: a package can run a script of its own while it is installed.
@@ -83,13 +83,30 @@ const kinds = {
       const env = Object.assign({}, process.env, token ? { GITHUB_TOKEN: token } : {});
       delete env.HARBOUR_ASK;
       const args = ['clone', '--quiet', '--depth', '1'].concat(clone.ref ? ['--branch', clone.ref] : [], [clone.address, to]);
-      try { await run('git', args, path.dirname(to), env); } catch (error) { throw Object.assign(error, { step: 'git' }); }
+      try {
+        await run('git', args, path.dirname(to), env).catch(async (error) => {
+          // The option --branch takes a branch or a tag. A commit, whole or shortened, needs all of the history.
+          if (!/^[0-9a-f]{7,40}$/i.test(clone.ref || '')) throw error;
+          gone(to);
+          await run('git', ['clone', '--quiet', clone.address, to], path.dirname(to), env);
+          await run('git', ['checkout', '--quiet', '--detach', clone.ref], to, env);
+        });
+      } catch (error) { throw Object.assign(error, { step: 'git' }); }
       answer.commit = (await run('git', ['rev-parse', 'HEAD'], to)).trim();
     }
-    if (copy) {
+    if (copy && only) {
+      // Of what was kept from the home folder: the file that is started, and what was ticked beside it.
+      for (const rel of only) {
+        if (!there(path.join(copy, rel))) continue;
+        fs.mkdirSync(path.join(to, path.dirname(rel)), { recursive: true });
+        fs.cpSync(path.join(copy, rel), path.join(to, rel), { recursive: true, verbatimSymlinks: true });
+      }
+    } else if (copy) {
       const about = there(copy);
       if (!about) throw Object.assign(new Error('There is nothing at ' + copy + '.'), { step: 'copy' });
       const skip = new Set(['node_modules', '.git', '.harbour-app']);
+      // Without a package.json nothing would bring them back.
+      if (modules) skip.delete('node_modules');
       fs.cpSync(copy, to, { recursive: true, verbatimSymlinks: true, filter: (one) => one === copy || !skip.has(path.basename(one)) });
     }
     if (npm) {
@@ -247,6 +264,33 @@ const kinds = {
     const wanted = new Set(files.map((one) => one.name));
     for (const one of fs.readdirSync(folder)) if (!wanted.has(one)) gone(path.join(folder, one));
     return {};
+  },
+
+  /** For the form of "Keep as an app": how large it is, its pictures, and in the home folder what else there is. */
+  measure({ folder, only, modules }) {
+    const skip = new Set(['.git', '.harbour-app']);
+    if (!modules) skip.add('node_modules');
+    const pictures = [];
+    let seen = 0;
+    const weigh = (rel) => {
+      const about = there(path.join(folder, rel));
+      if (!about) return 0;
+      if (!about.isDirectory()) {
+        if (pictures.length < 100 && !/(^|\/)node_modules\//.test(rel) && /\.(svg|png|jpe?g|gif|webp|avif|ico)$/i.test(rel)) pictures.push(rel);
+        return about.size;
+      }
+      let all = 0;
+      let names = [];
+      try { names = fs.readdirSync(path.join(folder, rel)); } catch {}
+      for (const name of names) if (!skip.has(name) && (seen += 1) < 50000) all += weigh(rel ? rel + '/' + name : name);
+      return all;
+    };
+    if (!only) return { size: weigh(''), pictures: pictures.sort(), others: [] };
+    const size = weigh(only);
+    const others = fs.readdirSync(folder, { withFileTypes: true })
+      .filter((one) => !one.name.startsWith('.') && one.name !== only && !['apps', 'node_modules'].includes(one.name))
+      .map((one) => ({ name: one.name, folder: one.isDirectory(), size: weigh(one.name) }));
+    return { size, pictures: pictures.sort(), others };
   },
 
   size({ folder, places = [] }) {

@@ -15,7 +15,7 @@ const NEWEST = 20;
 const MOST_FOUND = 200;
 const KEPT_FILES = 100;
 
-export function createLook(os, { pages, screenOf }) {
+export function createLook(os, { pages, screenOf, hidden }) {
   // The seconds since 2026 make the handles of this desktop different from those before a reload.
   const session = Math.floor(Date.now() / 1000 - 1767225600).toString(36);
   const own = makeHandles(session);
@@ -76,12 +76,12 @@ export function createLook(os, { pages, screenOf }) {
 
   /** A thing's name and value, with secrets covered before either is cut to its length. */
   function covering({ name, value }) {
-    const kept = (text, most) => cut(os.permissions.hide(text), most);
+    const kept = (text, most) => cut(hidden(text), most);
     return { name: kept(name, NAME), ...(value !== undefined && { value: typeof value === 'string' ? kept(value, VALUE) : value }) };
   }
 
   /** What Activity and messages call a thing. They are kept, so it is never cut inside a word. */
-  const spoken = (name) => cutBetweenWords(os.permissions.hide(name), NAME);
+  const spoken = (name) => cutBetweenWords(hidden(name), NAME);
 
   function readDesktop(root, window, from, skip) {
     const found = read(root, {
@@ -206,7 +206,7 @@ export function createLook(os, { pages, screenOf }) {
 
   /** Secrets are covered before anything is cut, so that no cut leaves half of one. */
   function covered(doc) {
-    const lines = os.permissions.hide(doc.lines.join('\n')).split('\n');
+    const lines = hidden(doc.lines.join('\n')).split('\n');
     return { ...doc, lines };
   }
 

@@ -40,12 +40,18 @@ export function drawChat(element, ctx) {
     return true;
   }
 
+  /** What came back, folded up, below what the AI says about it. */
+  const cameBack = (text) => el('details', { class: 'assistant-action assistant-came' },
+    el('summary', { 'data-person': true }, el('span', { class: 'assistant-line', text: 'What came back' })),
+    el('div', { class: 'assistant-detail' }, el('pre', { text })));
+
   function entryNode(entry) {
     if (entry.t === 'person') return el('div', { class: 'assistant-said', text: entry.text });
-    if (entry.t === 'ai') return el('div', { class: 'assistant-reply' }, ...markdown(entry.text, openPage));
+    if (entry.t === 'ai') return el('div', {}, el('div', { class: 'assistant-reply' }, ...markdown(entry.text, openPage)), entry.came && cameBack(entry.came));
     if (entry.t === 'usage') return el('p', { class: 'assistant-usage muted', text: usageLine(entry) });
     if (entry.t === 'note') {
       return el('div', { class: `assistant-note${entry.bad ? ' assistant-bad' : ''}` }, el('p', { text: entry.text }),
+        entry.smaller && el('button', { type: 'button', text: `Try the ${config.SIZES[entry.smaller].name} one`, onclick: () => { if (!session.working) { ctx.size = entry.smaller; changeAI(); } } }),
         entry.offer && el('button', { type: 'button', text: 'Use another AI', onclick: () => { if (!session.working) changeAI(); } }));
     }
     const detail = el('div', { class: 'assistant-detail' });
@@ -56,7 +62,7 @@ export function drawChat(element, ctx) {
   }
 
   function update(node, entry) {
-    if (entry.t === 'ai') return node.replaceChildren(...markdown(entry.text, openPage));
+    if (entry.t === 'ai') return node.firstChild.replaceChildren(...markdown(entry.text, openPage));
     if (entry.t !== 'action') return;
     node.dataset.state = entry.state;
     node.querySelector('.assistant-line').textContent = entry.said;

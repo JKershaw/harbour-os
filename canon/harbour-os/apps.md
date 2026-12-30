@@ -4,6 +4,8 @@ An app is a folder with a `package.json`. Anything on npm or GitHub that can be 
 
 - How it starts is looked up in this order, whatever its source: its `bin` command, its `start` script, its `main` file. For a package from npm the `main` file doesn't count, because nearly every library has one.
 - The program is started directly and not through `npx` or an installer, so that it has a real terminal. A `start` script that is one simple command is taken apart into a command and its words. A more complicated one is started with `npm run start`.
+- **If none of the three is there, but a script that starts something is,** the first of `dev`, `serve`, `preview` and `develop` counts. Before installing, the Store says so: "It doesn't say how it is started. Its script `dev` looks right." The person can choose another of its scripts there, and later in the app's settings. The action `install` takes that one and says it in `note`.
+- A folder or a project without a `package.json` that has an `index.html` is an app too, and is served as it is.
 - If there is nothing to start, say that it is a library and offer to add it to a project from the terminal. The action `install` answers `bad_input` then.
 - It may say more about itself, as described below. Without that it gets a name made from its own: `@acme/log-viewer` becomes "Log viewer".
 - Each app has one folder, `/home/me/apps/ID`, for its code and its data. Data belongs in files, because the browser's own storage is lost when the app's address changes.
@@ -18,6 +20,18 @@ An app is a folder with a `package.json`. Anything on npm or GitHub that can be 
 - They start in the folder that somebody is in, with the app's settings except the secret ones. A key never goes into a Terminal by itself, so there the program says itself what it lacks. What it has signed in to by itself, it finds.
 - If two apps bring the same command, it is the one that was installed first. The other one's page in the Store says "`serve` starts HTTP Server", with a button that makes it start this one.
 - Its page in the Store names its commands. `which NAME` says where one lies, and `type NAME` in our `bash` says which app it belongs to.
+
+## Keeping what runs
+
+Somebody writes a program in a terminal, its page opens, and it works. One press makes an app of it.
+
+- **Keep as an app…** is in the menu of every window whose program was started from a terminal and still runs: at the page behind the three dots or a right click on the title bar, and at the terminal too. It is in the command list as well. The first time that a program from a terminal shows a page, a notice offers it, "Keep this as an app?", once in a workspace and never again.
+- It asks three things in one small form, all filled in already: the **name**, from the `package.json` or the folder, the **command** that started it, as the runtime's `figures()` names it for the process that opened the page, or without a page for the one that the shell started, and an **icon**, which is the first letter on a colour, or a picture chosen from the folder.
+- The folder in which it was started, from the same place, is the app's. It is copied to `/home/me/apps/ID` like any app that comes from a folder, with its files as data and code, and the form says how large it is. The folder itself stays as it is, and nothing in it is changed.
+- If it has no `package.json`, the app gets one with that name and command. If it has one that starts something else, the command that the person kept is the one that counts.
+- The home folder itself can't be kept. If the program was started there, the form names the file that the command starts, and keeps only that one, with whatever else the person ticks.
+- Afterwards the app starts in the same window, from its new place, and the notice says "Kept. It is in your apps now." The running program from the terminal is ended for that, because both would want the same port.
+- **An AI does the same** with `install` and `source` as `program:ID`, where `ID` is the program's, with `name` and `command` if it wants others. The person is asked as for any app from a folder. The descriptions of `install` and of `run` say so, and also that `file:PATH` installs a folder.
 
 ## What can be done with an app
 

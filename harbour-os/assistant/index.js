@@ -2,7 +2,7 @@
 //
 // What this part keeps in the browser:
 //   localStorage `harbour-os-3-assistant`, one JSON record for every workspace:
-//     { ai: 'anthropic'|'openrouter'|'other'|'small'|null, address, model, size: 'small'|'better', steps, downloading }
+//     { ai: 'anthropic'|'openrouter'|'other'|'small'|null, address, model, size: 'tiny'|'small'|'better'|null, steps, downloading, got, tried, nonsense }
 //   the secret `ai` (kept by Permissions): the key, sent only to the address in that record.
 //   the workspace's value `assistant` (kept by Records): { stamp, told, ai: { family, record }, log }, the chat.
 //   the caches `webllm/…`: the small AI's models. The library chooses these names.

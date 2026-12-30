@@ -5,6 +5,7 @@ import { createKept } from './kept.js';
 import { createOutput, lastLines, plain } from './output.js';
 import { createPackages } from './packages.js';
 import { createPages } from './pages.js';
+import { createProcesses } from './processes.js';
 import { createTmux } from './tmux.js';
 import { askProgram, inWords, lastStepAt, printedAddress, readBack, readCode, signInAt, stateOf } from './sign-in.js';
 import { createTyping } from './typing.js';
@@ -155,6 +156,19 @@ export function createRuns(os, { patience = 5000, afterForce = 5000, tick = 1000
       tidy();
     },
   });
+
+  const processes = createProcesses(os, {
+    tick,
+    runs: () => [...runs.values()].filter((run) => run.program && run.born === restarts),
+    died(run) {
+      // Its ports go with it, whether or not the runtime says so.
+      for (const port of [...run.ports]) pages.drop(port);
+      run.silent = true;
+      ended(run);
+    },
+  });
+  /** Something that it started may still be there, serving or not. */
+  const leftBehind = (run) => Boolean(run.program && (run.ports.size || run.family?.size));
 
   // ---- Signing in from a program
 
@@ -346,7 +360,7 @@ export function createRuns(os, { patience = 5000, afterForce = 5000, tick = 1000
     const settled = later();
     const run = {
       id, app, wish, line: wish.line, session, program: null, port: freePort(), ports: new Set(),
-      asked: false, ended: false, served: false, frozen: false, dying: false, waitedFor: 0, stoppedAt: 0,
+      asked: false, ended: false, served: false, family: new Map(), frozen: false, dying: false, waitedFor: 0, stoppedAt: 0,
       begun: performance.now(), size: { cols: 80, rows: 24 }, output: createOutput(),
       typing: createTyping(),
       /** Done when it has ended, and its record says so. */
@@ -405,6 +419,9 @@ export function createRuns(os, { patience = 5000, afterForce = 5000, tick = 1000
     run.program = program;
     run.born = restarts;
     program.ended.then((result) => ended(run, result?.code), () => ended(run));
+    // Page: files.md, "Coming back". What it left behind may serve on, but the line has ended and is never run again.
+    if (run.line !== undefined) program.itself?.then(() => { if (!run.frozen && !gone.gone) kept.change(run.id, { alive: false }); }, ignore);
+    processes.watch();
     program.onOutput((text) => {
       run.heardAt = performance.now();
       if (run.session) run.session.printed = Date.now();
@@ -449,7 +466,7 @@ export function createRuns(os, { patience = 5000, afterForce = 5000, tick = 1000
   }
 
   async function ended(run, given) {
-    if (run.ended) return;
+    if (run.ended || run.dying) return;
     const code = typeof given === 'number' ? given : 1;
     // Ctrl+C counts as asking if the program ends of it. One that goes on may still crash an hour later.
     const interrupted = () => run.interruptedAt !== undefined && (code === 130 || endedAt - run.interruptedAt < patience);
@@ -462,12 +479,14 @@ export function createRuns(os, { patience = 5000, afterForce = 5000, tick = 1000
     } else if (run.waitedFor) await lastWords(run);
     if (run.ended) return;
     // Leaving a shell counts as asking, but one that fails before anybody typed wasn't left. A line whose exit code somebody is waiting for is no crash either.
-    const isShell = run.line === undefined && run.command === 'shell' && (run.typed || !failed);
+    // One that died without a word wasn't left, and has no exit code.
+    const isShell = run.line === undefined && run.command === 'shell' && (run.typed || !failed) && !run.silent;
     // 129 is a hang-up, which is how `tmux` ends a session.
     const asked = run.asked || isShell || interrupted() || Boolean(run.session && code === 129);
     const isCrash = failed && !asked && !run.waitedFor;
     const said = isCrash ? lastLines(plain(run.output.text().slice(-20000)), 40) : '';
-    finish(run, { state: isCrash ? 'crashed' : 'stopped', exit: code, asked, why: isCrash ? whyCrashed(code, said, run.line === undefined ? run.command : short(run.line)) : undefined });
+    const why = !isCrash ? undefined : run.silent ? 'It died without a word.' : whyCrashed(code, said, run.line === undefined ? run.command : short(run.line));
+    finish(run, { state: isCrash ? 'crashed' : 'stopped', exit: run.silent ? undefined : code, asked, why });
   }
 
   /** The one place where a program ends for everybody. */
@@ -544,7 +563,7 @@ export function createRuns(os, { patience = 5000, afterForce = 5000, tick = 1000
       if (!run.ended || run.tidied || windowOf(run.id) !== undefined) continue;
       run.tidied = true;
       run.output.drop();
-      if (run.ports.size && !run.asked && !gone.gone) {
+      if (leftBehind(run) && !run.asked && !gone.gone) {
         run.asked = true;
         askAll(run, restarts).catch(ignore);
       }
@@ -560,11 +579,15 @@ export function createRuns(os, { patience = 5000, afterForce = 5000, tick = 1000
       for (let n = 0; n < 60 && os.files.state()?.saved === 'saving'; n += 1) await sleep(500);
       if (when !== restarts || gone.gone) return;
       await Promise.race([run.program.force(), sleep(afterForce)]);
+      // What it can't reach any more, because the one in between has ended.
+      await processes.reap(run);
     }).catch(ignore);
   }
 
   /** Asks the program and all it started, gives them the same few seconds, and then forces what is left. */
   async function askAll(run, when) {
+    // Before anything ends, while it can still be told what belongs to it.
+    await processes.look();
     const until = performance.now() + patience;
     const { program } = run;
     const asking = Promise.resolve().then(() => program.ask()).catch(ignore);
@@ -581,7 +604,8 @@ export function createRuns(os, { patience = 5000, afterForce = 5000, tick = 1000
     if (gone.gone) return;
     Promise.resolve().then(() => program.force()).catch(ignore);
     await Promise.race([Promise.all([run.end, quiet]), sleep(run.ended ? 1000 : afterForce)]);
-    if (run.ended) return;
+    const left = when === restarts && await processes.reap(run);
+    if (run.ended && !left) return;
     // Nobody can end it, so from now on it counts as stopped, and nothing waits for it any more.
     const why = 'It didn’t react, not even to being forced, and may still take memory.';
     if (!run.frozen) finish(run, { state: 'stopped', asked: true, why });
@@ -617,7 +641,7 @@ export function createRuns(os, { patience = 5000, afterForce = 5000, tick = 1000
     }
     if (run.ended) {
       if (run.stopping) await run.stopping.catch(ignore);
-      else if (run.ports.size && run.program) await (run.stopping = askAll(run, restarts));
+      else if (leftBehind(run)) await (run.stopping = askAll(run, restarts));
       return;
     }
     const again = run.stopping;
@@ -646,7 +670,7 @@ export function createRuns(os, { patience = 5000, afterForce = 5000, tick = 1000
     prepared = null;
     packages.forget();
     endSessions();
-    const left = [...runs.values()].filter((run) => !run.ended || run.ports.size);
+    const left = [...runs.values()].filter((run) => !run.ended || leftBehind(run));
     for (const run of left) if (!run.ended && !run.stopping) run.frozen = true;
     if (!gone.gone) {
       const all = left.map((run) => (run.ended ? askAll(run, -1) : stopRun(run, run.frozen)).catch(ignore));
